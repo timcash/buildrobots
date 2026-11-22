@@ -1,0 +1,98 @@
+{
+  "key": "rosie-tasks-desktop",
+  "mode": "backplate",
+  "source": "components/rosie-tasks/rosie-tasks.blend",
+  "sourceSha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+  "sourceUnchanged": true,
+  "scene": "rosie-tasks/rosie-tasks-white.blend",
+  "sceneSha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183",
+  "bytes": 3069179,
+  "approvedChanges": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/108/Studio | shadow receiver",
+    "poses/145/Studio | shadow receiver",
+    "poses/36/Studio | shadow receiver",
+    "poses/72/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/36/Studio | shadow receiver",
+    "poses/72/Studio | shadow receiver",
+    "poses/108/Studio | shadow receiver",
+    "poses/145/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 3886,
+  "checkedFrames": [
+    1,
+    36,
+    72,
+    108,
+    145
+  ],
+  "objectsBefore": 166,
+  "objectsAfter": 160,
+  "removedOverlays": [
+    {
+      "name": "01",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "01"
+    },
+    {
+      "name": "02",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "02"
+    },
+    {
+      "name": "03",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "03"
+    },
+    {
+      "name": "CUTTING",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "CUTTING"
+    },
+    {
+      "name": "PAINTING",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "PAINTING"
+    },
+    {
+      "name": "WELDING",
+      "type": "FONT",
+      "chain": [
+        "Hero camera"
+      ],
+      "text": "WELDING"
+    }
+  ],
+  "overlayEvidence": "components/rosie-tasks/create_task_scene.py:289-298 camera_label() sets obj.parent = camera",
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

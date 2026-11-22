@@ -1,0 +1,40 @@
+name = "buildrobots-v1"
+compatibility_date = "2026-10-13"
+workers_dev = false
+main = "./worker/index.ts"
+
+[[routes]]
+pattern = "buildrobots.us/*"
+zone_name = "buildrobots.us"
+
+[[routes]]
+pattern = "www.buildrobots.us/*"
+zone_name = "buildrobots.us"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "SIGNUPS"
+database_name = "buildrobots-v1-signups"
+database_id = "f8c19ddc-1774-4adf-bbaa-f70afd07eafd"
+
+[[ratelimits]]
+name = "SIGNUP_LIMIT"
+namespace_id = "1420261013"
+simple = { limit = 10, period = 60 }
+
+[[send_email]]
+name = "JOIN_EMAIL"
+destination_address = "timcash@gmail.com"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+LEGION_RENDER_ORIGIN = "https://crossing-until-absorption-shows.trycloudflare.com"
+CF_ACCESS_TEAM_DOMAIN = "advancedmetalresearch.cloudflareaccess.com"
+CF_ACCESS_AUD = "4ec7f2b35dde427ec8bcbb67a94e692ba26ceec750291aaa1dc233b37f335683"

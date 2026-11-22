@@ -1,0 +1,199 @@
+{
+  "condition": "mobile",
+  "strategy": "eager",
+  "rep": 1,
+  "pitch": 844,
+  "valid": true,
+  "problems": [],
+  "initial": {
+    "bytes": 6277985,
+    "mediaBytes": 5786679,
+    "mediaRequests": 11,
+    "loadedVideos": 11,
+    "playingVideos": 11
+  },
+  "total": {
+    "bytes": 8137686,
+    "mediaBytes": 7184677,
+    "mediaRequests": 11,
+    "distinctVideos": 11,
+    "perVideo": {
+      "/media/war-machine-welding-mobile.mp4": 1,
+      "/media/component-servomotor-small.mp4": 1,
+      "/media/component-reducer-small.mp4": 1,
+      "/media/component-ethercat-servo-drive-small.mp4": 1,
+      "/media/component-industrial-camera-small.mp4": 1,
+      "/media/component-industrial-fiber-laser-small.mp4": 1,
+      "/media/component-ai-chips-small.mp4": 1,
+      "/media/component-batteries-small.mp4": 1,
+      "/media/component-rosie-small.mp4": 1,
+      "/media/component-rosie-tasks-small.mp4": 1,
+      "/media/component-h-frame-small.mp4": 1
+    }
+  },
+  "maxima": {
+    "load": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 54
+    },
+    "read": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 211
+    },
+    "revisit": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 95
+    },
+    "fling": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 42
+    },
+    "end": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 9
+    }
+  },
+  "frames": {
+    "read": {
+      "frames": 1250,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.4,
+      "over20ms": 11,
+      "droppedEstimate": 11
+    },
+    "revisit": {
+      "frames": 571,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "over20ms": 0,
+      "droppedEstimate": 0
+    },
+    "fling": {
+      "frames": 250,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "over20ms": 0,
+      "droppedEstimate": 0
+    }
+  },
+  "longTasks": {
+    "load": {
+      "count": 2,
+      "totalMs": 427
+    },
+    "read": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "revisit": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "fling": {
+      "count": 0,
+      "totalMs": 0
+    }
+  },
+  "arrivals": [
+    {
+      "id": "servomotor",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.299999952316284
+    },
+    {
+      "id": "reducer",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.200000047683716
+    },
+    {
+      "id": "ethercat-servo-drive",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.5
+    },
+    {
+      "id": "industrial-camera",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13.700000047683716
+    },
+    {
+      "id": "industrial-fiber-laser",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.799999952316284
+    },
+    {
+      "id": "ai-chips",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13.099999904632568
+    },
+    {
+      "id": "batteries",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 11.5
+    },
+    {
+      "id": "rosie",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13.400000095367432
+    },
+    {
+      "id": "rosie-tasks",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.900000095367432
+    },
+    {
+      "id": "h-frame",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.599999904632568
+    }
+  ],
+  "hiddenTab": {
+    "playingWhileHidden": 11,
+    "playingAfterReturn": 11
+  },
+  "players": {
+    "created": 11,
+    "destroyed": 0,
+    "maxAlive": 11,
+    "decoders": [
+      "FFmpegVideoDecoder"
+    ]
+  },
+  "heapMB": 2.54,
+  "domNodes": 2357
+}

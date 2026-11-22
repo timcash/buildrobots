@@ -1,0 +1,16 @@
+{
+  "output": "mojave-site-map.json",
+  "sha256": "7239bcf8f7b4f7148c4d96017f3707ab459139cdb2a48328486cbae179ae241a",
+  "sources": {
+    "tl_2024_06029_roads.zip": "eaa12b324c3664a964f35e7c438e5a4c39b4a091d1ebee88e4f96012d7924400",
+    "tl_2024_us_rails.zip": "49469e64503eb9ebaecadf01011e10477b3c0bbaa183a0eac9fda411757ab072",
+    "runways.csv": "763e6e46b677b4ff1ae545f3c6b7aded0def800914dd55dbebf466b629c33e02"
+  },
+  "urls": {
+    "tl_2024_06029_roads.zip": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_06029_roads.zip",
+    "tl_2024_us_rails.zip": "https://www2.census.gov/geo/tiger/TIGER2024/RAILS/tl_2024_us_rails.zip",
+    "runways.csv": "https://davidmegginson.github.io/ourairports-data/runways.csv"
+  },
+  "license": "US Census TIGER/Line data are in the public domain; OurAirports data are released to the public domain.",
+  "method": "Clipped to {\"west\":-118.32,\"east\":-118,\"south\":34.97,\"north\":35.15}, simplified (Douglas–Peucker), rounded to 5 decimals; local streets kept within 6 km of Mojave. Runways are rectangles from the KMHV threshold coordinates and widths in OurAirports; the coordinates are approximate (runway 12/30's thresholds span about 9,400 ft of its recorded 12,503 ft), and the callout quotes the recorded length. H3 resolution-8 cells qualify within 3 km of a runway, 2 km of a freight railroad, and 3 km of SR-14 or SR-58, outside the runways; the 60 best by access and nearness to the spaceport are kept. Illustrative site selection, not a parcel search."
+}

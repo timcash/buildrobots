@@ -1,0 +1,35 @@
+{
+  "key": "industrial-camera-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/industrial-camera/industrial-camera-portrait.blend",
+  "sourceSha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+  "sourceUnchanged": true,
+  "scene": "industrial-camera/industrial-camera-portrait-white.blend",
+  "sceneSha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a",
+  "bytes": 600831,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 9688,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 402,
+  "objectsAfter": 402,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

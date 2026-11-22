@@ -1,0 +1,565 @@
+{
+  "status": "HISTORICAL - superseded by white-482",
+  "entries": {
+    "servomotor": {
+      "master": {
+        "path": "renders/servomotor/servomotor-loop.mp4",
+        "sha256": "2d50b61857b5e12dc71e5f416109dcbbc2de54a28d45684a4db5db2fa002789b",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 9,
+        "bytes": 2389884,
+        "bitRate": 2124341
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-servomotor-small.mp4",
+          "poster": "media/component-servomotor-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 9,
+          "bytes": 317676,
+          "posterBytes": 24825,
+          "sha256": "eea9a7f0ebf022fd69739ea894e373304dff74c170dc1a976c7ef328097fbc84"
+        },
+        "large": {
+          "video": "media/component-servomotor-large.mp4",
+          "poster": "media/component-servomotor-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 9,
+          "bytes": 1222532,
+          "posterBytes": 54515,
+          "sha256": "263e68500a25821df91f40ba97ee3ad9987d6645b321f146789289f247f7ad0d"
+        },
+        "portrait": {
+          "video": "media/component-servomotor-portrait.mp4",
+          "poster": "media/component-servomotor-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 9.0,
+          "bytes": 403170,
+          "posterBytes": 38401,
+          "sha256": "97cbef65a61265c5570ba0eb423e6d605f8d9acc99c6a9fc782734e8fd28b248"
+        }
+      }
+    },
+    "reducer": {
+      "master": {
+        "path": "renders/reducer/reducer-loop.mp4",
+        "sha256": "ccfc070ed523fd501c6f5b7d33eabf9ad06f0b6543b52ff2361df687a656abfc",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3576289,
+        "bitRate": 2861031
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-reducer-small.mp4",
+          "poster": "media/component-reducer-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 404665,
+          "posterBytes": 32750,
+          "sha256": "e68f3e9c09531992407f9d2ce2dd11f4308d3e338392c7ea2b57a4ca1eb74383"
+        },
+        "large": {
+          "video": "media/component-reducer-large.mp4",
+          "poster": "media/component-reducer-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 1604790,
+          "posterBytes": 71799,
+          "sha256": "2c06b995267527fdd767b71f506c302e066868ee0250142a1ffc739d60cb6233"
+        },
+        "portrait": {
+          "video": "media/component-reducer-portrait.mp4",
+          "poster": "media/component-reducer-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 462728,
+          "posterBytes": 37795,
+          "sha256": "a6fef9d26d049724c47a27168522226d98b87f5a5cf169734c216f11cf97542a"
+        }
+      }
+    },
+    "ethercat-servo-drive": {
+      "master": {
+        "path": "renders/ethercat-servo-drive/ethercat-servo-drive-loop.mp4",
+        "sha256": "cc6e9790eb614e1db9b9a7845d0424120b443ea55259e7e2a7fa42f92738cdcd",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3653034,
+        "bitRate": 2922427
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-ethercat-servo-drive-small.mp4",
+          "poster": "media/component-ethercat-servo-drive-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 386018,
+          "posterBytes": 27932,
+          "sha256": "94f78218403defea5774e3d57de536a685fca3c3e76762aa0ee0d7c0a14f2659"
+        },
+        "large": {
+          "video": "media/component-ethercat-servo-drive-large.mp4",
+          "poster": "media/component-ethercat-servo-drive-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 1490102,
+          "posterBytes": 62119,
+          "sha256": "e836d610be3fc50f6fe5e9164ba72ffacab3dd970d4024d04ea44e8b2fef0456"
+        },
+        "portrait": {
+          "video": "media/component-ethercat-servo-drive-portrait.mp4",
+          "poster": "media/component-ethercat-servo-drive-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 431322,
+          "posterBytes": 37575,
+          "sha256": "3cf7273ad6cfd90a144901f5015ab4aa9fa38b84c452392644a3b4b75f7dad55"
+        }
+      }
+    },
+    "industrial-camera": {
+      "master": {
+        "path": "renders/industrial-camera/industrial-camera-loop.mp4",
+        "sha256": "33dd2023cb75d91a3007230b24b98378bb3d22007aa5735c06a962bd3a8ec313",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3764602,
+        "bitRate": 3011681
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-industrial-camera-small.mp4",
+          "poster": "media/component-industrial-camera-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 379146,
+          "posterBytes": 29611,
+          "sha256": "c7f30158c4d4997f830b821db98d1497bc4dd6e12be5253dddd49cb5a9bb648d"
+        },
+        "large": {
+          "video": "media/component-industrial-camera-large.mp4",
+          "poster": "media/component-industrial-camera-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 1514616,
+          "posterBytes": 65805,
+          "sha256": "bdf40163ce864713339ed8ffd72a470055f3f530dbc4072d2669a33bd2b6fbb1"
+        },
+        "portrait": {
+          "video": "media/component-industrial-camera-portrait.mp4",
+          "poster": "media/component-industrial-camera-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 471886,
+          "posterBytes": 36962,
+          "sha256": "359523af9234fc8680998f3f5731d8c1bc5216aa1249dd367de8a50a8c9fbf19"
+        }
+      }
+    },
+    "industrial-fiber-laser": {
+      "master": {
+        "path": "renders/industrial-fiber-laser/industrial-fiber-laser-loop.mp4",
+        "sha256": "fdf4a15b9acf73bef2d3183cd7f1c354b04b42ef7d314ef133cebca38d02ef6d",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 4421534,
+        "bitRate": 3537227
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-industrial-fiber-laser-small.mp4",
+          "poster": "media/component-industrial-fiber-laser-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 397718,
+          "posterBytes": 26005,
+          "sha256": "27b6b4332b46ce0a7b4f99ba57946929fdf4424284e7c02a734a7846eca32ec4"
+        },
+        "large": {
+          "video": "media/component-industrial-fiber-laser-large.mp4",
+          "poster": "media/component-industrial-fiber-laser-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 1731324,
+          "posterBytes": 59098,
+          "sha256": "bff152b0597b48bff7d5f521163a5d9ff9367533048a7a62c0bf31573d69b3ff"
+        },
+        "portrait": {
+          "video": "media/component-industrial-fiber-laser-portrait.mp4",
+          "poster": "media/component-industrial-fiber-laser-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 343918,
+          "posterBytes": 39062,
+          "sha256": "1fb899a1287d5f5509870732473220cc976fb10b521955bcf3054228156f40de"
+        }
+      }
+    },
+    "ai-chips": {
+      "master": {
+        "path": "renders/ai-chips/ai-chips-loop.mp4",
+        "sha256": "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 2186222,
+        "bitRate": 1748977
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-ai-chips-small.mp4",
+          "poster": "media/component-ai-chips-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 215383,
+          "posterBytes": 21133,
+          "sha256": "ff9b74ae9d4e46c1a21052395dad1a7fd4df7153d485be28f1a8b8c85c6d6876"
+        },
+        "large": {
+          "video": "media/component-ai-chips-large.mp4",
+          "poster": "media/component-ai-chips-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 760080,
+          "posterBytes": 48764,
+          "sha256": "1b70b13ef98a41067921449bc8b9b306f4d155402e13f18e32fca85102a70b84"
+        },
+        "portrait": {
+          "video": "media/component-ai-chips-portrait.mp4",
+          "poster": "media/component-ai-chips-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 553759,
+          "posterBytes": 56890,
+          "sha256": "4a76e0c15aa624aff31b72a054162a9e4f6508f8995029a4d929767c71a587ce"
+        }
+      }
+    },
+    "batteries": {
+      "master": {
+        "path": "renders/batteries/batteries-loop.mp4",
+        "sha256": "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 1209927,
+        "bitRate": 967941
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-batteries-small.mp4",
+          "poster": "media/component-batteries-small.jpg",
+          "width": 720,
+          "height": 576,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 164383,
+          "posterBytes": 13960,
+          "sha256": "f358e381e447adbf4216b9e6f7e525e0b4bba6bf6fa53c15b7beae06ddaa8976"
+        },
+        "large": {
+          "video": "media/component-batteries-large.mp4",
+          "poster": "media/component-batteries-large.jpg",
+          "width": 1280,
+          "height": 1024,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10,
+          "bytes": 482050,
+          "posterBytes": 28957,
+          "sha256": "deee9fed935f77f12947c599d72b5110da2313d894166d6f355e67554ee21b21"
+        },
+        "portrait": {
+          "video": "media/component-batteries-portrait.mp4",
+          "poster": "media/component-batteries-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 10.0,
+          "bytes": 354258,
+          "posterBytes": 42275,
+          "sha256": "05d685182af8365c1a7f1aa3a30ddca37b384f4ac08661e80ff25b108e8e6456"
+        }
+      }
+    },
+    "rosie": {
+      "master": {
+        "path": "renders/rosie/rosie-loop.mp4",
+        "sha256": "9337e162bb78ebda8428b5efcb8aba03d01e9892818839cfb4c566d5d5ee6d6a",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 960,
+        "fps": "24/1",
+        "duration": 8,
+        "bytes": 1469539,
+        "bitRate": 1469539
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-rosie-small.mp4",
+          "poster": "media/component-rosie-small.jpg",
+          "width": 720,
+          "height": 540,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 8,
+          "bytes": 126673,
+          "posterBytes": 12704,
+          "sha256": "67315ac547a86c86f163dafc439820984247ac0f51a46c891d3d4e64083ff4ae"
+        },
+        "large": {
+          "video": "media/component-rosie-large.mp4",
+          "poster": "media/component-rosie-large.jpg",
+          "width": 1280,
+          "height": 960,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 8,
+          "bytes": 531057,
+          "posterBytes": 27503,
+          "sha256": "db94c5a4b38cd654af7d2c8f4abeae0e3b718b661e65a2fbf8fd62ab8d605078"
+        },
+        "portrait": {
+          "video": "media/component-rosie-portrait.mp4",
+          "poster": "media/component-rosie-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 8.0,
+          "bytes": 263606,
+          "posterBytes": 19415,
+          "sha256": "67a8b182e3ea70055092872a7090ccd37f305359f3034937e1e6c2a09926daf3"
+        }
+      }
+    },
+    "rosie-tasks": {
+      "master": {
+        "path": "renders/rosie-tasks/rosie-tasks-loop.mp4",
+        "sha256": "1896cf79750ed8ee90658a4f447b10487766df363d2d107235db77d46b0791e0",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 512,
+        "fps": "24/1",
+        "duration": 6,
+        "bytes": 1513297,
+        "bitRate": 2017729
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-rosie-tasks-small.mp4",
+          "poster": "media/component-rosie-tasks-small.jpg",
+          "width": 720,
+          "height": 256,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 6,
+          "bytes": 105382,
+          "posterBytes": 14466,
+          "sha256": "1b5386cd445c207eab8885179d92096e36043183bf6c12efd5020ead27dbce68"
+        },
+        "large": {
+          "video": "media/component-rosie-tasks-large.mp4",
+          "poster": "media/component-rosie-tasks-large.jpg",
+          "width": 1280,
+          "height": 456,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 6,
+          "bytes": 381716,
+          "posterBytes": 32186,
+          "sha256": "14e6f28262f0e54111e74879507057a61a23c15d3fed4f6aae5bb879f625c36a"
+        },
+        "portrait": {
+          "video": "media/component-rosie-tasks-portrait.mp4",
+          "poster": "media/component-rosie-tasks-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 6.0,
+          "bytes": 185356,
+          "posterBytes": 18866,
+          "sha256": "a4db5c5e5c09a836bc1f03ccb031673809f845e59a3836121bf58e67e8445143"
+        }
+      }
+    },
+    "h-frame": {
+      "master": {
+        "path": "media/h-frame-loop.mp4",
+        "sha256": "f4850a5bc9ac49e8da53b0e0c09c5688a1a51f6350967ca1621a6765c5545e0f",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "duration": 23.041667,
+        "bytes": 7160918,
+        "bitRate": 2486249
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-h-frame-small.mp4",
+          "poster": "media/component-h-frame-small.jpg",
+          "width": 720,
+          "height": 406,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bytes": 2031292,
+          "posterBytes": 30243,
+          "sha256": "851b9ee380305ea9ca503ea58de7cfff530df24270fee6225dd30629ffc1ed8b"
+        },
+        "large": {
+          "video": "media/component-h-frame-large.mp4",
+          "poster": "media/component-h-frame-large.jpg",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bytes": 3600113,
+          "posterBytes": 65222,
+          "sha256": "d7c964dd65150d4ae7d9aa5015f7be50bd8a1fbe49cfd6130f9e12f60b7dcc61"
+        },
+        "portrait": {
+          "video": "media/component-h-frame-portrait.mp4",
+          "poster": "media/component-h-frame-portrait.jpg",
+          "width": 720,
+          "height": 1280,
+          "codec": "h264",
+          "profile": "High",
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bytes": 2443710,
+          "posterBytes": 66118,
+          "sha256": "24df520cdd43a2209896cdd82db6ee3a23cea382c2f4f66ee26038f016fd92c2"
+        }
+      }
+    }
+  }
+}

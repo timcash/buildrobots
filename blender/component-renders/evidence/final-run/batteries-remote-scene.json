@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "scene": "batteries.blend",
+  "blender": "5.1.2",
+  "resolution": [
+    1280,
+    1024
+  ],
+  "fps": 24,
+  "frames": 240,
+  "closure_frame": 241,
+  "mesh_objects": 121,
+  "packed_fonts": 1,
+  "normalized_framing_extrema": [
+    0.060992173850536346,
+    0.035826798528432846,
+    0.8625950813293457,
+    0.9456883072853088
+  ],
+  "checks": [
+    "packed dependencies",
+    "visible motion",
+    "structural seam",
+    "all-frame model and caption framing"
+  ],
+  "pixels_rendered": false,
+  "pixel_validation": "pending build-1 rendering"
+}

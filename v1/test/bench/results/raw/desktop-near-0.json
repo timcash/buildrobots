@@ -1,0 +1,199 @@
+{
+  "condition": "desktop",
+  "strategy": "near",
+  "rep": 0,
+  "pitch": 900,
+  "valid": true,
+  "problems": [],
+  "initial": {
+    "bytes": 2586398,
+    "mediaBytes": 2097152,
+    "mediaRequests": 2,
+    "loadedVideos": 2,
+    "playingVideos": 1
+  },
+  "total": {
+    "bytes": 22750213,
+    "mediaBytes": 21799264,
+    "mediaRequests": 18,
+    "distinctVideos": 11,
+    "perVideo": {
+      "/media/war-machine-welding.mp4": 2,
+      "/media/component-servomotor-large.mp4": 2,
+      "/media/component-reducer-large.mp4": 2,
+      "/media/component-ethercat-servo-drive-large.mp4": 1,
+      "/media/component-industrial-camera-large.mp4": 2,
+      "/media/component-industrial-fiber-laser-large.mp4": 2,
+      "/media/component-ai-chips-large.mp4": 2,
+      "/media/component-batteries-large.mp4": 1,
+      "/media/component-rosie-large.mp4": 1,
+      "/media/component-rosie-tasks-large.mp4": 1,
+      "/media/component-h-frame-large.mp4": 2
+    }
+  },
+  "maxima": {
+    "load": {
+      "loaded": 2,
+      "playing": 1,
+      "offscreenPlaying": 0,
+      "offscreenSamples": 0
+    },
+    "read": {
+      "loaded": 3,
+      "playing": 1,
+      "offscreenPlaying": 0,
+      "offscreenSamples": 0
+    },
+    "revisit": {
+      "loaded": 3,
+      "playing": 1,
+      "offscreenPlaying": 0,
+      "offscreenSamples": 0
+    },
+    "fling": {
+      "loaded": 3,
+      "playing": 1,
+      "offscreenPlaying": 0,
+      "offscreenSamples": 0
+    },
+    "end": {
+      "loaded": 3,
+      "playing": 1,
+      "offscreenPlaying": 0,
+      "offscreenSamples": 0
+    }
+  },
+  "frames": {
+    "read": {
+      "frames": 1305,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.4,
+      "over20ms": 7,
+      "droppedEstimate": 7
+    },
+    "revisit": {
+      "frames": 583,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 33.4,
+      "max": 49.9,
+      "over20ms": 26,
+      "droppedEstimate": 27
+    },
+    "fling": {
+      "frames": 258,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 33.2,
+      "max": 33.4,
+      "over20ms": 3,
+      "droppedEstimate": 3
+    }
+  },
+  "longTasks": {
+    "load": {
+      "count": 1,
+      "totalMs": 56
+    },
+    "read": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "revisit": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "fling": {
+      "count": 0,
+      "totalMs": 0
+    }
+  },
+  "arrivals": [
+    {
+      "id": "servomotor",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.600000143051147
+    },
+    {
+      "id": "reducer",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13.299999952316284
+    },
+    {
+      "id": "ethercat-servo-drive",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 11
+    },
+    {
+      "id": "industrial-camera",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.299999952316284
+    },
+    {
+      "id": "industrial-fiber-laser",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13
+    },
+    {
+      "id": "ai-chips",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13.100000143051147
+    },
+    {
+      "id": "batteries",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 12.5
+    },
+    {
+      "id": "rosie",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 17.59999990463257
+    },
+    {
+      "id": "rosie-tasks",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 14.5
+    },
+    {
+      "id": "h-frame",
+      "centred": true,
+      "layerVisible": true,
+      "readyOnArrival": true,
+      "msToMotion": 13
+    }
+  ],
+  "hiddenTab": {
+    "playingWhileHidden": 0,
+    "playingAfterReturn": 1
+  },
+  "players": {
+    "created": 16,
+    "destroyed": 13,
+    "maxAlive": 3,
+    "decoders": [
+      "FFmpegVideoDecoder"
+    ]
+  },
+  "heapMB": 3.65,
+  "domNodes": 2382
+}

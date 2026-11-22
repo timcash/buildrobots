@@ -1,0 +1,218 @@
+{
+  "status": "Media and scene validation PASS; point-in-time completion snapshot",
+  "router_results": "External per-commit records under ~/.ai-app-router/submit; local handoff.json names test and review logs",
+  "task_reference": "advanced-metal-research/gradient-cli#476 (user-provided task reference)",
+  "branch": "codex/hframe-loop-20261109",
+  "base": "ddec220bd",
+  "render_root": "C:/amr-render/hframe-loop-20261109-gpu-0300",
+  "local_masters": ".render/h-frame/build1-gpu-0300/final-complete",
+  "staged_media": ".render/h-frame/encoded-gpu-0300-v3",
+  "hash_model": "Files exclude this manifest and the central catalog to avoid circular hashes; source catalog hashes this completion record",
+  "catalog_paths": [
+    "blender/buildrobots/MANIFEST.json",
+    "blender/buildrobots/SHA256SUMS"
+  ],
+  "original_scene_preserved": true,
+  "original_scene_sha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+  "original_scene_excluded_from_commit": true,
+  "cpu_frames_preserved": 30,
+  "cpu_frames_used": 0,
+  "utah_generated_media_controller_and_public_pptx_changed": false,
+  "production": {
+    "device": "OPTIX",
+    "gpu": "RTX 5090",
+    "samples": 32,
+    "denoising": true,
+    "master_dimensions": [
+      1280,
+      720
+    ],
+    "frames": 553,
+    "fps": 24,
+    "duration": 23.041666666666668,
+    "closure_source_frame": 2124,
+    "closure_excluded": true
+  },
+  "files": {
+    "blender/buildrobots/components/h-frame/README.md": {
+      "bytes": 8049,
+      "sha256": "dafa7bbd3cf6876dbea5cab5f2c1352b5f060deec3d2e0de7d419ac81d7b7040"
+    },
+    "blender/buildrobots/components/h-frame/create_loop.py": {
+      "bytes": 4158,
+      "sha256": "baa1196c61c46dcb54ecd4849dd8b6171df037c90d5dff56466a29237322a63e"
+    },
+    "blender/buildrobots/components/h-frame/render_loop.py": {
+      "bytes": 3644,
+      "sha256": "8f3326fe0d19584d8d1578928276f319babbabdf38276d6f3ae38d0422321419"
+    },
+    "blender/buildrobots/components/h-frame/verify_loop.py": {
+      "bytes": 6181,
+      "sha256": "4e83df66ab1769274fce298a0ee246b98397c6f1d4e99d183083318a9c5368bf"
+    },
+    "blender/buildrobots/components/h-frame/encode_validate_loop.py": {
+      "bytes": 9638,
+      "sha256": "30db9723730bf38421c0da312b24a8a6c71cb24c8652697f8be481c8313df6ac"
+    },
+    "blender/buildrobots/components/h-frame/build1_gpu.py": {
+      "bytes": 7418,
+      "sha256": "62d7bf9c84e6a6b5d4e44ba7d529ff4b3c17d1e0d9998b6a7373f2de4d094b94"
+    },
+    "blender/buildrobots/components/h-frame/assemble_batches.py": {
+      "bytes": 2603,
+      "sha256": "c45314a2ebc578d97831216594440510cf983eada9cca25e2bd84bb93fec24f3"
+    },
+    "blender/buildrobots/components/h-frame/check_loop.ps1": {
+      "bytes": 1349,
+      "sha256": "34b1e2a9c039dcc8c6693bdc008ab338987d4cd3a0d7c93cfeb748ded81b4f6f"
+    },
+    "blender/buildrobots/components/h-frame/h-frame-loop.blend": {
+      "bytes": 23405181,
+      "sha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce"
+    },
+    "buildrobots/v1/public/media/h-frame-loop.mp4": {
+      "bytes": 7160918,
+      "sha256": "f4850a5bc9ac49e8da53b0e0c09c5688a1a51f6350967ca1621a6765c5545e0f"
+    },
+    "buildrobots/v1/public/media/h-frame-poster.jpg": {
+      "bytes": 123763,
+      "sha256": "9a290d6374500dbf5ea3416111b73d5685ac327ea7dc3eea1bef32eb2faaf3a3"
+    },
+    "buildrobots/v1/public/media/component-h-frame-small.mp4": {
+      "bytes": 2031292,
+      "sha256": "851b9ee380305ea9ca503ea58de7cfff530df24270fee6225dd30629ffc1ed8b"
+    },
+    "buildrobots/v1/public/media/component-h-frame-small.jpg": {
+      "bytes": 30243,
+      "sha256": "9d1485e892a40b411758eb0c0a5d26596292232d4dd4ff4b02d68e24423b080d"
+    },
+    "buildrobots/v1/public/media/component-h-frame-large.mp4": {
+      "bytes": 3600113,
+      "sha256": "d7c964dd65150d4ae7d9aa5015f7be50bd8a1fbe49cfd6130f9e12f60b7dcc61"
+    },
+    "buildrobots/v1/public/media/component-h-frame-large.jpg": {
+      "bytes": 65222,
+      "sha256": "c089e5c719a2921c03457a3af467a437bdbe87f9978728d632efffcef8f9f594"
+    },
+    "buildrobots/v1/src/data/component-media.json": {
+      "bytes": 12897,
+      "sha256": "c141e95e6a25a5e1264670ac1bc7e79e4a1fbea4e460441a98610d18e68e0f65"
+    },
+    ".gitignore": {
+      "bytes": 7505,
+      "sha256": "43476042c6ff8fb53613cdb689bd9951e87731c415a4ae07a93304ec51776e54"
+    },
+    "blender/buildrobots/.gitattributes": {
+      "bytes": 374,
+      "sha256": "ecc13ef113b3a8de2006f2084a9e9b7a339946155245db01d614725f90e173dc"
+    },
+    "buildrobots/v1/test/components.test.ts": {
+      "bytes": 31705,
+      "sha256": "72902155f68d11b895b0794ac206d78594e5961f90ccd03807d7e9a8494e0e3e"
+    },
+    "blender/buildrobots/verify_sources.py": {
+      "bytes": 5071,
+      "sha256": "3f8801ef80234ed660c5f4ef891db5cc685e76aa3978fb0bf63b645298c775dc"
+    },
+    "blender/buildrobots/README.md": {
+      "bytes": 5244,
+      "sha256": "48d5b66506cd6c3793a6e2a77174b081c6743e4682cb019eb4d4ba303e9da79e"
+    },
+    "buildrobots/v1/ASSET-SOURCES.md": {
+      "bytes": 16288,
+      "sha256": "631cc9327f72727fdda0456745c8e9a47962b681eacc2e8b645f9106497adc5c"
+    },
+    "buildrobots/v1/scripts/encode-components.mjs": {
+      "bytes": 4400,
+      "sha256": "3718544444cc01a84f7acef0597413c61648a01249f091c29cfd272ccf7f2c17"
+    },
+    "buildrobots/v1/test/component-encoder.test.ts": {
+      "bytes": 2503,
+      "sha256": "d7800d9d882f2a7f8f74a4c2f40a6bbb401eb2068a47aee3cf4f2f88b94d7e7f"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/contact-sheet.png": {
+      "bytes": 985600,
+      "sha256": "a77a666110c192e815dd6f896c5d464a2abee20fdee4227f09927cffe7cfec19"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/decoded-0177.png": {
+      "bytes": 682139,
+      "sha256": "5908e4270bdab32cc1cb40cfae481c9fb44a1d9e56e56d231eea8f08c6954ea7"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/encode-provenance.json": {
+      "bytes": 392,
+      "sha256": "f3fc7d50ecdc68687753f3ce4c915517bb87aac4c5e0879d975a40a4d5fa8055"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/final-batch-0-transfer.json": {
+      "bytes": 12803,
+      "sha256": "a86e5bc64b99058bcdd960570d862942d2a0a0dce88175d0a0088037036d9caf"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/final-batch-1-transfer.json": {
+      "bytes": 12803,
+      "sha256": "d5181e4210c5e623b979d6773c7c196a700d5a5afcde9c32e3e70b917752e29f"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/final-batch-2-transfer.json": {
+      "bytes": 12712,
+      "sha256": "43cddf1227a9f5f25ff2d4949729498724e09d6b87d8be4196a089b1d4838de9"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/final-batch-3-transfer.json": {
+      "bytes": 12712,
+      "sha256": "d2935f2fdf4e015f74f9b3e661d776010bf696cb6c07766c53ca7f4f61bd17ef"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/loop-seam.png": {
+      "bytes": 1132600,
+      "sha256": "b5a5778d160fe2eef1a90e2ed6a2e20bbb9f050085a3b1b54118393de52caf7a"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/master-1018.png": {
+      "bytes": 979253,
+      "sha256": "286eedca75e7f3a81799987c4265838a5db8bf889072c8ac4e5df30c654866bd"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/master-2124.png": {
+      "bytes": 977491,
+      "sha256": "c2a7c7bde7ff427c37e28277982488511505653c8cb3ec828eeb653f130c57ea"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/media-validation.json": {
+      "bytes": 3649,
+      "sha256": "9606125ae4699dd691b16d16f6feafea6c9f49bdebcedd171ad65254ea621a3b"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/migration-provenance.json": {
+      "bytes": 929,
+      "sha256": "1072af4fd25eee22274b65f87cda43ff30a2ad8c30a5f5aba74563e40717cde2"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/preserved-cpu-inventory.json": {
+      "bytes": 4346,
+      "sha256": "21a1520b60e498c703c185f3a6453cc7467e339979081bb6f629663dad912252"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/preview-render-provenance.json": {
+      "bytes": 697,
+      "sha256": "a69ea3a0ae4dc35128a452052c17d09eeae99908fe4a223edb7e274825b00cd7"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/preview-review.json": {
+      "bytes": 1808,
+      "sha256": "b9d13ead7870eb9257133c9b011182b6dbbfdfe7ae67e92ce592468759952f0b"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/render-provenance.json": {
+      "bytes": 81829,
+      "sha256": "2350329b7482a15a595403afc8ce412825469adaf71e7a431e8e25ddf6dfc73c"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/scene-validation.json": {
+      "bytes": 1637,
+      "sha256": "3d1e6c4ebd131fa45a1b5f8163fad6e48658f12a0ae9787801886724f7be6675"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/seam-motion.mp4": {
+      "bytes": 416860,
+      "sha256": "9821ac944451b5865ec100ba51b1c94963a8cfc09527eb42d1b8bfd9c50a82c1"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/smooth-transitions.png": {
+      "bytes": 1350663,
+      "sha256": "782d727f0ecfa0e730e657361b98ffbc5fb6eb947316fe334281fcd92a78fb5f"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/staging.json": {
+      "bytes": 722,
+      "sha256": "6ff157bae589e513c4985d302853013a4ad760ec04fe99e12f640bd804ec6996"
+    },
+    "blender/buildrobots/component-renders/render-validation/h-frame/visual-review.json": {
+      "bytes": 1863,
+      "sha256": "47f08960b5139c10ea668c0e41569db71c61ba0a2b546ba36493249ca7079e5e"
+    }
+  }
+}

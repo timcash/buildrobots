@@ -1,0 +1,10 @@
+{
+  "smallCrf": {
+    "servomotor": 24,
+    "reducer": 24,
+    "industrial-fiber-laser": 24,
+    "ai-chips": 24,
+    "rosie": 23,
+    "rosie-tasks": 24
+  }
+}

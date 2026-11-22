@@ -1,0 +1,13 @@
+[package]
+name = "buildrobots-v1-json-math"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "buildrobots_v1_math"
+path = "src/lib.rs"
+
+[[bin]]
+name = "buildrobots_math"
+path = "src/main.rs"

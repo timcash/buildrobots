@@ -1,0 +1,118 @@
+{
+  "servomotor-small": {
+    "originalCrf": 27,
+    "originalBytes": 302702,
+    "originalProductMadMax": 4.851540755467197,
+    "selectedCrf": 24,
+    "selectedBytes": 411638,
+    "selectedProductMadMax": 3.947962226640159,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 2389884,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91"
+  },
+  "reducer-small": {
+    "originalCrf": 27,
+    "originalBytes": 370326,
+    "originalProductMadMax": 4.402705921399426,
+    "originalSha256": "18c99c6a1622070caeb49011dcb3d448a0cc85caba930b6204b985e89e0188b5",
+    "selectedCrf": 24,
+    "selectedBytes": 527355,
+    "selectedProductMadMax": 3.6177993857591315,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 3576289,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67",
+    "sourceMasterSha256": "41e969297dc0f0df9c1e27302c65bbbc8ebe9ac3d9e1f715edf8159e56e44164"
+  },
+  "industrial-fiber-laser-small": {
+    "originalCrf": 27,
+    "originalBytes": 381941,
+    "originalProductMadMax": 4.236575748604478,
+    "originalSha256": "d95bfd42eca530324362779feb8467bdf154cc67d14d1bb37ccf2177b7028ec0",
+    "selectedCrf": 24,
+    "selectedBytes": 548043,
+    "selectedProductMadMax": 3.43253656673832,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 4421534,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85",
+    "sourceMasterSha256": "1088f0bb4307060ccf7165309dcdd3434f6a1338abb8816283b40be35195ade9"
+  },
+  "ai-chips-small": {
+    "originalCrf": 27,
+    "originalBytes": 196293,
+    "originalProductMadMax": 4.786526758801115,
+    "originalSha256": "c9033d2aa10fb6909fe3d5083bc7eb7a85a6b39892ef38dd32f276145c3a3582",
+    "selectedCrf": 24,
+    "selectedBytes": 262373,
+    "selectedProductMadMax": 3.937155206733777,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 2186222,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+    "sourceMasterSha256": "ec9c29d5ed4827c9c81c415beddb6b442aa8501e8bac7940da1dc3f1833946c8",
+    "sweepCandidates": [
+      {
+        "crf": 24,
+        "bytes": 262373,
+        "masterProductMadMax": 3.937155206733777,
+        "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+        "pass": true
+      }
+    ]
+  },
+  "rosie-small": {
+    "originalCrf": 27,
+    "originalBytes": 116826,
+    "originalProductMadMax": 4.932413204325555,
+    "originalSha256": "03797e74ab77fc10e2beea8f74ffe24442482fe2e082a5143c682ccb09512278",
+    "selectedCrf": 23,
+    "selectedBytes": 176666,
+    "selectedProductMadMax": 3.8682893419735525,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 1469539,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+    "sourceMasterSha256": "63d397944bf6b0862710862b511741011b53c3b4d80e0e435b3584c5dba875bf",
+    "sweepCandidates": [
+      {
+        "crf": 24,
+        "bytes": 158212,
+        "masterProductMadMax": 4.085752229178524,
+        "sha256": "af53929102f4051f55b60dee6979586d83c72733cb4577ff1718467a3f373f60",
+        "pass": false
+      },
+      {
+        "crf": 23,
+        "bytes": 176666,
+        "masterProductMadMax": 3.8682893419735525,
+        "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+        "pass": true
+      }
+    ]
+  },
+  "rosie-tasks-small": {
+    "originalCrf": 27,
+    "originalBytes": 95040,
+    "originalProductMadMax": 4.956218614402029,
+    "originalSha256": "f2cf3f2cf96e7a3763f5c7a3b96ec6fc3a2f8091651032c98089c058604e9fd5",
+    "selectedCrf": 24,
+    "selectedBytes": 134758,
+    "selectedProductMadMax": 3.9833260201842915,
+    "acceptanceCeiling": 4,
+    "maximumBytes": 1513297,
+    "nativeParameters": "unchanged",
+    "selectedSha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+    "sourceMasterSha256": "87cafc86a156b210b54fdb56cb0845f6b6dd435f6c972dc8a8cde71bfecd914c",
+    "sweepCandidates": [
+      {
+        "crf": 24,
+        "bytes": 134758,
+        "masterProductMadMax": 3.9833260201842915,
+        "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+        "pass": true
+      }
+    ]
+  }
+}

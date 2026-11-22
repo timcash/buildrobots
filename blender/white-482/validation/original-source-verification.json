@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "scenes": [
+    {
+      "key": "ai-chips-desktop",
+      "originalSha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+      "unchanged": true,
+      "removedPresentationObjects": 10
+    },
+    {
+      "key": "ai-chips-portrait",
+      "originalSha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "batteries-desktop",
+      "originalSha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+      "unchanged": true,
+      "removedPresentationObjects": 18
+    },
+    {
+      "key": "batteries-portrait",
+      "originalSha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "ethercat-servo-drive-desktop",
+      "originalSha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+      "unchanged": true,
+      "removedPresentationObjects": 34
+    },
+    {
+      "key": "ethercat-servo-drive-portrait",
+      "originalSha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "h-frame-desktop",
+      "originalSha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "h-frame-mission",
+      "originalSha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "h-frame-portrait",
+      "originalSha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "industrial-camera-desktop",
+      "originalSha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+      "unchanged": true,
+      "removedPresentationObjects": 16
+    },
+    {
+      "key": "industrial-camera-portrait",
+      "originalSha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "industrial-fiber-laser-desktop",
+      "originalSha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+      "unchanged": true,
+      "removedPresentationObjects": 19
+    },
+    {
+      "key": "industrial-fiber-laser-portrait",
+      "originalSha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "reducer-desktop",
+      "originalSha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+      "unchanged": true,
+      "removedPresentationObjects": 21
+    },
+    {
+      "key": "reducer-portrait",
+      "originalSha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "rosie-desktop",
+      "originalSha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "rosie-portrait",
+      "originalSha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "rosie-tasks-desktop",
+      "originalSha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+      "unchanged": true,
+      "removedPresentationObjects": 6
+    },
+    {
+      "key": "rosie-tasks-portrait",
+      "originalSha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    },
+    {
+      "key": "servomotor-desktop",
+      "originalSha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+      "unchanged": true,
+      "removedPresentationObjects": 20
+    },
+    {
+      "key": "servomotor-portrait",
+      "originalSha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+      "unchanged": true,
+      "removedPresentationObjects": 0
+    }
+  ],
+  "removedPresentationObjects": 144
+}

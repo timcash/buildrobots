@@ -1,0 +1,8 @@
+# Verbatim copies keep their source bytes (several are CRLF) so SHA256SUMS
+# matches the originals. The root *.blend Git LFS rule still applies.
+components/** -text
+component-renders/** -text
+component-renders/render-validation/h-frame/*.png filter=lfs diff=lfs merge=lfs -text
+component-renders/render-validation/h-frame/seam-motion.mp4 filter=lfs diff=lfs merge=lfs -text
+component-renders/render-validation/h-frame-portrait/*.png filter=lfs diff=lfs merge=lfs -text
+component-renders/render-validation/h-frame-portrait/*.mp4 filter=lfs diff=lfs merge=lfs -text

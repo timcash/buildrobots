@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex visual inspection of all 13 actual OptiX preview frames",
+  "contact_sheet": ".render/h-frame/build1-gpu-0300/preview-sheet.png",
+  "observations": [
+    "Overview includes both arms, fixtures, deck and stands.",
+    "J9 rotation is visible in the opening wide sequence.",
+    "Camera approaches the left weld fixture and torch.",
+    "Close-up shows the torch and bright weld region near the image center.",
+    "Return reaches the full overview; first and closure images visually match."
+  ],
+  "preview_closure_mad": 0.2977531828703704,
+  "preview_frames": {
+    "frame_1018.png": "fae1ba2aadff5123890933ffc2ef12b89f157fec6ffc785203b0b300104d4ee0",
+    "frame_1028.png": "a75d00ad73c909dacbfda25ca285e6bf7764b6901237a2d6ac7a0fb0b4dce7df",
+    "frame_1070.png": "84ebfd0fa59b91265e45764937d424765cd6d4810a9841a6d4229fc6b109bbc4",
+    "frame_1110.png": "64aceb4d6f0a2826d93850af1f9b0573fe23078e26587967ac36dd9287eccdbc",
+    "frame_1260.png": "d88d5c67f1b8b350f97deaeb76454a5b42802e1503f7f9ba7187fef1642bcdb6",
+    "frame_1370.png": "4393092e11f902292ee8e74a0fb726fc6777b9053b981c1940243834666ba160",
+    "frame_1450.png": "4cec9d152e126b58241a323ab29bf6d38d3d63819213a9cf99c0d3a4a8d789b6",
+    "frame_1630.png": "6f5e3d70fb4aa24572b2ace1387387f18c8710682061ed71c2f933534f22bfe2",
+    "frame_1750.png": "537aba01abb9ca91c327826b12691ca140c8e623eb8eef21a943de063f778d79",
+    "frame_1880.png": "ebcff6329d07d013f11f7834ec6832103e2c429a8a2ce011775c073eebe81a42",
+    "frame_2010.png": "009c81cafacdecd71f96b5225615737d6c267b6e6121fed0fa567c08fca20ee2",
+    "frame_2122.png": "9d76b082c65aeb9de109480b5b849769af99ffeff22c6e37002ff47fbcae0ee8",
+    "frame_2124.png": "dee0d1c63cfeb9b30284cb26d82cf2d5a88f72500c375b02e3463d52c8fd4143"
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "status": "VERIFIED INSTALLED BYTES",
+  "textEncoding": "UTF-8 without BOM; LF; all text hashes are taken after normalization",
+  "files": [
+    {
+      "path": "blender/buildrobots/white-482/.gitattributes",
+      "kind": "recipe-input",
+      "bytes": 229,
+      "sha256": "4c5c38cc2c3355c00087d801cec121a944ef6756057e384dac118ede75416d8d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/.gitignore",
+      "kind": "recipe-input",
+      "bytes": 320,
+      "sha256": "9d8de2f2ba349c18e41f47b6580946d13b00f0ef950d7040f4637c04d4d2261d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/ASSET-SOURCES-integration.md",
+      "kind": "integration-note",
+      "bytes": 7544,
+      "sha256": "d0078f9905a36b8fd103d137280ea7d4d9e9d0189cf57695f199a6354f0decca"
+    },
+    {
+      "path": "blender/buildrobots/white-482/README.md",
+      "kind": "documentation",
+      "bytes": 5717,
+      "sha256": "79d25ff52d0650d9b802814cc1b5e9ab7a0c83542580470aac166f241b7db33b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/audit/scene-audit.json",
+      "kind": "source-audit",
+      "bytes": 5232,
+      "sha256": "5b4b983934ee018342d6c5b46eadb2858443966dc3cb716b3656488f39e11f2f"
+    },
+    {
+      "path": "blender/buildrobots/white-482/compose_mission.py",
+      "kind": "recipe",
+      "bytes": 13442,
+      "sha256": "d2a4c6a00a5423f46ea0f4a9568545681cf46514341a23ffa81e8b55a2830991"
+    },
+    {
+      "path": "blender/buildrobots/white-482/deliver.py",
+      "kind": "recipe",
+      "bytes": 14554,
+      "sha256": "eb882303ea92cc957275454f15dd146e8a9d0ebda9c97aef6bb390f7605734b6"
+    },
+    {
+      "path": "blender/buildrobots/white-482/encoding-overrides.json",
+      "kind": "recipe-input",
+      "bytes": 158,
+      "sha256": "09b9eddc5da6290905587937b8abb271a176f2eb881c36a2b0de16d19a215f1a"
+    },
+    {
+      "path": "blender/buildrobots/white-482/encoding-quality-comparison.json",
+      "kind": "quality-selection",
+      "bytes": 4367,
+      "sha256": "454a0058db99ea33cf636a0b9cd6bf8dd32ed0adf50c4b276b8a216847f3f040"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ai-chips-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 235300,
+      "sha256": "2fdc064e9885e065adbc49fbe7e3e335d7466a297a69443ec62b07fad6e629aa"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ai-chips-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 144470,
+      "sha256": "58e4cefeb73f76294ccfd35c568657ac266ef905e5e2aad98bbf869bece31e9d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-batteries-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 163823,
+      "sha256": "c72e69abfd777124298f4a7adbae816b772cc6b915018a15479bcc069d23fa43"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-batteries-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 117005,
+      "sha256": "3312583b34a239f6cedda034455f741935d442c659b1ce03fd34b59a244c9a3b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ethercat-servo-drive-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 283670,
+      "sha256": "57c49496443ca6b105b3563cee659d546ed73d1e2b1bac50c502815cc5b3d4ac"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ethercat-servo-drive-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 99737,
+      "sha256": "e1939459bf7ec0f23abcd636ed7c73a2021b0ebd3f5cadf881049e4c41dcb05c"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-h-frame-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 377367,
+      "sha256": "5a4d215c664d38683ac7c5d21cd64e91c58ddbd175a4be5b700d3016342941ae"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-h-frame-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 234688,
+      "sha256": "1dd114b8512e6971ea119a23f4e85f372d610203121b342cacc907de9c0b1879"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-camera-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 288675,
+      "sha256": "50628edf65e5ee4256f48024fcfffefe0d1f1010b3a7be9bf545281aa2a2ae34"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-camera-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 76165,
+      "sha256": "b848b13124f9de1170da289c08d7dd1550c75e58a8f2bb5bbf29a8f38067201d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-fiber-laser-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 336756,
+      "sha256": "0b672629dea5a2c5df2aef1a6a199d5eb49fe9f467aa7ca0a092c8eae5de29bf"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-fiber-laser-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 94608,
+      "sha256": "ad97e349411ebacc05ca6534b021647da72fd11623c038f05a2f34c18a8d7fd7"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-reducer-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 301357,
+      "sha256": "ffa019ff6f15606912f384c26f51ef7d0d7e34b9d9d5c865048c5a304dca2667"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-reducer-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 89263,
+      "sha256": "24f890dc7dcc30323532157e0e7af8978315c956f8beb9a2131b9eab0acac660"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 121275,
+      "sha256": "6da21f07031221f34dd2d3abce5286637e2559b0f69bff10e0a726cdb13582b6"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 50818,
+      "sha256": "9238237a0b8b559a2e6aa14ee03f4bc49294e237cd9e2160245fb022ae2bce3b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-tasks-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 117824,
+      "sha256": "683165f35d43968e3e698c1c89eab32635fc51bd8e5a2567d272d753b4708c6e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-tasks-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 42675,
+      "sha256": "1ae847742a82c2b71fa9884819f149b21e2ec3d5ff356526c3b55281afcae155"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-servomotor-large-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 267299,
+      "sha256": "7feb880bf49ca69286ec18434e3df6df439a195b4d70ab757e7fe97cfa29176d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-servomotor-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 76584,
+      "sha256": "690e2e96758eecf1fc783866bc3aaf3026e3ad0bf2e3fab69b9c22b9dc5bb607"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/mission-components-4x-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 173133,
+      "sha256": "8ba224e4ecd24e29bf4bb49e09731b57982d7eb45dbccbe9f6e8d305ec840df8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/mission-components-4x-portrait-contact.png",
+      "kind": "final-contact-sheet",
+      "bytes": 175955,
+      "sha256": "84cccab528bf4bb7394a2f29de6affeb227a997298587346bce68049b2e53f4b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/finalize_metadata.py",
+      "kind": "recipe",
+      "bytes": 37793,
+      "sha256": "70c73fd99a5cb991f2e946ee4a5a2bf2bb791cb86280bd32a55fce5bb3941f35"
+    },
+    {
+      "path": "blender/buildrobots/white-482/make_white.py",
+      "kind": "recipe",
+      "bytes": 23998,
+      "sha256": "a402f6ebc7372bda0f6b04db0a51dc565be602058aca173f097da5d8821e145d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/ai-chips-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 1298616,
+      "sha256": "ec9c29d5ed4827c9c81c415beddb6b442aa8501e8bac7940da1dc3f1833946c8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/batteries-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 694520,
+      "sha256": "1f1657a5ee4e740278e46ce3672e146d043d822865ed5fc9639954f9340714e8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/ethercat-servo-drive-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 3336885,
+      "sha256": "b2345f3951e8326c0acf3ed8e279815b6b76d3b4f48528b079f04695225a000c"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/industrial-camera-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 3434118,
+      "sha256": "1cd7252912e81fca34b5128f0dcc439c1fa91a17370ce5418001679469b2b3fb"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/industrial-fiber-laser-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 4216426,
+      "sha256": "1088f0bb4307060ccf7165309dcdd3434f6a1338abb8816283b40be35195ade9"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/reducer-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 3234216,
+      "sha256": "41e969297dc0f0df9c1e27302c65bbbc8ebe9ac3d9e1f715edf8159e56e44164"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/rosie-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 1024884,
+      "sha256": "63d397944bf6b0862710862b511741011b53c3b4d80e0e435b3584c5dba875bf"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/rosie-tasks-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 1072744,
+      "sha256": "87cafc86a156b210b54fdb56cb0845f6b6dd435f6c972dc8a8cde71bfecd914c"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/servomotor-loop.mp4",
+      "kind": "nonpublic-master",
+      "bytes": 2066553,
+      "sha256": "40f1f61e755c23115db59612399f8138ba6f42464172380cd89d8e2b67c66d3b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/media-entry-updates.json",
+      "kind": "metadata",
+      "bytes": 145046,
+      "sha256": "ce396490019f212db73ec739bc71a7bfe41731973d25fa0710b7b738c2bf291d"
+    },
+    {
+      "path": "blender/buildrobots/white-482/mission-encoding-overrides.json",
+      "kind": "recipe-input",
+      "bytes": 305,
+      "sha256": "be41ce2c4bc3f6fb0c30baaebd229b585c49a028f24190a0e2b25d53e5dd5c92"
+    },
+    {
+      "path": "blender/buildrobots/white-482/mission-encoding-quality-comparison.json",
+      "kind": "quality-selection",
+      "bytes": 4481,
+      "sha256": "6e00c15f599512341dbe8b4d97bcbaeea86012c53cf935f8fa426de079a18ea0"
+    },
+    {
+      "path": "blender/buildrobots/white-482/plan.json",
+      "kind": "recipe-input",
+      "bytes": 74085,
+      "sha256": "88228168f5eb0c0168ce59fcbb1f3f6a30e4ffad9ee990c587591de5b9b48edb"
+    },
+    {
+      "path": "blender/buildrobots/white-482/plan.py",
+      "kind": "recipe",
+      "bytes": 2777,
+      "sha256": "a16909b42616ea77f5f476ee66a2b0ae789211169295e866c2d40f5cb04d5124"
+    },
+    {
+      "path": "blender/buildrobots/white-482/provenance/historical-component-media.json",
+      "kind": "historical-provenance",
+      "bytes": 18493,
+      "sha256": "077ae025204512b677b80067fb9da48d20a6085f9c46539f085f0603a2f8c966"
+    },
+    {
+      "path": "blender/buildrobots/white-482/provenance/mission-composition.json",
+      "kind": "provenance",
+      "bytes": 3361,
+      "sha256": "18398512b0ca830a51964e19a0e295dc9d00d09acf4ffbfeb47af2218e03f768"
+    },
+    {
+      "path": "blender/buildrobots/white-482/provenance/render.json",
+      "kind": "provenance",
+      "bytes": 12074,
+      "sha256": "608cec92b3ef1eea5ba8dd6ee7d98024144097dafe1fa7c7c970ae196ed45cbb"
+    },
+    {
+      "path": "blender/buildrobots/white-482/provenance/scenes.json",
+      "kind": "provenance",
+      "bytes": 71888,
+      "sha256": "7949c03513460de65f76d1c6d1f4b603e1c2d77770da3d05ec9e31ac4b8ff23e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/provenance/white-render-masters.json",
+      "kind": "provenance",
+      "bytes": 3981,
+      "sha256": "41814653fef4eee2a6cfb46b58a568c69ea6981380e59580ada7076a6d826914"
+    },
+    {
+      "path": "blender/buildrobots/white-482/qa.py",
+      "kind": "recipe",
+      "bytes": 18021,
+      "sha256": "91d4c919ce0b47a3905e2df58b3808df544ff9401daf366266e7d99e9b5ea136"
+    },
+    {
+      "path": "blender/buildrobots/white-482/quality_sweep.py",
+      "kind": "recipe",
+      "bytes": 2894,
+      "sha256": "1b2d795ab16bfc5e08687ad2de46f59c297882aee5113d822134ccc65b8ab221"
+    },
+    {
+      "path": "blender/buildrobots/white-482/remote.ps1",
+      "kind": "recipe",
+      "bytes": 4454,
+      "sha256": "7c59108285d1acf7ac8689123a361304678fe6ff2b322343e333cd27577a51f7"
+    },
+    {
+      "path": "blender/buildrobots/white-482/render_white.py",
+      "kind": "recipe",
+      "bytes": 7168,
+      "sha256": "86477562f015cd4f73ea4714f56fb3030638b8a1347d848d096dff70464527ee"
+    },
+    {
+      "path": "blender/buildrobots/white-482/resize-equivalence.json",
+      "kind": "compositing-validation",
+      "bytes": 794,
+      "sha256": "ec2ce8e54d876ae65f35af4d3cfb6d7aceaa838c08dff32a4d9d4feec69ebde8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 3452,
+      "sha256": "84fcff7af5be157a44d556150553d91bb8a68f95cdfcf7bc548b3c3613441cd0"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1238,
+      "sha256": "a0c1da35aae88346ed52c6ab6d276bf84ddcd697694d9cfc7de44c30acc8104e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 519689,
+      "sha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 737369,
+      "sha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 4934,
+      "sha256": "612aae36fcf90ae5b6e23c713fafe949536a39f0fe0ef7ea03ba9c1512a85965"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1243,
+      "sha256": "6c24c9a50f117c86cf8996355fd2b3fb34d10db00dfb29404bfc99092fe1299a"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 170021,
+      "sha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 386471,
+      "sha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 9438,
+      "sha256": "db5c8760663a5fb773b69f40d26b4e94ef01d1aa810d2532348ddf057a5defd0"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 890,
+      "sha256": "ae5407f94ef609811cb0622b7d45334fdf5c85344ec4e35348cf0a64ec1f760b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 241639,
+      "sha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 288525,
+      "sha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1756,
+      "sha256": "1ab97e4f6152dafdf6832d4cd5c75f28dbbec51e8505ae819d24ae30db1e4d47"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-loop-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 23398502,
+      "sha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1458,
+      "sha256": "5ab1c889dea42fea0b67214c6e7a456d855388c74f89d87e2037551a809190e2"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 23378943,
+      "sha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1765,
+      "sha256": "d4c68ee4230411ebed7af14946fe758d0a381e6560790ac5c7051311c3bcd881"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 23397851,
+      "sha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 4403,
+      "sha256": "5ed3dd93f544c2dab528c78cd6ef8c194cdf72f6bfc4eda6090d759981271300"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 875,
+      "sha256": "5a8c8e323a2338d4e5faabf6ca7ca4bcd3d9adf5dcc3fad034e9f5d2a68e3095"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 600831,
+      "sha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 642666,
+      "sha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 5282,
+      "sha256": "faaca67d0619b650c417fb7ed241e564461330af339e014e3f63188f3b194ac8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 900,
+      "sha256": "5333175c3a426e6fc6664c4e0cfbadf530be758a92187e81391645f294a9d390"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 223630,
+      "sha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 270649,
+      "sha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 5279,
+      "sha256": "e9e15bd82c009efaff99d17747fe31ee38de0a36b71d2e9239b48746b5577ebf"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 825,
+      "sha256": "c7feb333b98541c05dc04be4775a7f4b82cb472461d401e947250644e6bd72d4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 683462,
+      "sha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 725227,
+      "sha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 2308,
+      "sha256": "e2d66620e743ed4c0268143bb1e03db7c906ffcbe3122f4b702c83857d0f56b6"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1477,
+      "sha256": "9121c7b36df4edd0d3209b14b70285dc4015a887f59b051ebca1c39109a5678e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 3011427,
+      "sha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 3069179,
+      "sha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1477,
+      "sha256": "278df118448d40f8c83ee0ab7226f903192fd5ab4becdb990e7404e37625cd0f"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 1445,
+      "sha256": "18ec7574293e48d47fa9b8128e9d48a69b066781bbd6035bbe3dbba963f8fcca"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 1977845,
+      "sha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 1982872,
+      "sha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-desktop-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 4620,
+      "sha256": "6a201ba464cb30d457a35cdbf1be194a3ea687a3589eca18d6f9083829e708f1"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-preservation.json",
+      "kind": "preservation-report",
+      "bytes": 840,
+      "sha256": "b24551d1d843820605cd3f6479b00edce9a1653b5008a3d4677253d6bc11697e"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 314918,
+      "sha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-white.blend",
+      "kind": "final-native-scene",
+      "bytes": 357901,
+      "sha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090"
+    },
+    {
+      "path": "blender/buildrobots/white-482/validation/mission/crop-edge-validation.json",
+      "kind": "validation",
+      "bytes": 209,
+      "sha256": "126ec1c2db38055f06ec63b9b7865f0b69c1a8acd089b7520ec76f04e07b7e97"
+    },
+    {
+      "path": "blender/buildrobots/white-482/validation/original-source-verification.json",
+      "kind": "validation",
+      "bytes": 4387,
+      "sha256": "4b128d84723a54ee94441905b80ec9c9e742cd88c13cdcc6a04035d4d9fefe62"
+    },
+    {
+      "path": "blender/buildrobots/white-482/validation/qa.json",
+      "kind": "validation",
+      "bytes": 51294,
+      "sha256": "534bd0b0a71f695ea3dc9b56666cf89df9b38beafc564d48bab533cbd6e5b99c"
+    },
+    {
+      "path": "blender/buildrobots/white-482/validation/visual-review.json",
+      "kind": "validation",
+      "bytes": 7173,
+      "sha256": "09d24a8bf079bee3b378430a9f00c2f940e4cf5f74418df271175fb0c82394f8"
+    },
+    {
+      "path": "blender/buildrobots/white-482/verify_frames.py",
+      "kind": "recipe",
+      "bytes": 4245,
+      "sha256": "05df59087933b27462476843639dc8bffc9b905196fb88b68ac69b801494259a"
+    },
+    {
+      "path": "blender/buildrobots/white-482/verify_resize.py",
+      "kind": "recipe",
+      "bytes": 2775,
+      "sha256": "ee826ea55453ba57f03a91eefff7d3dd4cf9fd9e5218bb9f99bfe1dc8a5fe6c6"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.jpg",
+      "bytes": 41868,
+      "sha256": "f9038d69ef671a0ead077fe64112ca6a494e0bfb824bb36f72bfedc5f7ebb684"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.mp4",
+      "bytes": 645277,
+      "sha256": "25bdc37f1a88c21841078102369bd6878057dd7cc5e38d04240d553a955b3b3e"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.jpg",
+      "bytes": 55710,
+      "sha256": "90617fe77d5923a93178b41ab2e843efebcb611b38b17be5556a72e8ce8a99fa"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.mp4",
+      "bytes": 472186,
+      "sha256": "c4e7c9431e54f44be6788982007529af9e518d943453cfefb664fb5869c5f9bb"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.jpg",
+      "bytes": 18134,
+      "sha256": "c050fd1d49a9c43ce91ab4cfe1ab5a90aa4249198ed899bdeb847e4563e4f87a"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.mp4",
+      "bytes": 262373,
+      "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-large.jpg",
+      "bytes": 19723,
+      "sha256": "86b4a16da94512eea1b9ef45fd7a238421f0c2dfd457754e54e010ec256109fe"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-large.mp4",
+      "bytes": 397229,
+      "sha256": "17a2a9547c324c813d299901cc92c24e49dd1c893a4a2694c95a596ec1fb4c24"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.jpg",
+      "bytes": 43233,
+      "sha256": "97aefa84e37d1ab7f5e9008bacb8790ac700b5822ddc7e3c7780d2e98bfb3b5f"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.mp4",
+      "bytes": 303115,
+      "sha256": "0cf565328af9defcd307bec81118714a4fd2b44643bb406a8cb7b42eaa0408a5"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-small.jpg",
+      "bytes": 9009,
+      "sha256": "ccd5985165525720628ee778544ca9450e7f4ac2169d6d47f958978897d270f0"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-batteries-small.mp4",
+      "bytes": 138216,
+      "sha256": "4498a6617b94444a9e0f48946ac34fafa1c2807213568896c9eaa50b7aec7e81"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.jpg",
+      "bytes": 48650,
+      "sha256": "6355ecd2d7deb1bf83985a6c02c79a39d02d51b93d32fcee27cf16afb9a7c876"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.mp4",
+      "bytes": 1238436,
+      "sha256": "94e70bc68da7b833a5c4219ae9b508bd8b12388c756f9006219b42a57ba72250"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.jpg",
+      "bytes": 38616,
+      "sha256": "7ff01aef844c2e4d781068f6ff27e09cf52f994f2200fbc89acb31f32cb9c834"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.mp4",
+      "bytes": 404204,
+      "sha256": "330f3d36492705da46855c4865c105ebc92b4bced1f8b018429a6bec27a3f406"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.jpg",
+      "bytes": 21952,
+      "sha256": "adba88e78e6ade4728d0adf22bc224a5efdd4382859215c24bf50ebe05ae0938"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.mp4",
+      "bytes": 350170,
+      "sha256": "f3f8bd33fdd58b0475afd390f9c464c3c99bbcb4e5ffbacb4b9e2a2cea46a7a3"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-large.jpg",
+      "bytes": 65693,
+      "sha256": "a23755ccf23452682aea34853bd9ed71391d2e7f1fceae9c0d01a3de660e217e"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-large.mp4",
+      "bytes": 3312239,
+      "sha256": "8ad50ecbd9fc572187c74992bf9ab3a0d7457c2399fc8ff36adc0c247319d73f"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.jpg",
+      "bytes": 61358,
+      "sha256": "fa2dcc4874bedb9f01ea895fa5110b4597e7852455eb9948783a1fbc83e48a95"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.mp4",
+      "bytes": 2009294,
+      "sha256": "1ad1fe0a72ec43ce422c2e4448f66aec57ea04fc61eeb4e2189ef0862824b9dd"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-small.jpg",
+      "bytes": 30416,
+      "sha256": "642931f664a012bd712e410a4467ecc247938f1c9dd0a6f9575ac8d9ce0a3bf4"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-h-frame-small.mp4",
+      "bytes": 1922846,
+      "sha256": "24c97873a4a9810818e5e2745ef30fe91c0bbbd386ad8bd95f25851927e87e42"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.jpg",
+      "bytes": 59204,
+      "sha256": "c3d48402eb5388358a7f29b32711a658b191ec0cd0016a4b83bdd0a1a8566668"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.mp4",
+      "bytes": 1264225,
+      "sha256": "0535e7fdbf9b83d5174bc70df6c2704458a07b85a99e587292b4f0b3229d303a"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.jpg",
+      "bytes": 37672,
+      "sha256": "e854c228e2b9c474fe988483af648b20a0b1252d6c3e5e39e7b33b3ad197cf17"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.mp4",
+      "bytes": 448159,
+      "sha256": "a1093125d08a5f6ffd517171e8569373009c70cf8a09c090aa0747124ad9e974"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.jpg",
+      "bytes": 26185,
+      "sha256": "306b647235e24e38e62c70c39194fe2aac5878be6efed8361faa86eddb4511ee"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.mp4",
+      "bytes": 364726,
+      "sha256": "5886cf45b0c0d5931e78c375554c35be98567eed490dafdf190187dcc0348314"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.jpg",
+      "bytes": 50823,
+      "sha256": "03311b15910478a2005a4daf18477e324730d883100121af34d2ea3ef7b94260"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.mp4",
+      "bytes": 1501168,
+      "sha256": "def595892291d6e3f1f06b1bc16dba691d9f7ace921ecc179eb098b8d1679ac4"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.jpg",
+      "bytes": 40073,
+      "sha256": "a24bc63263336caa952c2d5c89e28a62e85a3b13b4aed4a1ab73c70de8df06e1"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.mp4",
+      "bytes": 315065,
+      "sha256": "acdf6d85490de695104825d4421a40105004039f09cba5bd825be00ce6899eb0"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.jpg",
+      "bytes": 22993,
+      "sha256": "8d6d2def0bfffb5af8b7fddd7aa3892917fc3c6f90104cef168fc7fd436180df"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.mp4",
+      "bytes": 548043,
+      "sha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-large.jpg",
+      "bytes": 59555,
+      "sha256": "7098f63dae25b85c7091c06f3aa13673c1d58cf207c7708f0178f3ee55897d90"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-large.mp4",
+      "bytes": 1337540,
+      "sha256": "3705a411b0bcc914d7ee83d859119957291d4e9ff78ccf6f6e62460918b658b0"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.jpg",
+      "bytes": 38235,
+      "sha256": "7eff70143da95377391e2a257e105a79ff65934abc5b3c55582f53d51b26f432"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.mp4",
+      "bytes": 436878,
+      "sha256": "095b6e17601153ef2dbe0c8b5c2593faa8d41f0d2602f868480d3496a2262e36"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-small.jpg",
+      "bytes": 27525,
+      "sha256": "8a948afd8095b8d1970bbde6c1592c624dc7d8a700eaa1ae371307e12fb43e49"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-reducer-small.mp4",
+      "bytes": 527355,
+      "sha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-large.jpg",
+      "bytes": 27327,
+      "sha256": "480115b7b5e0a4f86a3fa4ecf0c87f799f16c78b9e1ac6b01d10f7a42f025250"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-large.mp4",
+      "bytes": 372408,
+      "sha256": "99b1b141b2c9193c618c3e8f552ab912caa4ef4c294f5b58e7b7b36f90f93c35"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.jpg",
+      "bytes": 18639,
+      "sha256": "e7f9da66291dc302f0d2ad0166fb2f91adace3af90a09f96c1b6c11d67b39423"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.mp4",
+      "bytes": 182123,
+      "sha256": "785e01ea04e84d75d0ff05385c056edd910ef9b60008ec87fb62024c2d5086ee"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-small.jpg",
+      "bytes": 12573,
+      "sha256": "67aa0988ad5a0e8578ee4964ae6a18ed1f092206a749c4f78d92d4df711b4840"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-small.mp4",
+      "bytes": 176666,
+      "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.jpg",
+      "bytes": 27886,
+      "sha256": "7c305a3b5265cd9e1421bdf0a5fb457affdca9d715f7711ac2fdef58c5fd2dcc"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.mp4",
+      "bytes": 304045,
+      "sha256": "7b217666fd62d236be8004e00686ab13288b46282fc7c06e3ddd8fe319d5010f"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.jpg",
+      "bytes": 18484,
+      "sha256": "481669299457e1b0df85e136fbc7ce7b78ae0e6815db79e0b9c79c13a410eb8b"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.mp4",
+      "bytes": 132917,
+      "sha256": "968d851949e19306ffc9084dc73ce605ae8ce87bf5da4b25dacb59dae61cacad"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.jpg",
+      "bytes": 12951,
+      "sha256": "aa31bfc5fe9d01bfb67b28bc0f33c5c7e4bc1f22ce0cca545d70658b7c54ccd2"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.mp4",
+      "bytes": 134758,
+      "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-large.jpg",
+      "bytes": 54530,
+      "sha256": "f2ca0310df89a85d111ce57758fd4a8c62bc0c1def0d42a6e39d4157bb63f04c"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-large.mp4",
+      "bytes": 978202,
+      "sha256": "dd914c0b6b28c51ea5d45dd2516047fb6f5f7480ac2705d52603d5b566b734a8"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.jpg",
+      "bytes": 39472,
+      "sha256": "b3e299a28c771105e8bda7204e97212274e3d2ca4670c905a81bbbd622dd9a8b"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.mp4",
+      "bytes": 372608,
+      "sha256": "5f0ec2673bf54cb3b8e5cee9a12650379e31a6ecf8af9c860d05a56512ac0683"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-small.jpg",
+      "bytes": 24808,
+      "sha256": "dd6688713a78949f6ab5e5f25e803ae1babe0c9bc3eae3cc58cae87ede614bcd"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/component-servomotor-small.mp4",
+      "bytes": 411638,
+      "sha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/h-frame-loop.mp4",
+      "bytes": 6291114,
+      "sha256": "93438cec996c7f7f423b9d99df0d0c83fd3981de69d85e7d39a0d83e1b15611b"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/h-frame-poster.jpg",
+      "bytes": 123780,
+      "sha256": "344ebed9564bdeedbc25f95d3f01d1acad1dda402a946fbfe48a8625994d3995"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.jpg",
+      "bytes": 42801,
+      "sha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.mp4",
+      "bytes": 2333722,
+      "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/mission-components-4x.jpg",
+      "bytes": 60102,
+      "sha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b"
+    },
+    {
+      "kind": "public-media",
+      "path": "buildrobots/v1/public/media/mission-components-4x.mp4",
+      "bytes": 4145346,
+      "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7"
+    }
+  ],
+  "counts": {
+    "publicMedia": 66,
+    "nonpublicMasters": 9,
+    "nativeScenes": 21,
+    "preservationReports": 21,
+    "contactSheets": 22,
+    "sourcePackageFiles": 105,
+    "totalAllowlistedFiles": 171
+  },
+  "sizes": {
+    "sourcePackageBytes": 111236190,
+    "publicMediaBytes": 35314271,
+    "totalAllowlistedBytes": 146550461,
+    "scope": "Uncompressed materialized bytes of the explicit files list; source package includes nonpublic masters, scenes, recipes, documentation and evidence. The allowlist itself and separate frontend edits are not counted."
+  },
+  "byKind": {
+    "compositing-validation": {
+      "files": 1,
+      "bytes": 794
+    },
+    "documentation": {
+      "files": 1,
+      "bytes": 5717
+    },
+    "final-contact-sheet": {
+      "files": 22,
+      "bytes": 3868447
+    },
+    "final-native-scene": {
+      "files": 21,
+      "bytes": 86379617
+    },
+    "historical-provenance": {
+      "files": 1,
+      "bytes": 18493
+    },
+    "integration-note": {
+      "files": 1,
+      "bytes": 7544
+    },
+    "metadata": {
+      "files": 1,
+      "bytes": 145046
+    },
+    "nonpublic-master": {
+      "files": 9,
+      "bytes": 20378962
+    },
+    "preservation-report": {
+      "files": 21,
+      "bytes": 55905
+    },
+    "provenance": {
+      "files": 4,
+      "bytes": 91304
+    },
+    "public-media": {
+      "files": 66,
+      "bytes": 35314271
+    },
+    "quality-selection": {
+      "files": 2,
+      "bytes": 8848
+    },
+    "recipe": {
+      "files": 11,
+      "bytes": 132121
+    },
+    "recipe-input": {
+      "files": 5,
+      "bytes": 75097
+    },
+    "source-audit": {
+      "files": 1,
+      "bytes": 5232
+    },
+    "validation": {
+      "files": 4,
+      "bytes": 63063
+    }
+  },
+  "excluded": [
+    "raw rendered frame caches",
+    "trial scenes/frames",
+    "temporary staging folders",
+    "process logs",
+    "machine-specific command records",
+    "private machine/key paths"
+  ],
+  "note": "Explicit list only; never recursively stage white-482. The allowlist excludes its own hash to avoid self-reference. Frontend edits and its ASSET-SOURCES.md integration are owned separately."
+}

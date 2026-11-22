@@ -1,0 +1,139 @@
+{
+  "key": "ai-chips-desktop",
+  "mode": "ground-camera",
+  "source": "components/ai-chips/ai-chips-loop.blend",
+  "sourceSha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+  "sourceUnchanged": true,
+  "scene": "ai-chips/ai-chips-white.blend",
+  "sceneSha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c",
+  "bytes": 737369,
+  "approvedChanges": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "poses/60/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/60/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "checkedKeys": 5537,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 239,
+  "objectsAfter": 229,
+  "removedOverlays": [
+    {
+      "name": "01   SENSOR INPUT",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "01   SENSOR INPUT"
+    },
+    {
+      "name": "02   ON-DEVICE INFERENCE",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "02   ON-DEVICE INFERENCE"
+    },
+    {
+      "name": "03   HEAT REMOVAL",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "03   HEAT REMOVAL"
+    },
+    {
+      "name": "Accelerator, memory and cooling on one board",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Accelerator, memory and cooling on one board"
+    },
+    {
+      "name": "Accelerator, memory and cooling on one board.001",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Accelerator, memory and cooling on one board"
+    },
+    {
+      "name": "Board and package traces carry data to the chip",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Board and package traces carry data to the chip"
+    },
+    {
+      "name": "EDGE AI MODULE",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "EDGE AI MODULE"
+    },
+    {
+      "name": "EDGE AI MODULE.001",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "EDGE AI MODULE"
+    },
+    {
+      "name": "The accelerator exchanges data with memory",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "The accelerator exchanges data with memory"
+    },
+    {
+      "name": "The thermal pad conducts heat to the finned sink",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "The thermal pad conducts heat to the finned sink"
+    }
+  ],
+  "overlayEvidence": "components/ai-chips/create_ai_chips.py:374 label(..., stage, camera); create_scene.py:53 captions are FONT objects whose parent is scene.camera",
+  "cameraAttachedKept": [],
+  "remainingLabels": [
+    {
+      "name": "EDGE COMPUTE  /  06",
+      "text": "EDGE COMPUTE  /  06",
+      "parent": null
+    },
+    {
+      "name": "SENSOR I/O",
+      "text": "SENSOR I/O",
+      "parent": null
+    }
+  ],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

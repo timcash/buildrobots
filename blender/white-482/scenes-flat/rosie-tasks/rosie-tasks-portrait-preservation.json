@@ -1,0 +1,49 @@
+{
+  "key": "rosie-tasks-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/rosie-tasks/rosie-tasks-portrait.blend",
+  "sourceSha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+  "sourceUnchanged": true,
+  "scene": "rosie-tasks/rosie-tasks-portrait-white.blend",
+  "sceneSha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd",
+  "bytes": 3011427,
+  "approvedChanges": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/108/Studio | shadow receiver",
+    "poses/145/Studio | shadow receiver",
+    "poses/36/Studio | shadow receiver",
+    "poses/72/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/36/Studio | shadow receiver",
+    "poses/72/Studio | shadow receiver",
+    "poses/108/Studio | shadow receiver",
+    "poses/145/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 3886,
+  "checkedFrames": [
+    1,
+    36,
+    72,
+    108,
+    145
+  ],
+  "objectsBefore": 160,
+  "objectsAfter": 160,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

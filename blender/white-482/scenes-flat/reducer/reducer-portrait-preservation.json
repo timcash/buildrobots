@@ -1,0 +1,35 @@
+{
+  "key": "reducer-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/reducer/reducer-portrait.blend",
+  "sourceSha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+  "sourceUnchanged": true,
+  "scene": "reducer/reducer-portrait-white.blend",
+  "sceneSha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa",
+  "bytes": 683462,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 3057,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 126,
+  "objectsAfter": 126,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

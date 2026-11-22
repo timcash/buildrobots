@@ -1,0 +1,302 @@
+[
+  {
+    "id": "servomotor",
+    "variant": "desktop",
+    "sha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+    "frames": [
+      1,
+      216,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 8
+  },
+  {
+    "id": "reducer",
+    "variant": "desktop",
+    "sha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 12
+  },
+  {
+    "id": "ethercat-servo-drive",
+    "variant": "desktop",
+    "sha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 12
+  },
+  {
+    "id": "industrial-camera",
+    "variant": "desktop",
+    "sha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 12
+  },
+  {
+    "id": "industrial-fiber-laser",
+    "variant": "desktop",
+    "sha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 8
+  },
+  {
+    "id": "ai-chips",
+    "variant": "desktop",
+    "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 32
+  },
+  {
+    "id": "batteries",
+    "variant": "desktop",
+    "sha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "samples": 32
+  },
+  {
+    "id": "rosie",
+    "variant": "desktop",
+    "sha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+    "frames": [
+      1,
+      192,
+      1
+    ],
+    "dimensions": [
+      1280,
+      960
+    ],
+    "samples": 12
+  },
+  {
+    "id": "rosie-tasks",
+    "variant": "desktop",
+    "sha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+    "frames": [
+      1,
+      144,
+      1
+    ],
+    "dimensions": [
+      1440,
+      512
+    ],
+    "samples": 10
+  },
+  {
+    "id": "h-frame",
+    "variant": "desktop",
+    "sha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+    "frames": [
+      1,
+      2211,
+      1
+    ],
+    "dimensions": [
+      1280,
+      720
+    ],
+    "samples": 10
+  },
+  {
+    "id": "servomotor",
+    "variant": "portrait",
+    "sha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+    "frames": [
+      1,
+      216,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "reducer",
+    "variant": "portrait",
+    "sha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "ethercat-servo-drive",
+    "variant": "portrait",
+    "sha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "industrial-camera",
+    "variant": "portrait",
+    "sha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "industrial-fiber-laser",
+    "variant": "portrait",
+    "sha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "ai-chips",
+    "variant": "portrait",
+    "sha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "batteries",
+    "variant": "portrait",
+    "sha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+    "frames": [
+      1,
+      240,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "rosie",
+    "variant": "portrait",
+    "sha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+    "frames": [
+      1,
+      192,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "rosie-tasks",
+    "variant": "portrait",
+    "sha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+    "frames": [
+      1,
+      144,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 16
+  },
+  {
+    "id": "h-frame",
+    "variant": "portrait",
+    "sha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+    "frames": [
+      1,
+      2211,
+      1
+    ],
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 10
+  }
+]

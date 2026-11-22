@@ -1,0 +1,25 @@
+{
+  "repository": "advanced-metal-research/gradient-cli",
+  "path": "template/v2",
+  "commit": "222e4f740873eaf5075845f0790afbd7ee964b96",
+  "model": {
+    "path": "blender/war-machine.blend",
+    "name": "War Machine v3",
+    "loop_seconds": 92.09956808164611,
+    "controls": 38,
+    "includes": "Both Rosie arms, positioner, clamps, gripper, workpieces, weld beads, MIG head, nozzle and electrode"
+  },
+  "alignment": {
+    "inventory": "test.json",
+    "test_dashboard": "Compact mobile list and per-execution log pages",
+    "test_id": "Unique per execution with archived command, details and output",
+    "terminal": "Stream command stdout, stderr and structured lifecycle records",
+    "diagnostics": "Retain command output and reject empty Go test selections",
+    "archives": "Preserve prior run metadata and logs across reruns and clean"
+  },
+  "project_overrides": {
+    "command": "buildrobots v1",
+    "dashboard_port": 5192,
+    "build": "Include website and Blender source alongside the template CLI, worker and dashboard"
+  }
+}

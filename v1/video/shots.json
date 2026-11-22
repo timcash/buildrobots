@@ -1,0 +1,7 @@
+[
+  { "id": "technique_1_straight", "title": "Straight weld" },
+  { "id": "technique_2_arc", "title": "Arc weld" },
+  { "id": "technique_3_weave", "title": "Weave weld" },
+  { "id": "technique_5_multipass_root", "title": "Multipass root" },
+  { "id": "technique_6_harmonious_helix", "title": "Helix weld" }
+]

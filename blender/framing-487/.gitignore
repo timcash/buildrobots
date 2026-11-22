@@ -1,0 +1,4 @@
+__pycache__/
+!evidence/
+!evidence/*.jpg
+!evidence/*.png

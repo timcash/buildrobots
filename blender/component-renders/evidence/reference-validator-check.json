@@ -1,0 +1,36 @@
+{
+  "status": "automated checks passed; visual inspection still required",
+  "video": "ethercat-servo-drive-loop.mp4",
+  "bytes": 3653034,
+  "sha256": "cc6e9790eb614e1db9b9a7845d0424120b443ea55259e7e2a7fa42f92738cdcd",
+  "stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 1024,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "duration": "10.000000",
+    "nb_read_frames": "240"
+  },
+  "sample_frames": [
+    1,
+    65,
+    90,
+    120,
+    160,
+    200,
+    240
+  ],
+  "motion_mean_absolute_difference": [
+    29.66915944417318,
+    31.83602778116862,
+    33.85058746337891,
+    33.75522435506185,
+    36.35526707967122,
+    0.43201014200846355
+  ],
+  "master_seam_mean_absolute_difference": 0.0,
+  "encoded_seam_mean_absolute_difference": 0.43201014200846355,
+  "visual_review": "pending; inspect framing, highlights, captions, cover clearance and seam",
+  "scope": "Validator exercise on existing drive video; closure master is a duplicated opening-frame fixture. No new component render."
+}

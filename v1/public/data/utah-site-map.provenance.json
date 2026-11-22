@@ -1,0 +1,16 @@
+{
+  "output": "utah-site-map.json",
+  "sha256": "742e2c5f881603b8b2e7dbc46f646cee7cb7ceea002e507dbabbcd014c71d58b",
+  "sources": {
+    "tl_2024_49_prisecroads.zip": "fc4bcb582b0de4d2d20b27e467c58720c06d80edb3ce27f2165131b13049b42a",
+    "tl_2024_us_rails.zip": "49469e64503eb9ebaecadf01011e10477b3c0bbaa183a0eac9fda411757ab072",
+    "ne_10m_lakes.zip": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a"
+  },
+  "urls": {
+    "tl_2024_49_prisecroads.zip": "https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_49_prisecroads.zip",
+    "tl_2024_us_rails.zip": "https://www2.census.gov/geo/tiger/TIGER2024/RAILS/tl_2024_us_rails.zip",
+    "ne_10m_lakes.zip": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip"
+  },
+  "license": "US Census TIGER/Line and Natural Earth data are in the public domain.",
+  "method": "Clipped to {\"west\":-112.3,\"east\":-111.6,\"south\":40.45,\"north\":41}, simplified (Douglas–Peucker), rounded to 5 decimals. H3 resolution-8 cells qualify within 3 km of an interstate and 1.5 km of a railroad, outside the lakes; the 90 best by access and nearness to the Salt Lake City point are kept. Illustrative site selection, not a parcel search."
+}

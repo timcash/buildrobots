@@ -1,0 +1,14 @@
+{
+  "host": "build-1",
+  "blender": "5.1.2",
+  "encoder": "Blender bundled FFmpeg / H264",
+  "constant_rate_factor": "HIGH",
+  "fps": 24,
+  "frames": 240,
+  "resolution": [
+    1280,
+    1024
+  ],
+  "output": "batteries-loop.mp4",
+  "bytes": 1209927
+}

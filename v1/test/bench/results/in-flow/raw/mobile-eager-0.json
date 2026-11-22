@@ -1,0 +1,209 @@
+{
+  "condition": "mobile",
+  "strategy": "eager",
+  "rep": 0,
+  "pitch": 622,
+  "valid": true,
+  "problems": [],
+  "initial": {
+    "bytes": 6140933,
+    "mediaBytes": 5516679,
+    "mediaRequests": 11,
+    "loadedVideos": 11,
+    "playingVideos": 11
+  },
+  "total": {
+    "bytes": 8136180,
+    "mediaBytes": 7184677,
+    "mediaRequests": 11,
+    "distinctVideos": 11,
+    "perVideo": {
+      "/media/war-machine-welding-mobile.mp4": 1,
+      "/media/component-servomotor-small.mp4": 1,
+      "/media/component-reducer-small.mp4": 1,
+      "/media/component-ethercat-servo-drive-small.mp4": 1,
+      "/media/component-industrial-camera-small.mp4": 1,
+      "/media/component-industrial-fiber-laser-small.mp4": 1,
+      "/media/component-ai-chips-small.mp4": 1,
+      "/media/component-batteries-small.mp4": 1,
+      "/media/component-rosie-small.mp4": 1,
+      "/media/component-rosie-tasks-small.mp4": 1,
+      "/media/component-h-frame-small.mp4": 1
+    }
+  },
+  "maxima": {
+    "load": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 51
+    },
+    "read": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 196
+    },
+    "revisit": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 80
+    },
+    "fling": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 36
+    },
+    "end": {
+      "loaded": 11,
+      "playing": 11,
+      "offscreenPlaying": 10,
+      "offscreenSamples": 10
+    }
+  },
+  "frames": {
+    "read": {
+      "frames": 909,
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 33.4,
+      "max": 50.1,
+      "over20ms": 257,
+      "droppedEstimate": 264
+    },
+    "revisit": {
+      "frames": 474,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.3,
+      "over20ms": 2,
+      "droppedEstimate": 2
+    },
+    "fling": {
+      "frames": 218,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "over20ms": 0,
+      "droppedEstimate": 0
+    }
+  },
+  "longTasks": {
+    "load": {
+      "count": 2,
+      "totalMs": 468
+    },
+    "read": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "revisit": {
+      "count": 0,
+      "totalMs": 0
+    },
+    "fling": {
+      "count": 0,
+      "totalMs": 0
+    }
+  },
+  "arrivals": [
+    {
+      "id": "servomotor",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.099999904632568
+    },
+    {
+      "id": "reducer",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 10.200000047683716
+    },
+    {
+      "id": "ethercat-servo-drive",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 13.100000143051147
+    },
+    {
+      "id": "industrial-camera",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.900000095367432
+    },
+    {
+      "id": "industrial-fiber-laser",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 13.200000047683716
+    },
+    {
+      "id": "ai-chips",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.299999952316284
+    },
+    {
+      "id": "batteries",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.399999856948853
+    },
+    {
+      "id": "rosie",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 11.799999952316284
+    },
+    {
+      "id": "rosie-tasks",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.799999952316284
+    },
+    {
+      "id": "h-frame",
+      "mediaInView": true,
+      "mostInView": true,
+      "onlyPlaying": false,
+      "readyOnArrival": true,
+      "msToMotion": 12.699999809265137
+    }
+  ],
+  "hiddenTab": {
+    "playingWhileHidden": 11,
+    "playingAfterReturn": 11
+  },
+  "players": {
+    "created": 11,
+    "destroyed": 0,
+    "maxAlive": 11,
+    "decoders": [
+      "FFmpegVideoDecoder"
+    ]
+  },
+  "heapMB": 3.51,
+  "domNodes": 2453
+}

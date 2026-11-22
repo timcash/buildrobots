@@ -1,0 +1,17 @@
+{
+  "host": "LEGION",
+  "blender": "5.1.2",
+  "python_scripts_parsed": 6,
+  "powershell_scripts_parsed": [
+    "run_build1.ps1",
+    "stage_build1.ps1"
+  ],
+  "negative_lfs_pointer_check": "passed",
+  "build1_render_host_guards": "passed in Blender and PowerShell; no output folder created",
+  "ai_chips_structural_scene_check": "passed",
+  "batteries_structural_scene_check": "passed",
+  "media_validator_reference_video_check": "passed; existing drive video only",
+  "new_component_pixels_rendered": false,
+  "build1_preflight": "pending SSH reachability",
+  "new_component_mp4_poster_and_visual_review": "pending build-1 rendering"
+}

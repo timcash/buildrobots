@@ -1,0 +1,49 @@
+{
+  "key": "rosie-desktop",
+  "mode": "backplate",
+  "source": "components/rosie/rosie.blend",
+  "sourceSha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+  "sourceUnchanged": true,
+  "scene": "rosie/rosie-white.blend",
+  "sceneSha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a",
+  "bytes": 1982872,
+  "approvedChanges": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/144/Studio | shadow receiver",
+    "poses/193/Studio | shadow receiver",
+    "poses/48/Studio | shadow receiver",
+    "poses/96/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio | shadow receiver/shadow_catcher",
+    "objects/Studio | shadow receiver/visible/camera",
+    "poses/1/Studio | shadow receiver",
+    "poses/48/Studio | shadow receiver",
+    "poses/96/Studio | shadow receiver",
+    "poses/144/Studio | shadow receiver",
+    "poses/193/Studio | shadow receiver",
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 1134,
+  "checkedFrames": [
+    1,
+    48,
+    96,
+    144,
+    193
+  ],
+  "objectsBefore": 46,
+  "objectsAfter": 46,
+  "removedOverlays": [],
+  "overlayEvidence": "components/rosie/create_scene.py defines no camera overlay",
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

@@ -1,0 +1,4450 @@
+{
+  "status": "MEASURED - final QA and visual review PASS; frontend integration is separate",
+  "manifestTarget": "buildrobots/v1/src/data/component-media.json",
+  "entries": {
+    "servomotor": {
+      "master": {
+        "path": "renders/servomotor/servomotor-loop.mp4",
+        "sha256": "2d50b61857b5e12dc71e5f416109dcbbc2de54a28d45684a4db5db2fa002789b",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 9,
+        "bytes": 2389884,
+        "bitRate": 2124341
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-servomotor-small.mp4",
+          "poster": "media/component-servomotor-small.jpg",
+          "bytes": 411638,
+          "sha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 9.0,
+          "bitRate": 362997,
+          "frames": 216,
+          "posterBytes": 24808,
+          "posterSha256": "dd6688713a78949f6ab5e5f25e803ae1babe0c9bc3eae3cc58cae87ede614bcd"
+        },
+        "large": {
+          "video": "media/component-servomotor-large.mp4",
+          "poster": "media/component-servomotor-large.jpg",
+          "bytes": 978202,
+          "sha256": "dd914c0b6b28c51ea5d45dd2516047fb6f5f7480ac2705d52603d5b566b734a8",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 9.0,
+          "bitRate": 866594,
+          "frames": 216,
+          "posterBytes": 54530,
+          "posterSha256": "f2ca0310df89a85d111ce57758fd4a8c62bc0c1def0d42a6e39d4157bb63f04c"
+        },
+        "portrait": {
+          "video": "media/component-servomotor-portrait.mp4",
+          "poster": "media/component-servomotor-portrait.jpg",
+          "bytes": 372608,
+          "sha256": "5f0ec2673bf54cb3b8e5cee9a12650379e31a6ecf8af9c860d05a56512ac0683",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 9.0,
+          "bitRate": 328182,
+          "frames": 216,
+          "posterBytes": 39472,
+          "posterSha256": "b3e299a28c771105e8bda7204e97212274e3d2ca4670c905a81bbbd622dd9a8b"
+        }
+      }
+    },
+    "reducer": {
+      "master": {
+        "path": "renders/reducer/reducer-loop.mp4",
+        "sha256": "ccfc070ed523fd501c6f5b7d33eabf9ad06f0b6543b52ff2361df687a656abfc",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3576289,
+        "bitRate": 2861031
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-reducer-small.mp4",
+          "poster": "media/component-reducer-small.jpg",
+          "bytes": 527355,
+          "sha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 418912,
+          "frames": 240,
+          "posterBytes": 27525,
+          "posterSha256": "8a948afd8095b8d1970bbde6c1592c624dc7d8a700eaa1ae371307e12fb43e49"
+        },
+        "large": {
+          "video": "media/component-reducer-large.mp4",
+          "poster": "media/component-reducer-large.jpg",
+          "bytes": 1337540,
+          "sha256": "3705a411b0bcc914d7ee83d859119957291d4e9ff78ccf6f6e62460918b658b0",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 1067060,
+          "frames": 240,
+          "posterBytes": 59555,
+          "posterSha256": "7098f63dae25b85c7091c06f3aa13673c1d58cf207c7708f0178f3ee55897d90"
+        },
+        "portrait": {
+          "video": "media/component-reducer-portrait.mp4",
+          "poster": "media/component-reducer-portrait.jpg",
+          "bytes": 436878,
+          "sha256": "095b6e17601153ef2dbe0c8b5c2593faa8d41f0d2602f868480d3496a2262e36",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 346530,
+          "frames": 240,
+          "posterBytes": 38235,
+          "posterSha256": "7eff70143da95377391e2a257e105a79ff65934abc5b3c55582f53d51b26f432"
+        }
+      }
+    },
+    "ethercat-servo-drive": {
+      "master": {
+        "path": "renders/ethercat-servo-drive/ethercat-servo-drive-loop.mp4",
+        "sha256": "cc6e9790eb614e1db9b9a7845d0424120b443ea55259e7e2a7fa42f92738cdcd",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3653034,
+        "bitRate": 2922427
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-ethercat-servo-drive-small.mp4",
+          "poster": "media/component-ethercat-servo-drive-small.jpg",
+          "bytes": 350170,
+          "sha256": "f3f8bd33fdd58b0475afd390f9c464c3c99bbcb4e5ffbacb4b9e2a2cea46a7a3",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 277184,
+          "frames": 240,
+          "posterBytes": 21952,
+          "posterSha256": "adba88e78e6ade4728d0adf22bc224a5efdd4382859215c24bf50ebe05ae0938"
+        },
+        "large": {
+          "video": "media/component-ethercat-servo-drive-large.mp4",
+          "poster": "media/component-ethercat-servo-drive-large.jpg",
+          "bytes": 1238436,
+          "sha256": "94e70bc68da7b833a5c4219ae9b508bd8b12388c756f9006219b42a57ba72250",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 987770,
+          "frames": 240,
+          "posterBytes": 48650,
+          "posterSha256": "6355ecd2d7deb1bf83985a6c02c79a39d02d51b93d32fcee27cf16afb9a7c876"
+        },
+        "portrait": {
+          "video": "media/component-ethercat-servo-drive-portrait.mp4",
+          "poster": "media/component-ethercat-servo-drive-portrait.jpg",
+          "bytes": 404204,
+          "sha256": "330f3d36492705da46855c4865c105ebc92b4bced1f8b018429a6bec27a3f406",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 320416,
+          "frames": 240,
+          "posterBytes": 38616,
+          "posterSha256": "7ff01aef844c2e4d781068f6ff27e09cf52f994f2200fbc89acb31f32cb9c834"
+        }
+      }
+    },
+    "industrial-camera": {
+      "master": {
+        "path": "renders/industrial-camera/industrial-camera-loop.mp4",
+        "sha256": "33dd2023cb75d91a3007230b24b98378bb3d22007aa5735c06a962bd3a8ec313",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 3764602,
+        "bitRate": 3011681
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-industrial-camera-small.mp4",
+          "poster": "media/component-industrial-camera-small.jpg",
+          "bytes": 364726,
+          "sha256": "5886cf45b0c0d5931e78c375554c35be98567eed490dafdf190187dcc0348314",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 288822,
+          "frames": 240,
+          "posterBytes": 26185,
+          "posterSha256": "306b647235e24e38e62c70c39194fe2aac5878be6efed8361faa86eddb4511ee"
+        },
+        "large": {
+          "video": "media/component-industrial-camera-large.mp4",
+          "poster": "media/component-industrial-camera-large.jpg",
+          "bytes": 1264225,
+          "sha256": "0535e7fdbf9b83d5174bc70df6c2704458a07b85a99e587292b4f0b3229d303a",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 1008401,
+          "frames": 240,
+          "posterBytes": 59204,
+          "posterSha256": "c3d48402eb5388358a7f29b32711a658b191ec0cd0016a4b83bdd0a1a8566668"
+        },
+        "portrait": {
+          "video": "media/component-industrial-camera-portrait.mp4",
+          "poster": "media/component-industrial-camera-portrait.jpg",
+          "bytes": 448159,
+          "sha256": "a1093125d08a5f6ffd517171e8569373009c70cf8a09c090aa0747124ad9e974",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 355542,
+          "frames": 240,
+          "posterBytes": 37672,
+          "posterSha256": "e854c228e2b9c474fe988483af648b20a0b1252d6c3e5e39e7b33b3ad197cf17"
+        }
+      }
+    },
+    "industrial-fiber-laser": {
+      "master": {
+        "path": "renders/industrial-fiber-laser/industrial-fiber-laser-loop.mp4",
+        "sha256": "fdf4a15b9acf73bef2d3183cd7f1c354b04b42ef7d314ef133cebca38d02ef6d",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 4421534,
+        "bitRate": 3537227
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-industrial-fiber-laser-small.mp4",
+          "poster": "media/component-industrial-fiber-laser-small.jpg",
+          "bytes": 548043,
+          "sha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 435463,
+          "frames": 240,
+          "posterBytes": 22993,
+          "posterSha256": "8d6d2def0bfffb5af8b7fddd7aa3892917fc3c6f90104cef168fc7fd436180df"
+        },
+        "large": {
+          "video": "media/component-industrial-fiber-laser-large.mp4",
+          "poster": "media/component-industrial-fiber-laser-large.jpg",
+          "bytes": 1501168,
+          "sha256": "def595892291d6e3f1f06b1bc16dba691d9f7ace921ecc179eb098b8d1679ac4",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 1197949,
+          "frames": 240,
+          "posterBytes": 50823,
+          "posterSha256": "03311b15910478a2005a4daf18477e324730d883100121af34d2ea3ef7b94260"
+        },
+        "portrait": {
+          "video": "media/component-industrial-fiber-laser-portrait.mp4",
+          "poster": "media/component-industrial-fiber-laser-portrait.jpg",
+          "bytes": 315065,
+          "sha256": "acdf6d85490de695104825d4421a40105004039f09cba5bd825be00ce6899eb0",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 249060,
+          "frames": 240,
+          "posterBytes": 40073,
+          "posterSha256": "a24bc63263336caa952c2d5c89e28a62e85a3b13b4aed4a1ab73c70de8df06e1"
+        }
+      }
+    },
+    "ai-chips": {
+      "master": {
+        "path": "renders/ai-chips/ai-chips-loop.mp4",
+        "sha256": "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 2186222,
+        "bitRate": 1748977
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-ai-chips-small.mp4",
+          "poster": "media/component-ai-chips-small.jpg",
+          "bytes": 262373,
+          "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 206940,
+          "frames": 240,
+          "posterBytes": 18134,
+          "posterSha256": "c050fd1d49a9c43ce91ab4cfe1ab5a90aa4249198ed899bdeb847e4563e4f87a"
+        },
+        "large": {
+          "video": "media/component-ai-chips-large.mp4",
+          "poster": "media/component-ai-chips-large.jpg",
+          "bytes": 645277,
+          "sha256": "25bdc37f1a88c21841078102369bd6878057dd7cc5e38d04240d553a955b3b3e",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 513249,
+          "frames": 240,
+          "posterBytes": 41868,
+          "posterSha256": "f9038d69ef671a0ead077fe64112ca6a494e0bfb824bb36f72bfedc5f7ebb684"
+        },
+        "portrait": {
+          "video": "media/component-ai-chips-portrait.mp4",
+          "poster": "media/component-ai-chips-portrait.jpg",
+          "bytes": 472186,
+          "sha256": "c4e7c9431e54f44be6788982007529af9e518d943453cfefb664fb5869c5f9bb",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 374770,
+          "frames": 240,
+          "posterBytes": 55710,
+          "posterSha256": "90617fe77d5923a93178b41ab2e843efebcb611b38b17be5556a72e8ce8a99fa"
+        }
+      }
+    },
+    "batteries": {
+      "master": {
+        "path": "renders/batteries/batteries-loop.mp4",
+        "sha256": "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 1024,
+        "fps": "24/1",
+        "duration": 10,
+        "bytes": 1209927,
+        "bitRate": 967941
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-batteries-small.mp4",
+          "poster": "media/component-batteries-small.jpg",
+          "bytes": 138216,
+          "sha256": "4498a6617b94444a9e0f48946ac34fafa1c2807213568896c9eaa50b7aec7e81",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 576,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 107595,
+          "frames": 240,
+          "posterBytes": 9009,
+          "posterSha256": "ccd5985165525720628ee778544ca9450e7f4ac2169d6d47f958978897d270f0"
+        },
+        "large": {
+          "video": "media/component-batteries-large.mp4",
+          "poster": "media/component-batteries-large.jpg",
+          "bytes": 397229,
+          "sha256": "17a2a9547c324c813d299901cc92c24e49dd1c893a4a2694c95a596ec1fb4c24",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 1024,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 314804,
+          "frames": 240,
+          "posterBytes": 19723,
+          "posterSha256": "86b4a16da94512eea1b9ef45fd7a238421f0c2dfd457754e54e010ec256109fe"
+        },
+        "portrait": {
+          "video": "media/component-batteries-portrait.mp4",
+          "poster": "media/component-batteries-portrait.jpg",
+          "bytes": 303115,
+          "sha256": "0cf565328af9defcd307bec81118714a4fd2b44643bb406a8cb7b42eaa0408a5",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 10.0,
+          "bitRate": 239526,
+          "frames": 240,
+          "posterBytes": 43233,
+          "posterSha256": "97aefa84e37d1ab7f5e9008bacb8790ac700b5822ddc7e3c7780d2e98bfb3b5f"
+        }
+      }
+    },
+    "rosie": {
+      "master": {
+        "path": "renders/rosie/rosie-loop.mp4",
+        "sha256": "9337e162bb78ebda8428b5efcb8aba03d01e9892818839cfb4c566d5d5ee6d6a",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 960,
+        "fps": "24/1",
+        "duration": 8,
+        "bytes": 1469539,
+        "bitRate": 1469539
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-rosie-small.mp4",
+          "poster": "media/component-rosie-small.jpg",
+          "bytes": 176666,
+          "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 540,
+          "fps": "24/1",
+          "duration": 8.0,
+          "bitRate": 173555,
+          "frames": 192,
+          "posterBytes": 12573,
+          "posterSha256": "67aa0988ad5a0e8578ee4964ae6a18ed1f092206a749c4f78d92d4df711b4840"
+        },
+        "large": {
+          "video": "media/component-rosie-large.mp4",
+          "poster": "media/component-rosie-large.jpg",
+          "bytes": 372408,
+          "sha256": "99b1b141b2c9193c618c3e8f552ab912caa4ef4c294f5b58e7b7b36f90f93c35",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 960,
+          "fps": "24/1",
+          "duration": 8.0,
+          "bitRate": 369265,
+          "frames": 192,
+          "posterBytes": 27327,
+          "posterSha256": "480115b7b5e0a4f86a3fa4ecf0c87f799f16c78b9e1ac6b01d10f7a42f025250"
+        },
+        "portrait": {
+          "video": "media/component-rosie-portrait.mp4",
+          "poster": "media/component-rosie-portrait.jpg",
+          "bytes": 182123,
+          "sha256": "785e01ea04e84d75d0ff05385c056edd910ef9b60008ec87fb62024c2d5086ee",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 8.0,
+          "bitRate": 178976,
+          "frames": 192,
+          "posterBytes": 18639,
+          "posterSha256": "e7f9da66291dc302f0d2ad0166fb2f91adace3af90a09f96c1b6c11d67b39423"
+        }
+      }
+    },
+    "rosie-tasks": {
+      "master": {
+        "path": "renders/rosie-tasks/rosie-tasks-loop.mp4",
+        "sha256": "1896cf79750ed8ee90658a4f447b10487766df363d2d107235db77d46b0791e0",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 512,
+        "fps": "24/1",
+        "duration": 6,
+        "bytes": 1513297,
+        "bitRate": 2017729
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-rosie-tasks-small.mp4",
+          "poster": "media/component-rosie-tasks-small.jpg",
+          "bytes": 134758,
+          "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 256,
+          "fps": "24/1",
+          "duration": 6.0,
+          "bitRate": 176293,
+          "frames": 144,
+          "posterBytes": 12951,
+          "posterSha256": "aa31bfc5fe9d01bfb67b28bc0f33c5c7e4bc1f22ce0cca545d70658b7c54ccd2"
+        },
+        "large": {
+          "video": "media/component-rosie-tasks-large.mp4",
+          "poster": "media/component-rosie-tasks-large.jpg",
+          "bytes": 304045,
+          "sha256": "7b217666fd62d236be8004e00686ab13288b46282fc7c06e3ddd8fe319d5010f",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 456,
+          "fps": "24/1",
+          "duration": 6.0,
+          "bitRate": 401965,
+          "frames": 144,
+          "posterBytes": 27886,
+          "posterSha256": "7c305a3b5265cd9e1421bdf0a5fb457affdca9d715f7711ac2fdef58c5fd2dcc"
+        },
+        "portrait": {
+          "video": "media/component-rosie-tasks-portrait.mp4",
+          "poster": "media/component-rosie-tasks-portrait.jpg",
+          "bytes": 132917,
+          "sha256": "968d851949e19306ffc9084dc73ce605ae8ce87bf5da4b25dacb59dae61cacad",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 6.0,
+          "bitRate": 173794,
+          "frames": 144,
+          "posterBytes": 18484,
+          "posterSha256": "481669299457e1b0df85e136fbc7ce7b78ae0e6815db79e0b9c79c13a410eb8b"
+        }
+      }
+    },
+    "h-frame": {
+      "master": {
+        "bytes": 6291114,
+        "sha256": "93438cec996c7f7f423b9d99df0d0c83fd3981de69d85e7d39a0d83e1b15611b",
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "duration": 23.041667,
+        "bitRate": 2181652,
+        "frames": 553,
+        "posterBytes": 123780,
+        "posterSha256": "344ebed9564bdeedbc25f95d3f01d1acad1dda402a946fbfe48a8625994d3995",
+        "path": "media/h-frame-loop.mp4",
+        "poster": "media/h-frame-poster.jpg"
+      },
+      "renditions": {
+        "small": {
+          "video": "media/component-h-frame-small.mp4",
+          "poster": "media/component-h-frame-small.jpg",
+          "bytes": 1922846,
+          "sha256": "24c97873a4a9810818e5e2745ef30fe91c0bbbd386ad8bd95f25851927e87e42",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 406,
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bitRate": 665055,
+          "frames": 553,
+          "posterBytes": 30416,
+          "posterSha256": "642931f664a012bd712e410a4467ecc247938f1c9dd0a6f9575ac8d9ce0a3bf4"
+        },
+        "large": {
+          "video": "media/component-h-frame-large.mp4",
+          "poster": "media/component-h-frame-large.jpg",
+          "bytes": 3312239,
+          "sha256": "8ad50ecbd9fc572187c74992bf9ab3a0d7457c2399fc8ff36adc0c247319d73f",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bitRate": 1147410,
+          "frames": 553,
+          "posterBytes": 65693,
+          "posterSha256": "a23755ccf23452682aea34853bd9ed71391d2e7f1fceae9c0d01a3de660e217e"
+        },
+        "portrait": {
+          "video": "media/component-h-frame-portrait.mp4",
+          "poster": "media/component-h-frame-portrait.jpg",
+          "bytes": 2009294,
+          "sha256": "1ad1fe0a72ec43ce422c2e4448f66aec57ea04fc61eeb4e2189ef0862824b9dd",
+          "codec": "h264",
+          "profile": "High",
+          "pixelFormat": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "fps": "24/1",
+          "duration": 23.041667,
+          "bitRate": 695028,
+          "frames": 553,
+          "posterBytes": 61358,
+          "posterSha256": "fa2dcc4874bedb9f01ea895fa5110b4597e7852455eb9948783a1fbc83e48a95"
+        }
+      }
+    }
+  },
+  "whiteRenderProvenance": {
+    "servomotor": {
+      "bytes": 2066553,
+      "sha256": "40f1f61e755c23115db59612399f8138ba6f42464172380cd89d8e2b67c66d3b",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 9.0,
+      "bitRate": 1833932,
+      "frames": 216,
+      "path": "blender/buildrobots/white-482/masters/servomotor-loop.mp4"
+    },
+    "reducer": {
+      "bytes": 3234216,
+      "sha256": "41e969297dc0f0df9c1e27302c65bbbc8ebe9ac3d9e1f715edf8159e56e44164",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 2584365,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/reducer-loop.mp4"
+    },
+    "ethercat-servo-drive": {
+      "bytes": 3336885,
+      "sha256": "b2345f3951e8326c0acf3ed8e279815b6b76d3b4f48528b079f04695225a000c",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 2666491,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/ethercat-servo-drive-loop.mp4"
+    },
+    "industrial-camera": {
+      "bytes": 3434118,
+      "sha256": "1cd7252912e81fca34b5128f0dcc439c1fa91a17370ce5418001679469b2b3fb",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 2744277,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/industrial-camera-loop.mp4"
+    },
+    "industrial-fiber-laser": {
+      "bytes": 4216426,
+      "sha256": "1088f0bb4307060ccf7165309dcdd3434f6a1338abb8816283b40be35195ade9",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 3370114,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/industrial-fiber-laser-loop.mp4"
+    },
+    "ai-chips": {
+      "bytes": 1298616,
+      "sha256": "ec9c29d5ed4827c9c81c415beddb6b442aa8501e8bac7940da1dc3f1833946c8",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 1035888,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/ai-chips-loop.mp4"
+    },
+    "batteries": {
+      "bytes": 694520,
+      "sha256": "1f1657a5ee4e740278e46ce3672e146d043d822865ed5fc9639954f9340714e8",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 1024,
+      "fps": "24/1",
+      "duration": 10.0,
+      "bitRate": 552631,
+      "frames": 240,
+      "path": "blender/buildrobots/white-482/masters/batteries-loop.mp4"
+    },
+    "rosie": {
+      "bytes": 1024884,
+      "sha256": "63d397944bf6b0862710862b511741011b53c3b4d80e0e435b3584c5dba875bf",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 960,
+      "fps": "24/1",
+      "duration": 8.0,
+      "bitRate": 1021729,
+      "frames": 192,
+      "path": "blender/buildrobots/white-482/masters/rosie-loop.mp4"
+    },
+    "rosie-tasks": {
+      "bytes": 1072744,
+      "sha256": "87cafc86a156b210b54fdb56cb0845f6b6dd435f6c972dc8a8cde71bfecd914c",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1440,
+      "height": 512,
+      "fps": "24/1",
+      "duration": 6.0,
+      "bitRate": 1426865,
+      "frames": 144,
+      "path": "blender/buildrobots/white-482/masters/rosie-tasks-loop.mp4"
+    }
+  },
+  "encodingProvenance": {
+    "overrides": {
+      "smallCrf": {
+        "servomotor": 24,
+        "reducer": 24,
+        "industrial-fiber-laser": 24,
+        "ai-chips": 24,
+        "rosie": 23,
+        "rosie-tasks": 24
+      }
+    },
+    "qualityComparisons": {
+      "servomotor-small": {
+        "originalCrf": 27,
+        "originalBytes": 302702,
+        "originalProductMadMax": 4.851540755467197,
+        "selectedCrf": 24,
+        "selectedBytes": 411638,
+        "selectedProductMadMax": 3.947962226640159,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 2389884,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91"
+      },
+      "reducer-small": {
+        "originalCrf": 27,
+        "originalBytes": 370326,
+        "originalProductMadMax": 4.402705921399426,
+        "originalSha256": "18c99c6a1622070caeb49011dcb3d448a0cc85caba930b6204b985e89e0188b5",
+        "selectedCrf": 24,
+        "selectedBytes": 527355,
+        "selectedProductMadMax": 3.6177993857591315,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 3576289,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67",
+        "sourceMasterSha256": "41e969297dc0f0df9c1e27302c65bbbc8ebe9ac3d9e1f715edf8159e56e44164"
+      },
+      "industrial-fiber-laser-small": {
+        "originalCrf": 27,
+        "originalBytes": 381941,
+        "originalProductMadMax": 4.236575748604478,
+        "originalSha256": "d95bfd42eca530324362779feb8467bdf154cc67d14d1bb37ccf2177b7028ec0",
+        "selectedCrf": 24,
+        "selectedBytes": 548043,
+        "selectedProductMadMax": 3.43253656673832,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 4421534,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85",
+        "sourceMasterSha256": "1088f0bb4307060ccf7165309dcdd3434f6a1338abb8816283b40be35195ade9"
+      },
+      "ai-chips-small": {
+        "originalCrf": 27,
+        "originalBytes": 196293,
+        "originalProductMadMax": 4.786526758801115,
+        "originalSha256": "c9033d2aa10fb6909fe3d5083bc7eb7a85a6b39892ef38dd32f276145c3a3582",
+        "selectedCrf": 24,
+        "selectedBytes": 262373,
+        "selectedProductMadMax": 3.937155206733777,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 2186222,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+        "sourceMasterSha256": "ec9c29d5ed4827c9c81c415beddb6b442aa8501e8bac7940da1dc3f1833946c8",
+        "sweepCandidates": [
+          {
+            "crf": 24,
+            "bytes": 262373,
+            "masterProductMadMax": 3.937155206733777,
+            "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+            "pass": true
+          }
+        ]
+      },
+      "rosie-small": {
+        "originalCrf": 27,
+        "originalBytes": 116826,
+        "originalProductMadMax": 4.932413204325555,
+        "originalSha256": "03797e74ab77fc10e2beea8f74ffe24442482fe2e082a5143c682ccb09512278",
+        "selectedCrf": 23,
+        "selectedBytes": 176666,
+        "selectedProductMadMax": 3.8682893419735525,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 1469539,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+        "sourceMasterSha256": "63d397944bf6b0862710862b511741011b53c3b4d80e0e435b3584c5dba875bf",
+        "sweepCandidates": [
+          {
+            "crf": 24,
+            "bytes": 158212,
+            "masterProductMadMax": 4.085752229178524,
+            "sha256": "af53929102f4051f55b60dee6979586d83c72733cb4577ff1718467a3f373f60",
+            "pass": false
+          },
+          {
+            "crf": 23,
+            "bytes": 176666,
+            "masterProductMadMax": 3.8682893419735525,
+            "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+            "pass": true
+          }
+        ]
+      },
+      "rosie-tasks-small": {
+        "originalCrf": 27,
+        "originalBytes": 95040,
+        "originalProductMadMax": 4.956218614402029,
+        "originalSha256": "f2cf3f2cf96e7a3763f5c7a3b96ec6fc3a2f8091651032c98089c058604e9fd5",
+        "selectedCrf": 24,
+        "selectedBytes": 134758,
+        "selectedProductMadMax": 3.9833260201842915,
+        "acceptanceCeiling": 4,
+        "maximumBytes": 1513297,
+        "nativeParameters": "unchanged",
+        "selectedSha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+        "sourceMasterSha256": "87cafc86a156b210b54fdb56cb0845f6b6dd435f6c972dc8a8cde71bfecd914c",
+        "sweepCandidates": [
+          {
+            "crf": 24,
+            "bytes": 134758,
+            "masterProductMadMax": 3.9833260201842915,
+            "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "policy": "First passing CRF in bounded 24/23/22 small-rendition sweep; unchanged native renders, product-error ceiling 4 and original-master byte bound. Only selected encodes ship; raw trial files and failed QA are excluded."
+  },
+  "compositionProvenance": {
+    "resizeEquivalence": {
+      "status": "PASS",
+      "weights": [
+        {
+          "source": 720,
+          "destination": 180,
+          "bitIdenticalWeights": true
+        },
+        {
+          "source": 588,
+          "destination": 430,
+          "bitIdenticalWeights": true
+        },
+        {
+          "source": 1280,
+          "destination": 670,
+          "bitIdenticalWeights": true
+        },
+        {
+          "source": 786,
+          "destination": 470,
+          "bitIdenticalWeights": true
+        },
+        {
+          "source": 31,
+          "destination": 55,
+          "bitIdenticalWeights": true
+        }
+      ],
+      "nativeFrame": "servomotor-portrait/frame_0145.png",
+      "outputSize": [
+        384,
+        314
+      ],
+      "maxPremultipliedDifference": 0.0,
+      "maxCompositedRgbDifference": 0,
+      "meanCompositedRgbDifference": 0.0,
+      "denseSeconds": 0.4359092996455729,
+      "sparseSeconds": 0.07327120006084442
+    },
+    "verificationRecipe": "blender/buildrobots/white-482/verify_resize.py",
+    "policy": "Sparse evaluation uses the original Lanczos weights. The reviewed native crop has identical premultiplied and composited RGB output. This changes computation only; crop, alpha, motion and codec settings are unchanged.",
+    "mission": {
+      "status": "PASS",
+      "edgeAlphaMax": {
+        "servomotor": 0,
+        "reducer": 0,
+        "ethercat-servo-drive": 0,
+        "industrial-camera": 0,
+        "industrial-fiber-laser": 0,
+        "ai-chips": 0,
+        "batteries": 0,
+        "rosie": 0,
+        "rosie-tasks": 0,
+        "h-frame": 0
+      },
+      "items": [
+        {
+          "id": "servomotor",
+          "crop": [
+            0,
+            134,
+            720,
+            588
+          ],
+          "start": 3,
+          "end": 57,
+          "outputFrames": 54,
+          "slot": 0,
+          "groupSize": 2
+        },
+        {
+          "id": "reducer",
+          "crop": [
+            0,
+            152,
+            720,
+            554
+          ],
+          "start": 0,
+          "end": 60,
+          "outputFrames": 60,
+          "slot": 1,
+          "groupSize": 2
+        },
+        {
+          "id": "ethercat-servo-drive",
+          "crop": [
+            0,
+            148,
+            720,
+            562
+          ],
+          "start": 60,
+          "end": 120,
+          "outputFrames": 60,
+          "slot": 0,
+          "groupSize": 2
+        },
+        {
+          "id": "industrial-camera",
+          "crop": [
+            0,
+            190,
+            720,
+            478
+          ],
+          "start": 60,
+          "end": 120,
+          "outputFrames": 60,
+          "slot": 1,
+          "groupSize": 2
+        },
+        {
+          "id": "industrial-fiber-laser",
+          "crop": [
+            0,
+            156,
+            720,
+            544
+          ],
+          "start": 120,
+          "end": 180,
+          "outputFrames": 60,
+          "slot": 0,
+          "groupSize": 2
+        },
+        {
+          "id": "ai-chips",
+          "crop": [
+            0,
+            56,
+            720,
+            744
+          ],
+          "start": 120,
+          "end": 180,
+          "outputFrames": 60,
+          "slot": 1,
+          "groupSize": 2
+        },
+        {
+          "id": "batteries",
+          "crop": [
+            0,
+            44,
+            720,
+            768
+          ],
+          "start": 180,
+          "end": 240,
+          "outputFrames": 60,
+          "slot": 0,
+          "groupSize": 2
+        },
+        {
+          "id": "rosie",
+          "crop": [
+            0,
+            174,
+            720,
+            510
+          ],
+          "start": 186,
+          "end": 234,
+          "outputFrames": 48,
+          "slot": 1,
+          "groupSize": 2
+        },
+        {
+          "id": "rosie-tasks",
+          "crop": [
+            0,
+            36,
+            720,
+            786
+          ],
+          "start": 240,
+          "end": 276,
+          "outputFrames": 36,
+          "slot": 0,
+          "groupSize": 1
+        },
+        {
+          "id": "h-frame",
+          "crop": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "start": 276,
+          "end": 414,
+          "outputFrames": 138,
+          "slot": 0,
+          "groupSize": 1
+        }
+      ],
+      "outputs": {
+        "landscape": {
+          "video": "mission-components-4x.mp4",
+          "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+          "bytes": 4145346,
+          "composedSafeAreaMin": 255,
+          "encodingSettings": {
+            "crf": 13,
+            "forceLastFrameKeyframe": true,
+            "x264Zone": {
+              "startFrame": 240,
+              "endFrameInclusive": 275,
+              "bitrateMultiplier": 1.15
+            }
+          }
+        },
+        "portrait": {
+          "video": "mission-components-4x-portrait.mp4",
+          "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+          "bytes": 2333722,
+          "composedSafeAreaMin": 255,
+          "encodingSettings": {
+            "crf": 15,
+            "forceLastFrameKeyframe": true
+          }
+        }
+      },
+      "validation": "Output hashes and bytes match final per-file QA and visual approval; raw encoder command vectors are intentionally omitted."
+    }
+  },
+  "missionEncodingProvenance": {
+    "overrides": {
+      "layouts": {
+        "landscape": {
+          "crf": 13,
+          "forceLastFrameKeyframe": true,
+          "x264Zone": {
+            "startFrame": 240,
+            "endFrameInclusive": 275,
+            "bitrateMultiplier": 1.15
+          }
+        },
+        "portrait": {
+          "crf": 15,
+          "forceLastFrameKeyframe": true
+        }
+      }
+    },
+    "qualityComparison": {
+      "status": "PASS",
+      "originalCrf": 21,
+      "selectedCrfByLayout": {
+        "landscape": 13,
+        "portrait": 15
+      },
+      "forcedKeyframe": 413,
+      "nativeAndCompositionParameters": "unchanged",
+      "acceptance": {
+        "masterProductMadMax": 5,
+        "masterContentMadMax": 3,
+        "posterMadExclusiveMax": 3,
+        "seamMadMax": 0.01,
+        "firstLastPixelMin": 253,
+        "safeAreaMin": 253
+      },
+      "qualityOnlyZone": {
+        "layout": "landscape",
+        "sequence": "rosie-tasks",
+        "startFrame": 240,
+        "endFrameInclusive": 275,
+        "bitrateMultiplier": 1.15,
+        "effect": "Encoder quality allocation only; source RGB pixels and native composition are unchanged."
+      },
+      "outputs": {
+        "landscape": {
+          "maximumBytes": 4194304,
+          "encodingSettings": {
+            "crf": 13,
+            "forceLastFrameKeyframe": true,
+            "x264Zone": {
+              "startFrame": 240,
+              "endFrameInclusive": 275,
+              "bitrateMultiplier": 1.15
+            }
+          },
+          "original": {
+            "crf": 21,
+            "bytes": 1620854,
+            "streams": 1,
+            "codec": "h264",
+            "profile": "High",
+            "pixFmt": "yuv420p",
+            "width": 1280,
+            "height": 800,
+            "fps": "24/1",
+            "frames": 414,
+            "duration": 17.25,
+            "fastStart": true,
+            "decodedFrames": 414,
+            "safeAreaMin": 255,
+            "firstMin": 255,
+            "lastMin": 251,
+            "seamMad": 0.00020182291666666667,
+            "posterMad": 0.25931022135416665,
+            "sha256": "71175a18489a9fc6aae8bbc1e6b32c5be5222190fe36ad2003f5c8a6b2955a98",
+            "posterSha256": "01c03cf0e9575ad866dd89d04614dbf7d02f4d2748c4bfc028cc8e202eea0c4d",
+            "masterContentMadMax": 0.5834111328125,
+            "masterProductMadMax": 8.309458218549128,
+            "pass": false
+          },
+          "selected": {
+            "crf": 13,
+            "bytes": 4145346,
+            "streams": 1,
+            "codec": "h264",
+            "profile": "High",
+            "pixFmt": "yuv420p",
+            "width": 1280,
+            "height": 800,
+            "fps": "24/1",
+            "frames": 414,
+            "duration": 17.25,
+            "fastStart": true,
+            "decodedFrames": 414,
+            "safeAreaMin": 255,
+            "firstMin": 255,
+            "lastMin": 255,
+            "seamMad": 0.0,
+            "posterMad": 0.27064192708333334,
+            "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+            "posterSha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b",
+            "masterContentMadMax": 0.3870048828125,
+            "masterProductMadMax": 4.649525558616467,
+            "worstProductFrame": 273,
+            "productPixelCountAtWorst": 3267,
+            "pass": true
+          }
+        },
+        "portrait": {
+          "maximumBytes": 2621440,
+          "encodingSettings": {
+            "crf": 15,
+            "forceLastFrameKeyframe": true
+          },
+          "original": {
+            "crf": 21,
+            "bytes": 1171001,
+            "streams": 1,
+            "codec": "h264",
+            "profile": "High",
+            "pixFmt": "yuv420p",
+            "width": 720,
+            "height": 1280,
+            "fps": "24/1",
+            "frames": 414,
+            "duration": 17.25,
+            "fastStart": true,
+            "decodedFrames": 414,
+            "safeAreaMin": 255,
+            "firstMin": 255,
+            "lastMin": 248,
+            "seamMad": 0.0002586082175925926,
+            "posterMad": 0.18101453993055555,
+            "sha256": "5b78b097fcb01506488ca5a4c90f7f0e4873334c1f6716b6909a6dcaefc5c358",
+            "posterSha256": "807f68bc5d316b8f911336729b640f5578465e7cb1576bd781c45deb400cea69",
+            "masterContentMadMax": 0.4471213107638889,
+            "masterProductMadMax": 6.999273783587509,
+            "pass": false
+          },
+          "selected": {
+            "crf": 15,
+            "bytes": 2333722,
+            "streams": 1,
+            "codec": "h264",
+            "profile": "High",
+            "pixFmt": "yuv420p",
+            "width": 720,
+            "height": 1280,
+            "fps": "24/1",
+            "frames": 414,
+            "duration": 17.25,
+            "fastStart": true,
+            "decodedFrames": 414,
+            "safeAreaMin": 255,
+            "firstMin": 255,
+            "lastMin": 255,
+            "seamMad": 0.0,
+            "posterMad": 0.18842954282407406,
+            "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+            "posterSha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a",
+            "masterContentMadMax": 0.3285550491898148,
+            "masterProductMadMax": 4.197877798507463,
+            "worstProductFrame": 244,
+            "productPixelCountAtWorst": 17152,
+            "pass": true
+          }
+        }
+      }
+    },
+    "policy": "Only encoder quality changes: per-layout CRF, forced frame-413 keyframe, and a landscape bitrate multiplier of 1.15 over the complete task-station sequence (frames 240-275 inclusive). Native frames, composition, cadence, codec format, numerical QA gates and download budgets are unchanged."
+  },
+  "originalSourceVerification": {
+    "status": "PASS",
+    "scenes": [
+      {
+        "key": "ai-chips-desktop",
+        "originalSha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+        "unchanged": true,
+        "removedPresentationObjects": 10
+      },
+      {
+        "key": "ai-chips-portrait",
+        "originalSha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "batteries-desktop",
+        "originalSha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+        "unchanged": true,
+        "removedPresentationObjects": 18
+      },
+      {
+        "key": "batteries-portrait",
+        "originalSha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "ethercat-servo-drive-desktop",
+        "originalSha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+        "unchanged": true,
+        "removedPresentationObjects": 34
+      },
+      {
+        "key": "ethercat-servo-drive-portrait",
+        "originalSha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "h-frame-desktop",
+        "originalSha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "h-frame-mission",
+        "originalSha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "h-frame-portrait",
+        "originalSha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "industrial-camera-desktop",
+        "originalSha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+        "unchanged": true,
+        "removedPresentationObjects": 16
+      },
+      {
+        "key": "industrial-camera-portrait",
+        "originalSha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "industrial-fiber-laser-desktop",
+        "originalSha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+        "unchanged": true,
+        "removedPresentationObjects": 19
+      },
+      {
+        "key": "industrial-fiber-laser-portrait",
+        "originalSha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "reducer-desktop",
+        "originalSha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+        "unchanged": true,
+        "removedPresentationObjects": 21
+      },
+      {
+        "key": "reducer-portrait",
+        "originalSha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "rosie-desktop",
+        "originalSha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "rosie-portrait",
+        "originalSha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "rosie-tasks-desktop",
+        "originalSha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+        "unchanged": true,
+        "removedPresentationObjects": 6
+      },
+      {
+        "key": "rosie-tasks-portrait",
+        "originalSha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      },
+      {
+        "key": "servomotor-desktop",
+        "originalSha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+        "unchanged": true,
+        "removedPresentationObjects": 20
+      },
+      {
+        "key": "servomotor-portrait",
+        "originalSha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+        "unchanged": true,
+        "removedPresentationObjects": 0
+      }
+    ],
+    "removedPresentationObjects": 144
+  },
+  "mission": {
+    "mission-components-4x": {
+      "video": "media/mission-components-4x.mp4",
+      "poster": "media/mission-components-4x.jpg",
+      "bytes": 4145346,
+      "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1280,
+      "height": 800,
+      "fps": "24/1",
+      "duration": 17.25,
+      "bitRate": 1919852,
+      "frames": 414,
+      "posterBytes": 60102,
+      "posterSha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b"
+    },
+    "mission-components-4x-portrait": {
+      "video": "media/mission-components-4x-portrait.mp4",
+      "poster": "media/mission-components-4x-portrait.jpg",
+      "bytes": 2333722,
+      "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 720,
+      "height": 1280,
+      "fps": "24/1",
+      "duration": 17.25,
+      "bitRate": 1079675,
+      "frames": 414,
+      "posterBytes": 42801,
+      "posterSha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a"
+    }
+  },
+  "publicFilePins": {
+    "component-ai-chips-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.jpg",
+      "bytes": 41868,
+      "sha256": "f9038d69ef671a0ead077fe64112ca6a494e0bfb824bb36f72bfedc5f7ebb684"
+    },
+    "component-ai-chips-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.mp4",
+      "bytes": 645277,
+      "sha256": "25bdc37f1a88c21841078102369bd6878057dd7cc5e38d04240d553a955b3b3e"
+    },
+    "component-ai-chips-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.jpg",
+      "bytes": 55710,
+      "sha256": "90617fe77d5923a93178b41ab2e843efebcb611b38b17be5556a72e8ce8a99fa"
+    },
+    "component-ai-chips-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.mp4",
+      "bytes": 472186,
+      "sha256": "c4e7c9431e54f44be6788982007529af9e518d943453cfefb664fb5869c5f9bb"
+    },
+    "component-ai-chips-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.jpg",
+      "bytes": 18134,
+      "sha256": "c050fd1d49a9c43ce91ab4cfe1ab5a90aa4249198ed899bdeb847e4563e4f87a"
+    },
+    "component-ai-chips-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.mp4",
+      "bytes": 262373,
+      "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd"
+    },
+    "component-batteries-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-batteries-large.jpg",
+      "bytes": 19723,
+      "sha256": "86b4a16da94512eea1b9ef45fd7a238421f0c2dfd457754e54e010ec256109fe"
+    },
+    "component-batteries-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-batteries-large.mp4",
+      "bytes": 397229,
+      "sha256": "17a2a9547c324c813d299901cc92c24e49dd1c893a4a2694c95a596ec1fb4c24"
+    },
+    "component-batteries-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.jpg",
+      "bytes": 43233,
+      "sha256": "97aefa84e37d1ab7f5e9008bacb8790ac700b5822ddc7e3c7780d2e98bfb3b5f"
+    },
+    "component-batteries-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.mp4",
+      "bytes": 303115,
+      "sha256": "0cf565328af9defcd307bec81118714a4fd2b44643bb406a8cb7b42eaa0408a5"
+    },
+    "component-batteries-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-batteries-small.jpg",
+      "bytes": 9009,
+      "sha256": "ccd5985165525720628ee778544ca9450e7f4ac2169d6d47f958978897d270f0"
+    },
+    "component-batteries-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-batteries-small.mp4",
+      "bytes": 138216,
+      "sha256": "4498a6617b94444a9e0f48946ac34fafa1c2807213568896c9eaa50b7aec7e81"
+    },
+    "component-ethercat-servo-drive-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.jpg",
+      "bytes": 48650,
+      "sha256": "6355ecd2d7deb1bf83985a6c02c79a39d02d51b93d32fcee27cf16afb9a7c876"
+    },
+    "component-ethercat-servo-drive-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.mp4",
+      "bytes": 1238436,
+      "sha256": "94e70bc68da7b833a5c4219ae9b508bd8b12388c756f9006219b42a57ba72250"
+    },
+    "component-ethercat-servo-drive-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.jpg",
+      "bytes": 38616,
+      "sha256": "7ff01aef844c2e4d781068f6ff27e09cf52f994f2200fbc89acb31f32cb9c834"
+    },
+    "component-ethercat-servo-drive-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.mp4",
+      "bytes": 404204,
+      "sha256": "330f3d36492705da46855c4865c105ebc92b4bced1f8b018429a6bec27a3f406"
+    },
+    "component-ethercat-servo-drive-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.jpg",
+      "bytes": 21952,
+      "sha256": "adba88e78e6ade4728d0adf22bc224a5efdd4382859215c24bf50ebe05ae0938"
+    },
+    "component-ethercat-servo-drive-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.mp4",
+      "bytes": 350170,
+      "sha256": "f3f8bd33fdd58b0475afd390f9c464c3c99bbcb4e5ffbacb4b9e2a2cea46a7a3"
+    },
+    "component-h-frame-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-h-frame-large.jpg",
+      "bytes": 65693,
+      "sha256": "a23755ccf23452682aea34853bd9ed71391d2e7f1fceae9c0d01a3de660e217e"
+    },
+    "component-h-frame-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-h-frame-large.mp4",
+      "bytes": 3312239,
+      "sha256": "8ad50ecbd9fc572187c74992bf9ab3a0d7457c2399fc8ff36adc0c247319d73f"
+    },
+    "component-h-frame-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.jpg",
+      "bytes": 61358,
+      "sha256": "fa2dcc4874bedb9f01ea895fa5110b4597e7852455eb9948783a1fbc83e48a95"
+    },
+    "component-h-frame-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.mp4",
+      "bytes": 2009294,
+      "sha256": "1ad1fe0a72ec43ce422c2e4448f66aec57ea04fc61eeb4e2189ef0862824b9dd"
+    },
+    "component-h-frame-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-h-frame-small.jpg",
+      "bytes": 30416,
+      "sha256": "642931f664a012bd712e410a4467ecc247938f1c9dd0a6f9575ac8d9ce0a3bf4"
+    },
+    "component-h-frame-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-h-frame-small.mp4",
+      "bytes": 1922846,
+      "sha256": "24c97873a4a9810818e5e2745ef30fe91c0bbbd386ad8bd95f25851927e87e42"
+    },
+    "component-industrial-camera-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.jpg",
+      "bytes": 59204,
+      "sha256": "c3d48402eb5388358a7f29b32711a658b191ec0cd0016a4b83bdd0a1a8566668"
+    },
+    "component-industrial-camera-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.mp4",
+      "bytes": 1264225,
+      "sha256": "0535e7fdbf9b83d5174bc70df6c2704458a07b85a99e587292b4f0b3229d303a"
+    },
+    "component-industrial-camera-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.jpg",
+      "bytes": 37672,
+      "sha256": "e854c228e2b9c474fe988483af648b20a0b1252d6c3e5e39e7b33b3ad197cf17"
+    },
+    "component-industrial-camera-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.mp4",
+      "bytes": 448159,
+      "sha256": "a1093125d08a5f6ffd517171e8569373009c70cf8a09c090aa0747124ad9e974"
+    },
+    "component-industrial-camera-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.jpg",
+      "bytes": 26185,
+      "sha256": "306b647235e24e38e62c70c39194fe2aac5878be6efed8361faa86eddb4511ee"
+    },
+    "component-industrial-camera-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.mp4",
+      "bytes": 364726,
+      "sha256": "5886cf45b0c0d5931e78c375554c35be98567eed490dafdf190187dcc0348314"
+    },
+    "component-industrial-fiber-laser-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.jpg",
+      "bytes": 50823,
+      "sha256": "03311b15910478a2005a4daf18477e324730d883100121af34d2ea3ef7b94260"
+    },
+    "component-industrial-fiber-laser-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.mp4",
+      "bytes": 1501168,
+      "sha256": "def595892291d6e3f1f06b1bc16dba691d9f7ace921ecc179eb098b8d1679ac4"
+    },
+    "component-industrial-fiber-laser-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.jpg",
+      "bytes": 40073,
+      "sha256": "a24bc63263336caa952c2d5c89e28a62e85a3b13b4aed4a1ab73c70de8df06e1"
+    },
+    "component-industrial-fiber-laser-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.mp4",
+      "bytes": 315065,
+      "sha256": "acdf6d85490de695104825d4421a40105004039f09cba5bd825be00ce6899eb0"
+    },
+    "component-industrial-fiber-laser-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.jpg",
+      "bytes": 22993,
+      "sha256": "8d6d2def0bfffb5af8b7fddd7aa3892917fc3c6f90104cef168fc7fd436180df"
+    },
+    "component-industrial-fiber-laser-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.mp4",
+      "bytes": 548043,
+      "sha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85"
+    },
+    "component-reducer-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-reducer-large.jpg",
+      "bytes": 59555,
+      "sha256": "7098f63dae25b85c7091c06f3aa13673c1d58cf207c7708f0178f3ee55897d90"
+    },
+    "component-reducer-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-reducer-large.mp4",
+      "bytes": 1337540,
+      "sha256": "3705a411b0bcc914d7ee83d859119957291d4e9ff78ccf6f6e62460918b658b0"
+    },
+    "component-reducer-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.jpg",
+      "bytes": 38235,
+      "sha256": "7eff70143da95377391e2a257e105a79ff65934abc5b3c55582f53d51b26f432"
+    },
+    "component-reducer-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.mp4",
+      "bytes": 436878,
+      "sha256": "095b6e17601153ef2dbe0c8b5c2593faa8d41f0d2602f868480d3496a2262e36"
+    },
+    "component-reducer-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-reducer-small.jpg",
+      "bytes": 27525,
+      "sha256": "8a948afd8095b8d1970bbde6c1592c624dc7d8a700eaa1ae371307e12fb43e49"
+    },
+    "component-reducer-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-reducer-small.mp4",
+      "bytes": 527355,
+      "sha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67"
+    },
+    "component-rosie-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-large.jpg",
+      "bytes": 27327,
+      "sha256": "480115b7b5e0a4f86a3fa4ecf0c87f799f16c78b9e1ac6b01d10f7a42f025250"
+    },
+    "component-rosie-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-large.mp4",
+      "bytes": 372408,
+      "sha256": "99b1b141b2c9193c618c3e8f552ab912caa4ef4c294f5b58e7b7b36f90f93c35"
+    },
+    "component-rosie-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.jpg",
+      "bytes": 18639,
+      "sha256": "e7f9da66291dc302f0d2ad0166fb2f91adace3af90a09f96c1b6c11d67b39423"
+    },
+    "component-rosie-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.mp4",
+      "bytes": 182123,
+      "sha256": "785e01ea04e84d75d0ff05385c056edd910ef9b60008ec87fb62024c2d5086ee"
+    },
+    "component-rosie-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-small.jpg",
+      "bytes": 12573,
+      "sha256": "67aa0988ad5a0e8578ee4964ae6a18ed1f092206a749c4f78d92d4df711b4840"
+    },
+    "component-rosie-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-small.mp4",
+      "bytes": 176666,
+      "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41"
+    },
+    "component-rosie-tasks-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.jpg",
+      "bytes": 27886,
+      "sha256": "7c305a3b5265cd9e1421bdf0a5fb457affdca9d715f7711ac2fdef58c5fd2dcc"
+    },
+    "component-rosie-tasks-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.mp4",
+      "bytes": 304045,
+      "sha256": "7b217666fd62d236be8004e00686ab13288b46282fc7c06e3ddd8fe319d5010f"
+    },
+    "component-rosie-tasks-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.jpg",
+      "bytes": 18484,
+      "sha256": "481669299457e1b0df85e136fbc7ce7b78ae0e6815db79e0b9c79c13a410eb8b"
+    },
+    "component-rosie-tasks-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.mp4",
+      "bytes": 132917,
+      "sha256": "968d851949e19306ffc9084dc73ce605ae8ce87bf5da4b25dacb59dae61cacad"
+    },
+    "component-rosie-tasks-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.jpg",
+      "bytes": 12951,
+      "sha256": "aa31bfc5fe9d01bfb67b28bc0f33c5c7e4bc1f22ce0cca545d70658b7c54ccd2"
+    },
+    "component-rosie-tasks-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.mp4",
+      "bytes": 134758,
+      "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36"
+    },
+    "component-servomotor-large.jpg": {
+      "path": "buildrobots/v1/public/media/component-servomotor-large.jpg",
+      "bytes": 54530,
+      "sha256": "f2ca0310df89a85d111ce57758fd4a8c62bc0c1def0d42a6e39d4157bb63f04c"
+    },
+    "component-servomotor-large.mp4": {
+      "path": "buildrobots/v1/public/media/component-servomotor-large.mp4",
+      "bytes": 978202,
+      "sha256": "dd914c0b6b28c51ea5d45dd2516047fb6f5f7480ac2705d52603d5b566b734a8"
+    },
+    "component-servomotor-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.jpg",
+      "bytes": 39472,
+      "sha256": "b3e299a28c771105e8bda7204e97212274e3d2ca4670c905a81bbbd622dd9a8b"
+    },
+    "component-servomotor-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.mp4",
+      "bytes": 372608,
+      "sha256": "5f0ec2673bf54cb3b8e5cee9a12650379e31a6ecf8af9c860d05a56512ac0683"
+    },
+    "component-servomotor-small.jpg": {
+      "path": "buildrobots/v1/public/media/component-servomotor-small.jpg",
+      "bytes": 24808,
+      "sha256": "dd6688713a78949f6ab5e5f25e803ae1babe0c9bc3eae3cc58cae87ede614bcd"
+    },
+    "component-servomotor-small.mp4": {
+      "path": "buildrobots/v1/public/media/component-servomotor-small.mp4",
+      "bytes": 411638,
+      "sha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91"
+    },
+    "h-frame-loop.mp4": {
+      "path": "buildrobots/v1/public/media/h-frame-loop.mp4",
+      "bytes": 6291114,
+      "sha256": "93438cec996c7f7f423b9d99df0d0c83fd3981de69d85e7d39a0d83e1b15611b"
+    },
+    "h-frame-poster.jpg": {
+      "path": "buildrobots/v1/public/media/h-frame-poster.jpg",
+      "bytes": 123780,
+      "sha256": "344ebed9564bdeedbc25f95d3f01d1acad1dda402a946fbfe48a8625994d3995"
+    },
+    "mission-components-4x-portrait.jpg": {
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.jpg",
+      "bytes": 42801,
+      "sha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a"
+    },
+    "mission-components-4x-portrait.mp4": {
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.mp4",
+      "bytes": 2333722,
+      "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856"
+    },
+    "mission-components-4x.jpg": {
+      "path": "buildrobots/v1/public/media/mission-components-4x.jpg",
+      "bytes": 60102,
+      "sha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b"
+    },
+    "mission-components-4x.mp4": {
+      "path": "buildrobots/v1/public/media/mission-components-4x.mp4",
+      "bytes": 4145346,
+      "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7"
+    }
+  },
+  "sources": {
+    "servomotor-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/servomotor/servomotor.blend",
+        "sha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-white.blend",
+        "bytes": 357901,
+        "sha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01  Stator callout",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "01  Stator label",
+          "type": "FONT",
+          "chain": [
+            "01  Stator callout",
+            "Orthographic product camera"
+          ],
+          "text": "01  STATOR"
+        },
+        {
+          "name": "01  Stator leader",
+          "type": "CURVE",
+          "chain": [
+            "01  Stator callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "01  Stator leader endpoint",
+          "type": "CURVE",
+          "chain": [
+            "01  Stator callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "01  Stator leader endpoint.001",
+          "type": "CURVE",
+          "chain": [
+            "01  Stator callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "02  Rotor callout",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "02  Rotor label",
+          "type": "FONT",
+          "chain": [
+            "02  Rotor callout",
+            "Orthographic product camera"
+          ],
+          "text": "02  ROTOR"
+        },
+        {
+          "name": "02  Rotor leader",
+          "type": "CURVE",
+          "chain": [
+            "02  Rotor callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "02  Rotor leader endpoint",
+          "type": "CURVE",
+          "chain": [
+            "02  Rotor callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "02  Rotor leader endpoint.001",
+          "type": "CURVE",
+          "chain": [
+            "02  Rotor callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "03  Shaft callout",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "03  Shaft label",
+          "type": "FONT",
+          "chain": [
+            "03  Shaft callout",
+            "Orthographic product camera"
+          ],
+          "text": "03  SHAFT"
+        },
+        {
+          "name": "03  Shaft leader",
+          "type": "CURVE",
+          "chain": [
+            "03  Shaft callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "03  Shaft leader endpoint",
+          "type": "CURVE",
+          "chain": [
+            "03  Shaft callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "03  Shaft leader endpoint.001",
+          "type": "CURVE",
+          "chain": [
+            "03  Shaft callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "04  Encoder callout",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "04  Encoder label",
+          "type": "FONT",
+          "chain": [
+            "04  Encoder callout",
+            "Orthographic product camera"
+          ],
+          "text": "04  ENCODER"
+        },
+        {
+          "name": "04  Encoder leader",
+          "type": "CURVE",
+          "chain": [
+            "04  Encoder callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "04  Encoder leader endpoint",
+          "type": "CURVE",
+          "chain": [
+            "04  Encoder callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "04  Encoder leader endpoint.001",
+          "type": "CURVE",
+          "chain": [
+            "04  Encoder callout",
+            "Orthographic product camera"
+          ],
+          "text": null
+        }
+      ],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090",
+        "frames": 217,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 8,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 172319537,
+        "meanRenderSeconds": 0.3277660328122328,
+        "workerRenderSeconds": 71.12522912025452,
+        "orderedFrameHashesSha256": "e3f1e1de74c79f86f5fbba5c2076d62f6968c8dd476b155c3ed3af697725c46d",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 217,
+        "renderedFrames": 217,
+        "loopFrames": 216
+      }
+    },
+    "reducer-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/reducer/reducer.blend",
+        "sha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-white.blend",
+        "bytes": 725227,
+        "sha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01  /  INPUT",
+          "type": "EMPTY",
+          "chain": [
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "01  /  INPUT.001",
+          "type": "FONT",
+          "chain": [
+            "01  /  INPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "01  /  INPUT"
+        },
+        {
+          "name": "02  /  FIXED",
+          "type": "EMPTY",
+          "chain": [
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "02  /  FIXED.001",
+          "type": "FONT",
+          "chain": [
+            "02  /  FIXED",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "02  /  FIXED"
+        },
+        {
+          "name": "03  /  FLEXIBLE",
+          "type": "EMPTY",
+          "chain": [
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "03  /  FLEXIBLE.001",
+          "type": "FONT",
+          "chain": [
+            "03  /  FLEXIBLE",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "03  /  FLEXIBLE"
+        },
+        {
+          "name": "04  /  OUTPUT",
+          "type": "EMPTY",
+          "chain": [
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "04  /  OUTPUT.001",
+          "type": "FONT",
+          "chain": [
+            "04  /  OUTPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "04  /  OUTPUT"
+        },
+        {
+          "name": "An elliptical cam turns inside a thin bearing.",
+          "type": "FONT",
+          "chain": [
+            "01  /  INPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "An elliptical cam turns inside a thin bearing."
+        },
+        {
+          "name": "Camera graphics",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Circular spline",
+          "type": "FONT",
+          "chain": [
+            "02  /  FIXED",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "Circular spline"
+        },
+        {
+          "name": "Flexspline",
+          "type": "FONT",
+          "chain": [
+            "03  /  FLEXIBLE",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "Flexspline"
+        },
+        {
+          "name": "IN MOTION",
+          "type": "EMPTY",
+          "chain": [
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "IN MOTION.001",
+          "type": "FONT",
+          "chain": [
+            "IN MOTION",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "IN MOTION"
+        },
+        {
+          "name": "One input turn moves the output back two teeth.",
+          "type": "FONT",
+          "chain": [
+            "IN MOTION",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "One input turn moves the output back two teeth."
+        },
+        {
+          "name": "Output flange",
+          "type": "FONT",
+          "chain": [
+            "04  /  OUTPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "Output flange"
+        },
+        {
+          "name": "The flange turns with the cup at 1/100 input speed.",
+          "type": "FONT",
+          "chain": [
+            "04  /  OUTPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "The flange turns with the cup at 1/100 input speed."
+        },
+        {
+          "name": "The rigid ring holds 202 internal teeth.",
+          "type": "FONT",
+          "chain": [
+            "02  /  FIXED",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "The rigid ring holds 202 internal teeth."
+        },
+        {
+          "name": "The thin cup flexes at its 200-tooth rim.",
+          "type": "FONT",
+          "chain": [
+            "03  /  FLEXIBLE",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "The thin cup flexes at its 200-tooth rim."
+        },
+        {
+          "name": "Two moving mesh zones",
+          "type": "FONT",
+          "chain": [
+            "IN MOTION",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "Two moving mesh zones"
+        },
+        {
+          "name": "Wave generator",
+          "type": "FONT",
+          "chain": [
+            "01  /  INPUT",
+            "Camera graphics",
+            "Orthographic camera"
+          ],
+          "text": "Wave generator"
+        }
+      ],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 12,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 205674689,
+        "meanRenderSeconds": 0.18566573309205875,
+        "workerRenderSeconds": 44.74544167518616,
+        "orderedFrameHashesSha256": "c58d9461d245ea63cbde362b91c7ed512cc65f6df2d5bb90d003d780ecbf6cf6",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "ethercat-servo-drive-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/ethercat-servo-drive/ethercat-servo-drive.blend",
+        "sha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-white.blend",
+        "bytes": 288525,
+        "sha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01 / PACKAGING",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "01 / PACKAGING"
+        },
+        {
+          "name": "02 / NETWORK",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "02 / NETWORK"
+        },
+        {
+          "name": "03 / CONTROL",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "03 / CONTROL"
+        },
+        {
+          "name": "04 / POWER",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "04 / POWER"
+        },
+        {
+          "name": "05 / THERMAL",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "05 / THERMAL"
+        },
+        {
+          "name": "ASSEMBLY",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "ASSEMBLY"
+        },
+        {
+          "name": "Active phase marker",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase marker.001",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase marker.002",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase marker.003",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase marker.004",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Aluminum fins transfer heat to the surrounding air.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Aluminum fins transfer heat to the surrounding air."
+        },
+        {
+          "name": "Camera-space captions",
+          "type": "EMPTY",
+          "chain": [
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Control board",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Control board"
+        },
+        {
+          "name": "DRIVE / 05",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "DRIVE / 05"
+        },
+        {
+          "name": "Drive closes",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Drive closes"
+        },
+        {
+          "name": "EtherCAT carries motion commands and drive status.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "EtherCAT carries motion commands and drive status."
+        },
+        {
+          "name": "EtherCAT ports",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "EtherCAT ports"
+        },
+        {
+          "name": "FUNCTIONAL CUTAWAY",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "FUNCTIONAL CUTAWAY"
+        },
+        {
+          "name": "Finned heat sink",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Finned heat sink"
+        },
+        {
+          "name": "IN MOTION",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "IN MOTION"
+        },
+        {
+          "name": "IN and OUT link the drive to its neighbors.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "IN and OUT link the drive to its neighbors."
+        },
+        {
+          "name": "Inactive phase marker",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Inactive phase marker.001",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Inactive phase marker.002",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Inactive phase marker.003",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Inactive phase marker.004",
+          "type": "MESH",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Synchronized motion",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Synchronized motion"
+        },
+        {
+          "name": "The controller uses feedback to correct motion.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "The controller uses feedback to correct motion."
+        },
+        {
+          "name": "The ports, boards and cover return to their seats.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "The ports, boards and cover return to their seats."
+        },
+        {
+          "name": "The side cover lifts to expose the electronics.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "The side cover lifts to expose the electronics."
+        },
+        {
+          "name": "The switches meter current into U, V and W.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "The switches meter current into U, V and W."
+        },
+        {
+          "name": "Three-phase inverter",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Three-phase inverter"
+        },
+        {
+          "name": "Vented enclosure",
+          "type": "FONT",
+          "chain": [
+            "Camera-space captions",
+            "Product camera"
+          ],
+          "text": "Vented enclosure"
+        }
+      ],
+      "remainingLabels": [
+        {
+          "name": "+",
+          "text": "+",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "DIGITAL MOTION CONTROL",
+          "text": "DIGITAL MOTION CONTROL",
+          "parent": "01B | Vented side cover"
+        },
+        {
+          "name": "DSP",
+          "text": "DSP",
+          "parent": "03 | Control and network PCB"
+        },
+        {
+          "name": "EC / 01",
+          "text": "EC / 01",
+          "parent": "01B | Vented side cover"
+        },
+        {
+          "name": "ESC",
+          "text": "ESC",
+          "parent": "03 | Control and network PCB"
+        },
+        {
+          "name": "FB",
+          "text": "FB",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "I/O",
+          "text": "I/O",
+          "parent": "03 | Control and network PCB"
+        },
+        {
+          "name": "IN",
+          "text": "IN",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "MOTION CONTROL",
+          "text": "MOTION CONTROL",
+          "parent": "03 | Control and network PCB"
+        },
+        {
+          "name": "OUT",
+          "text": "OUT",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "PHY",
+          "text": "PHY",
+          "parent": "03 | Control and network PCB"
+        },
+        {
+          "name": "SERVO DRIVE",
+          "text": "SERVO DRIVE",
+          "parent": "01B | Vented side cover"
+        },
+        {
+          "name": "STO",
+          "text": "STO",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "U",
+          "text": "U",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "V",
+          "text": "V",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "W",
+          "text": "W",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        },
+        {
+          "name": "−",
+          "text": "−",
+          "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+        }
+      ],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 12,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 223351642,
+        "meanRenderSeconds": 0.38424657093538783,
+        "workerRenderSeconds": 92.60342359542847,
+        "orderedFrameHashesSha256": "5e70b1020a1bfcd73356afc253370baf1cee07ee2b0c34539735e66d72caacd2",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "industrial-camera-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/industrial-camera/industrial-camera.blend",
+        "sha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-white.blend",
+        "bytes": 642666,
+        "sha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01 / OPTICS",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "01 / OPTICS"
+        },
+        {
+          "name": "02 / CAPTURE",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "02 / CAPTURE"
+        },
+        {
+          "name": "03 / READOUT",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "03 / READOUT"
+        },
+        {
+          "name": "A short flash lights the passing part.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "A short flash lights the passing part."
+        },
+        {
+          "name": "ASSEMBLY",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "ASSEMBLY"
+        },
+        {
+          "name": "Camera-space phase captions",
+          "type": "EMPTY",
+          "chain": [
+            "Product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Curved glass brings the image into focus.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "Curved glass brings the image into focus."
+        },
+        {
+          "name": "Global-shutter CMOS",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "Global-shutter CMOS"
+        },
+        {
+          "name": "IN MOTION",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "IN MOTION"
+        },
+        {
+          "name": "Lens elements",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "Lens elements"
+        },
+        {
+          "name": "On the optical axis",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "On the optical axis"
+        },
+        {
+          "name": "Processing and Ethernet",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "Processing and Ethernet"
+        },
+        {
+          "name": "Strobe and capture",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "Strobe and capture"
+        },
+        {
+          "name": "The boards process and stream the image.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "The boards process and stream the image."
+        },
+        {
+          "name": "The lens and sensor return to alignment.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "The lens and sensor return to alignment."
+        },
+        {
+          "name": "The sensor exposes every pixel together.",
+          "type": "FONT",
+          "chain": [
+            "Camera-space phase captions",
+            "Product camera"
+          ],
+          "text": "The sensor exposes every pixel together."
+        }
+      ],
+      "remainingLabels": [
+        {
+          "name": "Housing mark",
+          "text": "MV / 03",
+          "parent": "Heat sink cover"
+        },
+        {
+          "name": "Housing specification",
+          "text": "GLOBAL SHUTTER",
+          "parent": "Heat sink cover"
+        }
+      ],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 12,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 198437073,
+        "meanRenderSeconds": 0.4023612247957728,
+        "workerRenderSeconds": 96.96905517578125,
+        "orderedFrameHashesSha256": "48c2ee05a0e0b7437919a63ed1eab6c8ebc60327bc84bc0eabae41dc92033da7",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "industrial-fiber-laser-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/industrial-fiber-laser/industrial-fiber-laser.blend",
+        "sha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-white.blend",
+        "bytes": 270649,
+        "sha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "Active phase rail",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase rail.001",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase rail.002",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Active phase rail.003",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Amplify in the Yb coil",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Amplify in the Yb coil"
+        },
+        {
+          "name": "Close the optical engine",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Close the optical engine"
+        },
+        {
+          "name": "Combine pump light",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Combine pump light"
+        },
+        {
+          "name": "Fiber laser source",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Fiber laser source"
+        },
+        {
+          "name": "Focus light on the seam",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Focus light on the seam"
+        },
+        {
+          "name": "Guide light to the head",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "Guide light to the head"
+        },
+        {
+          "name": "Optical path step",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "01  PUMP DIODES"
+        },
+        {
+          "name": "Optical path step.001",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "02  GAIN FIBER"
+        },
+        {
+          "name": "Optical path step.002",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "03  DELIVERY FIBER"
+        },
+        {
+          "name": "Optical path step.003",
+          "type": "FONT",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": "04  PROCESSING HEAD"
+        },
+        {
+          "name": "Phase rail",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Phase rail.001",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Phase rail.002",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Phase rail.003",
+          "type": "MESH",
+          "chain": [
+            "Screen-aligned phase labels",
+            "Orthographic product camera"
+          ],
+          "text": null
+        },
+        {
+          "name": "Screen-aligned phase labels",
+          "type": "EMPTY",
+          "chain": [
+            "Orthographic product camera"
+          ],
+          "text": null
+        }
+      ],
+      "remainingLabels": [
+        {
+          "name": "Head badge",
+          "text": "WELD",
+          "parent": "Removable head cowl"
+        },
+        {
+          "name": "Source badge",
+          "text": "Yb / FIBER SOURCE",
+          "parent": "Source lid"
+        },
+        {
+          "name": "Source badge index",
+          "text": "OPTICAL ENGINE   /   04",
+          "parent": "Source lid"
+        },
+        {
+          "name": "Status display",
+          "text": "SOURCE  /  READY",
+          "parent": "Service fascia"
+        }
+      ],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 8,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 236480535,
+        "meanRenderSeconds": 0.20474053220630187,
+        "workerRenderSeconds": 49.34246826171875,
+        "orderedFrameHashesSha256": "ef4ba6dabf983d12a82987fce7ce8716ccd57f61c33c06996d476cf0f6dc3867",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "ai-chips-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/ai-chips/ai-chips-loop.blend",
+        "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-white.blend",
+        "bytes": 737369,
+        "sha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-desktop-preservation.json",
+      "backgroundMode": "ground-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/60/Studio ground",
+        "poses/120/Studio ground",
+        "poses/180/Studio ground",
+        "poses/241/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01   SENSOR INPUT",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "01   SENSOR INPUT"
+        },
+        {
+          "name": "02   ON-DEVICE INFERENCE",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "02   ON-DEVICE INFERENCE"
+        },
+        {
+          "name": "03   HEAT REMOVAL",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "03   HEAT REMOVAL"
+        },
+        {
+          "name": "Accelerator, memory and cooling on one board",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Accelerator, memory and cooling on one board"
+        },
+        {
+          "name": "Accelerator, memory and cooling on one board.001",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Accelerator, memory and cooling on one board"
+        },
+        {
+          "name": "Board and package traces carry data to the chip",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Board and package traces carry data to the chip"
+        },
+        {
+          "name": "EDGE AI MODULE",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "EDGE AI MODULE"
+        },
+        {
+          "name": "EDGE AI MODULE.001",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "EDGE AI MODULE"
+        },
+        {
+          "name": "The accelerator exchanges data with memory",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "The accelerator exchanges data with memory"
+        },
+        {
+          "name": "The thermal pad conducts heat to the finned sink",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "The thermal pad conducts heat to the finned sink"
+        }
+      ],
+      "remainingLabels": [
+        {
+          "name": "EDGE COMPUTE  /  06",
+          "text": "EDGE COMPUTE  /  06",
+          "parent": null
+        },
+        {
+          "name": "SENSOR I/O",
+          "text": "SENSOR I/O",
+          "parent": null
+        }
+      ],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 32,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 176089818,
+        "meanRenderSeconds": 0.26833856452055493,
+        "workerRenderSeconds": 64.66959404945374,
+        "orderedFrameHashesSha256": "a2ce8a3b7e44cc8ae30c3b268a90938ff626d9b96a822c5c4f27f1d0ac2bfb49",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "batteries-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/batteries/batteries.blend",
+        "sha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-white.blend",
+        "bytes": 386471,
+        "sha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-desktop-preservation.json",
+      "backgroundMode": "ground-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/60/Studio ground",
+        "poses/120/Studio ground",
+        "poses/180/Studio ground",
+        "poses/241/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01 / CELLS",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "01 / CELLS"
+        },
+        {
+          "name": "02 / INTERCONNECT",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "02 / INTERCONNECT"
+        },
+        {
+          "name": "03 / MANAGEMENT",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "03 / MANAGEMENT"
+        },
+        {
+          "name": "BATTERY / 07",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "BATTERY / 07"
+        },
+        {
+          "name": "Busbars and sensing",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Busbars and sensing"
+        },
+        {
+          "name": "Conductors link cells; sense leads reach the controller.",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Conductors link cells; sense leads reach the controller."
+        },
+        {
+          "name": "Cylindrical cells sit in an insulating carrier.",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Cylindrical cells sit in an insulating carrier."
+        },
+        {
+          "name": "Energy storage",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Energy storage"
+        },
+        {
+          "name": "FUNCTIONAL CUTAWAY",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "FUNCTIONAL CUTAWAY"
+        },
+        {
+          "name": "ILLUSTRATIVE / NOT TO SCALE",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "ILLUSTRATIVE / NOT TO SCALE"
+        },
+        {
+          "name": "IN MOTION",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "IN MOTION"
+        },
+        {
+          "name": "IN MOTION.001",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "IN MOTION"
+        },
+        {
+          "name": "Monitor and protect",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Monitor and protect"
+        },
+        {
+          "name": "Stored energy for mobile robots",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Stored energy for mobile robots"
+        },
+        {
+          "name": "Stored energy for mobile robots.001",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "Stored energy for mobile robots"
+        },
+        {
+          "name": "The BMS monitors cell conditions and manages power.",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "The BMS monitors cell conditions and manages power."
+        },
+        {
+          "name": "The enclosure closes around the protected pack.",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "The enclosure closes around the protected pack."
+        },
+        {
+          "name": "The enclosure opens to reveal the cell array.",
+          "type": "FONT",
+          "chain": [
+            "Orthographic camera"
+          ],
+          "text": "The enclosure opens to reveal the cell array."
+        }
+      ],
+      "remainingLabels": [
+        {
+          "name": "BATTERY PACK",
+          "text": "BATTERY PACK",
+          "parent": "Cover lift"
+        },
+        {
+          "name": "BMS",
+          "text": "BMS",
+          "parent": "BMS lift"
+        },
+        {
+          "name": "ILLUSTRATIVE ASSEMBLY",
+          "text": "ILLUSTRATIVE ASSEMBLY",
+          "parent": "Cover lift"
+        }
+      ],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e",
+        "frames": 241,
+        "size": [
+          1280,
+          1024
+        ],
+        "samples": 32,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 164408081,
+        "meanRenderSeconds": 0.2837509861625576,
+        "workerRenderSeconds": 68.38398766517639,
+        "orderedFrameHashesSha256": "265048757ac3e2c28969ed82e8709660f99d762e33badf4ec909945dd7fb0576",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "rosie-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/rosie/rosie.blend",
+        "sha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-white.blend",
+        "bytes": 1982872,
+        "sha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio | shadow receiver",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio | shadow receiver/shadow_catcher",
+        "objects/Studio | shadow receiver/visible/camera",
+        "poses/1/Studio | shadow receiver",
+        "poses/48/Studio | shadow receiver",
+        "poses/96/Studio | shadow receiver",
+        "poses/144/Studio | shadow receiver",
+        "poses/193/Studio | shadow receiver",
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a",
+        "frames": 193,
+        "size": [
+          1280,
+          960
+        ],
+        "samples": 12,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 104703060,
+        "meanRenderSeconds": 0.14932899400977892,
+        "workerRenderSeconds": 28.82049584388733,
+        "orderedFrameHashesSha256": "dc3a289ffd1462bcaa9c1b346f52f33eac161b01fd873c65515658ee3915a678",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 193,
+        "renderedFrames": 193,
+        "loopFrames": 192
+      }
+    },
+    "rosie-tasks-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/rosie-tasks/rosie-tasks.blend",
+        "sha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-white.blend",
+        "bytes": 3069179,
+        "sha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-desktop-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio | shadow receiver",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio | shadow receiver/shadow_catcher",
+        "objects/Studio | shadow receiver/visible/camera",
+        "poses/1/Studio | shadow receiver",
+        "poses/36/Studio | shadow receiver",
+        "poses/72/Studio | shadow receiver",
+        "poses/108/Studio | shadow receiver",
+        "poses/145/Studio | shadow receiver",
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [
+        {
+          "name": "01",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "01"
+        },
+        {
+          "name": "02",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "02"
+        },
+        {
+          "name": "03",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "03"
+        },
+        {
+          "name": "CUTTING",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "CUTTING"
+        },
+        {
+          "name": "PAINTING",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "PAINTING"
+        },
+        {
+          "name": "WELDING",
+          "type": "FONT",
+          "chain": [
+            "Hero camera"
+          ],
+          "text": "WELDING"
+        }
+      ],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183",
+        "frames": 145,
+        "size": [
+          1440,
+          512
+        ],
+        "samples": 10,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 61971602,
+        "meanRenderSeconds": 0.14382553265012543,
+        "workerRenderSeconds": 20.85470223426819,
+        "orderedFrameHashesSha256": "e5d4ef99c1d6e58093a72620a40ac0b0d0e1b651b5f424e7f902c7642b870a29",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 145,
+        "renderedFrames": 145,
+        "loopFrames": 144
+      }
+    },
+    "servomotor-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/servomotor/servomotor-portrait.blend",
+        "sha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-white.blend",
+        "bytes": 314918,
+        "sha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f",
+        "frames": 217,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 79508992,
+        "meanRenderSeconds": 0.28472048456218385,
+        "workerRenderSeconds": 61.7843451499939,
+        "orderedFrameHashesSha256": "8d2cb8bc43423439e34a7f691d4b9f9e377a9359d9b15b6b0032ad182a3e6649",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 217,
+        "renderedFrames": 217,
+        "loopFrames": 216
+      }
+    },
+    "reducer-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/reducer/reducer-portrait.blend",
+        "sha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-white.blend",
+        "bytes": 683462,
+        "sha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 90324312,
+        "meanRenderSeconds": 0.13179512835142523,
+        "workerRenderSeconds": 31.76262593269348,
+        "orderedFrameHashesSha256": "bc8800a36708534b168e34e0986bada915a6616ab7947175b8273a357041fe9b",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "ethercat-servo-drive-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/ethercat-servo-drive/ethercat-servo-drive-portrait.blend",
+        "sha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-white.blend",
+        "bytes": 241639,
+        "sha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 103479754,
+        "meanRenderSeconds": 0.3048881603969083,
+        "workerRenderSeconds": 73.47804665565491,
+        "orderedFrameHashesSha256": "42e6b2ec8bebbbfd9c5cc77b8689d921532fe9c428882ffb41bd05ba1b0e311e",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "industrial-camera-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/industrial-camera/industrial-camera-portrait.blend",
+        "sha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-white.blend",
+        "bytes": 600831,
+        "sha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 86080962,
+        "meanRenderSeconds": 0.3409388896340651,
+        "workerRenderSeconds": 82.16627240180969,
+        "orderedFrameHashesSha256": "8b1c3876476c5f2dfb2f78cdefd74b5cbed5d4b968c44ac70029fc5750b904e6",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "industrial-fiber-laser-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/industrial-fiber-laser/industrial-fiber-laser-portrait.blend",
+        "sha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-white.blend",
+        "bytes": 223630,
+        "sha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff"
+      },
+      "changed": [
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 96670484,
+        "meanRenderSeconds": 0.15842067255518744,
+        "workerRenderSeconds": 38.17938208580017,
+        "orderedFrameHashesSha256": "cda7f78cc102bbe15c9592ac1f5dcd9978012ccdd422c71d6631d5ab52775b12",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "ai-chips-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/ai-chips/ai-chips-portrait.blend",
+        "sha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-white.blend",
+        "bytes": 519689,
+        "sha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-preservation.json",
+      "backgroundMode": "ground-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/60/Studio ground",
+        "poses/120/Studio ground",
+        "poses/180/Studio ground",
+        "poses/241/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 115900321,
+        "meanRenderSeconds": 0.1594430875976056,
+        "workerRenderSeconds": 38.42578411102295,
+        "orderedFrameHashesSha256": "64fd63637e966431c091a7e6f1bbca8fe2224ab4b2c4f5f770088c00da350ae6",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "batteries-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/batteries/batteries-portrait.blend",
+        "sha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-white.blend",
+        "bytes": 170021,
+        "sha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-preservation.json",
+      "backgroundMode": "ground-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/60/Studio ground",
+        "poses/120/Studio ground",
+        "poses/180/Studio ground",
+        "poses/241/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea",
+        "frames": 241,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 118154108,
+        "meanRenderSeconds": 0.17799673040872788,
+        "workerRenderSeconds": 42.89721202850342,
+        "orderedFrameHashesSha256": "2b525ba2239b46749afab048a0a08d6c327c491fca8e3ab206692d2943d67a88",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 241,
+        "renderedFrames": 241,
+        "loopFrames": 240
+      }
+    },
+    "rosie-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/rosie/rosie-portrait.blend",
+        "sha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-white.blend",
+        "bytes": 1977845,
+        "sha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio | shadow receiver",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio | shadow receiver/shadow_catcher",
+        "objects/Studio | shadow receiver/visible/camera",
+        "poses/1/Studio | shadow receiver",
+        "poses/48/Studio | shadow receiver",
+        "poses/96/Studio | shadow receiver",
+        "poses/144/Studio | shadow receiver",
+        "poses/193/Studio | shadow receiver",
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653",
+        "frames": 193,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 61311124,
+        "meanRenderSeconds": 0.10900908183557381,
+        "workerRenderSeconds": 21.038752794265747,
+        "orderedFrameHashesSha256": "16899df4e369e841dff9f601a67cb2d4e495e27a8786ed8fe226942c92061540",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 193,
+        "renderedFrames": 193,
+        "loopFrames": 192
+      }
+    },
+    "rosie-tasks-portrait": {
+      "original": {
+        "path": "blender/buildrobots/portrait/scenes/rosie-tasks/rosie-tasks-portrait.blend",
+        "sha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-white.blend",
+        "bytes": 3011427,
+        "sha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-preservation.json",
+      "backgroundMode": "backplate",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio | shadow receiver",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio | shadow receiver/shadow_catcher",
+        "objects/Studio | shadow receiver/visible/camera",
+        "poses/1/Studio | shadow receiver",
+        "poses/36/Studio | shadow receiver",
+        "poses/72/Studio | shadow receiver",
+        "poses/108/Studio | shadow receiver",
+        "poses/145/Studio | shadow receiver",
+        "render/compositor",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd",
+        "frames": 145,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 16,
+        "denoiser": "OPTIX",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 43696199,
+        "meanRenderSeconds": 0.1421166074687037,
+        "workerRenderSeconds": 20.606908082962036,
+        "orderedFrameHashesSha256": "d6021245314d38244530002cea20caa97563ddceb971f4ba61323cdd694e5a3c",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1,
+        "last": 145,
+        "renderedFrames": 145,
+        "loopFrames": 144
+      }
+    },
+    "h-frame-desktop": {
+      "original": {
+        "path": "blender/buildrobots/components/h-frame/h-frame-loop.blend",
+        "sha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-loop-white.blend",
+        "bytes": 23398502,
+        "sha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-desktop-preservation.json",
+      "backgroundMode": "ground-hidden-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/553/Studio ground",
+        "poses/601/Studio ground",
+        "poses/1018/Studio ground",
+        "poses/1106/Studio ground",
+        "poses/1149/Studio ground",
+        "poses/1570/Studio ground",
+        "poses/1658/Studio ground",
+        "poses/1697/Studio ground",
+        "poses/2122/Studio ground",
+        "poses/2124/Studio ground",
+        "poses/2212/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e",
+        "frames": 554,
+        "size": [
+          1280,
+          720
+        ],
+        "samples": 32,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 534450831,
+        "meanRenderSeconds": 0.35353141226923424,
+        "workerRenderSeconds": 195.85640239715576,
+        "orderedFrameHashesSha256": "a8916948853291ececcb8a766119645360f471b9e284cc55b0cae97b7018f413",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1018,
+        "last": 2124,
+        "renderedFrames": 554,
+        "loopFrames": 553
+      }
+    },
+    "h-frame-portrait": {
+      "original": {
+        "path": "blender/buildrobots/components/h-frame/h-frame-portrait.blend",
+        "sha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-white.blend",
+        "bytes": 23397851,
+        "sha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-preservation.json",
+      "backgroundMode": "ground-hidden-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/553/Studio ground",
+        "poses/601/Studio ground",
+        "poses/1018/Studio ground",
+        "poses/1106/Studio ground",
+        "poses/1149/Studio ground",
+        "poses/1570/Studio ground",
+        "poses/1658/Studio ground",
+        "poses/1697/Studio ground",
+        "poses/2122/Studio ground",
+        "poses/2124/Studio ground",
+        "poses/2212/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3",
+        "frames": 554,
+        "size": [
+          720,
+          1280
+        ],
+        "samples": 32,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 365413253,
+        "meanRenderSeconds": 0.2922009814947521,
+        "workerRenderSeconds": 161.87934374809265,
+        "orderedFrameHashesSha256": "84b856cf9f685df2a7a23e2202234e72041988d2ddfe57a8e902674e18fdb98e",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 1018,
+        "last": 2124,
+        "renderedFrames": 554,
+        "loopFrames": 553
+      }
+    },
+    "h-frame-mission": {
+      "original": {
+        "path": "blender/buildrobots/components/h-frame/h-frame.blend",
+        "sha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+        "unchanged": true
+      },
+      "current": {
+        "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-white.blend",
+        "bytes": 23378943,
+        "sha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f"
+      },
+      "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-preservation.json",
+      "backgroundMode": "ground-hidden-camera",
+      "backgroundPolicy": {
+        "filmTransparent": true,
+        "composite": "straight native alpha over #ffffff",
+        "receiver": {
+          "name": "Studio ground",
+          "visibleCamera": false,
+          "shadowCatcher": false,
+          "otherRayVisibilityAndMaterial": "unchanged"
+        }
+      },
+      "changed": [
+        "objects/Studio ground/visible/camera",
+        "poses/1/Studio ground",
+        "poses/553/Studio ground",
+        "poses/601/Studio ground",
+        "poses/1106/Studio ground",
+        "poses/1149/Studio ground",
+        "poses/1658/Studio ground",
+        "poses/1697/Studio ground",
+        "poses/2212/Studio ground",
+        "render/film_transparent",
+        "render/output"
+      ],
+      "removedOverlays": [],
+      "remainingLabels": [],
+      "cameraAttachedKept": [],
+      "render": {
+        "sceneSha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f",
+        "frames": 138,
+        "size": [
+          1280,
+          720
+        ],
+        "samples": 10,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoisingUseGpu": true,
+        "rgbaBytes": 109653568,
+        "meanRenderSeconds": 0.23524405990821728,
+        "workerRenderSeconds": 32.463680267333984,
+        "orderedFrameHashesSha256": "10cf5aed6da5b08559915a7750ce9113bf513592853ceb5a551a8e3771ab8f7a",
+        "receiptAndContentVerification": "PASS"
+      },
+      "framePlan": {
+        "first": 601,
+        "last": 1697,
+        "renderedFrames": 138,
+        "loopFrames": 138
+      }
+    }
+  },
+  "testPins": {
+    "componentMasters": {
+      "ai-chips": {
+        "sha256": "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9",
+        "bytes": 2186222
+      },
+      "batteries": {
+        "sha256": "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487",
+        "bytes": 1209927
+      }
+    },
+    "missionFiles": {
+      "mission-components-4x-portrait.jpg": {
+        "sha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a",
+        "bytes": 42801
+      },
+      "mission-components-4x-portrait.mp4": {
+        "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+        "bytes": 2333722
+      },
+      "mission-components-4x.jpg": {
+        "sha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b",
+        "bytes": 60102
+      },
+      "mission-components-4x.mp4": {
+        "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+        "bytes": 4145346
+      }
+    }
+  },
+  "pathSemantics": {
+    "master": "Nine non-H-frame records are preserved original-source metadata, including their existing paths and hashes. Only the public H-frame master record is updated.",
+    "whiteRenderProvenance": "Nine current white intermediate paths are repository-relative and nonpublic.",
+    "renditions": "All video/poster URLs retain their existing public-relative paths.",
+    "sources": "All original/current native scene paths are repository-relative."
+  },
+  "historical": {
+    "componentMedia": "blender/buildrobots/white-482/provenance/historical-component-media.json",
+    "missionComposition": "blender/buildrobots/mission-480/evidence/composition-sources.json",
+    "note": "Original source-master metadata and upstream links remain original provenance. Prior rendition/mission hashes, studio field and translucent wash describe historical editions, not the current shipped white-482 media."
+  }
+}

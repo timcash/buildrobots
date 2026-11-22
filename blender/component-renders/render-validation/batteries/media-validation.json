@@ -1,0 +1,35 @@
+{
+  "status": "automated checks passed; visual inspection passed",
+  "video": "batteries-loop.mp4",
+  "bytes": 1209927,
+  "sha256": "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487",
+  "stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 1024,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "duration": "10.000000",
+    "nb_read_frames": "240"
+  },
+  "sample_frames": [
+    1,
+    65,
+    90,
+    120,
+    160,
+    200,
+    240
+  ],
+  "motion_mean_absolute_difference": [
+    24.873633829752603,
+    25.848471069335936,
+    24.611299641927083,
+    24.684542338053387,
+    17.35158462524414,
+    0.07522481282552083
+  ],
+  "master_seam_mean_absolute_difference": 3.7892659505208334e-05,
+  "encoded_seam_mean_absolute_difference": 0.07522481282552083,
+  "visual_review": "passed; decoded sample frames, contact sheet and loop seam inspected"
+}

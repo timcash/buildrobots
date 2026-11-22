@@ -1,0 +1,190 @@
+{
+  "key": "industrial-camera-desktop",
+  "mode": "backplate",
+  "source": "components/industrial-camera/industrial-camera.blend",
+  "sourceSha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+  "sourceUnchanged": true,
+  "scene": "industrial-camera/industrial-camera-white.blend",
+  "sceneSha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b",
+  "bytes": 642666,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 9334,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 420,
+  "objectsAfter": 404,
+  "removedOverlays": [
+    {
+      "name": "01 / OPTICS",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "01 / OPTICS"
+    },
+    {
+      "name": "02 / CAPTURE",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "02 / CAPTURE"
+    },
+    {
+      "name": "03 / READOUT",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "03 / READOUT"
+    },
+    {
+      "name": "A short flash lights the passing part.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "A short flash lights the passing part."
+    },
+    {
+      "name": "ASSEMBLY",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "ASSEMBLY"
+    },
+    {
+      "name": "Camera-space phase captions",
+      "type": "EMPTY",
+      "chain": [
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Curved glass brings the image into focus.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "Curved glass brings the image into focus."
+    },
+    {
+      "name": "Global-shutter CMOS",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "Global-shutter CMOS"
+    },
+    {
+      "name": "IN MOTION",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "IN MOTION"
+    },
+    {
+      "name": "Lens elements",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "Lens elements"
+    },
+    {
+      "name": "On the optical axis",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "On the optical axis"
+    },
+    {
+      "name": "Processing and Ethernet",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "Processing and Ethernet"
+    },
+    {
+      "name": "Strobe and capture",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "Strobe and capture"
+    },
+    {
+      "name": "The boards process and stream the image.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "The boards process and stream the image."
+    },
+    {
+      "name": "The lens and sensor return to alignment.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "The lens and sensor return to alignment."
+    },
+    {
+      "name": "The sensor exposes every pixel together.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space phase captions",
+        "Product camera"
+      ],
+      "text": "The sensor exposes every pixel together."
+    }
+  ],
+  "overlayEvidence": "components/industrial-camera/create_scene.py:368 empty('Camera-space phase captions', camera)",
+  "cameraAttachedKept": [],
+  "remainingLabels": [
+    {
+      "name": "Housing mark",
+      "text": "MV / 03",
+      "parent": "Heat sink cover"
+    },
+    {
+      "name": "Housing specification",
+      "text": "GLOBAL SHUTTER",
+      "parent": "Heat sink cover"
+    }
+  ],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

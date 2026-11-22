@@ -1,0 +1,119 @@
+[
+  {
+    "id": "ai-chips",
+    "parts": 219,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884"
+  },
+  {
+    "id": "batteries",
+    "parts": 138,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff"
+  },
+  {
+    "id": "ethercat-servo-drive",
+    "parts": 348,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618"
+  },
+  {
+    "id": "industrial-camera",
+    "parts": 380,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4"
+  },
+  {
+    "id": "industrial-fiber-laser",
+    "parts": 192,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a"
+  },
+  {
+    "id": "reducer",
+    "parts": 112,
+    "checkedPoses": [
+      1,
+      80,
+      160,
+      241
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea"
+  },
+  {
+    "id": "rosie",
+    "parts": 39,
+    "checkedPoses": [
+      1,
+      64,
+      128,
+      193
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672"
+  },
+  {
+    "id": "rosie-tasks",
+    "parts": 141,
+    "checkedPoses": [
+      1,
+      48,
+      96,
+      145
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1"
+  },
+  {
+    "id": "servomotor",
+    "parts": 304,
+    "checkedPoses": [
+      1,
+      72,
+      144,
+      217
+    ],
+    "geometryMaterialsAndLocalAnimation": "unchanged",
+    "packedDependencies": true,
+    "portraitSha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3"
+  }
+]

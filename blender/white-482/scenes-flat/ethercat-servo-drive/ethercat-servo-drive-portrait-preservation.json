@@ -1,0 +1,35 @@
+{
+  "key": "ethercat-servo-drive-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/ethercat-servo-drive/ethercat-servo-drive-portrait.blend",
+  "sourceSha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+  "sourceUnchanged": true,
+  "scene": "ethercat-servo-drive/ethercat-servo-drive-portrait-white.blend",
+  "sceneSha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b",
+  "bytes": 241639,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 8657,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 359,
+  "objectsAfter": 359,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

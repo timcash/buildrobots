@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Build robots in the U.S. Join American manufacturers, component suppliers, and educators building domestic robotics capacity."
+    />
+    <title>Build Robots — Build robots in the U.S.</title>
+  </head>
+  <body class="tour-page">
+    <main>
+      <div id="scene" tabindex="0" aria-label="Animated War Machine welding cell" aria-describedby="tour-instructions"></div>
+      <p id="tour-instructions" class="sr-only">
+        The War Machine welding and loading cycle loops continuously. The story advances every nine seconds.
+        Drag to orbit. Scroll, pinch, or use the arrow keys to pause and explore.
+        Use Pause tour or press Space to play or pause. Home returns to the two-arm welding cell; End opens the final stop.
+      </p>
+      <section class="story" aria-live="polite" aria-atomic="true">
+        <h1 id="title">Build robots in the U.S.</h1>
+        <p class="subtitle" id="subtitle">
+          Organizing American manufacturers, suppliers, and educators to build robots and the parts that make them move.
+        </p>
+      </section>
+      <section id="comparison-panel" class="comparison-panel" aria-labelledby="comparison-title" hidden></section>
+      <a class="tour-join" id="join-trade-group" href="../#join">
+        Join the trade group <span aria-hidden="true">↗</span>
+      </a>
+      <nav class="tour-nav" aria-label="Tour navigation">
+        <button class="tour-play" id="playback" type="button">Play tour</button>
+        <button class="tour-arrow" id="previous" aria-label="Previous stop">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 5 7 16l16 11z" /></svg>
+        </button>
+        <button class="tour-arrow" id="next" aria-label="Next stop">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5l16 11-16 11z" /></svg>
+        </button>
+      </nav>
+      <p id="scene-status" class="sr-only" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

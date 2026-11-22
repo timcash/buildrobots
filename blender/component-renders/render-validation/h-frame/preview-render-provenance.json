@@ -1,0 +1,47 @@
+{
+  "scene": "C:\\amr-render\\hframe-loop-20261109-gpu-0300\\h-frame-loop.blend",
+  "host": "build-1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "blender": "5.1.2",
+  "mode": "preview",
+  "device": "OPTIX",
+  "samples": 8,
+  "frames": [
+    1018,
+    1028,
+    1070,
+    1110,
+    1260,
+    1370,
+    1450,
+    1630,
+    1750,
+    1880,
+    2010,
+    2122,
+    2124
+  ],
+  "seconds": 14.83952283859253,
+  "dimensions": [
+    640,
+    360
+  ],
+  "rendered": [
+    1018,
+    1028,
+    1070,
+    1110,
+    1260,
+    1370,
+    1450,
+    1630,
+    1750,
+    1880,
+    2010,
+    2122,
+    2124
+  ],
+  "reused": [],
+  "threads": 4,
+  "denoising": true
+}

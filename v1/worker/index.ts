@@ -1,0 +1,823 @@
+import { JOIN_REQUEST, deliverJoinEmail, joinEmailSchema, notificationID, retryJoinEmails, type Database, type JoinEmail, type Submission } from "./join-email.ts";
+export interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  SIGNUPS: Database;
+  SIGNUP_LIMIT: {
+    limit(input: { key: string }): Promise<{ success: boolean }>;
+  };
+  PREVIEW_ORIGINS?: string;
+  JOIN_EMAIL?: { send(message: JoinEmail): Promise<unknown> };
+  LEGION_RENDER_ORIGIN?: string;
+  RENDER_AGENT_TOKEN?: string;
+  CF_ACCESS_TEAM_DOMAIN?: string;
+  CF_ACCESS_AUD?: string;
+}
+// consent_version is kept for schema compatibility and as historical evidence. Values starting
+// "buildrobots-interest-" record the email-updates consent given on the earlier newsletter forms.
+// Contacts first created by the join form get JOIN_REQUEST ("join-request-..."), which records a
+// join request and no consent to email updates. A later join request never overwrites the value.
+const contactSchema = `CREATE TABLE IF NOT EXISTS signups (
+  id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL,
+  component TEXT NOT NULL, roles TEXT NOT NULL, message TEXT NOT NULL,
+  consent_version TEXT NOT NULL, source TEXT NOT NULL, building TEXT NOT NULL DEFAULT ''
+)`;
+// Contacts saved before the building question existed get an empty answer.
+const addBuilding = `ALTER TABLE signups ADD COLUMN building TEXT NOT NULL DEFAULT ''`;
+const messageSchema = `CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY, signup_id TEXT NOT NULL REFERENCES signups(id),
+  created_at TEXT NOT NULL, component TEXT NOT NULL, roles TEXT NOT NULL,
+  message TEXT NOT NULL, source TEXT NOT NULL,
+  UNIQUE(signup_id, message, component, roles, source)
+)`;
+const backfillMessages = `INSERT OR IGNORE INTO messages
+  (id,signup_id,created_at,component,roles,message,source)
+  SELECT id,id,created_at,component,roles,message,source FROM signups WHERE message <> ''`;
+const roles = ["builder", "venture", "media", "policy", "investor"];
+const json = (data: unknown, status = 200) =>
+  Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+const initialized = new WeakMap<Database, Promise<unknown>>();
+const renderThumbnailsInitialized = new WeakMap<Database, Promise<unknown>>();
+const renderHiddenInitialized = new WeakMap<Database, Promise<unknown>>();
+const siteContentInitialized = new WeakMap<Database, Promise<unknown>>();
+const SITE_EDITOR_EMAIL = "timcash@gmail.com";
+const renderThumbnailSchema = `CREATE TABLE IF NOT EXISTS render_thumbnails (
+  scene_id TEXT PRIMARY KEY,
+  frame_time REAL NOT NULL,
+  image_data TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`;
+const renderHiddenSchema = `CREATE TABLE IF NOT EXISTS render_hidden (
+  scene_id TEXT PRIMARY KEY,
+  hidden_at TEXT NOT NULL
+)`;
+const siteContentSchema = `CREATE TABLE IF NOT EXISTS site_content (
+  content_key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by TEXT NOT NULL
+)`;
+
+async function ensureRenderThumbnailsTable(db: Database): Promise<void> {
+  if (!renderThumbnailsInitialized.has(db)) {
+    renderThumbnailsInitialized.set(
+      db,
+      db.prepare(renderThumbnailSchema).run().catch((err) => {
+        renderThumbnailsInitialized.delete(db);
+        throw err;
+      }),
+    );
+  }
+  await renderThumbnailsInitialized.get(db);
+}
+
+async function ensureRenderHiddenTable(db: Database): Promise<void> {
+  if (!renderHiddenInitialized.has(db)) {
+    renderHiddenInitialized.set(
+      db,
+      db.prepare(renderHiddenSchema).run().catch((err) => {
+        renderHiddenInitialized.delete(db);
+        throw err;
+      }),
+    );
+  }
+  await renderHiddenInitialized.get(db);
+}
+
+async function ensureSiteContentTable(db: Database): Promise<void> {
+  if (!siteContentInitialized.has(db)) {
+    siteContentInitialized.set(
+      db,
+      db.prepare(siteContentSchema).run().catch((err) => {
+        siteContentInitialized.delete(db);
+        throw err;
+      }),
+    );
+  }
+  await siteContentInitialized.get(db);
+}
+
+function escapeHtmlText(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch] ?? ch));
+}
+
+export function applySiteContentToHtml(html: string, content: Record<string, string>): string {
+  const keys = Object.keys(content);
+  if (keys.length === 0) return html;
+  return html.replace(
+    /(<[a-z0-9]+\b[^>]*\bdata-content-key="([a-z0-9._-]+)"[^>]*>)([^<]*)(<\/[a-z0-9]+>)/gi,
+    (match, openTag: string, key: string, _inner: string, closeTag: string) => {
+      if (!Object.prototype.hasOwnProperty.call(content, key)) return match;
+      return `${openTag}${escapeHtmlText(content[key])}${closeTag}`;
+    },
+  );
+}
+async function body(request: Request): Promise<Record<string, unknown>> {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("empty");
+  let bytes = 0;
+  const chunks: Uint8Array[] = [];
+  while (true) {
+    const next = await reader.read();
+    if (next.done) break;
+    bytes += next.value.length;
+    if (bytes > 8192) {
+      await reader.cancel();
+      throw new Error("large");
+    }
+    chunks.push(next.value);
+  }
+  const data = new Uint8Array(bytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    data.set(chunk, offset);
+    offset += chunk.length;
+  }
+  const value: unknown = JSON.parse(new TextDecoder().decode(data));
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("invalid");
+  return value as Record<string, unknown>;
+}
+export async function signup(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") return json({ error: "Use POST." }, 405);
+  const url = new URL(request.url),
+    origin = request.headers.get("Origin");
+  const local = ["127.0.0.1", "localhost"].includes(url.hostname);
+  let allowed = origin === url.origin;
+  if (origin && env.PREVIEW_ORIGINS?.split(",").includes(origin))
+    allowed = true;
+  if (local && origin) {
+    try {
+      allowed = ["127.0.0.1", "localhost", "legion.tail3786ed.ts.net"].includes(
+        new URL(origin).hostname,
+      );
+    } catch {
+      allowed = false;
+    }
+  }
+  if (!origin || !allowed)
+    return json({ error: "Please submit from this website." }, 403);
+  if (!request.headers.get("Content-Type")?.startsWith("application/json"))
+    return json({ error: "Unsupported request." }, 415);
+  try {
+    const key = request.headers.get("CF-Connecting-IP") || "local-preview";
+    if (!(await env.SIGNUP_LIMIT.limit({ key })).success)
+      return json({ error: "Please wait a minute before trying again." }, 429);
+    let data: Record<string, unknown>;
+    try {
+      data = await body(request);
+    } catch {
+      return json({ error: "Please check your details and retry." }, 400);
+    }
+    const email =
+      typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      return json({ error: "Enter a valid email address." }, 400);
+    // A join request asks for no consent. A `consent` value sent by an old cached page is ignored, not recorded.
+    const fields: Record<string, string> = {};
+    for (const [field, max] of [
+      ["component", 120],
+      ["building", 200],
+      ["message", 600],
+    ] as const) {
+      const value = data[field] ?? "";
+      if (
+        typeof value !== "string" ||
+        value.length > max ||
+        /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)
+      )
+        return json({ error: `Please check your ${field}.` }, 400);
+      fields[field] = value.trim();
+    }
+    if (
+      !Array.isArray(data.roles) ||
+      data.roles.length > roles.length ||
+      data.roles.some(
+        (role) => typeof role !== "string" || !roles.includes(role),
+      )
+    )
+      return json({ error: "Choose one of the listed roles." }, 400);
+    if (data.website) return json({ ok: true }, 202);
+    if (!initialized.has(env.SIGNUPS))
+      initialized.set(
+        env.SIGNUPS,
+        env.SIGNUPS.batch([
+          env.SIGNUPS.prepare(contactSchema),
+          env.SIGNUPS.prepare(messageSchema),
+          env.SIGNUPS.prepare(backfillMessages),
+          env.SIGNUPS.prepare(joinEmailSchema),
+        ])
+          .then(async () => {
+            const columns = await env.SIGNUPS.prepare("PRAGMA table_info(signups)").all<{ name: string }>();
+            if (columns.results.some((column) => column.name === "building")) return;
+            // Another isolate may add the column first.
+            await env.SIGNUPS.prepare(addBuilding).run().catch((error) => {
+              if (!/duplicate column/i.test(String(error))) throw error;
+            });
+          })
+          .catch((error) => {
+            initialized.delete(env.SIGNUPS);
+            throw error;
+          }),
+      );
+    await initialized.get(env.SIGNUPS);
+    const createdAt = new Date().toISOString();
+    const selectedRoles = [...new Set(data.roles)].sort().join(",");
+    const submission: Submission = {
+      email, component: fields.component, building: fields.building, roles: selectedRoles, message: fields.message,
+      request: JOIN_REQUEST, source: url.hostname, submitted_at: createdAt,
+    };
+    const emailID = await notificationID(submission);
+    await env.SIGNUPS.batch([
+      // An existing contact keeps its original consent_version: historical consent is neither
+      // erased nor extended to this request.
+      env.SIGNUPS.prepare(
+        `INSERT INTO signups (id,email,created_at,component,building,roles,message,consent_version,source)
+         VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET
+         component=excluded.component,building=excluded.building,roles=excluded.roles,message=excluded.message,
+         source=excluded.source`,
+      ).bind(
+        crypto.randomUUID(), email, createdAt, fields.component, fields.building, selectedRoles,
+        fields.message, JOIN_REQUEST, url.hostname,
+      ),
+      env.SIGNUPS.prepare(
+        `INSERT OR IGNORE INTO messages (id,signup_id,created_at,component,roles,message,source)
+         SELECT ?,id,?,?,?,?,? FROM signups WHERE email=? AND ? <> ''`,
+      ).bind(
+        crypto.randomUUID(), createdAt, fields.component, selectedRoles,
+        fields.message, url.hostname, email, fields.message,
+      ),
+      env.SIGNUPS.prepare(`INSERT OR IGNORE INTO signup_email_outbox (id,payload,created_at) VALUES (?,?,?)`)
+        .bind(emailID, JSON.stringify(submission), createdAt),
+    ]);
+    await deliverJoinEmail(emailID, env);
+    return json({ ok: true }, 202);
+  } catch {
+    return json(
+      { error: "Your request could not be saved. Please try again shortly." },
+      503,
+    );
+  }
+}
+interface AccessJwksCache {
+  domain: string;
+  expiresAt: number;
+  keys: JsonWebKey[];
+}
+
+let accessJwksCache: AccessJwksCache | null = null;
+
+function base64UrlToBytes(input: string): Uint8Array<ArrayBuffer> {
+  const padded = input.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (input.length % 4)) % 4);
+  const binary = atob(padded);
+  const out = new Uint8Array(new ArrayBuffer(binary.length));
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+function readAccessJwtFromRequest(request: Request): string {
+  const headerJwt = request.headers.get("Cf-Access-Jwt-Assertion")?.trim();
+  if (headerJwt) return headerJwt;
+  const cookie = request.headers.get("Cookie") || "";
+  for (const part of cookie.split(";")) {
+    const trimmed = part.trim();
+    if (trimmed.startsWith("CF_Authorization=")) {
+      return trimmed.slice("CF_Authorization=".length).trim();
+    }
+  }
+  return "";
+}
+
+export async function verifyCloudflareAccessJwt(
+  jwt: string,
+  teamDomain: string,
+  expectedAud: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<{ ok: boolean; email?: string }> {
+  const parts = jwt.split(".");
+  if (parts.length !== 3) return { ok: false };
+  try {
+    const header = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[0]))) as { alg?: string; kid?: string };
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[1]))) as {
+      aud?: string | string[];
+      exp?: number;
+      email?: string;
+    };
+    if (header.alg !== "RS256" || !header.kid) return { ok: false };
+    const now = Math.floor(Date.now() / 1000);
+    if (typeof payload.exp !== "number" || payload.exp <= now) return { ok: false };
+    const audOk = Array.isArray(payload.aud)
+      ? payload.aud.includes(expectedAud)
+      : payload.aud === expectedAud;
+    if (!audOk) return { ok: false };
+
+    const cleanDomain = teamDomain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+    let keys: JsonWebKey[];
+    if (accessJwksCache && accessJwksCache.domain === cleanDomain && accessJwksCache.expiresAt > Date.now()) {
+      keys = accessJwksCache.keys;
+    } else {
+      const certsRes = await fetchFn(`https://${cleanDomain}/cdn-cgi/access/certs`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!certsRes.ok) return { ok: false };
+      const jwks = (await certsRes.json()) as { keys?: JsonWebKey[] };
+      if (!Array.isArray(jwks.keys)) return { ok: false };
+      keys = jwks.keys;
+      accessJwksCache = { domain: cleanDomain, expiresAt: Date.now() + 10 * 60 * 1000, keys };
+    }
+
+    const jwk = keys.find((k) => (k as { kid?: string }).kid === header.kid);
+    if (!jwk) return { ok: false };
+    const cryptoKey = await crypto.subtle.importKey(
+      "jwk",
+      jwk,
+      { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+      false,
+      ["verify"],
+    );
+    const sig = base64UrlToBytes(parts[2]);
+    const signedData = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, sig, signedData);
+    if (!valid) return { ok: false };
+    return { ok: true, email: typeof payload.email === "string" ? payload.email : undefined };
+  } catch {
+    return { ok: false };
+  }
+}
+
+function isAllowedRenderOrigin(request: Request, env: Env): boolean {
+  const url = new URL(request.url);
+  const origin = request.headers.get("Origin");
+  if (!origin) return true; // non-browser or same-origin without Origin header
+  if (origin === url.origin) return true;
+  if (env.PREVIEW_ORIGINS?.split(",").includes(origin)) return true;
+  const local = ["127.0.0.1", "localhost"].includes(url.hostname);
+  if (local) {
+    try {
+      return ["127.0.0.1", "localhost", "legion.tail3786ed.ts.net"].includes(new URL(origin).hostname);
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+async function requireRenderAuth(request: Request, env: Env): Promise<Response | null> {
+  const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
+  const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
+  if (teamDomain && expectedAud) {
+    const jwt = readAccessJwtFromRequest(request);
+    if (!jwt) return json({ error: "Cloudflare Access sign-in required." }, 401);
+    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud);
+    if (!check.ok) return json({ error: "Invalid or expired Cloudflare Access session." }, 401);
+  }
+  return null;
+}
+
+function extractRenderToken(request: Request): string {
+  const headerToken = request.headers.get("X-Render-Token")?.trim();
+  if (headerToken) return headerToken;
+  const auth = request.headers.get("Authorization")?.trim() || "";
+  if (auth.toLowerCase().startsWith("bearer ")) return auth.slice(7).trim();
+  return "";
+}
+
+async function proxyLegionJson(url: string, init: RequestInit): Promise<Response> {
+  const upstream = await fetch(url, init);
+  const text = await upstream.text();
+  return new Response(text, {
+    status: upstream.status,
+    headers: {
+      "Content-Type": upstream.headers.get("Content-Type") || "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+export async function handleRenderApi(request: Request, env: Env): Promise<Response> {
+  const path = new URL(request.url).pathname;
+  const origin = env.LEGION_RENDER_ORIGIN?.trim().replace(/\/+$/, "") || "";
+
+  if (path === "/api/render/catalog") {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    if (origin) {
+      try {
+        const res = await fetch(`${origin}/api/render/catalog`, {
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (res.ok) {
+          const text = await res.text();
+          return new Response(text, {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
+        }
+      } catch {
+        // Fall through to bundled static catalog when Legion is unreachable.
+      }
+    }
+    const fallback = await env.ASSETS.fetch(
+      new Request(new URL("/render/blender-index.json", request.url), { method: "GET" }),
+    );
+    return new Response(fallback.body, {
+      status: fallback.status,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
+  if (path === "/api/render/thumbnails") {
+    const authErr = await requireRenderAuth(request, env);
+    if (authErr) return authErr;
+    if (request.method === "GET") {
+      try {
+        await ensureRenderThumbnailsTable(env.SIGNUPS);
+        const { results } = await env.SIGNUPS.prepare(
+          "SELECT scene_id, frame_time, image_data, updated_at FROM render_thumbnails",
+        ).all<{ scene_id: string; frame_time: number; image_data: string; updated_at: string }>();
+        const thumbnails: Record<string, { frame_time: number; image_data: string; updated_at: string }> = {};
+        for (const row of results) {
+          thumbnails[row.scene_id] = {
+            frame_time: Number(row.frame_time) || 0,
+            image_data: row.image_data,
+            updated_at: row.updated_at,
+          };
+        }
+        return json({ thumbnails });
+      } catch {
+        return json({ thumbnails: {} });
+      }
+    }
+    if (request.method === "POST") {
+      if (!isAllowedRenderOrigin(request, env)) {
+        return json({ error: "Please submit from this website." }, 403);
+      }
+      const raw = await request.text();
+      if (raw.length > 524288) {
+        return json({ error: "Thumbnail payload too large." }, 413);
+      }
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(raw) as Record<string, unknown>;
+      } catch {
+        return json({ error: "Invalid JSON payload." }, 400);
+      }
+      const sceneId = typeof parsed.scene_id === "string" ? parsed.scene_id.trim() : "";
+      if (!sceneId || sceneId.length > 160) {
+        return json({ error: "Invalid scene_id." }, 400);
+      }
+      await ensureRenderThumbnailsTable(env.SIGNUPS);
+      if (parsed.reset === true) {
+        await env.SIGNUPS.prepare("DELETE FROM render_thumbnails WHERE scene_id = ?").bind(sceneId).run();
+        return json({ ok: true, scene_id: sceneId, reset: true });
+      }
+      const frameTime = typeof parsed.frame_time === "number" && Number.isFinite(parsed.frame_time) && parsed.frame_time >= 0
+        ? parsed.frame_time
+        : -1;
+      const imageData = typeof parsed.image_data === "string" ? parsed.image_data : "";
+      if (frameTime < 0) {
+        return json({ error: "Invalid frame_time." }, 400);
+      }
+      if (!/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(imageData) || imageData.length > 400000) {
+        return json({ error: "Invalid thumbnail image data." }, 400);
+      }
+      const updatedAt = new Date().toISOString();
+      await env.SIGNUPS.prepare(
+        "INSERT OR REPLACE INTO render_thumbnails (scene_id, frame_time, image_data, updated_at) VALUES (?, ?, ?, ?)",
+      )
+        .bind(sceneId, frameTime, imageData, updatedAt)
+        .run();
+      return json({ ok: true, scene_id: sceneId, frame_time: frameTime, updated_at: updatedAt });
+    }
+    return json({ error: "Use GET or POST." }, 405);
+  }
+
+  if (path === "/api/render/hidden") {
+    const authErr = await requireRenderAuth(request, env);
+    if (authErr) return authErr;
+    const readHidden = async () => {
+      await ensureRenderHiddenTable(env.SIGNUPS);
+      const { results } = await env.SIGNUPS.prepare(
+        "SELECT scene_id FROM render_hidden ORDER BY scene_id ASC",
+      ).all<{ scene_id: string }>();
+      return results.map((row) => row.scene_id);
+    };
+    if (request.method === "GET") {
+      try {
+        return json({ hidden: await readHidden() });
+      } catch {
+        return json({ hidden: [] });
+      }
+    }
+    if (request.method === "POST") {
+      if (!isAllowedRenderOrigin(request, env)) {
+        return json({ error: "Please submit from this website." }, 403);
+      }
+      const raw = await request.text();
+      if (raw.length > 4096) {
+        return json({ error: "Payload too large." }, 413);
+      }
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(raw) as Record<string, unknown>;
+      } catch {
+        return json({ error: "Invalid JSON payload." }, 400);
+      }
+      const sceneId = typeof parsed.scene_id === "string" ? parsed.scene_id.trim().toLowerCase() : "";
+      if (!sceneId || sceneId.length > 160) {
+        return json({ error: "Invalid scene_id." }, 400);
+      }
+      if (typeof parsed.hidden !== "boolean") {
+        return json({ error: "Expected boolean hidden flag." }, 400);
+      }
+      await ensureRenderHiddenTable(env.SIGNUPS);
+      if (parsed.hidden) {
+        await env.SIGNUPS.prepare(
+          "INSERT OR REPLACE INTO render_hidden (scene_id, hidden_at) VALUES (?, ?)",
+        )
+          .bind(sceneId, new Date().toISOString())
+          .run();
+      } else {
+        await env.SIGNUPS.prepare("DELETE FROM render_hidden WHERE scene_id = ?").bind(sceneId).run();
+      }
+      return json({ ok: true, hidden: await readHidden() });
+    }
+    return json({ error: "Use GET or POST." }, 405);
+  }
+
+  if (path === "/api/render/health") {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    if (!origin) return json({ ok: false, offline: true, error: "Legion origin not configured." }, 503);
+    try {
+      return await proxyLegionJson(`${origin}/api/render/health`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch {
+      return json({ ok: false, offline: true, error: "Legion render server unreachable." }, 503);
+    }
+  }
+
+  if (path === "/api/render/jobs" || /^\/api\/render\/jobs\/[a-zA-Z0-9_-]+$/.test(path)) {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    const authErr = await requireRenderAuth(request, env);
+    if (authErr) return authErr;
+    if (!origin) return json({ jobs: [], offline: true, error: "Legion origin not configured." }, 503);
+    try {
+      return await proxyLegionJson(`${origin}${path}`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(8000),
+      });
+    } catch {
+      return json({ jobs: [], offline: true, error: "Legion render server unreachable." }, 503);
+    }
+  }
+
+  if (/^\/api\/render\/outputs\/[a-f0-9]{16}\/[A-Za-z0-9._-]+$/.test(path)) {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    const authErr = await requireRenderAuth(request, env);
+    if (authErr) return authErr;
+    if (!origin) return json({ error: "Legion origin not configured." }, 503);
+    try {
+      const upstream = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
+      return new Response(upstream.body, {
+        status: upstream.status,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "application/octet-stream",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    } catch {
+      return json({ error: "Failed to load rendered output from Legion." }, 503);
+    }
+  }
+
+  if (path === "/api/render/prompt") {
+    if (request.method !== "POST") return json({ error: "Use POST." }, 405);
+    if (!isAllowedRenderOrigin(request, env)) {
+      return json({ error: "Please submit from this website." }, 403);
+    }
+    const authErr = await requireRenderAuth(request, env);
+    if (authErr) return authErr;
+    if (!origin) {
+      return json({ error: "Legion render dispatch is not configured." }, 503);
+    }
+    const ip = request.headers.get("CF-Connecting-IP") || "local-preview";
+    if (!(await env.SIGNUP_LIMIT.limit({ key: `render:${ip}` })).success) {
+      return json({ error: "Rate limit reached. Please wait a minute." }, 429);
+    }
+    const rawBody = await request.text();
+    if (rawBody.length > 32768) {
+      return json({ error: "Prompt payload too large." }, 413);
+    }
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const serverToken = env.RENDER_AGENT_TOKEN?.trim() || extractRenderToken(request);
+    if (serverToken) headers["X-Render-Token"] = serverToken;
+    try {
+      return await proxyLegionJson(`${origin}/api/render/prompt`, {
+        method: "POST",
+        headers,
+        body: rawBody,
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch {
+      return json({ error: "Failed to reach Legion render backend." }, 503);
+    }
+  }
+
+  return json({ error: "Not found." }, 404);
+}
+
+const PROTECTED_EXTRA_PREFIXES = [
+  "/supply-chain",
+  "/render",
+  "/assembler",
+  "/map",
+  "/contracts",
+  "/policy",
+  "/workforce",
+  "/mesh",
+];
+
+export function isProtectedExtraPath(path: string): boolean {
+  return PROTECTED_EXTRA_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}
+
+export async function handleAuthSession(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+  const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
+  const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
+  if (teamDomain && expectedAud) {
+    const jwt = readAccessJwtFromRequest(request);
+    if (!jwt) return json({ authenticated: false, error: "Cloudflare Access sign-in required." }, 401);
+    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud);
+    if (!check.ok) return json({ authenticated: false, error: "Invalid or expired Cloudflare Access session." }, 401);
+    return json({ authenticated: true, access_configured: true, email: check.email ?? null });
+  }
+  return json({ authenticated: true, access_configured: false });
+}
+
+async function getAuthenticatedEmail(
+  request: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+): Promise<string | null> {
+  const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
+  const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
+  if (!teamDomain || !expectedAud) return null;
+  const jwt = readAccessJwtFromRequest(request);
+  if (!jwt) return null;
+  const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud, fetchFn);
+  if (!check.ok || !check.email) return null;
+  return check.email.trim().toLowerCase();
+}
+
+async function loadSiteContentMap(db: Database): Promise<Record<string, string>> {
+  try {
+    await ensureSiteContentTable(db);
+    const { results } = await db.prepare("SELECT content_key, value FROM site_content").all<{
+      content_key: string;
+      value: string;
+    }>();
+    const out: Record<string, string> = {};
+    for (const row of results) {
+      out[row.content_key] = row.value;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+export async function handleSiteContentApi(
+  request: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+): Promise<Response> {
+  const email = await getAuthenticatedEmail(request, env, fetchFn);
+  const canEdit = email === SITE_EDITOR_EMAIL;
+
+  if (request.method === "GET") {
+    const content = await loadSiteContentMap(env.SIGNUPS);
+    return json({ content, canEdit, ...(canEdit ? { email } : {}) });
+  }
+
+  if (request.method === "POST") {
+    if (!isAllowedRenderOrigin(request, env)) {
+      return json({ error: "Please submit from this website." }, 403);
+    }
+    if (!email) {
+      return json({ error: "Sign in required." }, 401);
+    }
+    if (!canEdit) {
+      return json({ error: "Only timcash@gmail.com can edit site text." }, 403);
+    }
+    const raw = await request.text();
+    if (raw.length > 65536) {
+      return json({ error: "Content payload too large." }, 413);
+    }
+    let parsed: Record<string, unknown>;
+    try {
+      parsed = JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      return json({ error: "Invalid JSON payload." }, 400);
+    }
+    await ensureSiteContentTable(env.SIGNUPS);
+    const now = new Date().toISOString();
+
+    if (Array.isArray(parsed.reset_keys)) {
+      const statements = [];
+      for (const rawKey of parsed.reset_keys) {
+        if (typeof rawKey !== "string" || !/^[a-z0-9._-]{1,80}$/.test(rawKey)) {
+          return json({ error: "Invalid reset key." }, 400);
+        }
+        statements.push(env.SIGNUPS.prepare("DELETE FROM site_content WHERE content_key = ?").bind(rawKey));
+      }
+      if (statements.length > 0) await env.SIGNUPS.batch(statements);
+      const content = await loadSiteContentMap(env.SIGNUPS);
+      return json({ ok: true, content });
+    }
+
+    const updates = parsed.updates;
+    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
+      return json({ error: "Expected an updates object." }, 400);
+    }
+    const entries = Object.entries(updates as Record<string, unknown>);
+    if (entries.length === 0 || entries.length > 60) {
+      return json({ error: "Provide between 1 and 60 content updates." }, 400);
+    }
+    const statements = [];
+    for (const [key, val] of entries) {
+      if (!/^[a-z0-9._-]{1,80}$/.test(key)) {
+        return json({ error: `Invalid content key: ${key}` }, 400);
+      }
+      if (typeof val !== "string" || val.length > 4000) {
+        return json({ error: `Invalid content value for ${key}.` }, 400);
+      }
+      const trimmed = val.trim();
+      if (!trimmed) {
+        statements.push(env.SIGNUPS.prepare("DELETE FROM site_content WHERE content_key = ?").bind(key));
+      } else {
+        statements.push(
+          env.SIGNUPS.prepare(
+            "INSERT OR REPLACE INTO site_content (content_key, value, updated_at, updated_by) VALUES (?, ?, ?, ?)",
+          ).bind(key, trimmed, now, email),
+        );
+      }
+    }
+    await env.SIGNUPS.batch(statements);
+    const content = await loadSiteContentMap(env.SIGNUPS);
+    return json({ ok: true, content });
+  }
+
+  return json({ error: "Use GET or POST." }, 405);
+}
+
+export default {
+  scheduled(_controller: unknown, env: Env, ctx: { waitUntil(task: Promise<unknown>): void }) {
+    ctx.waitUntil(retryJoinEmails(env));
+  },
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(task: Promise<unknown>): void }) {
+    const path = new URL(request.url).pathname;
+    if (path === "/api/signup") return signup(request, env);
+    if (path === "/api/site-content") return handleSiteContentApi(request, env);
+    if (path === "/api/auth/session") return handleAuthSession(request, env);
+    if (path.startsWith("/api/render/")) return handleRenderApi(request, env);
+    if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
+    if (isProtectedExtraPath(path)) {
+      const authErr = await requireRenderAuth(request, env);
+      if (authErr) return authErr;
+    }
+    const response = await env.ASSETS.fetch(request);
+    if ((path === "/" || path === "/index.html") && request.method === "GET" && response.ok) {
+      const contentType = response.headers.get("Content-Type") || "";
+      if (contentType.includes("text/html") || contentType === "") {
+        const saved = await loadSiteContentMap(env.SIGNUPS);
+        if (Object.keys(saved).length > 0) {
+          const html = await response.text();
+          const updated = applySiteContentToHtml(html, saved);
+          const headers = new Headers(response.headers);
+          headers.set("Cache-Control", "no-store");
+          headers.delete("Content-Length");
+          return new Response(updated, { status: response.status, headers });
+        }
+      }
+    }
+    return response;
+  },
+};

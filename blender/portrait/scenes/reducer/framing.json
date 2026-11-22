@@ -1,0 +1,19 @@
+{
+  "id": "reducer",
+  "source": "components\\reducer\\reducer.blend",
+  "sourceSha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.06000000610947609,
+    0.9399998784065247,
+    0.49027693271636963,
+    0.8497229814529419
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

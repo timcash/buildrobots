@@ -1,0 +1,19 @@
+{
+  "id": "servomotor",
+  "source": "components\\servomotor\\servomotor.blend",
+  "sourceSha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+  "width": 720,
+  "height": 1280,
+  "frames": 216,
+  "fps": 24,
+  "checkedFrames": 217,
+  "projectedBounds": [
+    0.06000000238418579,
+    0.940000057220459,
+    0.476780503988266,
+    0.8632195591926575
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

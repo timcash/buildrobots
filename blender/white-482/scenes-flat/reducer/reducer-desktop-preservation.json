@@ -1,0 +1,239 @@
+{
+  "key": "reducer-desktop",
+  "mode": "backplate",
+  "source": "components/reducer/reducer.blend",
+  "sourceSha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+  "sourceUnchanged": true,
+  "scene": "reducer/reducer-white.blend",
+  "sceneSha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da",
+  "bytes": 725227,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 2805,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 147,
+  "objectsAfter": 126,
+  "removedOverlays": [
+    {
+      "name": "01  /  INPUT",
+      "type": "EMPTY",
+      "chain": [
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "01  /  INPUT.001",
+      "type": "FONT",
+      "chain": [
+        "01  /  INPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "01  /  INPUT"
+    },
+    {
+      "name": "02  /  FIXED",
+      "type": "EMPTY",
+      "chain": [
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "02  /  FIXED.001",
+      "type": "FONT",
+      "chain": [
+        "02  /  FIXED",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "02  /  FIXED"
+    },
+    {
+      "name": "03  /  FLEXIBLE",
+      "type": "EMPTY",
+      "chain": [
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "03  /  FLEXIBLE.001",
+      "type": "FONT",
+      "chain": [
+        "03  /  FLEXIBLE",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "03  /  FLEXIBLE"
+    },
+    {
+      "name": "04  /  OUTPUT",
+      "type": "EMPTY",
+      "chain": [
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "04  /  OUTPUT.001",
+      "type": "FONT",
+      "chain": [
+        "04  /  OUTPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "04  /  OUTPUT"
+    },
+    {
+      "name": "An elliptical cam turns inside a thin bearing.",
+      "type": "FONT",
+      "chain": [
+        "01  /  INPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "An elliptical cam turns inside a thin bearing."
+    },
+    {
+      "name": "Camera graphics",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Circular spline",
+      "type": "FONT",
+      "chain": [
+        "02  /  FIXED",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "Circular spline"
+    },
+    {
+      "name": "Flexspline",
+      "type": "FONT",
+      "chain": [
+        "03  /  FLEXIBLE",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "Flexspline"
+    },
+    {
+      "name": "IN MOTION",
+      "type": "EMPTY",
+      "chain": [
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "IN MOTION.001",
+      "type": "FONT",
+      "chain": [
+        "IN MOTION",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "IN MOTION"
+    },
+    {
+      "name": "One input turn moves the output back two teeth.",
+      "type": "FONT",
+      "chain": [
+        "IN MOTION",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "One input turn moves the output back two teeth."
+    },
+    {
+      "name": "Output flange",
+      "type": "FONT",
+      "chain": [
+        "04  /  OUTPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "Output flange"
+    },
+    {
+      "name": "The flange turns with the cup at 1/100 input speed.",
+      "type": "FONT",
+      "chain": [
+        "04  /  OUTPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "The flange turns with the cup at 1/100 input speed."
+    },
+    {
+      "name": "The rigid ring holds 202 internal teeth.",
+      "type": "FONT",
+      "chain": [
+        "02  /  FIXED",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "The rigid ring holds 202 internal teeth."
+    },
+    {
+      "name": "The thin cup flexes at its 200-tooth rim.",
+      "type": "FONT",
+      "chain": [
+        "03  /  FLEXIBLE",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "The thin cup flexes at its 200-tooth rim."
+    },
+    {
+      "name": "Two moving mesh zones",
+      "type": "FONT",
+      "chain": [
+        "IN MOTION",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "Two moving mesh zones"
+    },
+    {
+      "name": "Wave generator",
+      "type": "FONT",
+      "chain": [
+        "01  /  INPUT",
+        "Camera graphics",
+        "Orthographic camera"
+      ],
+      "text": "Wave generator"
+    }
+  ],
+  "overlayEvidence": "components/reducer/create_scene.py:315 add('Camera graphics', None, camera); text_line() children",
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

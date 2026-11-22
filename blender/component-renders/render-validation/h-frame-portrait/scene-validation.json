@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "blender": "5.1.2",
+  "source_sha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+  "production_signature": {
+    "objects": "5d23ee35ff7d3b231f2c56d59ce5400641b6c9c261590c43ed0827ec46d9c24e",
+    "actions": {
+      "War Machine / AMR full production loop": "0f9f2fef2e3a217ee96465b071f868d488754784e48793191ffcbdd84dfec5de"
+    },
+    "meshes": "f3cc4a579dd250379eb5a0354a650b4a48d9b7c584ce81828f25e17fc4064644",
+    "object_count": 427,
+    "mesh_count": 307
+  },
+  "dimensions": [
+    720,
+    1280
+  ],
+  "libraries": 0,
+  "evaluated_frames": 554,
+  "source_frames": [
+    1018,
+    2122,
+    2
+  ],
+  "closure": 2124,
+  "encoded_frames": 553,
+  "camera_closure_exact": true,
+  "scale_range": [
+    3.0,
+    9.5
+  ],
+  "max_scale_step": 0.11077117919921875,
+  "minimum_overview_margin": 0.08139587193727493,
+  "index_rotations": [
+    [
+      1018,
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      1070,
+      [
+        0.7183522582054138,
+        0.0,
+        0.0,
+        0.6956795454025269
+      ]
+    ],
+    [
+      1110,
+      [
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      2124,
+      [
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  ],
+  "overview_bounds": [
+    0.08139587193727493,
+    0.883695125579834,
+    0.3499141335487366,
+    0.6147584915161133
+  ],
+  "active_closeup_tcp_samples": 151,
+  "active_closeup_tcp_bounds": [
+    0.4680144786834717,
+    0.5588343143463135,
+    0.48421695828437805,
+    0.5148481130599976
+  ],
+  "visual_validation": "Required separately on rendered and decoded frames"
+}

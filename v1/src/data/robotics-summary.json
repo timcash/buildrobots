@@ -1,0 +1,288 @@
+{
+  "publisher": "International Federation of Robotics",
+  "edition": "World Robotics 2025",
+  "countryScheme": "current",
+  "referenceUrl": "https://ifr.org/worldrobotics/report-2025",
+  "unit": "industrial robots",
+  "year": 2024,
+  "statistics": {
+    "year": 2024,
+    "china_installations": 295045,
+    "us_installations": 34168,
+    "world_installations": 542188,
+    "china_operational_stock": 2027190,
+    "us_operational_stock": 393714,
+    "china_global_share_percent": 54.4174714305739,
+    "china_us_installation_ratio": 8.635126434090378,
+    "china_us_stock_ratio": 5.148889803258203
+  },
+  "sourceRows": [
+    {
+      "country_code": "CN",
+      "delivered": 295045,
+      "op_stock": 2027190,
+      "source_id": "industry-data.csv",
+      "source_row": 400771
+    },
+    {
+      "country_code": "US",
+      "delivered": 34168,
+      "op_stock": 393714,
+      "source_id": "industry-data.csv",
+      "source_row": 400456
+    },
+    {
+      "country_code": "WRD",
+      "delivered": 542188,
+      "op_stock": 4663698,
+      "source_id": "industry-data.csv",
+      "source_row": 404191
+    }
+  ],
+  "timeSeries": [
+    {
+      "year": 1993,
+      "china": 0,
+      "us": 5246,
+      "chinaSourceRow": 406,
+      "usSourceRow": 91
+    },
+    {
+      "year": 1994,
+      "china": 0,
+      "us": 6676,
+      "chinaSourceRow": 13321,
+      "usSourceRow": 13006
+    },
+    {
+      "year": 1995,
+      "china": 0,
+      "us": 8815,
+      "chinaSourceRow": 26236,
+      "usSourceRow": 25921
+    },
+    {
+      "year": 1996,
+      "china": 0,
+      "us": 8385,
+      "chinaSourceRow": 39151,
+      "usSourceRow": 38836
+    },
+    {
+      "year": 1997,
+      "china": 0,
+      "us": 10723,
+      "chinaSourceRow": 52066,
+      "usSourceRow": 51751
+    },
+    {
+      "year": 1998,
+      "china": 0,
+      "us": 9365,
+      "chinaSourceRow": 64981,
+      "usSourceRow": 64666
+    },
+    {
+      "year": 1999,
+      "china": 550,
+      "us": 12836,
+      "chinaSourceRow": 77896,
+      "usSourceRow": 77581
+    },
+    {
+      "year": 2000,
+      "china": 380,
+      "us": 12986,
+      "chinaSourceRow": 90811,
+      "usSourceRow": 90496
+    },
+    {
+      "year": 2001,
+      "china": 700,
+      "us": 10813,
+      "chinaSourceRow": 103726,
+      "usSourceRow": 103411
+    },
+    {
+      "year": 2002,
+      "china": 522,
+      "us": 9955,
+      "chinaSourceRow": 116641,
+      "usSourceRow": 116326
+    },
+    {
+      "year": 2003,
+      "china": 1451,
+      "us": 12693,
+      "chinaSourceRow": 129556,
+      "usSourceRow": 129241
+    },
+    {
+      "year": 2004,
+      "china": 3493,
+      "us": 15170,
+      "chinaSourceRow": 142471,
+      "usSourceRow": 142156
+    },
+    {
+      "year": 2005,
+      "china": 4461,
+      "us": 21567,
+      "chinaSourceRow": 155386,
+      "usSourceRow": 155071
+    },
+    {
+      "year": 2006,
+      "china": 5770,
+      "us": 17417,
+      "chinaSourceRow": 168301,
+      "usSourceRow": 167986
+    },
+    {
+      "year": 2007,
+      "china": 6581,
+      "us": 18722,
+      "chinaSourceRow": 181216,
+      "usSourceRow": 180901
+    },
+    {
+      "year": 2008,
+      "china": 7879,
+      "us": 16242,
+      "chinaSourceRow": 194131,
+      "usSourceRow": 193816
+    },
+    {
+      "year": 2009,
+      "china": 5525,
+      "us": 8417,
+      "chinaSourceRow": 207046,
+      "usSourceRow": 206731
+    },
+    {
+      "year": 2010,
+      "china": 14978,
+      "us": 16356,
+      "chinaSourceRow": 219961,
+      "usSourceRow": 219646
+    },
+    {
+      "year": 2011,
+      "china": 22577,
+      "us": 20555,
+      "chinaSourceRow": 232876,
+      "usSourceRow": 232561
+    },
+    {
+      "year": 2012,
+      "china": 22987,
+      "us": 22414,
+      "chinaSourceRow": 245791,
+      "usSourceRow": 245476
+    },
+    {
+      "year": 2013,
+      "china": 36560,
+      "us": 23679,
+      "chinaSourceRow": 258706,
+      "usSourceRow": 258391
+    },
+    {
+      "year": 2014,
+      "china": 57096,
+      "us": 26202,
+      "chinaSourceRow": 271621,
+      "usSourceRow": 271306
+    },
+    {
+      "year": 2015,
+      "china": 68556,
+      "us": 27504,
+      "chinaSourceRow": 284536,
+      "usSourceRow": 284221
+    },
+    {
+      "year": 2016,
+      "china": 96500,
+      "us": 31404,
+      "chinaSourceRow": 297451,
+      "usSourceRow": 297136
+    },
+    {
+      "year": 2017,
+      "china": 156176,
+      "us": 33146,
+      "chinaSourceRow": 310366,
+      "usSourceRow": 310051
+    },
+    {
+      "year": 2018,
+      "china": 155082,
+      "us": 40373,
+      "chinaSourceRow": 323281,
+      "usSourceRow": 322966
+    },
+    {
+      "year": 2019,
+      "china": 144894,
+      "us": 33382,
+      "chinaSourceRow": 336196,
+      "usSourceRow": 335881
+    },
+    {
+      "year": 2020,
+      "china": 175546,
+      "us": 30787,
+      "chinaSourceRow": 349111,
+      "usSourceRow": 348796
+    },
+    {
+      "year": 2021,
+      "china": 275303,
+      "us": 35980,
+      "chinaSourceRow": 362026,
+      "usSourceRow": 361711
+    },
+    {
+      "year": 2022,
+      "china": 290144,
+      "us": 39506,
+      "chinaSourceRow": 374941,
+      "usSourceRow": 374626
+    },
+    {
+      "year": 2023,
+      "china": 276288,
+      "us": 37591,
+      "chinaSourceRow": 387856,
+      "usSourceRow": 387541
+    },
+    {
+      "year": 2024,
+      "china": 295045,
+      "us": 34168,
+      "chinaSourceRow": 400771,
+      "usSourceRow": 400456
+    }
+  ],
+  "sourceChecksums": {
+    "industry-country.csv": "410e29b22f18a38dc0ed3f35b5ec231c1df26c663309c39f07d08ae7d80dac5e",
+    "industry.csv": "7221500662261a04a2ca9c12876f3d26837fff82e37d51d6e491c89864338a4f",
+    "industry-data.csv": "9f7ad6a412262329b3c08b03eb8df263f2d2b4aef011c7f39076fb389215b074",
+    "application-country.csv": "410e29b22f18a38dc0ed3f35b5ec231c1df26c663309c39f07d08ae7d80dac5e",
+    "application.csv": "4d8fab81bf85712105db61c489d241008fcafaa53c2fc7beb0e2ec26b937eab3",
+    "application-data.csv": "fd4ad49000d2dc688195b7154aee610837148193d207d91a0a64650c1f6e89f1"
+  },
+  "database": {
+    "observations": {
+      "application": 385728,
+      "industry": 413280
+    },
+    "yearRange": [
+      1993,
+      2024
+    ],
+    "countryEntries": 287,
+    "reconciliationIssues": 2
+  }
+}

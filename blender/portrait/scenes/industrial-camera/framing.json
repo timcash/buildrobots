@@ -1,0 +1,19 @@
+{
+  "id": "industrial-camera",
+  "source": "components\\industrial-camera\\industrial-camera.blend",
+  "sourceSha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.05999989062547684,
+    0.9399998784065247,
+    0.5199563503265381,
+    0.820043683052063
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

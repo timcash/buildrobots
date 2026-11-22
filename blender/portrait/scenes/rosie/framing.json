@@ -1,0 +1,19 @@
+{
+  "id": "rosie",
+  "source": "components/rosie/rosie.blend",
+  "sourceSha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+  "width": 720,
+  "height": 1280,
+  "frames": 192,
+  "fps": 24,
+  "checkedFrames": 193,
+  "projectedBounds": [
+    0.059999898076057434,
+    0.9399999380111694,
+    0.507387101650238,
+    0.8326128721237183
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

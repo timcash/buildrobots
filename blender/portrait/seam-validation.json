@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ai-chips",
+    "closureMeanAbsolutePixelError": [
+      0.0012717013888888888,
+      0.0012272135416666666,
+      0.0012847222222222223
+    ]
+  },
+  {
+    "id": "batteries",
+    "closureMeanAbsolutePixelError": [
+      0.00044053819444444446,
+      0.00046440972222222223,
+      0.00047960069444444444
+    ]
+  },
+  {
+    "id": "ethercat-servo-drive",
+    "closureMeanAbsolutePixelError": [
+      0.0010069444444444444,
+      0.0009494357638888889,
+      0.0008930121527777777
+    ]
+  },
+  {
+    "id": "industrial-camera",
+    "closureMeanAbsolutePixelError": [
+      0.000712890625,
+      0.0007432725694444444,
+      0.0007497829861111111
+    ]
+  },
+  {
+    "id": "industrial-fiber-laser",
+    "closureMeanAbsolutePixelError": [
+      0.0006597222222222222,
+      0.0006944444444444445,
+      0.0006608072916666666
+    ]
+  },
+  {
+    "id": "reducer",
+    "closureMeanAbsolutePixelError": [
+      0.0014756944444444444,
+      0.0017003038194444444,
+      0.0019151475694444444
+    ]
+  },
+  {
+    "id": "rosie",
+    "closureMeanAbsolutePixelError": [
+      0.0012955729166666667,
+      0.001306423611111111,
+      0.0014594184027777778
+    ]
+  },
+  {
+    "id": "rosie-tasks",
+    "closureMeanAbsolutePixelError": [
+      0.0037445746527777777,
+      0.003662109375,
+      0.003620876736111111
+    ]
+  },
+  {
+    "id": "servomotor",
+    "closureMeanAbsolutePixelError": [
+      0.00045355902777777777,
+      0.0004546440972222222,
+      0.0004937065972222222
+    ]
+  }
+]

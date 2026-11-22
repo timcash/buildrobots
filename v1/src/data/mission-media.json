@@ -1,0 +1,44 @@
+{
+  "edition": "component-framing-487-r2",
+  "fps": 24,
+  "frames": 414,
+  "duration": 17.25,
+  "sourceSpeed": 4,
+  "posterFrame": 30,
+  "variants": {
+    "portrait": {
+      "video": {
+        "path": "media/mission-components-4x-portrait.mp4",
+        "sha256": "77954541c2e24799774e797e6903d5ef9256e66a9d730f44aa2d49751a01dc0c",
+        "bytes": 3804258
+      },
+      "poster": {
+        "path": "media/mission-components-4x-portrait.jpg",
+        "sha256": "6c0231672d8454019e8d14c53dcd88858ab2552f7aca0655ff77a653b4726316",
+        "bytes": 74453
+      },
+      "width": 720,
+      "height": 1280,
+      "productsBandEnd": 992,
+      "crf": 18,
+      "budgetMiB": 4
+    },
+    "landscape": {
+      "video": {
+        "path": "media/mission-components-4x.mp4",
+        "sha256": "f2c5f399c822a0540c880c14d732978dcb3de42a936fdd2c2369942eeb1e7c5f",
+        "bytes": 5248270
+      },
+      "poster": {
+        "path": "media/mission-components-4x.jpg",
+        "sha256": "9be8440802c0129b9bc675d722fa3dc94020145f44c10c4a2f50a540666efd8f",
+        "bytes": 72233
+      },
+      "width": 1280,
+      "height": 800,
+      "productsBandEnd": 520,
+      "crf": 15,
+      "budgetMiB": 5.5
+    }
+  }
+}

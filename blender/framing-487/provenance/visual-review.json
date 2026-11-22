@@ -1,0 +1,16 @@
+{
+  "edition": "component-framing-487-r2",
+  "reviewer": "implementation author (author checks; see independent-review.json for the independent review)",
+  "inspected": [
+    "build-1 previews 601/1153/1289/1697 at 900x1260: whole cell, both arms, stands, deck and positioner inside the frame; alpha [28,48,871,1212] matches portrait-camera.json within 1.4 px; zero alpha on every edge",
+    "decoded r2 portrait contact sheet and full-size decoded r2 frames 0030, 0210, 0264, 0330: every pass whole and larger than r1; stacked workstations sharp (no source upscaling)",
+    "before-after-hframe-portrait.png: left = reconstructed uncompressed #482 frame 344 (wide camera, 520x309 box); right = decoded r2 frame 344 (new vertical camera, 685x849 box). Same output frame index, different camera views; the left side is not a decoded video",
+    "CRF comparison crops at 2x (portrait 15 vs 18, landscape 13 vs 16): no visible difference",
+    "browser screenshots 320x568, 360x800, 390x844, 844x390, 1440x900, 1920x1080, 2560x1440 at the six pass samples (the H-frame sample is near output frame 330): left titles, bottom-left copy, bottom-right 44 px control, no overlap; 2560x1440 keeps the #482 1.62x scale (mild softness, unchanged from the live page)"
+  ],
+  "observations": [
+    "Entrances and exits (six frames each) still slide across the frame edge by design (#480 timing).",
+    "Portrait arms-at-work stations are about 160 CSS px wide each on a 390 px phone: limited by native resolution (scale 0.98), not by the band.",
+    "On-screen H-frame gains compare a decoded r2 sample near frame 330 with a reconstructed #482 frame-344 baseline; they are nearby held poses, not an identical pose."
+  ]
+}

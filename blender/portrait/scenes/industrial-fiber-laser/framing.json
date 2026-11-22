@@ -1,0 +1,19 @@
+{
+  "id": "industrial-fiber-laser",
+  "source": "components\\industrial-fiber-laser\\industrial-fiber-laser.blend",
+  "sourceSha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.060000017285346985,
+    0.940000057220459,
+    0.4945462644100189,
+    0.8454537391662598
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

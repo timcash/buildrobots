@@ -1,0 +1,199 @@
+{
+  "source": {
+    "publisher": "Ember",
+    "dataset": "Yearly Electricity Data",
+    "url": "https://files.ember-energy.org/public-downloads/yearly_full_release_long_format.csv",
+    "reference": "https://ember-energy.org/data/yearly-electricity-data/",
+    "methodology": "https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf",
+    "license": "CC BY 4.0",
+    "retrievedAt": "2026-09-22T15:02:49.823Z",
+    "sha256": "259e1095ee8ffeaf0aff37ad557916ae1823a2da13312da50ba4cec6b4574c3b",
+    "extractSha256": "b8e92efdc753715a208bf0ab19e3f09eaddc0c943fce32a9acc076f8ac940304"
+  },
+  "metric": "Annual total electricity generation",
+  "unit": "TWh",
+  "timeSeries": [
+    {
+      "year": 2000,
+      "china": 1355.6,
+      "us": 3802.1,
+      "chinaSourceRow": 65956,
+      "usSourceRow": 350385
+    },
+    {
+      "year": 2001,
+      "china": 1480.79,
+      "us": 3727.57,
+      "chinaSourceRow": 66018,
+      "usSourceRow": 350451
+    },
+    {
+      "year": 2002,
+      "china": 1654.01,
+      "us": 3844.23,
+      "chinaSourceRow": 66080,
+      "usSourceRow": 350517
+    },
+    {
+      "year": 2003,
+      "china": 1910.58,
+      "us": 3868.94,
+      "chinaSourceRow": 66142,
+      "usSourceRow": 350583
+    },
+    {
+      "year": 2004,
+      "china": 2203.31,
+      "us": 3951.95,
+      "chinaSourceRow": 66204,
+      "usSourceRow": 350649
+    },
+    {
+      "year": 2005,
+      "china": 2500.26,
+      "us": 4034.99,
+      "chinaSourceRow": 66266,
+      "usSourceRow": 350715
+    },
+    {
+      "year": 2006,
+      "china": 2865.72,
+      "us": 4046.94,
+      "chinaSourceRow": 66328,
+      "usSourceRow": 350781
+    },
+    {
+      "year": 2007,
+      "china": 3281.54,
+      "us": 4142.57,
+      "chinaSourceRow": 66390,
+      "usSourceRow": 350847
+    },
+    {
+      "year": 2008,
+      "china": 3495.76,
+      "us": 4107.53,
+      "chinaSourceRow": 66452,
+      "usSourceRow": 350913
+    },
+    {
+      "year": 2009,
+      "china": 3714.64,
+      "us": 3939.82,
+      "chinaSourceRow": 66514,
+      "usSourceRow": 350979
+    },
+    {
+      "year": 2010,
+      "china": 4207.16,
+      "us": 4113.94,
+      "chinaSourceRow": 66576,
+      "usSourceRow": 351045
+    },
+    {
+      "year": 2011,
+      "china": 4713.02,
+      "us": 4088.87,
+      "chinaSourceRow": 66638,
+      "usSourceRow": 351111
+    },
+    {
+      "year": 2012,
+      "china": 4987.54,
+      "us": 4040.67,
+      "chinaSourceRow": 66700,
+      "usSourceRow": 351177
+    },
+    {
+      "year": 2013,
+      "china": 5431.63,
+      "us": 4055.61,
+      "chinaSourceRow": 66762,
+      "usSourceRow": 351243
+    },
+    {
+      "year": 2014,
+      "china": 5794.45,
+      "us": 4096.01,
+      "chinaSourceRow": 66824,
+      "usSourceRow": 351309
+    },
+    {
+      "year": 2015,
+      "china": 5814.58,
+      "us": 4083.99,
+      "chinaSourceRow": 66886,
+      "usSourceRow": 351375
+    },
+    {
+      "year": 2016,
+      "china": 6133.16,
+      "us": 4087.56,
+      "chinaSourceRow": 66948,
+      "usSourceRow": 351441
+    },
+    {
+      "year": 2017,
+      "china": 6604.44,
+      "us": 4052.31,
+      "chinaSourceRow": 67010,
+      "usSourceRow": 351507
+    },
+    {
+      "year": 2018,
+      "china": 7166.14,
+      "us": 4201.55,
+      "chinaSourceRow": 67072,
+      "usSourceRow": 351573
+    },
+    {
+      "year": 2019,
+      "china": 7503.43,
+      "us": 4158.38,
+      "chinaSourceRow": 67134,
+      "usSourceRow": 351639
+    },
+    {
+      "year": 2020,
+      "china": 7779.07,
+      "us": 4043.18,
+      "chinaSourceRow": 67196,
+      "usSourceRow": 351705
+    },
+    {
+      "year": 2021,
+      "china": 8534.26,
+      "us": 4153.62,
+      "chinaSourceRow": 67258,
+      "usSourceRow": 351771
+    },
+    {
+      "year": 2022,
+      "china": 8848.71,
+      "us": 4286.89,
+      "chinaSourceRow": 67320,
+      "usSourceRow": 351837
+    },
+    {
+      "year": 2023,
+      "china": 9456.45,
+      "us": 4253.91,
+      "chinaSourceRow": 67382,
+      "usSourceRow": 351903
+    },
+    {
+      "year": 2024,
+      "china": 10086.88,
+      "us": 4391.02,
+      "chinaSourceRow": 67444,
+      "usSourceRow": 351969
+    },
+    {
+      "year": 2025,
+      "china": 10577.71,
+      "us": 4519.79,
+      "chinaSourceRow": 67506,
+      "usSourceRow": 352035
+    }
+  ]
+}

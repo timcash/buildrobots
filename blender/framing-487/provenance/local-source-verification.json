@@ -1,0 +1,1434 @@
+{
+  "readOnlyReferenceFilesReverifiedUnchanged": 238,
+  "restoredUnchangedExceptFourMissionAssets": true,
+  "files": [
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/contact-sheet.png",
+      "sha256": "c0a98eddf256217f56beb0ea668330302fdf040eef9f87ec106a804e38ba1981",
+      "bytes": 440187,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\contact-sheet.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/decoded-0177.png",
+      "sha256": "ccdfcef56a844ff757c517512da38b9f3575470b7024a2cc6ccf6209ea3a7f07",
+      "bytes": 525985,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\decoded-0177.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/loop-seam.png",
+      "sha256": "bd5f7345cbe48ef2a1c054a8934b604904536311cffadb90c5de92e80acf3245",
+      "bytes": 593914,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\loop-seam.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/master-1018.png",
+      "sha256": "73b2f04543547e83e700c2b2f59c6ad9545be9bd82cf5f46e0f3d71186615601",
+      "bytes": 845712,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\master-1018.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/master-2124.png",
+      "sha256": "0b6ec19f73ac3d2a2f159743a082970b874c34722c70a89ef684e39b09fca398",
+      "bytes": 845538,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\master-2124.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/preview-sheet.png",
+      "sha256": "1cfa1c30236819e82bff9a0f1c92c90bc063eef8931c01cefc21d93f6f97b573",
+      "bytes": 567008,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\preview-sheet.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame-portrait/seam-motion.mp4",
+      "sha256": "51fafb4224f01aed132d76397f59cad220b4f58c75f5347537ba90f629b88307",
+      "bytes": 210888,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame-portrait\\seam-motion.mp4"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/contact-sheet.png",
+      "sha256": "a77a666110c192e815dd6f896c5d464a2abee20fdee4227f09927cffe7cfec19",
+      "bytes": 985600,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\contact-sheet.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/decoded-0177.png",
+      "sha256": "5908e4270bdab32cc1cb40cfae481c9fb44a1d9e56e56d231eea8f08c6954ea7",
+      "bytes": 682139,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\decoded-0177.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/loop-seam.png",
+      "sha256": "b5a5778d160fe2eef1a90e2ed6a2e20bbb9f050085a3b1b54118393de52caf7a",
+      "bytes": 1132600,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\loop-seam.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/master-1018.png",
+      "sha256": "286eedca75e7f3a81799987c4265838a5db8bf889072c8ac4e5df30c654866bd",
+      "bytes": 979253,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\master-1018.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/master-2124.png",
+      "sha256": "c2a7c7bde7ff427c37e28277982488511505653c8cb3ec828eeb653f130c57ea",
+      "bytes": 977491,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\master-2124.png"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/seam-motion.mp4",
+      "sha256": "9821ac944451b5865ec100ba51b1c94963a8cfc09527eb42d1b8bfd9c50a82c1",
+      "bytes": 416860,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\seam-motion.mp4"
+    },
+    {
+      "path": "blender/buildrobots/component-renders/render-validation/h-frame/smooth-transitions.png",
+      "sha256": "782d727f0ecfa0e730e657361b98ffbc5fb6eb947316fe334281fcd92a78fb5f",
+      "bytes": 1350663,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\component-renders\\render-validation\\h-frame\\smooth-transitions.png"
+    },
+    {
+      "path": "blender/buildrobots/components/ai-chips/ai-chips-loop.blend",
+      "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+      "bytes": 743373,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\ai-chips\\ai-chips-loop.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/ai-chips/ai-chips.blend",
+      "sha256": "483297a615ea17a6071a549c981b264107fd01d96cb63fc0f3992c952b87e2c1",
+      "bytes": 742880,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\ai-chips\\ai-chips.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/batteries/batteries.blend",
+      "sha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+      "bytes": 394166,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\batteries\\batteries.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/ethercat-servo-drive/ethercat-servo-drive.blend",
+      "sha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+      "bytes": 305246,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\ethercat-servo-drive\\ethercat-servo-drive.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/h-frame/h-frame-loop.blend",
+      "sha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+      "bytes": 23405181,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\h-frame\\h-frame-loop.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/h-frame/h-frame-portrait.blend",
+      "sha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+      "bytes": 23405854,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\h-frame\\h-frame-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/h-frame/h-frame.blend",
+      "sha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+      "bytes": 23385186,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\h-frame\\h-frame.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/industrial-camera/industrial-camera.blend",
+      "sha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+      "bytes": 648515,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\industrial-camera\\industrial-camera.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/industrial-fiber-laser/industrial-fiber-laser.blend",
+      "sha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+      "bytes": 281474,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\industrial-fiber-laser\\industrial-fiber-laser.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/reducer/reducer.blend",
+      "sha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+      "bytes": 734274,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\reducer\\reducer.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/rosie-tasks/rosie-tasks.blend",
+      "sha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+      "bytes": 3073281,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\rosie-tasks\\rosie-tasks.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/rosie/rosie.blend",
+      "sha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+      "bytes": 1986301,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\rosie\\rosie.blend"
+    },
+    {
+      "path": "blender/buildrobots/components/servomotor/servomotor.blend",
+      "sha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+      "bytes": 369014,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\components\\servomotor\\servomotor.blend"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0030.jpg",
+      "sha256": "e6be025914913ec9752e0bf7d9ef445210c24e0824dbbc3ee9ec9666481ce824",
+      "bytes": 98703,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0030.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0090.jpg",
+      "sha256": "5f2e576bcadc4cbef98513eb80ee54325d30c16fabf2534e8d6e702a33cf8cd4",
+      "bytes": 104397,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0090.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0150.jpg",
+      "sha256": "cba519dd03ca91463e92c7f824d658e93338bd4ca7587f284702eec0a6c35316",
+      "bytes": 104082,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0150.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0210.jpg",
+      "sha256": "97963306eb21bfe688eb4246208f68b54747fb195472d8dc3318d3fca78ee20a",
+      "bytes": 77836,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0210.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0246.jpg",
+      "sha256": "5c5dfc46af57fada2bfd2d9a0af8ec7bb467c4c4fc1e5d00459ac8a74da8f57a",
+      "bytes": 38694,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0246.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-0330.jpg",
+      "sha256": "628c379352edfb03eb6a74a2a9e1299fc6cc5af9e7e48292bdfa9a317fdb59e2",
+      "bytes": 96056,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-0330.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-landscape-contact-sheet.jpg",
+      "sha256": "f5286dae528495f3c822593afdd04eb274fde345a4efb963433cc13956764561",
+      "bytes": 159196,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-landscape-contact-sheet.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0030.jpg",
+      "sha256": "dbe287da3584699fead1b65a7ff8939bbcc0dc8967dc6fe9687ea9aebd760be1",
+      "bytes": 71270,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0030.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0090.jpg",
+      "sha256": "ea8ab0c876322ef20202674580890ee185d7a5e7a0ebe38ac7f01531cc171cd5",
+      "bytes": 80138,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0090.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0150.jpg",
+      "sha256": "2675246353ffd240364a1c0132864115ddb175b2217cab455e51e5a747f8d0f7",
+      "bytes": 72915,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0150.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0210.jpg",
+      "sha256": "5e5acc6480a3ed019172055cabe84d2d11ffbc8682d5a7cc2f6d9122339ae01b",
+      "bytes": 58428,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0210.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0246.jpg",
+      "sha256": "4207f9260d02cd436b191ed3eada7915848fae004b53aa0c635c5d6afac61f46",
+      "bytes": 44423,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0246.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-0330.jpg",
+      "sha256": "e816419792944094c52a69cd68b0bb524bf2d3d4d643f1a313ab138c414fa462",
+      "bytes": 73228,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-0330.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/decoded-portrait-contact-sheet.jpg",
+      "sha256": "7dba30cdaacb817983b5b144b8db13568f1c61961c20cf41a7a0c5a442e61427",
+      "bytes": 170253,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\decoded-portrait-contact-sheet.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/h-frame-wide.png",
+      "sha256": "e188e9a9c8d70fe6c7f63d391dcad53f41a985893159290a8ae45691acb12c4e",
+      "bytes": 537426,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\h-frame-wide.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/loop-seam-landscape.jpg",
+      "sha256": "8363f7cab4daf918fef2794d7ced3c97141e70e2ee08566eeb3136ac8358874d",
+      "bytes": 11251,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\loop-seam-landscape.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/loop-seam-portrait.jpg",
+      "sha256": "c01b3d7c62e9f5d7be6b0a54a30c4e492b959cd40ea0cf131703800a5ff731a3",
+      "bytes": 12777,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\loop-seam-portrait.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0000.png",
+      "sha256": "7ce35c6a3013dc72cd4304ac394fda6a27a326a74c6d6940d52ab8947bc233a0",
+      "bytes": 4788,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0000.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0003.png",
+      "sha256": "85f0d64e01a6487fd5c54fbd14bc054d4e5a5c8cf951219a9dcc7e19971bbc3a",
+      "bytes": 7011,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0003.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0012.png",
+      "sha256": "5a544e4e5158d459f521bf9f2459b49b2448f7a2e4171dc277639d7450dcb13b",
+      "bytes": 133560,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0012.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0030.png",
+      "sha256": "8c069e0a3afb3c4a7ba78d2ba02a496ffe7bb5fe902e41d80734eba00c37c883",
+      "bytes": 277370,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0030.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0048.png",
+      "sha256": "064c20394b8babd346fa95b9cd647cb5077251f4a6dfd2e516b17e6cf00f68f5",
+      "bytes": 239383,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0048.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0059.png",
+      "sha256": "c152f64e94fda2ba5365f65bc3c0a11963af7c31ecf6b27eec75c776aee18178",
+      "bytes": 55848,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0059.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0072.png",
+      "sha256": "2674151b5ac6eb89ebd3091e0fcce6efafd051ae12de8eab5b3d08c759f951f8",
+      "bytes": 172848,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0072.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0090.png",
+      "sha256": "9449762ae238890a1ca75a113a05eea02d99ced9c28daf2893872c309ff5fc5c",
+      "bytes": 282086,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0090.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0108.png",
+      "sha256": "de570d72baa9f2d43f2825d62c00d5b231975f7e7e84448046c1e46b1b571cd1",
+      "bytes": 239947,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0108.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0132.png",
+      "sha256": "ef9143ec0748992ddea2585807fd0b3f1fba8716182b931633e16bcb71fc5127",
+      "bytes": 222172,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0132.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0150.png",
+      "sha256": "de1777b0ceda9945262a56e462891d88a2c117d02b11fb4c3f031a5c184d1c90",
+      "bytes": 276566,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0150.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0168.png",
+      "sha256": "eddb1d1609586b6ac9f45c9f05903a383859c980af926cd3e908289da7191ec9",
+      "bytes": 246394,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0168.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0192.png",
+      "sha256": "98bae06940cdf92161b47f883dbdaf76a3fd6555d3f561222b12e8e7f9bd4cb2",
+      "bytes": 143107,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0192.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0210.png",
+      "sha256": "6fb2680f63159c3cdc2bc4bd0d3f57fcd2efe7bc1092a17ae0e1bd2e84fe5534",
+      "bytes": 182573,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0210.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0228.png",
+      "sha256": "65a62a0848cfe5b0c53a70bc1f6d004a8d6f5d329fb0a4b7d06a456433382152",
+      "bytes": 150810,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0228.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0246.png",
+      "sha256": "1d7a43af5840580bfdc747aa88d4ce27f784a73fd9ab8392dc99c29a48ecdf51",
+      "bytes": 47095,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0246.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0264.png",
+      "sha256": "2d327a0d9c610ca9b147975b8121f7925f62fb6a09b5cff21b434cd9b01f69bf",
+      "bytes": 48779,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0264.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0282.png",
+      "sha256": "d50d97f47ca6ba5dab4fb15fee96edfdabd2e6ea1206ab864e6e1657cd6d27bf",
+      "bytes": 235059,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0282.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0300.png",
+      "sha256": "f678a22db6b892a07b837133762709d19f022b48662901034186ba8fadfc7c81",
+      "bytes": 275968,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0300.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0330.png",
+      "sha256": "34f5e67d9e05daf8ca71e0c248b00c66578a51d0d148e943244f8aa519660fd7",
+      "bytes": 313991,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0330.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0360.png",
+      "sha256": "39a211efb38ad86770bf37c38a8ed34013219a60179dadc949e6f57d1c7fa291",
+      "bytes": 297041,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0360.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0390.png",
+      "sha256": "34a333e09966ca0f288b8b6ac91823020ac6778c535baca77c247c297fca81c9",
+      "bytes": 275119,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0390.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0408.png",
+      "sha256": "72347610f284708b057864f4517c08dc207f0a5268daa4ff38bd2caa5f026b7b",
+      "bytes": 237349,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0408.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-0413.png",
+      "sha256": "7ce35c6a3013dc72cd4304ac394fda6a27a326a74c6d6940d52ab8947bc233a0",
+      "bytes": 4788,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-0413.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-landscape-contact-sheet.jpg",
+      "sha256": "cf9a176a23e75b2a616c8045a843a72bf23da2cb642f396bd6cd8ffdab754125",
+      "bytes": 145144,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-landscape-contact-sheet.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0000.png",
+      "sha256": "247e4fe6b9a0fe3b04c0505d11a840fda035c7a31255e3bf93d349bb927d2136",
+      "bytes": 5525,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0000.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0003.png",
+      "sha256": "30e86ee3ce2cc0b20aa7679b3ee5b6caf6aab3bf774ab818f38a4df240961da6",
+      "bytes": 42344,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0003.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0012.png",
+      "sha256": "d9791a944e1c8b889e7470c133c3477d3b433a5a145b0ac6b2e397689fc20b84",
+      "bytes": 87457,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0012.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0030.png",
+      "sha256": "2f00fe63df276d331b143310af81d6ba0829eb9cf7a99cc2eed142bf0b00fd88",
+      "bytes": 181003,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0030.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0048.png",
+      "sha256": "1a9b8e8b2a25c4a9314acb118f414dcb4cb191b27dbeb407aea88acf9cc16f59",
+      "bytes": 153163,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0048.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0059.png",
+      "sha256": "7ea9c1cbcb0a78c6faca35410fc8002eef60ce2e56a37a521eb209ce90b24c14",
+      "bytes": 5753,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0059.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0072.png",
+      "sha256": "9ba44f55242507860da12951203bb0119e2217a8b7656cd97d8e229b6a2988aa",
+      "bytes": 122874,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0072.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0090.png",
+      "sha256": "fc3ff12c54eaf4fc6d26f093cbccd4616857e0ae43b977560e6d40ee5584e9ee",
+      "bytes": 205785,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0090.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0108.png",
+      "sha256": "63634f9201be4159460cff1e3fa2b1698fc1cdefd8c4aa0c4bb28be31c44197f",
+      "bytes": 171540,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0108.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0132.png",
+      "sha256": "5fb4439b7923eb4dfb005912230e3f249abc1396c74649860607d1b68735f525",
+      "bytes": 146790,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0132.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0150.png",
+      "sha256": "a80990f031bdcf1ad7bf93a52e5dc583484836a15aa579539e46fe61831cefe6",
+      "bytes": 179913,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0150.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0168.png",
+      "sha256": "f8b6f9c57c45f12b5e289c9fb7f6a3bf6ae0d561bb2b5735b0530887a208b4ef",
+      "bytes": 160560,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0168.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0192.png",
+      "sha256": "dce95b6e77fffb4492754766778370885cfc4b34d3c445e74f60f0f8b2c81f03",
+      "bytes": 100838,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0192.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0210.png",
+      "sha256": "6c262bf28d482f1cd0669f2596d2f65f3cae63382a2d019a9aad61686e31f1e3",
+      "bytes": 125956,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0210.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0228.png",
+      "sha256": "5cc29ec82a77cd59b21a46239a98c9f61a24c9a75650212a4e29a4736b8b1297",
+      "bytes": 105831,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0228.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0246.png",
+      "sha256": "7c67e06c69075f441c3198589db3056ecb24f810c26b7dd2dedf4d53b180d51b",
+      "bytes": 82372,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0246.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0264.png",
+      "sha256": "71575a8937c0625a5c88478caf524369ff205aa5fe04e7d36dec0f52e9b4f541",
+      "bytes": 84877,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0264.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0282.png",
+      "sha256": "431b7a43ddf71cacd3a94d5849f63081a2277ddbc9f06ec41b35f49aeb74d3af",
+      "bytes": 160016,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0282.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0300.png",
+      "sha256": "90b0048983c2c35d1b41392251cb6205e86f0261b9dc125d41967d9b1706d95a",
+      "bytes": 183192,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0300.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0330.png",
+      "sha256": "c17410154616219974ab82b0bd016fbfffb1c73ed9e2419efbe6affc8206218a",
+      "bytes": 209530,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0330.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0360.png",
+      "sha256": "f294d5b326620b487c4852af2f540195581074480c66537630d7e8313fd82441",
+      "bytes": 198064,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0360.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0390.png",
+      "sha256": "d3fc56ce552da6529a3ce8b07b7b970beb5d893d79ce8696bd7dae0b84f9f435",
+      "bytes": 182096,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0390.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0408.png",
+      "sha256": "c9931a6089e846bd12a2a8b4f488917ff34d43372d70ac5ce1bdc0cd6fc04a50",
+      "bytes": 160346,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0408.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-0413.png",
+      "sha256": "247e4fe6b9a0fe3b04c0505d11a840fda035c7a31255e3bf93d349bb927d2136",
+      "bytes": 5525,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-0413.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/preview-portrait-contact-sheet.jpg",
+      "sha256": "bcea6ca5da023cc74d5b97100083ad80b1974302c4be4a27c23bbed80ebac23b",
+      "bytes": 154068,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\preview-portrait-contact-sheet.jpg"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-ai-chips.png",
+      "sha256": "b04a3573769b850f15daac5348521fb93cc8351e5d04e28331a1bf5a005af6ab",
+      "bytes": 299774,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-ai-chips.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-batteries.png",
+      "sha256": "bc8332d9510360a2999f4faaf423171e200f5ba21a5da2030b65e8feb19eee74",
+      "bytes": 235461,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-batteries.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-contact-sheet.png",
+      "sha256": "38c2d6eee458db7730fbe30070dbf2e6a3c4818c1d7cb84720f241aea3719d01",
+      "bytes": 320511,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-contact-sheet.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-ethercat-servo-drive.png",
+      "sha256": "476c4bfa53b6a7dd987145b985b83e20ce01e029fff052bffa9e64c7f99370f5",
+      "bytes": 210421,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-ethercat-servo-drive.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-h-frame.png",
+      "sha256": "6931b3880012ada4bc75d3772a92ecfa7352ebc462edfe6af9ee33ef81d60d88",
+      "bytes": 534806,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-h-frame.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-industrial-camera.png",
+      "sha256": "b2e09f33e3cc747d2bdd2b2d3063a0d44c6c13a48b2c85015662eac60db0dcb1",
+      "bytes": 206329,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-industrial-camera.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-industrial-fiber-laser.png",
+      "sha256": "ac41812e135e2bb402f60cf798977fbf6389315da60a3d57e886d6bf575c3e3a",
+      "bytes": 215837,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-industrial-fiber-laser.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-reducer.png",
+      "sha256": "d6617b5f517fc8600608f6e08630573b26ee3082931bb1c363547a45a3560de6",
+      "bytes": 230390,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-reducer.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-rosie-tasks.png",
+      "sha256": "7feabe8fd813685389398cf3ebc4d12ace3ab9e105c29881f942b80dfea9678c",
+      "bytes": 100014,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-rosie-tasks.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-rosie.png",
+      "sha256": "6e36f983647b2673514fdd1303d4ef11bad08b2e499bb3a7439a0dc73e503d15",
+      "bytes": 115573,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-rosie.png"
+    },
+    {
+      "path": "blender/buildrobots/mission-480/evidence/source-servomotor.png",
+      "sha256": "1db57bce9b8afd3f1a8dc65c09755ae5dc7439c1b79786ac79418334e3088e65",
+      "bytes": 219231,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\mission-480\\evidence\\source-servomotor.png"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/ai-chips/ai-chips-portrait.blend",
+      "sha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+      "bytes": 737121,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\ai-chips\\ai-chips-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/batteries/batteries-portrait.blend",
+      "sha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+      "bytes": 385082,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\batteries\\batteries-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/ethercat-servo-drive/ethercat-servo-drive-portrait.blend",
+      "sha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+      "bytes": 284420,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\ethercat-servo-drive\\ethercat-servo-drive-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/industrial-camera/industrial-camera-portrait.blend",
+      "sha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+      "bytes": 642810,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\industrial-camera\\industrial-camera-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/industrial-fiber-laser/industrial-fiber-laser-portrait.blend",
+      "sha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+      "bytes": 269359,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\industrial-fiber-laser\\industrial-fiber-laser-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/reducer/reducer-portrait.blend",
+      "sha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+      "bytes": 722923,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\reducer\\reducer-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/rosie-tasks/rosie-tasks-portrait.blend",
+      "sha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+      "bytes": 3057672,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\rosie-tasks\\rosie-tasks-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/rosie/rosie-portrait.blend",
+      "sha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+      "bytes": 1980828,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\rosie\\rosie-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/portrait/scenes/servomotor/servomotor-portrait.blend",
+      "sha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+      "bytes": 356642,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\portrait\\scenes\\servomotor\\servomotor-portrait.blend"
+    },
+    {
+      "path": "blender/buildrobots/war-machine/war-machine.blend",
+      "sha256": "e52486d5a34d3c06981e30691a62dd0036a47eecafe828d963a8850dc5587d81",
+      "bytes": 23941573,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\war-machine\\war-machine.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ai-chips-large-contact.png",
+      "sha256": "2fdc064e9885e065adbc49fbe7e3e335d7466a297a69443ec62b07fad6e629aa",
+      "bytes": 235300,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-ai-chips-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ai-chips-portrait-contact.png",
+      "sha256": "58e4cefeb73f76294ccfd35c568657ac266ef905e5e2aad98bbf869bece31e9d",
+      "bytes": 144470,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-ai-chips-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-batteries-large-contact.png",
+      "sha256": "c72e69abfd777124298f4a7adbae816b772cc6b915018a15479bcc069d23fa43",
+      "bytes": 163823,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-batteries-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-batteries-portrait-contact.png",
+      "sha256": "3312583b34a239f6cedda034455f741935d442c659b1ce03fd34b59a244c9a3b",
+      "bytes": 117005,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-batteries-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ethercat-servo-drive-large-contact.png",
+      "sha256": "57c49496443ca6b105b3563cee659d546ed73d1e2b1bac50c502815cc5b3d4ac",
+      "bytes": 283670,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-ethercat-servo-drive-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-ethercat-servo-drive-portrait-contact.png",
+      "sha256": "e1939459bf7ec0f23abcd636ed7c73a2021b0ebd3f5cadf881049e4c41dcb05c",
+      "bytes": 99737,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-ethercat-servo-drive-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-h-frame-large-contact.png",
+      "sha256": "5a4d215c664d38683ac7c5d21cd64e91c58ddbd175a4be5b700d3016342941ae",
+      "bytes": 377367,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-h-frame-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-h-frame-portrait-contact.png",
+      "sha256": "1dd114b8512e6971ea119a23f4e85f372d610203121b342cacc907de9c0b1879",
+      "bytes": 234688,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-h-frame-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-camera-large-contact.png",
+      "sha256": "50628edf65e5ee4256f48024fcfffefe0d1f1010b3a7be9bf545281aa2a2ae34",
+      "bytes": 288675,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-industrial-camera-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-camera-portrait-contact.png",
+      "sha256": "b848b13124f9de1170da289c08d7dd1550c75e58a8f2bb5bbf29a8f38067201d",
+      "bytes": 76165,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-industrial-camera-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-fiber-laser-large-contact.png",
+      "sha256": "0b672629dea5a2c5df2aef1a6a199d5eb49fe9f467aa7ca0a092c8eae5de29bf",
+      "bytes": 336756,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-industrial-fiber-laser-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-industrial-fiber-laser-portrait-contact.png",
+      "sha256": "ad97e349411ebacc05ca6534b021647da72fd11623c038f05a2f34c18a8d7fd7",
+      "bytes": 94608,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-industrial-fiber-laser-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-reducer-large-contact.png",
+      "sha256": "ffa019ff6f15606912f384c26f51ef7d0d7e34b9d9d5c865048c5a304dca2667",
+      "bytes": 301357,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-reducer-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-reducer-portrait-contact.png",
+      "sha256": "24f890dc7dcc30323532157e0e7af8978315c956f8beb9a2131b9eab0acac660",
+      "bytes": 89263,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-reducer-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-large-contact.png",
+      "sha256": "6da21f07031221f34dd2d3abce5286637e2559b0f69bff10e0a726cdb13582b6",
+      "bytes": 121275,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-rosie-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-portrait-contact.png",
+      "sha256": "9238237a0b8b559a2e6aa14ee03f4bc49294e237cd9e2160245fb022ae2bce3b",
+      "bytes": 50818,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-rosie-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-tasks-large-contact.png",
+      "sha256": "683165f35d43968e3e698c1c89eab32635fc51bd8e5a2567d272d753b4708c6e",
+      "bytes": 117824,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-rosie-tasks-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-rosie-tasks-portrait-contact.png",
+      "sha256": "1ae847742a82c2b71fa9884819f149b21e2ec3d5ff356526c3b55281afcae155",
+      "bytes": 42675,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-rosie-tasks-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-servomotor-large-contact.png",
+      "sha256": "7feb880bf49ca69286ec18434e3df6df439a195b4d70ab757e7fe97cfa29176d",
+      "bytes": 267299,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-servomotor-large-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/component-servomotor-portrait-contact.png",
+      "sha256": "690e2e96758eecf1fc783866bc3aaf3026e3ad0bf2e3fab69b9c22b9dc5bb607",
+      "bytes": 76584,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\component-servomotor-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/mission-components-4x-contact.png",
+      "sha256": "8ba224e4ecd24e29bf4bb49e09731b57982d7eb45dbccbe9f6e8d305ec840df8",
+      "bytes": 173133,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\mission-components-4x-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/evidence/mission-components-4x-portrait-contact.png",
+      "sha256": "84cccab528bf4bb7394a2f29de6affeb227a997298587346bce68049b2e53f4b",
+      "bytes": 175955,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\evidence\\mission-components-4x-portrait-contact.png"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/ai-chips-loop.mp4",
+      "sha256": "ec9c29d5ed4827c9c81c415beddb6b442aa8501e8bac7940da1dc3f1833946c8",
+      "bytes": 1298616,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\ai-chips-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/batteries-loop.mp4",
+      "sha256": "1f1657a5ee4e740278e46ce3672e146d043d822865ed5fc9639954f9340714e8",
+      "bytes": 694520,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\batteries-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/ethercat-servo-drive-loop.mp4",
+      "sha256": "b2345f3951e8326c0acf3ed8e279815b6b76d3b4f48528b079f04695225a000c",
+      "bytes": 3336885,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\ethercat-servo-drive-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/industrial-camera-loop.mp4",
+      "sha256": "1cd7252912e81fca34b5128f0dcc439c1fa91a17370ce5418001679469b2b3fb",
+      "bytes": 3434118,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\industrial-camera-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/industrial-fiber-laser-loop.mp4",
+      "sha256": "1088f0bb4307060ccf7165309dcdd3434f6a1338abb8816283b40be35195ade9",
+      "bytes": 4216426,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\industrial-fiber-laser-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/reducer-loop.mp4",
+      "sha256": "41e969297dc0f0df9c1e27302c65bbbc8ebe9ac3d9e1f715edf8159e56e44164",
+      "bytes": 3234216,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\reducer-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/rosie-loop.mp4",
+      "sha256": "63d397944bf6b0862710862b511741011b53c3b4d80e0e435b3584c5dba875bf",
+      "bytes": 1024884,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\rosie-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/rosie-tasks-loop.mp4",
+      "sha256": "87cafc86a156b210b54fdb56cb0845f6b6dd435f6c972dc8a8cde71bfecd914c",
+      "bytes": 1072744,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\rosie-tasks-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/masters/servomotor-loop.mp4",
+      "sha256": "40f1f61e755c23115db59612399f8138ba6f42464172380cd89d8e2b67c66d3b",
+      "bytes": 2066553,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\masters\\servomotor-loop.mp4"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-white.blend",
+      "sha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118",
+      "bytes": 519689,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\ai-chips\\ai-chips-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-white.blend",
+      "sha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c",
+      "bytes": 737369,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\ai-chips\\ai-chips-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-white.blend",
+      "sha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea",
+      "bytes": 170021,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\batteries\\batteries-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-white.blend",
+      "sha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e",
+      "bytes": 386471,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\batteries\\batteries-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-white.blend",
+      "sha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b",
+      "bytes": 241639,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\ethercat-servo-drive\\ethercat-servo-drive-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-white.blend",
+      "sha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5",
+      "bytes": 288525,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\ethercat-servo-drive\\ethercat-servo-drive-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-loop-white.blend",
+      "sha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e",
+      "bytes": 23398502,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\h-frame\\h-frame-loop-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-white.blend",
+      "sha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f",
+      "bytes": 23378943,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\h-frame\\h-frame-mission-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-white.blend",
+      "sha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3",
+      "bytes": 23397851,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\h-frame\\h-frame-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-white.blend",
+      "sha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a",
+      "bytes": 600831,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\industrial-camera\\industrial-camera-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-white.blend",
+      "sha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b",
+      "bytes": 642666,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\industrial-camera\\industrial-camera-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-white.blend",
+      "sha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e",
+      "bytes": 223630,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\industrial-fiber-laser\\industrial-fiber-laser-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-white.blend",
+      "sha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214",
+      "bytes": 270649,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\industrial-fiber-laser\\industrial-fiber-laser-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-white.blend",
+      "sha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa",
+      "bytes": 683462,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\reducer\\reducer-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-white.blend",
+      "sha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da",
+      "bytes": 725227,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\reducer\\reducer-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-white.blend",
+      "sha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd",
+      "bytes": 3011427,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\rosie-tasks\\rosie-tasks-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-white.blend",
+      "sha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183",
+      "bytes": 3069179,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\rosie-tasks\\rosie-tasks-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-white.blend",
+      "sha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653",
+      "bytes": 1977845,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\rosie\\rosie-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-white.blend",
+      "sha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a",
+      "bytes": 1982872,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\rosie\\rosie-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-white.blend",
+      "sha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f",
+      "bytes": 314918,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\servomotor\\servomotor-portrait-white.blend"
+    },
+    {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-white.blend",
+      "sha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090",
+      "bytes": 357901,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\blender\\buildrobots\\white-482\\scenes-flat\\servomotor\\servomotor-white.blend"
+    },
+    {
+      "path": "buildrobots/v1/blender/war-machine.blend",
+      "sha256": "e52486d5a34d3c06981e30691a62dd0036a47eecafe828d963a8850dc5587d81",
+      "bytes": 23941573,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\blender\\war-machine.blend"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.jpg",
+      "sha256": "f9038d69ef671a0ead077fe64112ca6a494e0bfb824bb36f72bfedc5f7ebb684",
+      "bytes": 41868,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-large.mp4",
+      "sha256": "25bdc37f1a88c21841078102369bd6878057dd7cc5e38d04240d553a955b3b3e",
+      "bytes": 645277,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.jpg",
+      "sha256": "90617fe77d5923a93178b41ab2e843efebcb611b38b17be5556a72e8ce8a99fa",
+      "bytes": 55710,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-portrait.mp4",
+      "sha256": "c4e7c9431e54f44be6788982007529af9e518d943453cfefb664fb5869c5f9bb",
+      "bytes": 472186,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.jpg",
+      "sha256": "c050fd1d49a9c43ce91ab4cfe1ab5a90aa4249198ed899bdeb847e4563e4f87a",
+      "bytes": 18134,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ai-chips-small.mp4",
+      "sha256": "bfc32ebf2b66a596fa52122950df21cb02b0a9f0f2c1bce29db0f11090f125fd",
+      "bytes": 262373,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ai-chips-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-large.jpg",
+      "sha256": "86b4a16da94512eea1b9ef45fd7a238421f0c2dfd457754e54e010ec256109fe",
+      "bytes": 19723,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-large.mp4",
+      "sha256": "17a2a9547c324c813d299901cc92c24e49dd1c893a4a2694c95a596ec1fb4c24",
+      "bytes": 397229,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.jpg",
+      "sha256": "97aefa84e37d1ab7f5e9008bacb8790ac700b5822ddc7e3c7780d2e98bfb3b5f",
+      "bytes": 43233,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-portrait.mp4",
+      "sha256": "0cf565328af9defcd307bec81118714a4fd2b44643bb406a8cb7b42eaa0408a5",
+      "bytes": 303115,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-small.jpg",
+      "sha256": "ccd5985165525720628ee778544ca9450e7f4ac2169d6d47f958978897d270f0",
+      "bytes": 9009,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-batteries-small.mp4",
+      "sha256": "4498a6617b94444a9e0f48946ac34fafa1c2807213568896c9eaa50b7aec7e81",
+      "bytes": 138216,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-batteries-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.jpg",
+      "sha256": "6355ecd2d7deb1bf83985a6c02c79a39d02d51b93d32fcee27cf16afb9a7c876",
+      "bytes": 48650,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-large.mp4",
+      "sha256": "94e70bc68da7b833a5c4219ae9b508bd8b12388c756f9006219b42a57ba72250",
+      "bytes": 1238436,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.jpg",
+      "sha256": "7ff01aef844c2e4d781068f6ff27e09cf52f994f2200fbc89acb31f32cb9c834",
+      "bytes": 38616,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-portrait.mp4",
+      "sha256": "330f3d36492705da46855c4865c105ebc92b4bced1f8b018429a6bec27a3f406",
+      "bytes": 404204,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.jpg",
+      "sha256": "adba88e78e6ade4728d0adf22bc224a5efdd4382859215c24bf50ebe05ae0938",
+      "bytes": 21952,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-ethercat-servo-drive-small.mp4",
+      "sha256": "f3f8bd33fdd58b0475afd390f9c464c3c99bbcb4e5ffbacb4b9e2a2cea46a7a3",
+      "bytes": 350170,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-ethercat-servo-drive-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-large.jpg",
+      "sha256": "a23755ccf23452682aea34853bd9ed71391d2e7f1fceae9c0d01a3de660e217e",
+      "bytes": 65693,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-large.mp4",
+      "sha256": "8ad50ecbd9fc572187c74992bf9ab3a0d7457c2399fc8ff36adc0c247319d73f",
+      "bytes": 3312239,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.jpg",
+      "sha256": "fa2dcc4874bedb9f01ea895fa5110b4597e7852455eb9948783a1fbc83e48a95",
+      "bytes": 61358,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-portrait.mp4",
+      "sha256": "1ad1fe0a72ec43ce422c2e4448f66aec57ea04fc61eeb4e2189ef0862824b9dd",
+      "bytes": 2009294,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-small.jpg",
+      "sha256": "642931f664a012bd712e410a4467ecc247938f1c9dd0a6f9575ac8d9ce0a3bf4",
+      "bytes": 30416,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-h-frame-small.mp4",
+      "sha256": "24c97873a4a9810818e5e2745ef30fe91c0bbbd386ad8bd95f25851927e87e42",
+      "bytes": 1922846,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-h-frame-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.jpg",
+      "sha256": "c3d48402eb5388358a7f29b32711a658b191ec0cd0016a4b83bdd0a1a8566668",
+      "bytes": 59204,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-large.mp4",
+      "sha256": "0535e7fdbf9b83d5174bc70df6c2704458a07b85a99e587292b4f0b3229d303a",
+      "bytes": 1264225,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.jpg",
+      "sha256": "e854c228e2b9c474fe988483af648b20a0b1252d6c3e5e39e7b33b3ad197cf17",
+      "bytes": 37672,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-portrait.mp4",
+      "sha256": "a1093125d08a5f6ffd517171e8569373009c70cf8a09c090aa0747124ad9e974",
+      "bytes": 448159,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.jpg",
+      "sha256": "306b647235e24e38e62c70c39194fe2aac5878be6efed8361faa86eddb4511ee",
+      "bytes": 26185,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-camera-small.mp4",
+      "sha256": "5886cf45b0c0d5931e78c375554c35be98567eed490dafdf190187dcc0348314",
+      "bytes": 364726,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-camera-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.jpg",
+      "sha256": "03311b15910478a2005a4daf18477e324730d883100121af34d2ea3ef7b94260",
+      "bytes": 50823,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-large.mp4",
+      "sha256": "def595892291d6e3f1f06b1bc16dba691d9f7ace921ecc179eb098b8d1679ac4",
+      "bytes": 1501168,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.jpg",
+      "sha256": "a24bc63263336caa952c2d5c89e28a62e85a3b13b4aed4a1ab73c70de8df06e1",
+      "bytes": 40073,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-portrait.mp4",
+      "sha256": "acdf6d85490de695104825d4421a40105004039f09cba5bd825be00ce6899eb0",
+      "bytes": 315065,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.jpg",
+      "sha256": "8d6d2def0bfffb5af8b7fddd7aa3892917fc3c6f90104cef168fc7fd436180df",
+      "bytes": 22993,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-industrial-fiber-laser-small.mp4",
+      "sha256": "325210b8209549f7e8527b26a75789c1f5b7f9d883ee41babfa39edff7f63d85",
+      "bytes": 548043,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-industrial-fiber-laser-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-large.jpg",
+      "sha256": "7098f63dae25b85c7091c06f3aa13673c1d58cf207c7708f0178f3ee55897d90",
+      "bytes": 59555,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-large.mp4",
+      "sha256": "3705a411b0bcc914d7ee83d859119957291d4e9ff78ccf6f6e62460918b658b0",
+      "bytes": 1337540,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.jpg",
+      "sha256": "7eff70143da95377391e2a257e105a79ff65934abc5b3c55582f53d51b26f432",
+      "bytes": 38235,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-portrait.mp4",
+      "sha256": "095b6e17601153ef2dbe0c8b5c2593faa8d41f0d2602f868480d3496a2262e36",
+      "bytes": 436878,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-small.jpg",
+      "sha256": "8a948afd8095b8d1970bbde6c1592c624dc7d8a700eaa1ae371307e12fb43e49",
+      "bytes": 27525,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-reducer-small.mp4",
+      "sha256": "0e31bee833aa235e5b0b36ab1fe1a08f559a8e664c98656e6c8c962ddd49ce67",
+      "bytes": 527355,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-reducer-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-large.jpg",
+      "sha256": "480115b7b5e0a4f86a3fa4ecf0c87f799f16c78b9e1ac6b01d10f7a42f025250",
+      "bytes": 27327,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-large.mp4",
+      "sha256": "99b1b141b2c9193c618c3e8f552ab912caa4ef4c294f5b58e7b7b36f90f93c35",
+      "bytes": 372408,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.jpg",
+      "sha256": "e7f9da66291dc302f0d2ad0166fb2f91adace3af90a09f96c1b6c11d67b39423",
+      "bytes": 18639,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-portrait.mp4",
+      "sha256": "785e01ea04e84d75d0ff05385c056edd910ef9b60008ec87fb62024c2d5086ee",
+      "bytes": 182123,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-small.jpg",
+      "sha256": "67aa0988ad5a0e8578ee4964ae6a18ed1f092206a749c4f78d92d4df711b4840",
+      "bytes": 12573,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-small.mp4",
+      "sha256": "8ead5b9b10381b19ea02b33b996718867f169b443414920f76a7f3c0f9ee7a41",
+      "bytes": 176666,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.jpg",
+      "sha256": "7c305a3b5265cd9e1421bdf0a5fb457affdca9d715f7711ac2fdef58c5fd2dcc",
+      "bytes": 27886,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-large.mp4",
+      "sha256": "7b217666fd62d236be8004e00686ab13288b46282fc7c06e3ddd8fe319d5010f",
+      "bytes": 304045,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.jpg",
+      "sha256": "481669299457e1b0df85e136fbc7ce7b78ae0e6815db79e0b9c79c13a410eb8b",
+      "bytes": 18484,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-portrait.mp4",
+      "sha256": "968d851949e19306ffc9084dc73ce605ae8ce87bf5da4b25dacb59dae61cacad",
+      "bytes": 132917,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.jpg",
+      "sha256": "aa31bfc5fe9d01bfb67b28bc0f33c5c7e4bc1f22ce0cca545d70658b7c54ccd2",
+      "bytes": 12951,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-rosie-tasks-small.mp4",
+      "sha256": "49cef792978bf6dabf537612d576baf3a2495976c2cdeb3246a82a1fbfd65f36",
+      "bytes": 134758,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-rosie-tasks-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-large.jpg",
+      "sha256": "f2ca0310df89a85d111ce57758fd4a8c62bc0c1def0d42a6e39d4157bb63f04c",
+      "bytes": 54530,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-large.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-large.mp4",
+      "sha256": "dd914c0b6b28c51ea5d45dd2516047fb6f5f7480ac2705d52603d5b566b734a8",
+      "bytes": 978202,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-large.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.jpg",
+      "sha256": "b3e299a28c771105e8bda7204e97212274e3d2ca4670c905a81bbbd622dd9a8b",
+      "bytes": 39472,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-portrait.mp4",
+      "sha256": "5f0ec2673bf54cb3b8e5cee9a12650379e31a6ecf8af9c860d05a56512ac0683",
+      "bytes": 372608,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-small.jpg",
+      "sha256": "dd6688713a78949f6ab5e5f25e803ae1babe0c9bc3eae3cc58cae87ede614bcd",
+      "bytes": 24808,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-small.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/component-servomotor-small.mp4",
+      "sha256": "39f2b4e63f6cbe5efcfb99d863983f73fbbef913f1addc99431ae9d5b0718a91",
+      "bytes": 411638,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\component-servomotor-small.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/h-frame-loop.mp4",
+      "sha256": "93438cec996c7f7f423b9d99df0d0c83fd3981de69d85e7d39a0d83e1b15611b",
+      "bytes": 6291114,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\h-frame-loop.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/h-frame-poster.jpg",
+      "sha256": "344ebed9564bdeedbc25f95d3f01d1acad1dda402a946fbfe48a8625994d3995",
+      "bytes": 123780,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\h-frame-poster.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.jpg",
+      "sha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a",
+      "bytes": 42801,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\mission-components-4x-portrait.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/mission-components-4x-portrait.mp4",
+      "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+      "bytes": 2333722,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\mission-components-4x-portrait.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/mission-components-4x.jpg",
+      "sha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b",
+      "bytes": 60102,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\mission-components-4x.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/mission-components-4x.mp4",
+      "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+      "bytes": 4145346,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\mission-components-4x.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/war-machine-poster-mobile.jpg",
+      "sha256": "463ec4020fe802b669d5230bb0c73a2a754a41f63406e3deca59ab34cbb85635",
+      "bytes": 33813,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\war-machine-poster-mobile.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/war-machine-poster.jpg",
+      "sha256": "da5f709e3327ee34c5d4defe41de07982f4732f15c5f96b34d72cb3bd9846c65",
+      "bytes": 28015,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\war-machine-poster.jpg"
+    },
+    {
+      "path": "buildrobots/v1/public/media/war-machine-welding-mobile.mp4",
+      "sha256": "b38f984abaabaeb1c6e67230536cdd920882257cad32291bdd47dd7f2a3a9667",
+      "bytes": 3937304,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\war-machine-welding-mobile.mp4"
+    },
+    {
+      "path": "buildrobots/v1/public/media/war-machine-welding.mp4",
+      "sha256": "1e121f516d296192c914032bec985367c1b1316835d89bb45f91203676bafa9e",
+      "bytes": 4650886,
+      "source": "C:\\Users\\timca\\gradient-cli-left-layout-485\\buildrobots\\v1\\public\\media\\war-machine-welding.mp4"
+    }
+  ]
+}

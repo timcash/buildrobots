@@ -1,0 +1,208 @@
+{
+  "key": "batteries-desktop",
+  "mode": "ground-camera",
+  "source": "components/batteries/batteries.blend",
+  "sourceSha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+  "sourceUnchanged": true,
+  "scene": "batteries/batteries-white.blend",
+  "sceneSha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e",
+  "bytes": 386471,
+  "approvedChanges": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "poses/60/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/60/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "checkedKeys": 3614,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 167,
+  "objectsAfter": 149,
+  "removedOverlays": [
+    {
+      "name": "01 / CELLS",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "01 / CELLS"
+    },
+    {
+      "name": "02 / INTERCONNECT",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "02 / INTERCONNECT"
+    },
+    {
+      "name": "03 / MANAGEMENT",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "03 / MANAGEMENT"
+    },
+    {
+      "name": "BATTERY / 07",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "BATTERY / 07"
+    },
+    {
+      "name": "Busbars and sensing",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Busbars and sensing"
+    },
+    {
+      "name": "Conductors link cells; sense leads reach the controller.",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Conductors link cells; sense leads reach the controller."
+    },
+    {
+      "name": "Cylindrical cells sit in an insulating carrier.",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Cylindrical cells sit in an insulating carrier."
+    },
+    {
+      "name": "Energy storage",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Energy storage"
+    },
+    {
+      "name": "FUNCTIONAL CUTAWAY",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "FUNCTIONAL CUTAWAY"
+    },
+    {
+      "name": "ILLUSTRATIVE / NOT TO SCALE",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "ILLUSTRATIVE / NOT TO SCALE"
+    },
+    {
+      "name": "IN MOTION",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "IN MOTION"
+    },
+    {
+      "name": "IN MOTION.001",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "IN MOTION"
+    },
+    {
+      "name": "Monitor and protect",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Monitor and protect"
+    },
+    {
+      "name": "Stored energy for mobile robots",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Stored energy for mobile robots"
+    },
+    {
+      "name": "Stored energy for mobile robots.001",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "Stored energy for mobile robots"
+    },
+    {
+      "name": "The BMS monitors cell conditions and manages power.",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "The BMS monitors cell conditions and manages power."
+    },
+    {
+      "name": "The enclosure closes around the protected pack.",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "The enclosure closes around the protected pack."
+    },
+    {
+      "name": "The enclosure opens to reveal the cell array.",
+      "type": "FONT",
+      "chain": [
+        "Orthographic camera"
+      ],
+      "text": "The enclosure opens to reveal the cell array."
+    }
+  ],
+  "overlayEvidence": "components/batteries/create_scene.py:278-296 label(..., stage, camera); hardware labels :232 BMS (bms_root) and :249-250 BATTERY PACK / ILLUSTRATIVE ASSEMBLY (cover_root) are kept",
+  "cameraAttachedKept": [],
+  "remainingLabels": [
+    {
+      "name": "BATTERY PACK",
+      "text": "BATTERY PACK",
+      "parent": "Cover lift"
+    },
+    {
+      "name": "BMS",
+      "text": "BMS",
+      "parent": "BMS lift"
+    },
+    {
+      "name": "ILLUSTRATIVE ASSEMBLY",
+      "text": "ILLUSTRATIVE ASSEMBLY",
+      "parent": "Cover lift"
+    }
+  ],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

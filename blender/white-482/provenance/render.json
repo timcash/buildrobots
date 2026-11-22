@@ -1,0 +1,349 @@
+{
+  "status": "PASS",
+  "blenderVersion": "5.1.2",
+  "device": "OPTIX",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "nativeFrameFormat": "8-bit straight-alpha RGBA PNG",
+  "renderRecipeSha256": "86477562f015cd4f73ea4714f56fb3030638b8a1347d848d096dff70464527ee",
+  "scenes": {
+    "servomotor-desktop": {
+      "sceneSha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090",
+      "frames": 217,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 8,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 172319537,
+      "meanRenderSeconds": 0.3277660328122328,
+      "workerRenderSeconds": 71.12522912025452,
+      "orderedFrameHashesSha256": "e3f1e1de74c79f86f5fbba5c2076d62f6968c8dd476b155c3ed3af697725c46d",
+      "receiptAndContentVerification": "PASS"
+    },
+    "reducer-desktop": {
+      "sceneSha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 205674689,
+      "meanRenderSeconds": 0.18566573309205875,
+      "workerRenderSeconds": 44.74544167518616,
+      "orderedFrameHashesSha256": "c58d9461d245ea63cbde362b91c7ed512cc65f6df2d5bb90d003d780ecbf6cf6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "ethercat-servo-drive-desktop": {
+      "sceneSha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 223351642,
+      "meanRenderSeconds": 0.38424657093538783,
+      "workerRenderSeconds": 92.60342359542847,
+      "orderedFrameHashesSha256": "5e70b1020a1bfcd73356afc253370baf1cee07ee2b0c34539735e66d72caacd2",
+      "receiptAndContentVerification": "PASS"
+    },
+    "industrial-camera-desktop": {
+      "sceneSha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 198437073,
+      "meanRenderSeconds": 0.4023612247957728,
+      "workerRenderSeconds": 96.96905517578125,
+      "orderedFrameHashesSha256": "48c2ee05a0e0b7437919a63ed1eab6c8ebc60327bc84bc0eabae41dc92033da7",
+      "receiptAndContentVerification": "PASS"
+    },
+    "industrial-fiber-laser-desktop": {
+      "sceneSha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 8,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 236480535,
+      "meanRenderSeconds": 0.20474053220630187,
+      "workerRenderSeconds": 49.34246826171875,
+      "orderedFrameHashesSha256": "ef4ba6dabf983d12a82987fce7ce8716ccd57f61c33c06996d476cf0f6dc3867",
+      "receiptAndContentVerification": "PASS"
+    },
+    "ai-chips-desktop": {
+      "sceneSha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 176089818,
+      "meanRenderSeconds": 0.26833856452055493,
+      "workerRenderSeconds": 64.66959404945374,
+      "orderedFrameHashesSha256": "a2ce8a3b7e44cc8ae30c3b268a90938ff626d9b96a822c5c4f27f1d0ac2bfb49",
+      "receiptAndContentVerification": "PASS"
+    },
+    "batteries-desktop": {
+      "sceneSha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 164408081,
+      "meanRenderSeconds": 0.2837509861625576,
+      "workerRenderSeconds": 68.38398766517639,
+      "orderedFrameHashesSha256": "265048757ac3e2c28969ed82e8709660f99d762e33badf4ec909945dd7fb0576",
+      "receiptAndContentVerification": "PASS"
+    },
+    "rosie-desktop": {
+      "sceneSha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a",
+      "frames": 193,
+      "size": [
+        1280,
+        960
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 104703060,
+      "meanRenderSeconds": 0.14932899400977892,
+      "workerRenderSeconds": 28.82049584388733,
+      "orderedFrameHashesSha256": "dc3a289ffd1462bcaa9c1b346f52f33eac161b01fd873c65515658ee3915a678",
+      "receiptAndContentVerification": "PASS"
+    },
+    "rosie-tasks-desktop": {
+      "sceneSha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183",
+      "frames": 145,
+      "size": [
+        1440,
+        512
+      ],
+      "samples": 10,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 61971602,
+      "meanRenderSeconds": 0.14382553265012543,
+      "workerRenderSeconds": 20.85470223426819,
+      "orderedFrameHashesSha256": "e5d4ef99c1d6e58093a72620a40ac0b0d0e1b651b5f424e7f902c7642b870a29",
+      "receiptAndContentVerification": "PASS"
+    },
+    "servomotor-portrait": {
+      "sceneSha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f",
+      "frames": 217,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 79508992,
+      "meanRenderSeconds": 0.28472048456218385,
+      "workerRenderSeconds": 61.7843451499939,
+      "orderedFrameHashesSha256": "8d2cb8bc43423439e34a7f691d4b9f9e377a9359d9b15b6b0032ad182a3e6649",
+      "receiptAndContentVerification": "PASS"
+    },
+    "reducer-portrait": {
+      "sceneSha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 90324312,
+      "meanRenderSeconds": 0.13179512835142523,
+      "workerRenderSeconds": 31.76262593269348,
+      "orderedFrameHashesSha256": "bc8800a36708534b168e34e0986bada915a6616ab7947175b8273a357041fe9b",
+      "receiptAndContentVerification": "PASS"
+    },
+    "ethercat-servo-drive-portrait": {
+      "sceneSha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 103479754,
+      "meanRenderSeconds": 0.3048881603969083,
+      "workerRenderSeconds": 73.47804665565491,
+      "orderedFrameHashesSha256": "42e6b2ec8bebbbfd9c5cc77b8689d921532fe9c428882ffb41bd05ba1b0e311e",
+      "receiptAndContentVerification": "PASS"
+    },
+    "industrial-camera-portrait": {
+      "sceneSha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 86080962,
+      "meanRenderSeconds": 0.3409388896340651,
+      "workerRenderSeconds": 82.16627240180969,
+      "orderedFrameHashesSha256": "8b1c3876476c5f2dfb2f78cdefd74b5cbed5d4b968c44ac70029fc5750b904e6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "industrial-fiber-laser-portrait": {
+      "sceneSha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 96670484,
+      "meanRenderSeconds": 0.15842067255518744,
+      "workerRenderSeconds": 38.17938208580017,
+      "orderedFrameHashesSha256": "cda7f78cc102bbe15c9592ac1f5dcd9978012ccdd422c71d6631d5ab52775b12",
+      "receiptAndContentVerification": "PASS"
+    },
+    "ai-chips-portrait": {
+      "sceneSha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 115900321,
+      "meanRenderSeconds": 0.1594430875976056,
+      "workerRenderSeconds": 38.42578411102295,
+      "orderedFrameHashesSha256": "64fd63637e966431c091a7e6f1bbca8fe2224ab4b2c4f5f770088c00da350ae6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "batteries-portrait": {
+      "sceneSha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 118154108,
+      "meanRenderSeconds": 0.17799673040872788,
+      "workerRenderSeconds": 42.89721202850342,
+      "orderedFrameHashesSha256": "2b525ba2239b46749afab048a0a08d6c327c491fca8e3ab206692d2943d67a88",
+      "receiptAndContentVerification": "PASS"
+    },
+    "rosie-portrait": {
+      "sceneSha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653",
+      "frames": 193,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 61311124,
+      "meanRenderSeconds": 0.10900908183557381,
+      "workerRenderSeconds": 21.038752794265747,
+      "orderedFrameHashesSha256": "16899df4e369e841dff9f601a67cb2d4e495e27a8786ed8fe226942c92061540",
+      "receiptAndContentVerification": "PASS"
+    },
+    "rosie-tasks-portrait": {
+      "sceneSha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd",
+      "frames": 145,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 43696199,
+      "meanRenderSeconds": 0.1421166074687037,
+      "workerRenderSeconds": 20.606908082962036,
+      "orderedFrameHashesSha256": "d6021245314d38244530002cea20caa97563ddceb971f4ba61323cdd694e5a3c",
+      "receiptAndContentVerification": "PASS"
+    },
+    "h-frame-desktop": {
+      "sceneSha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e",
+      "frames": 554,
+      "size": [
+        1280,
+        720
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 534450831,
+      "meanRenderSeconds": 0.35353141226923424,
+      "workerRenderSeconds": 195.85640239715576,
+      "orderedFrameHashesSha256": "a8916948853291ececcb8a766119645360f471b9e284cc55b0cae97b7018f413",
+      "receiptAndContentVerification": "PASS"
+    },
+    "h-frame-portrait": {
+      "sceneSha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3",
+      "frames": 554,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 365413253,
+      "meanRenderSeconds": 0.2922009814947521,
+      "workerRenderSeconds": 161.87934374809265,
+      "orderedFrameHashesSha256": "84b856cf9f685df2a7a23e2202234e72041988d2ddfe57a8e902674e18fdb98e",
+      "receiptAndContentVerification": "PASS"
+    },
+    "h-frame-mission": {
+      "sceneSha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f",
+      "frames": 138,
+      "size": [
+        1280,
+        720
+      ],
+      "samples": 10,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 109653568,
+      "meanRenderSeconds": 0.23524405990821728,
+      "workerRenderSeconds": 32.463680267333984,
+      "orderedFrameHashesSha256": "10cf5aed6da5b08559915a7750ce9113bf513592853ceb5a551a8e3771ab8f7a",
+      "receiptAndContentVerification": "PASS"
+    }
+  },
+  "totalFrames": 5248,
+  "totalRgbaBytes": 3348079945,
+  "totalWorkerRenderSeconds": 1338.0531532764435
+}

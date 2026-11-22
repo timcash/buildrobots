@@ -1,0 +1,25 @@
+{
+  "base": "3cecc3778f305ca66c08c4e56d1f47dbbb5746de",
+  "files": {
+    "blender/buildrobots/components/h-frame/h-frame.blend": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+    "blender/buildrobots/components/h-frame/h-frame-loop.blend": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+    "buildrobots/v1/public/media/h-frame-loop.mp4": "f4850a5bc9ac49e8da53b0e0c09c5688a1a51f6350967ca1621a6765c5545e0f",
+    "buildrobots/v1/public/media/h-frame-poster.jpg": "9a290d6374500dbf5ea3416111b73d5685ac327ea7dc3eea1bef32eb2faaf3a3",
+    "buildrobots/v1/public/media/component-h-frame-small.mp4": "851b9ee380305ea9ca503ea58de7cfff530df24270fee6225dd30629ffc1ed8b",
+    "buildrobots/v1/public/media/component-h-frame-small.jpg": "9d1485e892a40b411758eb0c0a5d26596292232d4dd4ff4b02d68e24423b080d",
+    "buildrobots/v1/public/media/component-h-frame-large.mp4": "d7c964dd65150d4ae7d9aa5015f7be50bd8a1fbe49cfd6130f9e12f60b7dcc61",
+    "buildrobots/v1/public/media/component-h-frame-large.jpg": "c089e5c719a2921c03457a3af467a437bdbe87f9978728d632efffcef8f9f594"
+  },
+  "hframe_landscape_metadata_sha256": "b5046546772d1dde96334502a4d0635cd420f4716c8b9a9eb4d66fcf6aff5911",
+  "other_component_landscape_metadata_sha256": {
+    "servomotor": "3c21b87b52ad8bcadb14c312f212376872fa920b0bb6052bce01396b832ca474",
+    "reducer": "f244017310b9a16408baf085230fce6c0696ad9fe04992d21ab9fdb6eef093a9",
+    "ethercat-servo-drive": "8edc4fec9296aa9ca650ae5bbf38c5627c4b461fef0770cda5699d413a477e74",
+    "industrial-camera": "8ba602da74e9e142fca7ec7486a1326476ee0be77c21e47b62cd56a00b78fbda",
+    "industrial-fiber-laser": "40b715ec40233247f7aec863c97c9a6cad6902c28194eac391ef98f05460c0c1",
+    "ai-chips": "abbff8253a9d02d2a7017bd135f220c87ccc22bcea6d121779e4d7500c30844d",
+    "batteries": "6db5c4f5792633e5ba8e993f9ba6c839778486b7ee72e9b3ee42db96d4420cb8",
+    "rosie": "a1c177ef4ff0ab4ad2af8f88066010d21ea1e525e97bac5265bb708790bad573",
+    "rosie-tasks": "983282895ca1b757a63ca4446409f36ae3b0326d9e48bf7c384377c1e6ee6d14"
+  }
+}

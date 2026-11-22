@@ -1,0 +1,19 @@
+{
+  "id": "batteries",
+  "source": "components\\batteries\\batteries.blend",
+  "sourceSha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.06000008434057236,
+    0.9399999380111694,
+    0.4071255028247833,
+    0.9328744411468506
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

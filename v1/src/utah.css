@@ -1,0 +1,117 @@
+/*
+ * /utah/: Robotics in Utah. The video sections are the homepage's (home.css): the render is the
+ * section's backdrop, with the title in the top left and the copy in the bottom left. The text
+ * sections between them are ordinary page flow: a title, then copy, tables and lists at a readable
+ * width. Black on white, with the homepage's teal for numbers and labels.
+ */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: 10px 14px; color: #fff; background: #000; font: 600 15px var(--sans); text-shadow: none; }
+.skip-link:focus { left: 8px; top: 8px; }
+
+.utah-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(20px, 3.5svh, 32px);
+  padding: clamp(56px, 10svh, 104px) var(--edge-right) clamp(56px, 10svh, 104px) var(--edge-left);
+  border-top: 1px solid rgb(0 0 0 / 16%);
+  font-family: var(--sans);
+  background: #fff;
+}
+.utah-section > * { grid-column: 1; grid-row: auto; }
+.utah-section > .corner-title { max-width: min(100%, 24ch); }
+.utah-section:focus { outline: none; }
+
+.utah-copy { width: min(44rem, 100%); font-size: 17px; line-height: 1.6; }
+.utah-copy p { margin: 0 0 1em; }
+.utah-copy > :last-child { margin-bottom: 0; }
+.utah-lead { font-size: clamp(19px, 2.1vw, 24px); font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.utah-status { padding: 12px 14px; border-left: 2px solid var(--hud); font-size: 15px; background: #f3f5f4; }
+.utah-rules, .utah-open { display: grid; gap: 12px; margin: 0; padding-left: 1.3em; }
+.utah-rules li::marker { color: var(--hud); font: 600 13px var(--hud-mono); }
+
+/* Three figures side by side; one per row on a phone. */
+.utah-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; width: min(56rem, 100%); margin: 0; }
+.utah-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 12px; border-top: 2px solid #000; }
+.utah-stats dt { margin-top: 6px; color: #333; font: 600 12px/1.4 var(--hud-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.utah-stats dd { margin: 0; font-size: clamp(34px, 6.2vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; }
+
+.utah-section nav:has(.home-index) { width: min(760px, 100%); }
+.utah-section .plan-phases { width: min(46rem, 100%); font-family: var(--sans); }
+.utah-section .plan-phases h3 { font-family: var(--sans); font-size: 19px; font-weight: 700; }
+.utah-section .plan-phases p { font-size: 16px; line-height: 1.6; }
+
+/* Links to the policy's sections, as a wrapping row. */
+.utah-contents { display: flex; flex-wrap: wrap; gap: 4px 22px; width: min(56rem, 100%); padding-top: 14px; border-top: 1px solid rgb(0 0 0 / 16%); }
+.utah-contents a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hud); font: 600 13px var(--hud-mono); letter-spacing: 0.04em; }
+
+/* The pipeline: numbered stages, each closed by its gate. */
+.gate-flow { list-style: none; counter-reset: stage; display: grid; gap: 0; width: min(52rem, 100%); margin: 0; padding: 0; }
+.gate-flow li { counter-increment: stage; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 20px 0 22px; border-top: 1px solid rgb(0 0 0 / 16%); }
+.gate-flow li::before { content: counter(stage, decimal-leading-zero); grid-row: 1 / span 4; color: var(--hud); font: 700 13px/1.9 var(--hud-mono); }
+.gate-flow :is(h3, p) { grid-column: 2; margin: 0; }
+.gate-flow h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.gate-flow p { font-size: 16px; line-height: 1.55; }
+.gate-flow .gate-when { margin: 2px 0 8px; color: #333; font: 600 12px/1.5 var(--hud-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.gate-flow .gate { position: relative; margin-top: 12px; padding: 10px 12px 10px 34px; background: #f3f5f4; }
+.gate-flow .gate::before { content: ""; position: absolute; left: 12px; top: 16px; width: 10px; height: 10px; border: 2px solid var(--hud); transform: rotate(45deg); }
+.gate-flow .gate strong { margin-right: 6px; color: var(--hud); font: 700 12px var(--hud-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.utah-table { width: min(64rem, 100%); border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.utah-table :is(th, td) { padding: 13px 20px 13px 0; border-top: 1px solid rgb(0 0 0 / 16%); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.utah-table :is(th, td):last-child { padding-right: 0; }
+.utah-table thead th { padding-top: 0; border-top: 0; color: var(--hud); font: 600 12px/1.4 var(--hud-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.utah-table tbody th { width: 24%; font-weight: 700; }
+.utah-table tbody tr:last-child :is(th, td) { border-bottom: 1px solid rgb(0 0 0 / 16%); }
+
+/* The 100 parts: one disclosure per component, closed until asked for. */
+.part-list { width: min(64rem, 100%); border-top: 1px solid rgb(0 0 0 / 16%); }
+.part-list:last-of-type { border-bottom: 1px solid rgb(0 0 0 / 16%); }
+.part-list + .part-list { margin-top: calc(-1 * clamp(20px, 3.5svh, 32px)); }
+.part-list summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; min-height: 44px; padding: 13px 0; font-size: 18px; font-weight: 700; cursor: pointer; }
+.part-list summary small { color: #333; font: 600 12px var(--hud-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.part-reference { margin: 0 0 14px; color: #333; font-size: 15px; }
+.part-groups { display: grid; gap: 8px 40px; padding-bottom: 18px; }
+.part-group h4 { margin: 0 0 6px; color: var(--hud); font: 600 12px var(--hud-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.part-group ol { margin: 0; padding-left: 2.2em; font-size: 15px; line-height: 1.4; }
+.part-group li { padding: 5px 0; }
+.part-group li::marker { color: #555; font: 500 12px var(--hud-mono); }
+.part-group li > span { margin-right: 8px; }
+.part-group em { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; font: 600 11px/1.5 var(--hud-mono); font-style: normal; letter-spacing: 0.04em; white-space: nowrap; }
+.part-group em[data-route="L"] { color: #fff; border-color: var(--hud); background: var(--hud); }
+.part-group em[data-route="U"] { color: #000; }
+.part-group em[data-route="E"] { color: #555; border-style: dashed; }
+
+.utah-sources { display: grid; gap: 10px; width: min(48rem, 100%); margin: 0; padding-left: 1.2em; font-size: 16px; line-height: 1.5; }
+.utah-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 12px 0 0; }
+.utah-join { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; color: #fff; background: #000; font: 700 14px var(--hud-mono); letter-spacing: 0.3px; text-decoration: none; }
+.utah-join:hover { background: var(--hud); }
+.utah-home { display: inline-flex; align-items: center; min-height: 44px; color: var(--hud); font: 700 14px/1.25 var(--sans); text-underline-offset: 0.2em; }
+.utah-page .screen-render .panel .utah-home { margin-top: -4px; }
+
+@media (min-width: 900px) {
+  .part-groups { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phones: each table row becomes a block, with the column name above every value. */
+@media (max-width: 760px) {
+  .utah-copy { font-size: 16px; }
+  .utah-stats { grid-template-columns: minmax(0, 1fr); }
+  .utah-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .utah-table, .utah-table :is(tbody, tr, th, td) { display: block; width: auto; }
+  .utah-table tr { padding: 14px 0; border-top: 1px solid rgb(0 0 0 / 16%); }
+  .utah-table tbody tr:last-child { border-bottom: 1px solid rgb(0 0 0 / 16%); }
+  .utah-table :is(th, td), .utah-table tbody tr:last-child :is(th, td) { padding: 0 0 8px; border: 0; }
+  .utah-table :is(th, td):last-child { padding-bottom: 0; }
+  .utah-table tbody th { width: auto; font-size: 17px; }
+  .utah-table td::before { content: attr(data-label); display: block; color: var(--hud); font: 600 11px/1.6 var(--hud-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  .gate-flow li { grid-template-columns: 34px minmax(0, 1fr); }
+}
+/* Narrow phones: the sourcing label sits under the component's name instead of squeezing it. */
+@media (max-width: 599px) {
+  .utah-section .home-index a { grid-template-columns: 2.6em minmax(0, 1fr); }
+  .utah-section .home-index small { grid-column: 2; }
+}
+
+@media print {
+  .media-toggle, .screen-actions, .skip-link { display: none; }
+  .part-list:not([open]) > :not(summary) { display: block; }
+}

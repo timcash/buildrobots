@@ -1,0 +1,427 @@
+{
+  "key": "ethercat-servo-drive-desktop",
+  "mode": "backplate",
+  "source": "components/ethercat-servo-drive/ethercat-servo-drive.blend",
+  "sourceSha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+  "sourceUnchanged": true,
+  "scene": "ethercat-servo-drive/ethercat-servo-drive-white.blend",
+  "sceneSha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5",
+  "bytes": 288525,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 8707,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 410,
+  "objectsAfter": 376,
+  "removedOverlays": [
+    {
+      "name": "01 / PACKAGING",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "01 / PACKAGING"
+    },
+    {
+      "name": "02 / NETWORK",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "02 / NETWORK"
+    },
+    {
+      "name": "03 / CONTROL",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "03 / CONTROL"
+    },
+    {
+      "name": "04 / POWER",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "04 / POWER"
+    },
+    {
+      "name": "05 / THERMAL",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "05 / THERMAL"
+    },
+    {
+      "name": "ASSEMBLY",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "ASSEMBLY"
+    },
+    {
+      "name": "Active phase marker",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase marker.001",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase marker.002",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase marker.003",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase marker.004",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Aluminum fins transfer heat to the surrounding air.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Aluminum fins transfer heat to the surrounding air."
+    },
+    {
+      "name": "Camera-space captions",
+      "type": "EMPTY",
+      "chain": [
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Control board",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Control board"
+    },
+    {
+      "name": "DRIVE / 05",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "DRIVE / 05"
+    },
+    {
+      "name": "Drive closes",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Drive closes"
+    },
+    {
+      "name": "EtherCAT carries motion commands and drive status.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "EtherCAT carries motion commands and drive status."
+    },
+    {
+      "name": "EtherCAT ports",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "EtherCAT ports"
+    },
+    {
+      "name": "FUNCTIONAL CUTAWAY",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "FUNCTIONAL CUTAWAY"
+    },
+    {
+      "name": "Finned heat sink",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Finned heat sink"
+    },
+    {
+      "name": "IN MOTION",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "IN MOTION"
+    },
+    {
+      "name": "IN and OUT link the drive to its neighbors.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "IN and OUT link the drive to its neighbors."
+    },
+    {
+      "name": "Inactive phase marker",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Inactive phase marker.001",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Inactive phase marker.002",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Inactive phase marker.003",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Inactive phase marker.004",
+      "type": "MESH",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Synchronized motion",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Synchronized motion"
+    },
+    {
+      "name": "The controller uses feedback to correct motion.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "The controller uses feedback to correct motion."
+    },
+    {
+      "name": "The ports, boards and cover return to their seats.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "The ports, boards and cover return to their seats."
+    },
+    {
+      "name": "The side cover lifts to expose the electronics.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "The side cover lifts to expose the electronics."
+    },
+    {
+      "name": "The switches meter current into U, V and W.",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "The switches meter current into U, V and W."
+    },
+    {
+      "name": "Three-phase inverter",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Three-phase inverter"
+    },
+    {
+      "name": "Vented enclosure",
+      "type": "FONT",
+      "chain": [
+        "Camera-space captions",
+        "Product camera"
+      ],
+      "text": "Vented enclosure"
+    }
+  ],
+  "overlayEvidence": "components/ethercat-servo-drive/create_scene.py:306 empty('Camera-space captions', camera); :316-337 titles, phase markers and captions",
+  "cameraAttachedKept": [],
+  "remainingLabels": [
+    {
+      "name": "+",
+      "text": "+",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "DIGITAL MOTION CONTROL",
+      "text": "DIGITAL MOTION CONTROL",
+      "parent": "01B | Vented side cover"
+    },
+    {
+      "name": "DSP",
+      "text": "DSP",
+      "parent": "03 | Control and network PCB"
+    },
+    {
+      "name": "EC / 01",
+      "text": "EC / 01",
+      "parent": "01B | Vented side cover"
+    },
+    {
+      "name": "ESC",
+      "text": "ESC",
+      "parent": "03 | Control and network PCB"
+    },
+    {
+      "name": "FB",
+      "text": "FB",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "I/O",
+      "text": "I/O",
+      "parent": "03 | Control and network PCB"
+    },
+    {
+      "name": "IN",
+      "text": "IN",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "MOTION CONTROL",
+      "text": "MOTION CONTROL",
+      "parent": "03 | Control and network PCB"
+    },
+    {
+      "name": "OUT",
+      "text": "OUT",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "PHY",
+      "text": "PHY",
+      "parent": "03 | Control and network PCB"
+    },
+    {
+      "name": "SERVO DRIVE",
+      "text": "SERVO DRIVE",
+      "parent": "01B | Vented side cover"
+    },
+    {
+      "name": "STO",
+      "text": "STO",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "U",
+      "text": "U",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "V",
+      "text": "V",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "W",
+      "text": "W",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    },
+    {
+      "name": "−",
+      "text": "−",
+      "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+    }
+  ],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

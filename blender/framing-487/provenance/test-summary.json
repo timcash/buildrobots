@@ -1,0 +1,17 @@
+{
+  "edition": "component-framing-487-r2",
+  "date": "2026-11-10",
+  "host": "Legion (composition, encode, QA, tests); build-1 RTX 5090 OptiX (portrait H-frame native render)",
+  "npmCheck": {"status": "PASS", "tests": 117, "failed": 0, "skipped": 0, "typescript": "PASS", "build": "PASS", "workerDryRun": "PASS"},
+  "browser": {"status": "PASS", "passed": 103, "failed": 0, "flaky": 0, "skipped": 0,
+              "runs": ["landing + section-corners + mobile-hud: 60 passed (4.8 min)", "components + tour + component-framing: 43 passed (5.1 min)"],
+              "note": "Run in two halves to fit the command time limit; Playwright started its own fresh server on 5191 for each. component-framing.spec.ts checks the served bytes equal mission-media.json. After the runs, only two comments in component-framing.spec.ts were reworded; its logic is unchanged."},
+  "utahFixture": {"status": "PASS", "passed": 11, "failed": 0, "servers": "fresh task-owned 5297/5298"},
+  "go": {"status": "PASS", "directory": "buildrobots/v1",
+         "test": {"command": "go test -count=1 ./...", "exit": 0, "packageSeconds": 1.568},
+         "vet": {"command": "go vet ./...", "exit": 0},
+         "environment": "task-local GOCACHE and GOTMPDIR outside the source tree (avoids a shared-cache access failure and the independence test scanning generated sources)",
+         "runBy": "coordinator"},
+  "mediaQa": {"status": "PASS", "decodedFrames": 828, "heldAppearancesPerLayout": 516, "heldClipped": 0,
+              "landscapeOverlappedByPartnerExitGeometryOnly": 7, "exact24fpsTimestamps": 828}
+}

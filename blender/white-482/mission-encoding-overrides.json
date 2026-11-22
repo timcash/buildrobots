@@ -1,0 +1,17 @@
+{
+  "layouts": {
+    "landscape": {
+      "crf": 13,
+      "forceLastFrameKeyframe": true,
+      "x264Zone": {
+        "startFrame": 240,
+        "endFrameInclusive": 275,
+        "bitrateMultiplier": 1.15
+      }
+    },
+    "portrait": {
+      "crf": 15,
+      "forceLastFrameKeyframe": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "host": "build-1",
+  "root": "C:/amr-render/hframe-loop-20261109-portrait-01",
+  "sha256": {
+    "h-frame-portrait.blend": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+    "render_loop.py": "8f3326fe0d19584d8d1578928276f319babbabdf38276d6f3ae38d0422321419"
+  },
+  "security": "Existing identity; BatchMode=yes; StrictHostKeyChecking=yes; no security changes",
+  "cpu_frames": "Preserved separately in .render/h-frame/final-v1; never reused"
+}

@@ -1,0 +1,4 @@
+# Current nonpublic masters and compact visual evidence use Git LFS.
+# Native .blend variants inherit the repository root rule.
+masters/*.mp4 filter=lfs diff=lfs merge=lfs -text
+evidence/*.png filter=lfs diff=lfs merge=lfs -text

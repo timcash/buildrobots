@@ -1,0 +1,17 @@
+{
+  "name": "War Machine v3",
+  "file": "war-machine.blend",
+  "sha256": "e52486d5a34d3c06981e30691a62dd0036a47eecafe828d963a8850dc5587d81",
+  "bytes": 23941573,
+  "controls": 38,
+  "loop_seconds": 92.09956808164611,
+  "frame_start": 1,
+  "frame_end": 2211,
+  "required_plugins": [],
+  "includes_mig_head": true,
+  "verification": {
+    "checked_controls": 38,
+    "sample_count": 10,
+    "loop_matrix_error": 0
+  }
+}

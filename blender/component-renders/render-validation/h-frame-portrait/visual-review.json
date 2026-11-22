@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "method": "Inspected decoded 13-frame contact sheet, full-resolution active weld (encoded frame 177), last/first seam pair and native JPEG poster; preview review preceded full render. Temporal validation also uses per-frame camera easing/closure checks and encoded timestamp/seam/motion metrics.",
+  "findings": [
+    "Centered full-cell overview includes arms, stands, turntable and deck throughout station swap.",
+    "Native portrait close-up clearly shows active weld/torch and blue fixture; no crop from landscape or baked text.",
+    "Approach and retreat show progressive scaling with preserved quintic easing.",
+    "Last/first overview framing matches; measured decoded seam MAD 0.6956/255 and master closure 0.0918/255.",
+    "Top HUD band stays calm; lower close-up contains deck, so mobile layout must keep central weld readable."
+  ],
+  "reviewed_media_sha256": {
+    "component-h-frame-portrait.mp4": "24df520cdd43a2209896cdd82db6ee3a23cea382c2f4f66ee26038f016fd92c2",
+    "component-h-frame-portrait.jpg": "ff2f52877ff04f7d23b9a11de6c4794110e211dd9d588f9b4c0ad3c133cca3cf"
+  },
+  "reviewed_evidence_sha256": {
+    "contact-sheet.png": "c0a98eddf256217f56beb0ea668330302fdf040eef9f87ec106a804e38ba1981",
+    "decoded-0177.png": "ccdfcef56a844ff757c517512da38b9f3575470b7024a2cc6ccf6209ea3a7f07",
+    "loop-seam.png": "bd5f7345cbe48ef2a1c054a8934b604904536311cffadb90c5de92e80acf3245"
+  }
+}

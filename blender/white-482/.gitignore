@@ -1,0 +1,20 @@
+# Regenerable render/encode caches and local diagnostic work.
+__pycache__/
+encoded/
+frames*/
+mission/
+mission-*/
+quality-*/
+preview*/
+render-logs/
+scenes/
+scenes-camera-only-trial/
+staging/
+diagnostics/
+*.zip
+*.jsonl
+*.partial
+
+# Only compact reviewed evidence belongs in this source package.
+!evidence/
+!evidence/*.png

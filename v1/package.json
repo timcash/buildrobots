@@ -1,0 +1,35 @@
+{
+  "name": "buildrobots-v1",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5190",
+    "dev:api": "wrangler dev --ip 127.0.0.1 --port 5191 --var PREVIEW_ORIGINS:http://127.0.0.1:5190,http://127.0.0.1:5191,https://legion.tail3786ed.ts.net",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "test:browser": "playwright test",
+    "bench:components": "playwright test -c test/bench/playwright.config.ts",
+    "video:weld": "node video/weld-timeline.mjs",
+    "check": "npm test && npm run build && wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/saira": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "h3-js": "^4.4.0",
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.179.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "wrangler": "^4.149.0"
+  }
+}

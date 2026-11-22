@@ -1,0 +1,35 @@
+{
+  "key": "servomotor-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/servomotor/servomotor-portrait.blend",
+  "sourceSha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+  "sourceUnchanged": true,
+  "scene": "servomotor/servomotor-portrait-white.blend",
+  "sceneSha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f",
+  "bytes": 314918,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 7719,
+  "checkedFrames": [
+    1,
+    54,
+    108,
+    162,
+    217
+  ],
+  "objectsBefore": 320,
+  "objectsAfter": 320,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

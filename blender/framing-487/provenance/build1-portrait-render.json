@@ -1,0 +1,20 @@
+{
+  "issue": 487,
+  "key": "h-frame-mission-portrait",
+  "host": "build-1 (RTX 5090), C:/amr-render/component-framing-487-portrait-20261110-r1",
+  "renderer": "C:/amr-render/blender-5.1.2-windows-x64/blender.exe, Cycles OptiX, scene samples 10, OpenImageDenoise on GPU, 4 CPU threads, BelowNormal, 2 hidden workers",
+  "executedBy": "coordinator, through reviewed strict-SSH operations (no remote command from the implementation session)",
+  "package": {
+    "archiveSha256": "8bd4db2276a33c05a8cef5d15294b647183d2693c76fc7d0f1a42c86e7552716",
+    "manifestSha256": "e7e71c37a3bda234e3e46dabbd90c23d99a1f0acd69726bb1951ba1d8286555b",
+    "scene": "scenes-portrait/h-frame/h-frame-mission-portrait-white.blend",
+    "sceneSha256": "2fb91b4c4a1501ed0ee599c519d0773e6e9e566aed848f0020a392739ce2c5da",
+    "renderScriptSha256": "86477562f015cd4f73ea4714f56fb3030638b8a1347d848d096dff70464527ee"
+  },
+  "preview": {"frames": [601, 1153, 1289, 1697], "archiveSha256": "99305d8235befed76641d10b3ea4ef083536cda3984f8cc586f9b3a690527840", "bytes": 4470824,
+              "alphaBox": [28, 48, 871, 1212], "predictedBox": [29.4, 48.4, 870.6, 1211.6], "edgeAlpha": 0},
+  "final": {"frames": 138, "nativeFrames": "601..1697 step 8", "size": [900, 1260],
+            "archiveSha256": "33856f8b11d756ff0f2d07eb331b11be3cd9a4c41211051619170fc35113ae9a",
+            "verifiedBy": ["coordinator verify-return PASS", "implementation session independent verify-return PASS"],
+            "alphaUnion": [28, 48, 871, 1212], "perFrame": "sources.json (portrait h-frame: sourceSha256, receiptSha256, bounds, cacheSha256)"}
+}

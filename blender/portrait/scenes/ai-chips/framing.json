@@ -1,0 +1,19 @@
+{
+  "id": "ai-chips",
+  "source": "components\\ai-chips\\ai-chips-loop.blend",
+  "sourceSha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.06000000983476639,
+    0.9399999380111694,
+    0.41585585474967957,
+    0.9241440892219543
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

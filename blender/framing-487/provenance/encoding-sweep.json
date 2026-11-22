@@ -1,0 +1,18 @@
+{
+  "purpose": "Choose CRF from the real #487 r2 reference frames (compose.render, lossless RGB), products band only",
+  "method": "libx264 slow, High 4.0, yuv420p, GOP 48, frame 413 keyframe, faststart; ffmpeg ssim/psnr of the decoded products band (portrait y<992, landscape y<520) against the lossless reference; 2x nearest-neighbour crops of the H-frame (frame 344) and AI chips (frame 150) compared visually",
+  "portrait": {
+    "15": {"bytes": 5449257, "ssim": 0.993928, "psnrDb": 41.919},
+    "16": {"bytes": 4833256, "ssim": 0.993598, "psnrDb": 41.616},
+    "17": {"bytes": 4287644, "ssim": 0.993236, "psnrDb": 41.297},
+    "18": {"bytes": 3804258, "ssim": 0.992816, "psnrDb": 40.950},
+    "19": {"bytes": 3376065, "ssim": 0.992354, "psnrDb": 40.591}
+  },
+  "landscape": {
+    "13": {"bytes": 6653224, "ssim": 0.995152, "psnrDb": 42.565, "lowerCanvasMin": 253},
+    "15": {"bytes": 5248270, "ssim": 0.994608, "psnrDb": 41.986, "lowerCanvasMin": 255},
+    "16": {"bytes": 4664885, "ssim": 0.99428, "psnrDb": 41.666, "lowerCanvasMin": 250}
+  },
+  "chosen": {"portrait": 18, "landscape": 15},
+  "reason": "No visible difference at 2x zoom versus CRF15/13. Portrait 18 fits the 4 MiB budget. Landscape 16 tinted the clipped lower canvas to 250 (frames 175-191) and failed the >=253 check, so 15 was kept (lower canvas 255, 5.0 MiB, 5.5 MiB budget)."
+}

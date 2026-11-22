@@ -1,0 +1,14 @@
+{
+  "repository": "advanced-metal-research/amr-website",
+  "reference": "https://advancedmetalresearch.com/",
+  "cycle": {
+    "path": "assets/js/wm-cycle.js",
+    "blob": "25f25a726f5038bb4976fcdc645f42338cc20cfc",
+    "local": "wm-cycle.cjs"
+  },
+  "renderer_reviewed": {
+    "path": "assets/js/wm-line.js",
+    "blob": "4200c7a3076502a264b95065ee9bad8ef2dc818b"
+  },
+  "notes": "The reference cycle is byte-identical to the planner used to bake the native Blender rig. Tests compare both exported arms against this planner at ten sample frames. The production page plays the single Blender GLB clip through Three.js."
+}

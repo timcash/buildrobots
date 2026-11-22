@@ -1,0 +1,35 @@
+{
+  "key": "industrial-fiber-laser-portrait",
+  "mode": "backplate",
+  "source": "portrait/scenes/industrial-fiber-laser/industrial-fiber-laser-portrait.blend",
+  "sourceSha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+  "sourceUnchanged": true,
+  "scene": "industrial-fiber-laser/industrial-fiber-laser-portrait-white.blend",
+  "sceneSha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e",
+  "bytes": 223630,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 4960,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 205,
+  "objectsAfter": 205,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

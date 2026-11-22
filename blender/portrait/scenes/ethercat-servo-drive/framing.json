@@ -1,0 +1,19 @@
+{
+  "id": "ethercat-servo-drive",
+  "source": "components\\ethercat-servo-drive\\ethercat-servo-drive.blend",
+  "sourceSha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+  "width": 720,
+  "height": 1280,
+  "frames": 240,
+  "fps": 24,
+  "checkedFrames": 241,
+  "projectedBounds": [
+    0.059999845921993256,
+    0.9399998188018799,
+    0.48696163296699524,
+    0.8530383706092834
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

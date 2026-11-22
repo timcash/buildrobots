@@ -1,0 +1,22 @@
+{
+  "edition": "component-framing-487-r2",
+  "date": "2026-11-10",
+  "reviewer": "Independent final code and media review (not the implementation author)",
+  "reviewedMedia": {
+    "portraitVideoSha256": "77954541c2e24799774e797e6903d5ef9256e66a9d730f44aa2d49751a01dc0c",
+    "landscapeVideoSha256": "f2c5f399c822a0540c880c14d732978dcb3de42a936fdd2c2369942eeb1e7c5f"
+  },
+  "outcome": "no implementation blockers",
+  "reviewerChecks": [
+    "all 828 decoded frames, independently",
+    "all 1032 held appearances (516 per layout)",
+    "the 7 landscape partner-exit geometry-only cases are legitimate",
+    "quality thresholds unchanged from the reviewed recipe",
+    "exact pixel identity of all 138 returned native portrait H-frame frames with the sources used; no synthetic final sources"
+  ],
+  "findings": [
+    {"severity": "P3", "summary": "the H-frame baseline is a reconstructed uncompressed #482 frame 344, while the browser samples near frame 330; this is neither two decoded videos nor the same pose",
+     "resolution": "The comments in component-framing.spec.ts were corrected, and the docs and provenance wording were updated to match. No data or test logic changed."}
+  ],
+  "authorChecks": "see test-summary.json and visual-review.json (author-run npm, browser, Utah and media QA; coordinator-run Go)"
+}

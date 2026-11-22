@@ -1,0 +1,232 @@
+{
+  "status": "completed",
+  "render_host": "build-1",
+  "completed_at_utc": "2026-11-07T17:44:54.6441701Z",
+  "validation": "Both videos fully decoded and inspected; codecs, dimensions, duration, 240 frames, motion and seams passed",
+  "preserved_originals": [
+    {
+      "path": "blender/ai-chips/create_ai_chips.py",
+      "sha256": "d884353986ea9ffb0e8af04a0d2a93e795e2da1b6593385576fafe3ae8c564b6"
+    },
+    {
+      "path": "blender/ai-chips/ai-chips.blend",
+      "sha256": "483297a615ea17a6071a549c981b264107fd01d96cb63fc0f3992c952b87e2c1"
+    },
+    {
+      "path": "blender/ai-chips/Saira-OFL.txt",
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+    }
+  ],
+  "files": [
+    {
+      "path": "blender/ai-chips/ai-chips-loop.blend",
+      "bytes": 743373,
+      "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9"
+    },
+    {
+      "path": "blender/ai-chips/create_scene.py",
+      "bytes": 3850,
+      "sha256": "19bad8bd3308c6e7eb6eac929750929c244d16af12c1d1cb639eea493213e4e8"
+    },
+    {
+      "path": "blender/ai-chips/README.md",
+      "bytes": 1732,
+      "sha256": "a5b8bfa6d4f2a3ef6410192076639ceb6873215480143b386e1e812437838760"
+    },
+    {
+      "path": "blender/batteries/batteries.blend",
+      "bytes": 394166,
+      "sha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252"
+    },
+    {
+      "path": "blender/batteries/create_scene.py",
+      "bytes": 16511,
+      "sha256": "1581568ab4a6ef06f9dc87f7e4b75551d6664bd139d56338ff908684eddcc5b8"
+    },
+    {
+      "path": "blender/batteries/README.md",
+      "bytes": 1892,
+      "sha256": "d8f31079f9d3feea9380b23bdaa23ddde1d48978f368efa7024ceb294afca7c0"
+    },
+    {
+      "path": "blender/batteries/Saira-OFL.txt",
+      "bytes": 4386,
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+    },
+    {
+      "path": "blender/component-renders/encode_remote.py",
+      "bytes": 2152,
+      "sha256": "45d3e757f21c3318086348d94a8c38b4412c5c9d4654630a7f048ed2cbb78d0b"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/20261107T093150516-Preview.log",
+      "bytes": 1481,
+      "sha256": "7cfb3336015f35fc17a2ce02665338f516af3c2006f93d604d05e3f436efabcc"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/20261107T093230248-Final.log",
+      "bytes": 1425,
+      "sha256": "35d3dd2261fd5aa41bc2592e098ec51c83dc66e7dcf254abc33d43fdf4d69916"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/20261107T094309260-Encode.log",
+      "bytes": 5893,
+      "sha256": "71a3a1ddb163ff62c70a6732de49d7dba7da226df5f758c126093edc072bb131"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/ai-chips-remote-scene.json",
+      "bytes": 597,
+      "sha256": "4a499159ac9ebfab5e862282c03d5c10979aa9515405d0cb01dee8b03bbf01af"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/batteries-remote-scene.json",
+      "bytes": 595,
+      "sha256": "bc8d60fb0c6c06b9591b3f836e3acfa5f29e9dc6c741c9eaf1ba7b94fb03632b"
+    },
+    {
+      "path": "blender/component-renders/evidence/final-run/render-assets.json",
+      "bytes": 6086,
+      "sha256": "dd2c0a8c11d39bfb3efbd0eb67305770419035c88ccacab9cfeae0178f88ee25"
+    },
+    {
+      "path": "blender/component-renders/evidence/preview-review.json",
+      "bytes": 731,
+      "sha256": "ee81e7bd3f14d6796e666b01d2c93bc53d8fb276891654360be1a5ac935291d2"
+    },
+    {
+      "path": "blender/component-renders/evidence/render-assets.json",
+      "bytes": 6086,
+      "sha256": "dd2c0a8c11d39bfb3efbd0eb67305770419035c88ccacab9cfeae0178f88ee25"
+    },
+    {
+      "path": "blender/component-renders/README.md",
+      "bytes": 3987,
+      "sha256": "2923c212e4810d4948f20d42c724c1dc73436cd25ae24644b2fcb918bd79f0a8"
+    },
+    {
+      "path": "blender/component-renders/render_remote.py",
+      "bytes": 2247,
+      "sha256": "50c16f37519bd80e2b6a5b27d323dd28b9316bedcbb367ceb3ab986eb10b13f3"
+    },
+    {
+      "path": "blender/component-renders/run_build1.ps1",
+      "bytes": 4172,
+      "sha256": "84d3b6c10d6a7f35a9ef16cd0fc62b1826e6bd91d8e6642741da76e33df12a37"
+    },
+    {
+      "path": "blender/component-renders/stage_build1.ps1",
+      "bytes": 3004,
+      "sha256": "25a58f5f3b9be5bda8f9195ddcf5ef691f1e1f9157a3601a7b2b5bb4ded393d1"
+    },
+    {
+      "path": "blender/component-renders/validate_media.py",
+      "bytes": 4111,
+      "sha256": "80876b58c826ece36548cb96c637de51dc1f25dc2e2319be6ae1e12548677968"
+    },
+    {
+      "path": "blender/component-renders/verify_scene.py",
+      "bytes": 3748,
+      "sha256": "ff7faf6a2d5c1bfff9711d99d7a36e03de136b97a9a1d21f132b7f768f771ae7"
+    },
+    {
+      "path": "renders/ai-chips/ai-chips-loop.mp4",
+      "bytes": 2186222,
+      "sha256": "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9"
+    },
+    {
+      "path": "renders/ai-chips/ai-chips-poster.png",
+      "bytes": 1137476,
+      "sha256": "5260d0cf9e536017cb9f7dc9de0f2213063ff690d2332cd51283e18002d12804"
+    },
+    {
+      "path": "renders/ai-chips/validation/contact-sheet.png",
+      "bytes": 397483,
+      "sha256": "39c935f79d768d786460bc4c959d1caf10db67e703892153197eef23586c153a"
+    },
+    {
+      "path": "renders/ai-chips/validation/encode-provenance.json",
+      "bytes": 265,
+      "sha256": "462dbd9e679ff5148ae16de9b7888ed1df21c3df976d296cfab0e99cac7d2ea7"
+    },
+    {
+      "path": "renders/ai-chips/validation/loop-seam.png",
+      "bytes": 171230,
+      "sha256": "82f65b0dfbafc38c0e5da0b1b89ca528d9ffcdb3852f78ac55a269b4882e549d"
+    },
+    {
+      "path": "renders/ai-chips/validation/master-frames/frame_0001.png",
+      "bytes": 1137476,
+      "sha256": "5260d0cf9e536017cb9f7dc9de0f2213063ff690d2332cd51283e18002d12804"
+    },
+    {
+      "path": "renders/ai-chips/validation/master-frames/frame_0241.png",
+      "bytes": 1137377,
+      "sha256": "7145d36bdbf748ff451e789a8c77f54481a7a72889732b629bf36a4aaa414b36"
+    },
+    {
+      "path": "renders/ai-chips/validation/media-validation.json",
+      "bytes": 922,
+      "sha256": "b1a2015dcea708462be80fd366064e9825b4ce3f14bc7fd24ea644b0bf5601a6"
+    },
+    {
+      "path": "renders/ai-chips/validation/render-provenance.json",
+      "bytes": 2656,
+      "sha256": "e69df93a024b8979a01ecd861d0c181d17e8d0239f453804f7ca83ef356bba6b"
+    },
+    {
+      "path": "renders/ai-chips/validation/visual-review.json",
+      "bytes": 685,
+      "sha256": "55fa73df148a41c4a66346974fe4672c300a92d72e9fb949435b7a649f7e33a4"
+    },
+    {
+      "path": "renders/batteries/batteries-loop.mp4",
+      "bytes": 1209927,
+      "sha256": "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487"
+    },
+    {
+      "path": "renders/batteries/batteries-poster.png",
+      "bytes": 1033542,
+      "sha256": "0da73d8bbb4b2c8f75996645a717b069b8c5c3f9fbff8619cc0e83d8d06b2525"
+    },
+    {
+      "path": "renders/batteries/validation/contact-sheet.png",
+      "bytes": 286369,
+      "sha256": "f833983a1fd8ce01be1b84e0f88ea306b01fd60a4a234154c792fc33d1b39aaf"
+    },
+    {
+      "path": "renders/batteries/validation/encode-provenance.json",
+      "bytes": 266,
+      "sha256": "7ae5f7db1787421cc2aad49dd169910522a4ef877330c69370984c8e4e514a10"
+    },
+    {
+      "path": "renders/batteries/validation/loop-seam.png",
+      "bytes": 86072,
+      "sha256": "9fc8458cb78001cf48a7d4175fafbafea41f9f2938cb2cb0810bab98705a1140"
+    },
+    {
+      "path": "renders/batteries/validation/master-frames/frame_0001.png",
+      "bytes": 1033542,
+      "sha256": "0da73d8bbb4b2c8f75996645a717b069b8c5c3f9fbff8619cc0e83d8d06b2525"
+    },
+    {
+      "path": "renders/batteries/validation/master-frames/frame_0241.png",
+      "bytes": 1033640,
+      "sha256": "e901d4e779317ac2980330703ce2f1f2c31e33b6998131438e86a9e1cd6b4a79"
+    },
+    {
+      "path": "renders/batteries/validation/media-validation.json",
+      "bytes": 923,
+      "sha256": "4313efd1169a7cfa177d4ef1304d33bd9e56527f040a2eb234525609f3ff0677"
+    },
+    {
+      "path": "renders/batteries/validation/render-provenance.json",
+      "bytes": 2653,
+      "sha256": "9e3b85182448ac83e393f9e1ad8b96bdbd29c5802959cd12ec1c9ad5d47207fe"
+    },
+    {
+      "path": "renders/batteries/validation/visual-review.json",
+      "bytes": 712,
+      "sha256": "ea76759f3f36208fa72d2b60cc32a94a3582413d2aec0a01e29377d283a92a3e"
+    }
+  ]
+}

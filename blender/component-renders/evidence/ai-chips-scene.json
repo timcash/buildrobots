@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "scene": "ai-chips-loop.blend",
+  "blender": "5.1.2",
+  "resolution": [
+    1280,
+    1024
+  ],
+  "fps": 24,
+  "frames": 240,
+  "closure_frame": 241,
+  "mesh_objects": 156,
+  "packed_fonts": 1,
+  "normalized_framing_extrema": [
+    0.08869415521621704,
+    0.023300066590309143,
+    0.785652220249176,
+    0.9446061253547668
+  ],
+  "checks": [
+    "packed dependencies",
+    "visible motion",
+    "structural seam",
+    "all-frame model and caption framing"
+  ],
+  "pixels_rendered": false,
+  "pixel_validation": "pending build-1 rendering"
+}

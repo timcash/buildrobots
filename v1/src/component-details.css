@@ -1,0 +1,78 @@
+.component-detail .detail-still {
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  border-top: 1px solid #d9e2df;
+}
+.component-detail .detail-still:first-child { border-top: 0; }
+.detail-still .panel {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  max-width: 36rem;
+  padding-bottom: var(--edge-bottom);
+}
+.material-graphic {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  place-self: center;
+  width: min(100%, 32rem);
+  margin: 16px 0;
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid #bdd4ce;
+  border-left: 4px solid #00594f;
+  background: #eef6f4;
+  color: #073d36;
+  overflow-wrap: anywhere;
+}
+.material-label {
+  margin: 0 0 12px;
+  font: 600 0.75rem/1.4 var(--hud-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.material-graphic ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 700;
+}
+.material-source { text-align: center; }
+.source-label {
+  margin: 0;
+  font: 600 clamp(1.35rem, 5vw, 3rem)/1.2 var(--hud-mono);
+}
+.detail-note { margin: 0 0 6px; font-size: 0.875rem; line-height: 1.4; color: #404d4a; }
+.detail-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hud);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+/* Mobile & portrait detail pages: keep breakdown hero copy compact so the centered render fits cleanly in 100svh. */
+@media not all and (min-aspect-ratio: 1001/1000) {
+  .component-detail .screen-render {
+    --copy-room: clamp(200px, 36svh, 260px);
+    --frame-h: max(180px, calc(100svh - var(--title-room) - var(--copy-room)));
+  }
+  .component-detail .panel-index {
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+  .component-detail .panel-summary {
+    margin: 0 0 6px;
+    font-size: clamp(15px, 4.2vw, 18px);
+    line-height: 1.38;
+  }
+  .component-detail .detail-note {
+    margin: 0 0 2px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}

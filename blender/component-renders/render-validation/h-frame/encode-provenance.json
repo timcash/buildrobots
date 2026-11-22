@@ -1,0 +1,11 @@
+{
+  "master_crf": 17,
+  "small_crf": 20,
+  "large_crf": 22,
+  "preset": "slow",
+  "prior_rejected_encode": ".render/h-frame/encoded-gpu-0300",
+  "prior_small_crf": 27,
+  "prior_small_seam_mad": 1.8706223773034119,
+  "final_media": ".render/h-frame/encoded-gpu-0300-v3",
+  "note": "Raised web quality rather than relaxing the 1.5/255 encoded seam limit; failed staging retained."
+}

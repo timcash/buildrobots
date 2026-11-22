@@ -1,0 +1,35 @@
+{
+  "status": "automated checks passed; visual inspection passed",
+  "video": "ai-chips-loop.mp4",
+  "bytes": 2186222,
+  "sha256": "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9",
+  "stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 1024,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "duration": "10.000000",
+    "nb_read_frames": "240"
+  },
+  "sample_frames": [
+    1,
+    65,
+    90,
+    120,
+    160,
+    200,
+    240
+  ],
+  "motion_mean_absolute_difference": [
+    19.777774302164712,
+    20.543544006347656,
+    20.32643025716146,
+    19.894210306803384,
+    17.540182240804036,
+    0.19633534749348958
+  ],
+  "master_seam_mean_absolute_difference": 2.7720133463541666e-05,
+  "encoded_seam_mean_absolute_difference": 0.19633534749348958,
+  "visual_review": "passed; decoded sample frames, contact sheet and loop seam inspected"
+}

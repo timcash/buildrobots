@@ -1,0 +1,185 @@
+{
+  "status": "PASS",
+  "edgeAlphaMax": {
+    "servomotor": 0,
+    "reducer": 0,
+    "ethercat-servo-drive": 0,
+    "industrial-camera": 0,
+    "industrial-fiber-laser": 0,
+    "ai-chips": 0,
+    "batteries": 0,
+    "rosie": 0,
+    "rosie-tasks": 0,
+    "h-frame": 0
+  },
+  "items": [
+    {
+      "id": "servomotor",
+      "crop": [
+        0,
+        134,
+        720,
+        588
+      ],
+      "start": 3,
+      "end": 57,
+      "outputFrames": 54,
+      "slot": 0,
+      "groupSize": 2
+    },
+    {
+      "id": "reducer",
+      "crop": [
+        0,
+        152,
+        720,
+        554
+      ],
+      "start": 0,
+      "end": 60,
+      "outputFrames": 60,
+      "slot": 1,
+      "groupSize": 2
+    },
+    {
+      "id": "ethercat-servo-drive",
+      "crop": [
+        0,
+        148,
+        720,
+        562
+      ],
+      "start": 60,
+      "end": 120,
+      "outputFrames": 60,
+      "slot": 0,
+      "groupSize": 2
+    },
+    {
+      "id": "industrial-camera",
+      "crop": [
+        0,
+        190,
+        720,
+        478
+      ],
+      "start": 60,
+      "end": 120,
+      "outputFrames": 60,
+      "slot": 1,
+      "groupSize": 2
+    },
+    {
+      "id": "industrial-fiber-laser",
+      "crop": [
+        0,
+        156,
+        720,
+        544
+      ],
+      "start": 120,
+      "end": 180,
+      "outputFrames": 60,
+      "slot": 0,
+      "groupSize": 2
+    },
+    {
+      "id": "ai-chips",
+      "crop": [
+        0,
+        56,
+        720,
+        744
+      ],
+      "start": 120,
+      "end": 180,
+      "outputFrames": 60,
+      "slot": 1,
+      "groupSize": 2
+    },
+    {
+      "id": "batteries",
+      "crop": [
+        0,
+        44,
+        720,
+        768
+      ],
+      "start": 180,
+      "end": 240,
+      "outputFrames": 60,
+      "slot": 0,
+      "groupSize": 2
+    },
+    {
+      "id": "rosie",
+      "crop": [
+        0,
+        174,
+        720,
+        510
+      ],
+      "start": 186,
+      "end": 234,
+      "outputFrames": 48,
+      "slot": 1,
+      "groupSize": 2
+    },
+    {
+      "id": "rosie-tasks",
+      "crop": [
+        0,
+        36,
+        720,
+        786
+      ],
+      "start": 240,
+      "end": 276,
+      "outputFrames": 36,
+      "slot": 0,
+      "groupSize": 1
+    },
+    {
+      "id": "h-frame",
+      "crop": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "start": 276,
+      "end": 414,
+      "outputFrames": 138,
+      "slot": 0,
+      "groupSize": 1
+    }
+  ],
+  "outputs": {
+    "landscape": {
+      "video": "mission-components-4x.mp4",
+      "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+      "bytes": 4145346,
+      "composedSafeAreaMin": 255,
+      "encodingSettings": {
+        "crf": 13,
+        "forceLastFrameKeyframe": true,
+        "x264Zone": {
+          "startFrame": 240,
+          "endFrameInclusive": 275,
+          "bitrateMultiplier": 1.15
+        }
+      }
+    },
+    "portrait": {
+      "video": "mission-components-4x-portrait.mp4",
+      "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+      "bytes": 2333722,
+      "composedSafeAreaMin": 255,
+      "encodingSettings": {
+        "crf": 15,
+        "forceLastFrameKeyframe": true
+      }
+    }
+  },
+  "validation": "Output hashes and bytes match final per-file QA and visual approval; raw encoder command vectors are intentionally omitted."
+}

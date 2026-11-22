@@ -1,0 +1,47 @@
+{
+  "key": "ai-chips-portrait",
+  "mode": "ground-camera",
+  "source": "portrait/scenes/ai-chips/ai-chips-portrait.blend",
+  "sourceSha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+  "sourceUnchanged": true,
+  "scene": "ai-chips/ai-chips-portrait-white.blend",
+  "sceneSha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118",
+  "bytes": 519689,
+  "approvedChanges": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "poses/60/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/60/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "checkedKeys": 5486,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 227,
+  "objectsAfter": 227,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

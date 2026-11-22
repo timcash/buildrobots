@@ -1,0 +1,212 @@
+{
+  "key": "servomotor-desktop",
+  "mode": "backplate",
+  "source": "components/servomotor/servomotor.blend",
+  "sourceSha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+  "sourceUnchanged": true,
+  "scene": "servomotor/servomotor-white.blend",
+  "sceneSha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090",
+  "bytes": 357901,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 7079,
+  "checkedFrames": [
+    1,
+    54,
+    108,
+    162,
+    217
+  ],
+  "objectsBefore": 340,
+  "objectsAfter": 320,
+  "removedOverlays": [
+    {
+      "name": "01  Stator callout",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "01  Stator label",
+      "type": "FONT",
+      "chain": [
+        "01  Stator callout",
+        "Orthographic product camera"
+      ],
+      "text": "01  STATOR"
+    },
+    {
+      "name": "01  Stator leader",
+      "type": "CURVE",
+      "chain": [
+        "01  Stator callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "01  Stator leader endpoint",
+      "type": "CURVE",
+      "chain": [
+        "01  Stator callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "01  Stator leader endpoint.001",
+      "type": "CURVE",
+      "chain": [
+        "01  Stator callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "02  Rotor callout",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "02  Rotor label",
+      "type": "FONT",
+      "chain": [
+        "02  Rotor callout",
+        "Orthographic product camera"
+      ],
+      "text": "02  ROTOR"
+    },
+    {
+      "name": "02  Rotor leader",
+      "type": "CURVE",
+      "chain": [
+        "02  Rotor callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "02  Rotor leader endpoint",
+      "type": "CURVE",
+      "chain": [
+        "02  Rotor callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "02  Rotor leader endpoint.001",
+      "type": "CURVE",
+      "chain": [
+        "02  Rotor callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "03  Shaft callout",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "03  Shaft label",
+      "type": "FONT",
+      "chain": [
+        "03  Shaft callout",
+        "Orthographic product camera"
+      ],
+      "text": "03  SHAFT"
+    },
+    {
+      "name": "03  Shaft leader",
+      "type": "CURVE",
+      "chain": [
+        "03  Shaft callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "03  Shaft leader endpoint",
+      "type": "CURVE",
+      "chain": [
+        "03  Shaft callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "03  Shaft leader endpoint.001",
+      "type": "CURVE",
+      "chain": [
+        "03  Shaft callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "04  Encoder callout",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "04  Encoder label",
+      "type": "FONT",
+      "chain": [
+        "04  Encoder callout",
+        "Orthographic product camera"
+      ],
+      "text": "04  ENCODER"
+    },
+    {
+      "name": "04  Encoder leader",
+      "type": "CURVE",
+      "chain": [
+        "04  Encoder callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "04  Encoder leader endpoint",
+      "type": "CURVE",
+      "chain": [
+        "04  Encoder callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "04  Encoder leader endpoint.001",
+      "type": "CURVE",
+      "chain": [
+        "04  Encoder callout",
+        "Orthographic product camera"
+      ],
+      "text": null
+    }
+  ],
+  "overlayEvidence": "components/servomotor/create_scene.py:184 callout root added with parent=camera; :189 label text and :196 leader are children of that root",
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

@@ -1,0 +1,829 @@
+{
+  "landscape": {
+    "status": "PASS",
+    "dimensions": [
+      1280,
+      800
+    ],
+    "productsBandEnd": 520,
+    "decodedFrames": 414,
+    "uniqueFrames": 410,
+    "changedFramePairsAboveMAD0_1": 404,
+    "safeAreaMin": 255,
+    "maximumFrameMAE": 0.6357008463541667,
+    "maximumProductBoxMAE": 2.281253443526171,
+    "posterMAE": 0.3489833984375,
+    "seamMAE": 0.0,
+    "heldAppearances": 516,
+    "pixelMeasuredHeldAppearances": 509,
+    "overlappedByPartnerExit": [
+      {
+        "frame": 52,
+        "id": "reducer"
+      },
+      {
+        "frame": 53,
+        "id": "reducer"
+      },
+      {
+        "frame": 229,
+        "id": "batteries"
+      },
+      {
+        "frame": 230,
+        "id": "batteries"
+      },
+      {
+        "frame": 231,
+        "id": "batteries"
+      },
+      {
+        "frame": 232,
+        "id": "batteries"
+      },
+      {
+        "frame": 233,
+        "id": "batteries"
+      }
+    ],
+    "heldPixelClipping": 0,
+    "maximumInkOutsideGeometryPx": 2.480392156862763,
+    "budgetMiB": 5.5,
+    "bytes": 5248270,
+    "occupancy": {
+      "servomotor": {
+        "nativeKey": "servomotor-desktop",
+        "representativeOutputFrame": 29,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 354,
+          "height": 308,
+          "box": [
+            104,
+            132,
+            458,
+            440
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 532.0036563071297,
+          "height": 396.40625
+        },
+        "after": {
+          "width": 531,
+          "height": 395,
+          "box": [
+            16,
+            48,
+            547,
+            443
+          ],
+          "bandBoxAreaFraction": 0.31512169471153845
+        },
+        "widthRatio": 1.5,
+        "heightRatio": 1.2824675324675325,
+        "boxAreaRatio": 1.9237012987012987,
+        "heldFramesChecked": 42,
+        "heldClippingCount": 0
+      },
+      "reducer": {
+        "nativeKey": "reducer-desktop",
+        "representativeOutputFrame": 29,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 490,
+          "height": 308,
+          "box": [
+            700,
+            105,
+            1190,
+            413
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 609.7312326227989,
+          "height": 314.2690909090909
+        },
+        "after": {
+          "width": 610,
+          "height": 315,
+          "box": [
+            655,
+            85,
+            1265,
+            400
+          ],
+          "bandBoxAreaFraction": 0.28868689903846156
+        },
+        "widthRatio": 1.2448979591836735,
+        "heightRatio": 1.0227272727272727,
+        "boxAreaRatio": 1.273191094619666,
+        "heldFramesChecked": 46,
+        "heldClippingCount": 0
+      },
+      "ethercat-servo-drive": {
+        "nativeKey": "ethercat-servo-drive-desktop",
+        "representativeOutputFrame": 89,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 412,
+          "height": 330,
+          "box": [
+            166,
+            91,
+            578,
+            421
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 575.6790505675955,
+          "height": 403.628025477707
+        },
+        "after": {
+          "width": 575,
+          "height": 402,
+          "box": [
+            29,
+            78,
+            604,
+            480
+          ],
+          "bandBoxAreaFraction": 0.34728064903846156
+        },
+        "widthRatio": 1.395631067961165,
+        "heightRatio": 1.2181818181818183,
+        "boxAreaRatio": 1.7001323918799647,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "industrial-camera": {
+        "nativeKey": "industrial-camera-desktop",
+        "representativeOutputFrame": 89,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 506,
+          "height": 295,
+          "box": [
+            693,
+            107,
+            1199,
+            402
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 575.3386581469648,
+          "height": 290.0740740740741
+        },
+        "after": {
+          "width": 575,
+          "height": 290,
+          "box": [
+            670,
+            85,
+            1245,
+            375
+          ],
+          "bandBoxAreaFraction": 0.25052584134615385
+        },
+        "widthRatio": 1.1363636363636365,
+        "heightRatio": 0.9830508474576272,
+        "boxAreaRatio": 1.1171032357473036,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "industrial-fiber-laser": {
+        "nativeKey": "industrial-fiber-laser-portrait",
+        "representativeOutputFrame": 149,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 478,
+          "height": 324,
+          "box": [
+            84,
+            84,
+            562,
+            408
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 608.0130293159609,
+          "height": 412.0095923261391
+        },
+        "after": {
+          "width": 603,
+          "height": 408,
+          "box": [
+            16,
+            55,
+            619,
+            463
+          ],
+          "bandBoxAreaFraction": 0.36962740384615383
+        },
+        "widthRatio": 1.2615062761506277,
+        "heightRatio": 1.2592592592592593,
+        "boxAreaRatio": 1.588563458856346,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "ai-chips": {
+        "nativeKey": "ai-chips-portrait",
+        "representativeOutputFrame": 149,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 354,
+          "height": 343,
+          "box": [
+            771,
+            74,
+            1125,
+            417
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 505.7001620745542,
+          "height": 488.69798657718115
+        },
+        "after": {
+          "width": 506,
+          "height": 489,
+          "box": [
+            708,
+            16,
+            1214,
+            505
+          ],
+          "bandBoxAreaFraction": 0.3717457932692308
+        },
+        "widthRatio": 1.4293785310734464,
+        "heightRatio": 1.4256559766763848,
+        "boxAreaRatio": 2.0378020457577706,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "batteries": {
+        "nativeKey": "batteries-portrait",
+        "representativeOutputFrame": 209,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 334,
+          "height": 359,
+          "box": [
+            178,
+            75,
+            512,
+            434
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 455.42288557213925,
+          "height": 488.94883720930227
+        },
+        "after": {
+          "width": 456,
+          "height": 489,
+          "box": [
+            93,
+            16,
+            549,
+            505
+          ],
+          "bandBoxAreaFraction": 0.33501201923076923
+        },
+        "widthRatio": 1.3652694610778444,
+        "heightRatio": 1.3621169916434541,
+        "boxAreaRatio": 1.859656731106033,
+        "heldFramesChecked": 43,
+        "heldClippingCount": 0
+      },
+      "rosie": {
+        "nativeKey": "rosie-portrait",
+        "representativeOutputFrame": 209,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 447,
+          "height": 318,
+          "box": [
+            692,
+            109,
+            1139,
+            427
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 543.0285714285714,
+          "height": 386.4358353510896
+        },
+        "after": {
+          "width": 543,
+          "height": 386,
+          "box": [
+            656,
+            73,
+            1199,
+            459
+          ],
+          "bandBoxAreaFraction": 0.31490084134615387
+        },
+        "widthRatio": 1.2147651006711409,
+        "heightRatio": 1.2138364779874213,
+        "boxAreaRatio": 1.474526191380693,
+        "heldFramesChecked": 36,
+        "heldClippingCount": 0
+      },
+      "rosie-tasks": {
+        "nativeKey": "rosie-tasks-desktop",
+        "representativeOutputFrame": 257,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 110,
+          "height": 313,
+          "box": [
+            579,
+            91,
+            689,
+            404
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 1234.4558139534884,
+          "height": 275.95238095238096
+        },
+        "after": {
+          "width": 1235,
+          "height": 277,
+          "box": [
+            23,
+            123,
+            1258,
+            400
+          ],
+          "bandBoxAreaFraction": 0.51396484375
+        },
+        "widthRatio": 11.227272727272727,
+        "heightRatio": 0.8849840255591054,
+        "boxAreaRatio": 9.935957014231775,
+        "heldFramesChecked": 24,
+        "heldClippingCount": 0
+      },
+      "h-frame": {
+        "nativeKey": "h-frame-mission",
+        "representativeOutputFrame": 344,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 648,
+          "height": 385,
+          "box": [
+            290,
+            91,
+            938,
+            476
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 797.6608187134503,
+          "height": 474.3137254901961
+        },
+        "after": {
+          "width": 798,
+          "height": 475,
+          "box": [
+            236,
+            19,
+            1034,
+            494
+          ],
+          "bandBoxAreaFraction": 0.5694861778846154
+        },
+        "widthRatio": 1.2314814814814814,
+        "heightRatio": 1.2337662337662338,
+        "boxAreaRatio": 1.5193602693602695,
+        "heldFramesChecked": 126,
+        "heldClippingCount": 0
+      }
+    },
+    "decodeCommand": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-xerror",
+      "-filter_threads",
+      "4",
+      "-threads",
+      "4",
+      "-i",
+      "C:\\Users\\timca\\gradient-cli-component-framing-487\\buildrobots\\v1\\.render\\component-framing-487\\media-v3\\mission-components-4x.mp4",
+      "-threads",
+      "4",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-"
+    ],
+    "videoSha256": "f2c5f399c822a0540c880c14d732978dcb3de42a936fdd2c2369942eeb1e7c5f",
+    "posterSha256": "9be8440802c0129b9bc675d722fa3dc94020145f44c10c4a2f50a540666efd8f",
+    "contactSheetSha256": "aaae71fd25029fe762492c50abeaf0a94a09646af8c897978c0ee0f171191842",
+    "timestampsChecked": 414,
+    "maximumTimestampErrorSeconds": 3.333333342681044e-07
+  },
+  "portrait": {
+    "status": "PASS",
+    "dimensions": [
+      720,
+      1280
+    ],
+    "productsBandEnd": 992,
+    "decodedFrames": 414,
+    "uniqueFrames": 409,
+    "changedFramePairsAboveMAD0_1": 400,
+    "safeAreaMin": 255,
+    "maximumFrameMAE": 1.0425676359953704,
+    "maximumProductBoxMAE": 2.409998266479748,
+    "posterMAE": 0.4158127170138889,
+    "seamMAE": 0.0,
+    "heldAppearances": 516,
+    "pixelMeasuredHeldAppearances": 516,
+    "overlappedByPartnerExit": [],
+    "heldPixelClipping": 0,
+    "maximumInkOutsideGeometryPx": 2.7046232876712395,
+    "budgetMiB": 4,
+    "bytes": 3804258,
+    "occupancy": {
+      "servomotor": {
+        "nativeKey": "servomotor-desktop",
+        "representativeOutputFrame": 29,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 271,
+          "height": 235,
+          "box": [
+            183,
+            103,
+            454,
+            338
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 398.91442155309034,
+          "height": 345.9446721311475
+        },
+        "after": {
+          "width": 556,
+          "height": 414,
+          "box": [
+            42,
+            23,
+            598,
+            437
+          ],
+          "bandBoxAreaFraction": 0.3222782258064516
+        },
+        "widthRatio": 2.0516605166051662,
+        "heightRatio": 1.7617021276595746,
+        "boxAreaRatio": 3.6144146973384625,
+        "heldFramesChecked": 42,
+        "heldClippingCount": 0
+      },
+      "reducer": {
+        "nativeKey": "reducer-desktop",
+        "representativeOutputFrame": 29,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 373,
+          "height": 235,
+          "box": [
+            173,
+            430,
+            546,
+            665
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 515.7358490566037,
+          "height": 322.74
+        },
+        "after": {
+          "width": 639,
+          "height": 329,
+          "box": [
+            41,
+            544,
+            680,
+            873
+          ],
+          "bandBoxAreaFraction": 0.29434223790322583
+        },
+        "widthRatio": 1.7131367292225201,
+        "heightRatio": 1.4,
+        "boxAreaRatio": 2.398391420911528,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "ethercat-servo-drive": {
+        "nativeKey": "ethercat-servo-drive-desktop",
+        "representativeOutputFrame": 89,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 314,
+          "height": 252,
+          "box": [
+            231,
+            71,
+            545,
+            323
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 509.8378378378378,
+          "height": 411.21867881548974
+        },
+        "after": {
+          "width": 640,
+          "height": 446,
+          "box": [
+            36,
+            92,
+            676,
+            538
+          ],
+          "bandBoxAreaFraction": 0.3996415770609319
+        },
+        "widthRatio": 2.038216560509554,
+        "heightRatio": 1.7698412698412698,
+        "boxAreaRatio": 3.607319785663735,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "industrial-camera": {
+        "nativeKey": "industrial-camera-desktop",
+        "representativeOutputFrame": 89,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 435,
+          "height": 254,
+          "box": [
+            143,
+            416,
+            578,
+            670
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 520.7147335423197,
+          "height": 304.78477690288713
+        },
+        "after": {
+          "width": 635,
+          "height": 320,
+          "box": [
+            39,
+            582,
+            674,
+            902
+          ],
+          "bandBoxAreaFraction": 0.28449820788530467
+        },
+        "widthRatio": 1.4597701149425288,
+        "heightRatio": 1.2598425196850394,
+        "boxAreaRatio": 1.839080459770115,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "industrial-fiber-laser": {
+        "nativeKey": "industrial-fiber-laser-portrait",
+        "representativeOutputFrame": 149,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 364,
+          "height": 247,
+          "box": [
+            169,
+            66,
+            533,
+            313
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 439.1205211726384,
+          "height": 298.1127098321343
+        },
+        "after": {
+          "width": 561,
+          "height": 381,
+          "box": [
+            77,
+            22,
+            638,
+            403
+          ],
+          "bandBoxAreaFraction": 0.29925655241935484
+        },
+        "widthRatio": 1.5412087912087913,
+        "heightRatio": 1.54251012145749,
+        "boxAreaRatio": 2.3773301597188237,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "ai-chips": {
+        "nativeKey": "ai-chips-portrait",
+        "representativeOutputFrame": 149,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 270,
+          "height": 262,
+          "box": [
+            228,
+            406,
+            498,
+            668
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 439.13452188006477,
+          "height": 424.13422818791946
+        },
+        "after": {
+          "width": 569,
+          "height": 550,
+          "box": [
+            76,
+            421,
+            645,
+            971
+          ],
+          "bandBoxAreaFraction": 0.43815804211469533
+        },
+        "widthRatio": 2.1074074074074076,
+        "heightRatio": 2.099236641221374,
+        "boxAreaRatio": 4.42394684761097,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "batteries": {
+        "nativeKey": "batteries-portrait",
+        "representativeOutputFrame": 209,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 255,
+          "height": 274,
+          "box": [
+            239,
+            59,
+            494,
+            333
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 417.8009950248757,
+          "height": 448.2031007751938
+        },
+        "after": {
+          "width": 530,
+          "height": 569,
+          "box": [
+            96,
+            22,
+            626,
+            591
+          ],
+          "bandBoxAreaFraction": 0.42222502240143367
+        },
+        "widthRatio": 2.0784313725490198,
+        "heightRatio": 2.076642335766423,
+        "boxAreaRatio": 4.316158580220409,
+        "heldFramesChecked": 48,
+        "heldClippingCount": 0
+      },
+      "rosie": {
+        "nativeKey": "rosie-portrait",
+        "representativeOutputFrame": 209,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 360,
+          "height": 256,
+          "box": [
+            155,
+            426,
+            515,
+            682
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 374.44126984126984,
+          "height": 266.93946731234877
+        },
+        "after": {
+          "width": 497,
+          "height": 353,
+          "box": [
+            82,
+            617,
+            579,
+            970
+          ],
+          "bandBoxAreaFraction": 0.24563312051971326
+        },
+        "widthRatio": 1.3805555555555555,
+        "heightRatio": 1.37890625,
+        "boxAreaRatio": 1.9036566840277778,
+        "heldFramesChecked": 36,
+        "heldClippingCount": 0
+      },
+      "rosie-tasks": {
+        "nativeKey": "rosie-tasks-desktop",
+        "representativeOutputFrame": 257,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 167,
+          "height": 472,
+          "box": [
+            267,
+            119,
+            434,
+            591
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 259.3915343915344,
+          "height": 732.9924242424242
+        },
+        "after": {
+          "width": 291,
+          "height": 940,
+          "box": [
+            215,
+            25,
+            506,
+            965
+          ],
+          "bandBoxAreaFraction": 0.3829805107526882
+        },
+        "widthRatio": 1.7425149700598803,
+        "heightRatio": 1.9915254237288136,
+        "boxAreaRatio": 3.470262864102304,
+        "heldFramesChecked": 24,
+        "heldClippingCount": 0
+      },
+      "h-frame": {
+        "nativeKey": "h-frame-mission-portrait",
+        "representativeOutputFrame": 344,
+        "method": "decoded non-white bounding box inside the component tile",
+        "before482": {
+          "width": 520,
+          "height": 309,
+          "box": [
+            79,
+            239,
+            599,
+            548
+          ]
+        },
+        "firstPass487Geometry": {
+          "width": 665.2007797270956,
+          "height": 395.26143790849676
+        },
+        "after": {
+          "width": 685,
+          "height": 849,
+          "box": [
+            18,
+            121,
+            703,
+            970
+          ],
+          "bandBoxAreaFraction": 0.8142431115591398
+        },
+        "widthRatio": 1.3173076923076923,
+        "heightRatio": 2.7475728155339807,
+        "boxAreaRatio": 3.6193988050784167,
+        "heldFramesChecked": 126,
+        "heldClippingCount": 0
+      }
+    },
+    "decodeCommand": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-xerror",
+      "-filter_threads",
+      "4",
+      "-threads",
+      "4",
+      "-i",
+      "C:\\Users\\timca\\gradient-cli-component-framing-487\\buildrobots\\v1\\.render\\component-framing-487\\media-v3\\mission-components-4x-portrait.mp4",
+      "-threads",
+      "4",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-"
+    ],
+    "videoSha256": "77954541c2e24799774e797e6903d5ef9256e66a9d730f44aa2d49751a01dc0c",
+    "posterSha256": "6c0231672d8454019e8d14c53dcd88858ab2552f7aca0655ff77a653b4726316",
+    "contactSheetSha256": "8ddd56d98b43c36f2d6a3f69d2bf56d853cd5d14dcebd426b917e04762e8e71e",
+    "timestampsChecked": 414,
+    "maximumTimestampErrorSeconds": 3.333333342681044e-07
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "method": "after = H-frame luma<245 box measured in the browser on the page's own decoded r2 playback sample near output frame 330 (first sample at or after 13.75 s), x the drawn scale; before = reconstructed uncompressed #482 frame-344 box (validate.py before482; never played in a browser) x the #482 page scale at that viewport. Nearby held poses, not an identical pose; not two decoded videos.",
+  "viewports": {
+    "320x568": {
+      "beforeWidth": 161,
+      "beforeHeight": 95,
+      "afterWidth": 202,
+      "afterHeight": 279,
+      "areaGain": 3.68,
+      "beforeScale": 0.309,
+      "afterScale": 0.298
+    },
+    "360x800": {
+      "beforeWidth": 253,
+      "beforeHeight": 150,
+      "afterWidth": 340,
+      "afterHeight": 469,
+      "areaGain": 4.19,
+      "beforeScale": 0.486,
+      "afterScale": 0.5
+    },
+    "390x844": {
+      "beforeWidth": 266,
+      "beforeHeight": 158,
+      "afterWidth": 368,
+      "afterHeight": 508,
+      "areaGain": 4.45,
+      "beforeScale": 0.511,
+      "afterScale": 0.542
+    },
+    "844x390": {
+      "beforeWidth": 244,
+      "beforeHeight": 145,
+      "afterWidth": 355,
+      "afterHeight": 211,
+      "areaGain": 2.11,
+      "beforeScale": 0.377,
+      "afterScale": 0.442
+    },
+    "1440x900": {
+      "beforeWidth": 627,
+      "beforeHeight": 373,
+      "afterWidth": 904,
+      "afterHeight": 538,
+      "areaGain": 2.08,
+      "beforeScale": 0.968,
+      "afterScale": 1.125
+    },
+    "1920x1080": {
+      "beforeWidth": 758,
+      "beforeHeight": 450,
+      "afterWidth": 1005,
+      "afterHeight": 598,
+      "areaGain": 1.76,
+      "beforeScale": 1.17,
+      "afterScale": 1.25
+    },
+    "2560x1440": {
+      "beforeWidth": 1049,
+      "beforeHeight": 624,
+      "afterWidth": 1302,
+      "afterHeight": 774,
+      "areaGain": 1.54,
+      "beforeScale": 1.62,
+      "afterScale": 1.62
+    }
+  }
+}

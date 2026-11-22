@@ -1,0 +1,104 @@
+{
+  "scope": "Scene preparation only; render outputs pending",
+  "files": [
+    {
+      "path": "blender/ai-chips/create_scene.py",
+      "bytes": 3850,
+      "sha256": "19bad8bd3308c6e7eb6eac929750929c244d16af12c1d1cb639eea493213e4e8"
+    },
+    {
+      "path": "blender/ai-chips/ai-chips-loop.blend",
+      "bytes": 743373,
+      "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9"
+    },
+    {
+      "path": "blender/ai-chips/README.md",
+      "bytes": 1538,
+      "sha256": "cb25ba8cf2ec8c126e641ddd4e5d5f70d8158c5125db2007f61c8cd100f6216a"
+    },
+    {
+      "path": "blender/batteries/create_scene.py",
+      "bytes": 16355,
+      "sha256": "68ff870ea5cec56f9d99c43241a7ac1cf22a786e50dbf2eecf9aef2d7c3ed285"
+    },
+    {
+      "path": "blender/batteries/batteries.blend",
+      "bytes": 392961,
+      "sha256": "0b9c2340c8ea2e2fb5b898d11081a720b396f3a1869aeadaed1b85e019118a36"
+    },
+    {
+      "path": "blender/batteries/README.md",
+      "bytes": 1692,
+      "sha256": "b3a675cd938510687de08903698fd13f3d432fcb6c8847469d9bee23a5ede62f"
+    },
+    {
+      "path": "blender/batteries/Saira-OFL.txt",
+      "bytes": 4386,
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+    },
+    {
+      "path": "blender/component-renders/verify_scene.py",
+      "bytes": 3748,
+      "sha256": "ff7faf6a2d5c1bfff9711d99d7a36e03de136b97a9a1d21f132b7f768f771ae7"
+    },
+    {
+      "path": "blender/component-renders/render_remote.py",
+      "bytes": 1707,
+      "sha256": "2681a4a606ca3ed726f562f9257a45237b220a5ea4023bd722b3e161225cafd1"
+    },
+    {
+      "path": "blender/component-renders/validate_media.py",
+      "bytes": 4111,
+      "sha256": "80876b58c826ece36548cb96c637de51dc1f25dc2e2319be6ae1e12548677968"
+    },
+    {
+      "path": "blender/component-renders/run_build1.ps1",
+      "bytes": 4172,
+      "sha256": "ee34781d480da58087d083f48aad0df3723b7cb4838ee02ce9bb6bb601af94f8"
+    },
+    {
+      "path": "blender/component-renders/stage_build1.ps1",
+      "bytes": 2651,
+      "sha256": "17d9123655b3c7a70498309e2817b35a106d1ff1b5b9ad1f9829c50e6251395f"
+    },
+    {
+      "path": "blender/component-renders/README.md",
+      "bytes": 5443,
+      "sha256": "d330500c84532532e07d38b77d9eef16b9d00c15a06bb670a6417339e92fa125"
+    },
+    {
+      "path": "blender/component-renders/evidence/ai-chips-scene.json",
+      "bytes": 597,
+      "sha256": "4a499159ac9ebfab5e862282c03d5c10979aa9515405d0cb01dee8b03bbf01af"
+    },
+    {
+      "path": "blender/component-renders/evidence/batteries-scene.json",
+      "bytes": 594,
+      "sha256": "02fce69f9d0e29f4b108dad0af339bccc82786e233838c81a6cefe592736519f"
+    },
+    {
+      "path": "blender/component-renders/evidence/preparation-checks.json",
+      "bytes": 654,
+      "sha256": "dd288e6191cc620ad0b6a6316e0450ee0f726e3b1415b5f1dd2d79caaa910d54"
+    },
+    {
+      "path": "blender/component-renders/evidence/reference-validator-check.json",
+      "bytes": 1061,
+      "sha256": "f934558d0a4f43b2d81c66d9a38ceeb72cc2b50c3be4ad88890057414657682f"
+    }
+  ],
+  "preserved_originals": [
+    {
+      "path": "blender/ai-chips/create_ai_chips.py",
+      "sha256": "d884353986ea9ffb0e8af04a0d2a93e795e2da1b6593385576fafe3ae8c564b6"
+    },
+    {
+      "path": "blender/ai-chips/ai-chips.blend",
+      "sha256": "483297a615ea17a6071a549c981b264107fd01d96cb63fc0f3992c952b87e2c1"
+    },
+    {
+      "path": "blender/ai-chips/Saira-OFL.txt",
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+    }
+  ]
+}

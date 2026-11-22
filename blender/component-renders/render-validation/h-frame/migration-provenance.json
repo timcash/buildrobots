@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "preliminary_gpu_frames": 90,
+  "preliminary_gpu_root": "C:/amr-render/hframe-loop-20261109-gpu-0300/final",
+  "preliminary_gpu_frames_used_in_encode": 0,
+  "cpu_frames_used_in_encode": 0,
+  "own_stopped_pid": 34928,
+  "stop_verification": "PID, blender.exe name and task-owned command line checked before stopping",
+  "batch_settings": "Same scene, Blender 5.1.2, Cycles OPTIX, 32 samples, denoising, 1280x720, 4 threads",
+  "serial_batch_pixel_comparison": {
+    "source_frame": 1018,
+    "mean_absolute_rgb_error": 4.4487847222222224e-05,
+    "maximum_channel_difference": 1,
+    "note": "PNG files include differing render-time/date metadata; decoded RGB pixels compared instead of whole-file equality"
+  },
+  "initial_detached_preview": "Windows SSH session exit terminated initial detached child before any PNG was written. Preview rerun with SSH held open; no security changes."
+}

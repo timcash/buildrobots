@@ -1,0 +1,163 @@
+{
+  "status": "Native portrait assets validated and ready for parent mobile integration; no push/merge/deploy",
+  "branch": "codex/hframe-loop-20261109",
+  "landscape_tip": "3cecc3778f305ca66c08c4e56d1f47dbbb5746de",
+  "release_coordination": "Parent reconciles with main 1180f640350b8eaf63a52f872d8731293416728a after Utah PR477; do not push or merge this worker branch.",
+  "source": "blender/buildrobots/components/h-frame/h-frame.blend",
+  "scene": "blender/buildrobots/components/h-frame/h-frame-portrait.blend",
+  "scene_sha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+  "production_animation": "Preserved native action, geometry, materials, lights and hierarchy; no retiming or new geometry/text",
+  "source_frames": {
+    "start": 1018,
+    "last_encoded": 2122,
+    "closure_excluded": 2124,
+    "step": 2,
+    "count_encoded": 553
+  },
+  "render": {
+    "host": "build-1",
+    "device": "OPTIX",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "blender": "5.1.2",
+    "samples": 32,
+    "denoising": true,
+    "dimensions": [
+      720,
+      1280
+    ],
+    "threads_per_batch": 4,
+    "batches": 4,
+    "batch_counts": [
+      139,
+      139,
+      138,
+      138
+    ],
+    "fresh_run": "C:/amr-render/hframe-loop-20261109-portrait-01",
+    "wall_seconds_by_batch": [
+      594.3,
+      597.8,
+      590.3,
+      592.3
+    ],
+    "provenance": "render-provenance.json",
+    "cpu_or_landscape_frames_reused": 0,
+    "unrelated_jobs": "Preserved; no processes stopped",
+    "security": "Existing identity; StrictHostKeyChecking=yes; no host-key or machine security changes"
+  },
+  "media": {
+    "video": "media/component-h-frame-portrait.mp4",
+    "poster": "media/component-h-frame-portrait.jpg",
+    "width": 720,
+    "height": 1280,
+    "codec": "h264",
+    "profile": "High",
+    "fps": "24/1",
+    "duration": 23.041667,
+    "bytes": 2443710,
+    "posterBytes": 66118,
+    "sha256": "24df520cdd43a2209896cdd82db6ee3a23cea382c2f4f66ee26038f016fd92c2"
+  },
+  "metadata": "buildrobots/v1/src/data/component-media.json: h-frame.renditions.portrait only",
+  "checks": {
+    "full_decode": "PASS",
+    "cadence": "553 uniform timestamps at 24 fps",
+    "master_closure_mad": 0.09179398148148148,
+    "encoded_seam_mad": 0.6956210214120371,
+    "master_seam_limit": 0.75,
+    "encoded_seam_limit": 1.5,
+    "preservation": "preservation.json",
+    "scene": "scene-validation.json",
+    "visual": "visual-review.json",
+    "component_contract": "components.test.ts accepts native portrait dimensions and retains landscape aspect-ratio checks; included in scoped router route"
+  },
+  "integration_limits": [
+    "Companion mobile worker owns fullscreen HUD, media selection, shared types and shared tests.",
+    "Overview clears top 15%/lower 20%; close-up deck occupies lower HUD area, with active weld kept central."
+  ],
+  "local_frames": ".render/h-frame/portrait-01/final-complete",
+  "local_logs": ".render/h-frame/portrait-01",
+  "local_encode": ".render/h-frame/portrait-encoded-01",
+  "evidence_inventory": {
+    "contact-sheet.png": {
+      "bytes": 440187,
+      "sha256": "c0a98eddf256217f56beb0ea668330302fdf040eef9f87ec106a804e38ba1981"
+    },
+    "decoded-0177.png": {
+      "bytes": 525985,
+      "sha256": "ccdfcef56a844ff757c517512da38b9f3575470b7024a2cc6ccf6209ea3a7f07"
+    },
+    "final-batch-0-transfer.json": {
+      "bytes": 12879,
+      "sha256": "0d6e93e376938207a6229dedc574b72bee05ed64d8e7f375aa919f81835784c9"
+    },
+    "final-batch-1-transfer.json": {
+      "bytes": 12879,
+      "sha256": "96f9e1a88f666a20e39fb192675fab30074c738b28f78b0c9385a3105e12628b"
+    },
+    "final-batch-2-transfer.json": {
+      "bytes": 12789,
+      "sha256": "5ecc5f7329b0707ae81135c361394c7d77a147a2ac2dfc2456c78290b8c4b07c"
+    },
+    "final-batch-3-transfer.json": {
+      "bytes": 12789,
+      "sha256": "e693c62607897535127a07ce38e660ee9add47386b9ad86ebb1ba712dad8c1c4"
+    },
+    "loop-seam.png": {
+      "bytes": 593914,
+      "sha256": "bd5f7345cbe48ef2a1c054a8934b604904536311cffadb90c5de92e80acf3245"
+    },
+    "master-1018.png": {
+      "bytes": 845712,
+      "sha256": "73b2f04543547e83e700c2b2f59c6ad9545be9bd82cf5f46e0f3d71186615601"
+    },
+    "master-2124.png": {
+      "bytes": 845538,
+      "sha256": "0b6ec19f73ac3d2a2f159743a082970b874c34722c70a89ef684e39b09fca398"
+    },
+    "media-validation.json": {
+      "bytes": 2453,
+      "sha256": "85d8f2b968041ebdd41b0757376547d20c61b5c24ff7d0e7b5ae37a01ed9aa07"
+    },
+    "portrait-entry.json": {
+      "bytes": 346,
+      "sha256": "2b38b4d1bc1aeb26545d4eae9668631b6c67df2b8044491ebd60cbf2c54460b6"
+    },
+    "preservation.json": {
+      "bytes": 2053,
+      "sha256": "715e24101e033b1dc3197e4d687b2d88174fbb82f3b5b841171f2bf776953157"
+    },
+    "preview-render-provenance.json": {
+      "bytes": 658,
+      "sha256": "840b8e1de048d18a45e8c9d08a263568ff832b0d1615027d14bcf666bc3a1446"
+    },
+    "preview-review.json": {
+      "bytes": 2038,
+      "sha256": "720e912abd44afb240d1e6d78b3fbbd4f4b08fd42f28f7bd7faf27f61f953b64"
+    },
+    "preview-sheet.png": {
+      "bytes": 567008,
+      "sha256": "1cfa1c30236819e82bff9a0f1c92c90bc063eef8931c01cefc21d93f6f97b573"
+    },
+    "render-provenance.json": {
+      "bytes": 78981,
+      "sha256": "0ecb974f78b1cb5c7bacc384cf661e06bd5f11b4a45c95785cd91571102d0b4c"
+    },
+    "scene-validation.json": {
+      "bytes": 1694,
+      "sha256": "34297a682be386384bdb00f64f6e8cba61b50b82ec4d741c604de1129155ca34"
+    },
+    "seam-motion.mp4": {
+      "bytes": 210888,
+      "sha256": "51fafb4224f01aed132d76397f59cad220b4f58c75f5347537ba90f629b88307"
+    },
+    "staging.json": {
+      "bytes": 470,
+      "sha256": "f764d0e3e9b60f5624edaa6bb66ba0b2f7f31970c2e1a1f0afe0c6b68f0fa80e"
+    },
+    "visual-review.json": {
+      "bytes": 1428,
+      "sha256": "4d67a458839700b7fecb11124a8a8d9caf9019d056ad5a2c275546fa27008a9f"
+    }
+  }
+}

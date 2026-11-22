@@ -1,0 +1,13 @@
+{
+  "video": "media/component-h-frame-portrait.mp4",
+  "poster": "media/component-h-frame-portrait.jpg",
+  "width": 720,
+  "height": 1280,
+  "codec": "h264",
+  "profile": "High",
+  "fps": "24/1",
+  "duration": 23.041667,
+  "bytes": 2443710,
+  "posterBytes": 66118,
+  "sha256": "24df520cdd43a2209896cdd82db6ee3a23cea382c2f4f66ee26038f016fd92c2"
+}

@@ -1,0 +1,12 @@
+[workspace]
+name = "buildrobots-weld-cad"
+description = "CadQuery weld path example adapted from the Deploy Robotic component CAD workflow"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+cadquery = ">=2.5"
+matplotlib = ">=3.8"
+numpy = "*"
+pillow = "*"

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "render_host": "build-1",
+  "reviewed_at_utc": "2026-11-07T17:44:41.351068+00:00",
+  "sample_frames_inspected": [
+    1,
+    65,
+    90,
+    120,
+    160,
+    200,
+    240
+  ],
+  "seam_frames_inspected": [
+    240,
+    1
+  ],
+  "observations": [
+    "Decoded MP4 samples show assembled, exploded and closing poses",
+    "Useful internals and blue stage highlights are visible",
+    "Captions remain readable and inside the frame",
+    "Encoded opening and closing images match visually",
+    "Posters show clean assembled opening views"
+  ],
+  "component_detail": "Cells, busbars and the outward-lifted BMS board are visible; battery layout is illustrative"
+}

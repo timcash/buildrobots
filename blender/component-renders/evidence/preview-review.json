@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "render_host": "build-1",
+  "ai_chips_preview_run": "component-renders-20261107-render1722",
+  "batteries_preview_run": "component-renders-20261107-render1728",
+  "frames_inspected": [
+    1,
+    65,
+    90,
+    120,
+    160,
+    200,
+    240,
+    241
+  ],
+  "observations": [
+    "AI layers framed clearly, sensor/inference/thermal highlights visible",
+    "Battery captions strengthened after initial preview",
+    "Battery management board moved outward and visible",
+    "Assembled, exploded and closing poses visually inspected",
+    "Opening and closure previews match"
+  ],
+  "new_component_final_review": "completed; see final media validation and visual-review reports"
+}

@@ -1,0 +1,1190 @@
+{
+  "source": "cad/build.py",
+  "drawings": [
+    {
+      "slug": "power_generator",
+      "title": "Power generator",
+      "heading": "1-power-generators",
+      "view": "Cutaway, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/power_generator-800.dcaff486b3.webp",
+        "1200": "/components/drawings/power_generator-1200.0d4a61f2a3.webp",
+        "1800": "/components/drawings/power_generator-1800.8792070af3.webp"
+      },
+      "sheet": "/components/drawings/power_generator-sheet.7893525706.webp",
+      "parts": [
+        "Stator core",
+        "Stator windings",
+        "Rotor and field winding",
+        "Excitation system",
+        "Bearings and seals",
+        "Cooling system",
+        "Frame and enclosure"
+      ],
+      "summary": "Synchronous machine: rotor field induces current in the stator windings.",
+      "model": {
+        "url": "/components/models/power_generator.bfbf752f73.bin",
+        "bytes": 213426,
+        "min": [
+          -6.9,
+          -3.3,
+          -3.4
+        ],
+        "max": [
+          6.5,
+          3.3,
+          4.05
+        ],
+        "view": {
+          "elev": 24,
+          "azim": -55
+        },
+        "parts": [
+          {
+            "name": "Stator core",
+            "role": "Carries the magnetic flux; thousands of thin insulated silicon-steel laminations",
+            "color": "#8d97a5",
+            "anchor": [
+              1.5,
+              0.0,
+              2.35
+            ],
+            "vertices": [
+              0,
+              3544
+            ],
+            "indices": [
+              0,
+              9684
+            ]
+          },
+          {
+            "name": "Stator windings",
+            "role": "Conduct the generated current; formed copper bars in the core slots, mica-epoxy insulation",
+            "color": "#c7793a",
+            "anchor": [
+              -3.7,
+              0.985,
+              -1.7061
+            ],
+            "vertices": [
+              3544,
+              9163
+            ],
+            "indices": [
+              9684,
+              35046
+            ]
+          },
+          {
+            "name": "Rotor and field winding",
+            "role": "Creates the rotating magnetic field from a DC-excited winding on an alloy-steel forging",
+            "color": "#5a6472",
+            "anchor": [
+              -0.8,
+              -1.1108,
+              0.932
+            ],
+            "vertices": [
+              12707,
+              1206
+            ],
+            "indices": [
+              44730,
+              2976
+            ]
+          },
+          {
+            "name": "Excitation system",
+            "role": "Supplies and regulates the rotor's field current through a brushless exciter",
+            "color": "#4f7cac",
+            "anchor": [
+              5.7,
+              0.0,
+              1.6
+            ],
+            "vertices": [
+              13913,
+              548
+            ],
+            "indices": [
+              47706,
+              1560
+            ]
+          },
+          {
+            "name": "Bearings and seals",
+            "role": "Babbitt journal bearings support the rotor; shaft seals hold the hydrogen coolant",
+            "color": "#b9a25b",
+            "anchor": [
+              -5.3,
+              -0.8,
+              -1.2
+            ],
+            "vertices": [
+              14461,
+              1256
+            ],
+            "indices": [
+              49266,
+              3600
+            ]
+          },
+          {
+            "name": "Cooling system",
+            "role": "Removes heat with fans and a hydrogen-to-water heat exchanger",
+            "color": "#6aa58e",
+            "anchor": [
+              1.0,
+              0.4,
+              3.8
+            ],
+            "vertices": [
+              15717,
+              888
+            ],
+            "indices": [
+              52866,
+              1332
+            ]
+          },
+          {
+            "name": "Frame and enclosure",
+            "role": "Holds the core and carries the loads to the foundation; fabricated structural steel",
+            "color": "#c9ccd1",
+            "anchor": [
+              -1.0,
+              -3.101,
+              -1.1287
+            ],
+            "vertices": [
+              16605,
+              480
+            ],
+            "indices": [
+              54198,
+              1260
+            ]
+          }
+        ],
+        "extras": []
+      }
+    },
+    {
+      "slug": "servo_motor",
+      "title": "Servo motor",
+      "heading": "2-servo-motors",
+      "view": "Cutaway, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/servo_motor-800.2e9991a088.webp",
+        "1200": "/components/drawings/servo_motor-1200.7dc1e16bc4.webp",
+        "1800": "/components/drawings/servo_motor-1800.3787d6f415.webp"
+      },
+      "sheet": "/components/drawings/servo_motor-sheet.a45cce6dc3.webp",
+      "parts": [
+        "Stator",
+        "Windings",
+        "Rotor",
+        "Encoder",
+        "Holding brake",
+        "Bearings",
+        "Housing and connectors",
+        "Strain-wave gear reducer"
+      ],
+      "summary": "Permanent-magnet motor with absolute encoder, brake, and strain-wave reducer.",
+      "model": {
+        "url": "/components/models/servo_motor.d81030657d.bin",
+        "bytes": 197754,
+        "min": [
+          -4.4,
+          -2.25,
+          -2.25
+        ],
+        "max": [
+          4.95,
+          2.25,
+          2.95
+        ],
+        "view": {
+          "elev": 24,
+          "azim": -50
+        },
+        "parts": [
+          {
+            "name": "Stator",
+            "role": "Laminated electrical-steel core whose copper windings create the rotating field",
+            "color": "#8d97a5",
+            "anchor": [
+              0.6,
+              0.0,
+              1.5
+            ],
+            "vertices": [
+              0,
+              2340
+            ],
+            "indices": [
+              0,
+              6564
+            ]
+          },
+          {
+            "name": "Windings",
+            "role": "Copper coils in the stator slots, impregnated for insulation and heat transfer",
+            "color": "#c7793a",
+            "anchor": [
+              0.3,
+              -1.1498,
+              -0.0201
+            ],
+            "vertices": [
+              2340,
+              7013
+            ],
+            "indices": [
+              6564,
+              29994
+            ]
+          },
+          {
+            "name": "Rotor",
+            "role": "Shaft-mounted NdFeB or SmCo magnets that follow the stator's field",
+            "color": "#8e2f3c",
+            "anchor": [
+              -0.4,
+              -0.6894,
+              0.5785
+            ],
+            "vertices": [
+              9353,
+              338
+            ],
+            "indices": [
+              36558,
+              708
+            ]
+          },
+          {
+            "name": "Encoder",
+            "role": "Measures shaft angle, absolute and multi-turn, at 20+ bits per turn",
+            "color": "#4f7cac",
+            "anchor": [
+              -4.0,
+              -0.8,
+              0.2
+            ],
+            "vertices": [
+              9691,
+              134
+            ],
+            "indices": [
+              37266,
+              312
+            ]
+          },
+          {
+            "name": "Holding brake",
+            "role": "Spring-applied friction brake locks the joint when power is off",
+            "color": "#b9a25b",
+            "anchor": [
+              -3.0,
+              -0.866,
+              0.5
+            ],
+            "vertices": [
+              9825,
+              348
+            ],
+            "indices": [
+              37578,
+              972
+            ]
+          },
+          {
+            "name": "Bearings",
+            "role": "Precision ball bearings support the shaft with low friction and runout",
+            "color": "#d9c27a",
+            "anchor": [
+              2.25,
+              -0.3897,
+              0.225
+            ],
+            "vertices": [
+              10173,
+              464
+            ],
+            "indices": [
+              38550,
+              1320
+            ]
+          },
+          {
+            "name": "Housing and connectors",
+            "role": "Aluminum housing seals and cools the motor; power and feedback connectors",
+            "color": "#c3c7cc",
+            "anchor": [
+              -1.6,
+              0.6,
+              2.6
+            ],
+            "vertices": [
+              10637,
+              1740
+            ],
+            "indices": [
+              39870,
+              4908
+            ]
+          },
+          {
+            "name": "Strain-wave gear reducer",
+            "role": "Trades speed for torque: wave generator flexes the flexspline into the circular spline",
+            "color": "#6aa58e",
+            "anchor": [
+              3.8,
+              -1.3856,
+              0.8
+            ],
+            "vertices": [
+              12377,
+              2992
+            ],
+            "indices": [
+              44778,
+              7134
+            ]
+          }
+        ],
+        "extras": [
+          {
+            "vertices": [
+              15369,
+              146
+            ],
+            "indices": [
+              51912,
+              420
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "servo_drive",
+      "title": "EtherCAT servo drive",
+      "heading": "3-servo-drives-with-ethercat",
+      "view": "Side cover removed, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/servo_drive-800.8e0c5af043.webp",
+        "1200": "/components/drawings/servo_drive-1200.a42797ed85.webp",
+        "1800": "/components/drawings/servo_drive-1800.4723b5a043.webp"
+      },
+      "sheet": "/components/drawings/servo_drive-sheet.df02ce0209.webp",
+      "parts": [
+        "Power stage",
+        "DC bus",
+        "Current sensing",
+        "Control processor",
+        "EtherCAT slave controller",
+        "Ethernet ports",
+        "Encoder interface",
+        "Functional safety",
+        "Printed circuit boards",
+        "Enclosure and heatsink"
+      ],
+      "summary": "Closes current, velocity, and position loops; CiA 402 profile over EtherCAT.",
+      "model": {
+        "url": "/components/models/servo_drive.08c0ed9b69.bin",
+        "bytes": 19560,
+        "min": [
+          -1.3,
+          -4.0,
+          0.0
+        ],
+        "max": [
+          1.3,
+          4.9,
+          9.5
+        ],
+        "view": {
+          "elev": 22,
+          "azim": -35
+        },
+        "parts": [
+          {
+            "name": "Power stage",
+            "role": "Switches the motor phases: IGBT or SiC MOSFET module with gate drivers",
+            "color": "#2b2f36",
+            "anchor": [
+              -0.26,
+              2.1,
+              2.4
+            ],
+            "vertices": [
+              0,
+              48
+            ],
+            "indices": [
+              0,
+              72
+            ]
+          },
+          {
+            "name": "DC bus",
+            "role": "Stores and smooths power: film or electrolytic capacitors and a braking resistor",
+            "color": "#4f7cac",
+            "anchor": [
+              0.44,
+              -1.4,
+              3.0
+            ],
+            "vertices": [
+              48,
+              900
+            ],
+            "indices": [
+              72,
+              2556
+            ]
+          },
+          {
+            "name": "Current sensing",
+            "role": "Measures phase currents for torque control: Hall sensors or isolated shunts",
+            "color": "#d0a35c",
+            "anchor": [
+              -0.2,
+              -1.9,
+              1.0
+            ],
+            "vertices": [
+              948,
+              144
+            ],
+            "indices": [
+              2628,
+              288
+            ]
+          },
+          {
+            "name": "Control processor",
+            "role": "Runs field-oriented control and the motion loops: MCU, DSP, or FPGA",
+            "color": "#1d2430",
+            "anchor": [
+              -0.76,
+              0.6,
+              6.3
+            ],
+            "vertices": [
+              1092,
+              24
+            ],
+            "indices": [
+              2916,
+              36
+            ]
+          },
+          {
+            "name": "EtherCAT slave controller",
+            "role": "Processes frames on the fly; distributed clocks keep the drive in step",
+            "color": "#3a3f47",
+            "anchor": [
+              -0.76,
+              -1.3,
+              7.7
+            ],
+            "vertices": [
+              1116,
+              24
+            ],
+            "indices": [
+              2952,
+              36
+            ]
+          },
+          {
+            "name": "Ethernet ports",
+            "role": "EtherCAT IN/OUT: PHYs, magnetics, RJ45 or M12 connectors",
+            "color": "#9aa3ad",
+            "anchor": [
+              0.3,
+              -3.65,
+              8.4
+            ],
+            "vertices": [
+              1140,
+              144
+            ],
+            "indices": [
+              2988,
+              216
+            ]
+          },
+          {
+            "name": "Encoder interface",
+            "role": "Reads the motor's position sensor over EnDat, BiSS, or HIPERFACE DSL",
+            "color": "#6aa58e",
+            "anchor": [
+              0.2,
+              -3.65,
+              5.7
+            ],
+            "vertices": [
+              1284,
+              48
+            ],
+            "indices": [
+              3204,
+              72
+            ]
+          },
+          {
+            "name": "Functional safety",
+            "role": "Safe torque off (STO) with redundant, certified circuitry",
+            "color": "#d9a03a",
+            "anchor": [
+              0.2,
+              -3.65,
+              4.3
+            ],
+            "vertices": [
+              1332,
+              72
+            ],
+            "indices": [
+              3276,
+              108
+            ]
+          },
+          {
+            "name": "Printed circuit boards",
+            "role": "Carry the electronics: FR-4 control board, insulated-metal power board",
+            "color": "#7fa37a",
+            "anchor": [
+              -0.85,
+              2.2,
+              6.5
+            ],
+            "vertices": [
+              1404,
+              48
+            ],
+            "indices": [
+              3384,
+              72
+            ]
+          },
+          {
+            "name": "Enclosure and heatsink",
+            "role": "Protects the electronics and carries the power stage's heat away",
+            "color": "#c3c7cc",
+            "anchor": [
+              0.0,
+              4.4,
+              9.1
+            ],
+            "vertices": [
+              1452,
+              336
+            ],
+            "indices": [
+              3456,
+              528
+            ]
+          }
+        ],
+        "extras": [
+          {
+            "vertices": [
+              1788,
+              96
+            ],
+            "indices": [
+              3984,
+              144
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "industrial_camera",
+      "title": "Industrial camera",
+      "heading": "4-industrial-cameras",
+      "view": "Cutaway, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/industrial_camera-800.ed3e8c1591.webp",
+        "1200": "/components/drawings/industrial_camera-1200.e935a98c5e.webp",
+        "1800": "/components/drawings/industrial_camera-1800.560895ac7f.webp"
+      },
+      "sheet": "/components/drawings/industrial_camera-sheet.917b6dabd9.webp",
+      "parts": [
+        "Image sensor",
+        "Lens",
+        "Filters and window",
+        "Image processing",
+        "Interface",
+        "Housing and mount",
+        "Lighting"
+      ],
+      "summary": "Global-shutter sensor behind a C-mount lens, streaming over GigE Vision.",
+      "model": {
+        "url": "/components/models/industrial_camera.7484cd5f85.bin",
+        "bytes": 122388,
+        "min": [
+          -2.65,
+          -2.3,
+          -2.3
+        ],
+        "max": [
+          6.95,
+          2.3,
+          2.3
+        ],
+        "view": {
+          "elev": 20,
+          "azim": -102
+        },
+        "parts": [
+          {
+            "name": "Image sensor",
+            "role": "Converts light to pixels; global-shutter CMOS for moving parts",
+            "color": "#2b2f36",
+            "anchor": [
+              1.49,
+              -0.1,
+              0.25
+            ],
+            "vertices": [
+              0,
+              72
+            ],
+            "indices": [
+              0,
+              108
+            ]
+          },
+          {
+            "name": "Lens",
+            "role": "Forms the image: fixed focal, zoom, telecentric, or liquid-lens autofocus",
+            "color": "#3a3f47",
+            "anchor": [
+              4.4,
+              -1.3523,
+              -0.3623
+            ],
+            "vertices": [
+              72,
+              8584
+            ],
+            "indices": [
+              108,
+              24852
+            ]
+          },
+          {
+            "name": "Filters and window",
+            "role": "Block unwanted wavelengths and protect the sensor",
+            "color": "#8fc3dd",
+            "anchor": [
+              1.8,
+              -0.495,
+              0.495
+            ],
+            "vertices": [
+              8656,
+              106
+            ],
+            "indices": [
+              24960,
+              300
+            ]
+          },
+          {
+            "name": "Image processing",
+            "role": "FPGA or ISP corrects and compresses images before streaming",
+            "color": "#7fa37a",
+            "anchor": [
+              0.4,
+              -0.1,
+              0.2
+            ],
+            "vertices": [
+              8762,
+              72
+            ],
+            "indices": [
+              25260,
+              108
+            ]
+          },
+          {
+            "name": "Interface",
+            "role": "GigE Vision over RJ45 (often PoE), with opto-isolated I/O triggers",
+            "color": "#4f7cac",
+            "anchor": [
+              -2.6,
+              -0.55,
+              0.2
+            ],
+            "vertices": [
+              8834,
+              194
+            ],
+            "indices": [
+              25368,
+              492
+            ]
+          },
+          {
+            "name": "Housing and mount",
+            "role": "Machined aluminum seals the camera and holds the lens at the C-mount distance",
+            "color": "#c3c7cc",
+            "anchor": [
+              -0.8,
+              -1.45,
+              -0.7
+            ],
+            "vertices": [
+              9028,
+              414
+            ],
+            "indices": [
+              25860,
+              1116
+            ]
+          },
+          {
+            "name": "Lighting",
+            "role": "Ring light makes features visible; bar and structured light are alternatives",
+            "color": "#e1b84a",
+            "anchor": [
+              6.55,
+              -1.9734,
+              -0.7182
+            ],
+            "vertices": [
+              9442,
+              616
+            ],
+            "indices": [
+              26976,
+              1236
+            ]
+          }
+        ],
+        "extras": [
+          {
+            "vertices": [
+              10058,
+              488
+            ],
+            "indices": [
+              28212,
+              1344
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fiber_laser",
+      "title": "Fiber laser",
+      "heading": "5-lasers",
+      "view": "Source lid removed, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/fiber_laser-800.d8c2e160a9.webp",
+        "1200": "/components/drawings/fiber_laser-1200.d95bd6600b.webp",
+        "1800": "/components/drawings/fiber_laser-1800.77e27ea29b.webp"
+      },
+      "sheet": "/components/drawings/fiber_laser-sheet.ee5b9a7a46.webp",
+      "parts": [
+        "Pump laser diodes",
+        "Pump combiner",
+        "Gain fiber",
+        "Fiber Bragg gratings",
+        "Isolator and cladding-light stripper",
+        "Delivery fiber and connector",
+        "Processing head",
+        "Power supply, controls, and chiller"
+      ],
+      "summary": "Diode-pumped ytterbium fiber laser feeding a welding head.",
+      "model": {
+        "url": "/components/models/fiber_laser.3d1127987d.bin",
+        "bytes": 96150,
+        "min": [
+          -5.0,
+          -3.75794,
+          -0.15
+        ],
+        "max": [
+          12.5,
+          3.5,
+          8.55432
+        ],
+        "view": {
+          "elev": 48,
+          "azim": -62
+        },
+        "parts": [
+          {
+            "name": "Pump laser diodes",
+            "role": "Supply the optical power at 915 or 976 nm from GaAs chips on heatsinks",
+            "color": "#b5523b",
+            "anchor": [
+              -3.15,
+              -2.6,
+              0.48
+            ],
+            "vertices": [
+              0,
+              240
+            ],
+            "indices": [
+              0,
+              360
+            ]
+          },
+          {
+            "name": "Pump combiner",
+            "role": "Fuses many pump fibers into the gain fiber; tapered fused silica",
+            "color": "#8fc3dd",
+            "anchor": [
+              0.3,
+              -1.3,
+              0.45
+            ],
+            "vertices": [
+              240,
+              284
+            ],
+            "indices": [
+              360,
+              1104
+            ]
+          },
+          {
+            "name": "Gain fiber",
+            "role": "Ytterbium-doped double-clad fiber converts pump light into the laser beam",
+            "color": "#e1b84a",
+            "anchor": [
+              2.8,
+              -2.15,
+              0.6
+            ],
+            "vertices": [
+              524,
+              1396
+            ],
+            "indices": [
+              1464,
+              7104
+            ]
+          },
+          {
+            "name": "Fiber Bragg gratings",
+            "role": "Gratings written into the fiber act as the cavity mirrors",
+            "color": "#6aa58e",
+            "anchor": [
+              4.6,
+              -1.3,
+              0.46
+            ],
+            "vertices": [
+              1920,
+              292
+            ],
+            "indices": [
+              8568,
+              840
+            ]
+          },
+          {
+            "name": "Isolator and cladding-light stripper",
+            "role": "Protect the laser from back-reflections and stray light",
+            "color": "#4f7cac",
+            "anchor": [
+              4.2,
+              -2.6,
+              0.66
+            ],
+            "vertices": [
+              2212,
+              170
+            ],
+            "indices": [
+              9408,
+              456
+            ]
+          },
+          {
+            "name": "Delivery fiber and connector",
+            "role": "Armored cable with fused-silica end cap carries the beam to the head",
+            "color": "#2b2f36",
+            "anchor": [
+              8.1,
+              -3.1,
+              4.4
+            ],
+            "vertices": [
+              2382,
+              2080
+            ],
+            "indices": [
+              9864,
+              11406
+            ]
+          },
+          {
+            "name": "Processing head",
+            "role": "Collimates and focuses the beam, with wobble optics and a protective window",
+            "color": "#c3c7cc",
+            "anchor": [
+              9.75,
+              -2.4,
+              5.2
+            ],
+            "vertices": [
+              4462,
+              708
+            ],
+            "indices": [
+              21270,
+              2184
+            ]
+          },
+          {
+            "name": "Power supply, controls, and chiller",
+            "role": "Drive the diodes and remove heat with water cooling",
+            "color": "#7fa37a",
+            "anchor": [
+              -2.8,
+              0.3,
+              1.2
+            ],
+            "vertices": [
+              5170,
+              364
+            ],
+            "indices": [
+              23454,
+              948
+            ]
+          }
+        ],
+        "extras": [
+          {
+            "vertices": [
+              5534,
+              48
+            ],
+            "indices": [
+              24402,
+              84
+            ]
+          },
+          {
+            "vertices": [
+              5582,
+              899
+            ],
+            "indices": [
+              24486,
+              3930
+            ]
+          },
+          {
+            "vertices": [
+              6481,
+              48
+            ],
+            "indices": [
+              28416,
+              72
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ai_chip",
+      "title": "AI accelerator",
+      "heading": "6-ai-chips",
+      "view": "Exploded view, not to scale",
+      "width": 1200,
+      "height": 800,
+      "images": {
+        "800": "/components/drawings/ai_chip-800.a322e9a0ba.webp",
+        "1200": "/components/drawings/ai_chip-1200.366fcfca42.webp",
+        "1800": "/components/drawings/ai_chip-1800.cdc603fda4.webp"
+      },
+      "sheet": "/components/drawings/ai_chip-sheet.e8f4573c89.webp",
+      "parts": [
+        "Logic die",
+        "HBM stacks",
+        "Interposer and advanced package",
+        "Package substrate",
+        "Board and power delivery",
+        "Cooling",
+        "Networking"
+      ],
+      "summary": "Logic die beside HBM stacks on a silicon interposer, CoWoS-class package.",
+      "model": {
+        "url": "/components/models/ai_chip.4a5da75ad1.bin",
+        "bytes": 309624,
+        "min": [
+          -11.0,
+          -7.5,
+          0.0
+        ],
+        "max": [
+          11.2,
+          7.5,
+          9.08
+        ],
+        "view": {
+          "elev": 26,
+          "azim": -55
+        },
+        "parts": [
+          {
+            "name": "Logic die",
+            "role": "Performs the tensor and vector math; GPU or custom ASIC on a leading-edge node",
+            "color": "#2b2f36",
+            "anchor": [
+              0.0,
+              -1.2,
+              4.97
+            ],
+            "vertices": [
+              0,
+              24
+            ],
+            "indices": [
+              0,
+              36
+            ]
+          },
+          {
+            "name": "HBM stacks",
+            "role": "DRAM dies stacked with through-silicon vias supply memory bandwidth",
+            "color": "#4f7cac",
+            "anchor": [
+              -2.95,
+              -1.85,
+              5.17
+            ],
+            "vertices": [
+              24,
+              1296
+            ],
+            "indices": [
+              36,
+              1944
+            ]
+          },
+          {
+            "name": "Interposer and advanced package",
+            "role": "Connect logic and memory with thousands of fine wires; micro-bumps",
+            "color": "#a8b0b9",
+            "anchor": [
+              -4.1,
+              -2.0,
+              4.4
+            ],
+            "vertices": [
+              1320,
+              8448
+            ],
+            "indices": [
+              1980,
+              44964
+            ]
+          },
+          {
+            "name": "Package substrate",
+            "role": "ABF build-up layers fan out signals and power to the board's BGA",
+            "color": "#7fa37a",
+            "anchor": [
+              -5.0,
+              -3.0,
+              2.5
+            ],
+            "vertices": [
+              9768,
+              7368
+            ],
+            "indices": [
+              46944,
+              38652
+            ]
+          },
+          {
+            "name": "Board and power delivery",
+            "role": "Voltage regulators supply hundreds of amps at under a volt",
+            "color": "#3f6b4f",
+            "anchor": [
+              -7.2,
+              -4.5,
+              1.1
+            ],
+            "vertices": [
+              17136,
+              2856
+            ],
+            "indices": [
+              85596,
+              4284
+            ]
+          },
+          {
+            "name": "Cooling",
+            "role": "Liquid cold plate removes the heat of the package",
+            "color": "#c3c7cc",
+            "anchor": [
+              -5.5,
+              -4.0,
+              8.18
+            ],
+            "vertices": [
+              19992,
+              724
+            ],
+            "indices": [
+              89880,
+              1488
+            ]
+          },
+          {
+            "name": "Networking",
+            "role": "SerDes to optical transceivers link many accelerators into one system",
+            "color": "#9aa3ad",
+            "anchor": [
+              10.0,
+              -5.6,
+              1.1
+            ],
+            "vertices": [
+              20716,
+              288
+            ],
+            "indices": [
+              91368,
+              432
+            ]
+          }
+        ],
+        "extras": []
+      }
+    }
+  ]
+}

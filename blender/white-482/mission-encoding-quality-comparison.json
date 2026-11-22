@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "originalCrf": 21,
+  "selectedCrfByLayout": {
+    "landscape": 13,
+    "portrait": 15
+  },
+  "forcedKeyframe": 413,
+  "nativeAndCompositionParameters": "unchanged",
+  "acceptance": {
+    "masterProductMadMax": 5,
+    "masterContentMadMax": 3,
+    "posterMadExclusiveMax": 3,
+    "seamMadMax": 0.01,
+    "firstLastPixelMin": 253,
+    "safeAreaMin": 253
+  },
+  "qualityOnlyZone": {
+    "layout": "landscape",
+    "sequence": "rosie-tasks",
+    "startFrame": 240,
+    "endFrameInclusive": 275,
+    "bitrateMultiplier": 1.15,
+    "effect": "Encoder quality allocation only; source RGB pixels and native composition are unchanged."
+  },
+  "outputs": {
+    "landscape": {
+      "maximumBytes": 4194304,
+      "encodingSettings": {
+        "crf": 13,
+        "forceLastFrameKeyframe": true,
+        "x264Zone": {
+          "startFrame": 240,
+          "endFrameInclusive": 275,
+          "bitrateMultiplier": 1.15
+        }
+      },
+      "original": {
+        "crf": 21,
+        "bytes": 1620854,
+        "streams": 1,
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "width": 1280,
+        "height": 800,
+        "fps": "24/1",
+        "frames": 414,
+        "duration": 17.25,
+        "fastStart": true,
+        "decodedFrames": 414,
+        "safeAreaMin": 255,
+        "firstMin": 255,
+        "lastMin": 251,
+        "seamMad": 0.00020182291666666667,
+        "posterMad": 0.25931022135416665,
+        "sha256": "71175a18489a9fc6aae8bbc1e6b32c5be5222190fe36ad2003f5c8a6b2955a98",
+        "posterSha256": "01c03cf0e9575ad866dd89d04614dbf7d02f4d2748c4bfc028cc8e202eea0c4d",
+        "masterContentMadMax": 0.5834111328125,
+        "masterProductMadMax": 8.309458218549128,
+        "pass": false
+      },
+      "selected": {
+        "crf": 13,
+        "bytes": 4145346,
+        "streams": 1,
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "width": 1280,
+        "height": 800,
+        "fps": "24/1",
+        "frames": 414,
+        "duration": 17.25,
+        "fastStart": true,
+        "decodedFrames": 414,
+        "safeAreaMin": 255,
+        "firstMin": 255,
+        "lastMin": 255,
+        "seamMad": 0.0,
+        "posterMad": 0.27064192708333334,
+        "sha256": "7171917eab97fc4afc4f72b59e671f3819f58cf1f1ad104bef4316cdb95176d7",
+        "posterSha256": "1fbfb979b34f48d7b68b72389a78340c2a92d59e2a054abdb718fa187ed52a1b",
+        "masterContentMadMax": 0.3870048828125,
+        "masterProductMadMax": 4.649525558616467,
+        "worstProductFrame": 273,
+        "productPixelCountAtWorst": 3267,
+        "pass": true
+      }
+    },
+    "portrait": {
+      "maximumBytes": 2621440,
+      "encodingSettings": {
+        "crf": 15,
+        "forceLastFrameKeyframe": true
+      },
+      "original": {
+        "crf": 21,
+        "bytes": 1171001,
+        "streams": 1,
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "width": 720,
+        "height": 1280,
+        "fps": "24/1",
+        "frames": 414,
+        "duration": 17.25,
+        "fastStart": true,
+        "decodedFrames": 414,
+        "safeAreaMin": 255,
+        "firstMin": 255,
+        "lastMin": 248,
+        "seamMad": 0.0002586082175925926,
+        "posterMad": 0.18101453993055555,
+        "sha256": "5b78b097fcb01506488ca5a4c90f7f0e4873334c1f6716b6909a6dcaefc5c358",
+        "posterSha256": "807f68bc5d316b8f911336729b640f5578465e7cb1576bd781c45deb400cea69",
+        "masterContentMadMax": 0.4471213107638889,
+        "masterProductMadMax": 6.999273783587509,
+        "pass": false
+      },
+      "selected": {
+        "crf": 15,
+        "bytes": 2333722,
+        "streams": 1,
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "width": 720,
+        "height": 1280,
+        "fps": "24/1",
+        "frames": 414,
+        "duration": 17.25,
+        "fastStart": true,
+        "decodedFrames": 414,
+        "safeAreaMin": 255,
+        "firstMin": 255,
+        "lastMin": 255,
+        "seamMad": 0.0,
+        "posterMad": 0.18842954282407406,
+        "sha256": "1b315408d830aa78ba10bd67943ea42c3a0313a9f1f23ca9f1ace443f09ec856",
+        "posterSha256": "79f108fc900c5598760410f2501c960b81a30580a134c86a7ff9b9451dc73b1a",
+        "masterContentMadMax": 0.3285550491898148,
+        "masterProductMadMax": 4.197877798507463,
+        "worstProductFrame": 244,
+        "productPixelCountAtWorst": 17152,
+        "pass": true
+      }
+    }
+  }
+}

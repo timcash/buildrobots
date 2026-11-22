@@ -1,0 +1,227 @@
+{
+  "key": "industrial-fiber-laser-desktop",
+  "mode": "backplate",
+  "source": "components/industrial-fiber-laser/industrial-fiber-laser.blend",
+  "sourceSha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+  "sourceUnchanged": true,
+  "scene": "industrial-fiber-laser/industrial-fiber-laser-white.blend",
+  "sceneSha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214",
+  "bytes": 270649,
+  "approvedChanges": [
+    "render/compositor",
+    "render/output"
+  ],
+  "changed": [
+    "render/compositor",
+    "render/output"
+  ],
+  "checkedKeys": 5061,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 228,
+  "objectsAfter": 209,
+  "removedOverlays": [
+    {
+      "name": "Active phase rail",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase rail.001",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase rail.002",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Active phase rail.003",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Amplify in the Yb coil",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Amplify in the Yb coil"
+    },
+    {
+      "name": "Close the optical engine",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Close the optical engine"
+    },
+    {
+      "name": "Combine pump light",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Combine pump light"
+    },
+    {
+      "name": "Fiber laser source",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Fiber laser source"
+    },
+    {
+      "name": "Focus light on the seam",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Focus light on the seam"
+    },
+    {
+      "name": "Guide light to the head",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "Guide light to the head"
+    },
+    {
+      "name": "Optical path step",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "01  PUMP DIODES"
+    },
+    {
+      "name": "Optical path step.001",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "02  GAIN FIBER"
+    },
+    {
+      "name": "Optical path step.002",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "03  DELIVERY FIBER"
+    },
+    {
+      "name": "Optical path step.003",
+      "type": "FONT",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": "04  PROCESSING HEAD"
+    },
+    {
+      "name": "Phase rail",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Phase rail.001",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Phase rail.002",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Phase rail.003",
+      "type": "MESH",
+      "chain": [
+        "Screen-aligned phase labels",
+        "Orthographic product camera"
+      ],
+      "text": null
+    },
+    {
+      "name": "Screen-aligned phase labels",
+      "type": "EMPTY",
+      "chain": [
+        "Orthographic product camera"
+      ],
+      "text": null
+    }
+  ],
+  "overlayEvidence": "components/industrial-fiber-laser/create_scene.py:326 empty('Screen-aligned phase labels', camera); :339-346 rails, step labels, captions",
+  "cameraAttachedKept": [],
+  "remainingLabels": [
+    {
+      "name": "Head badge",
+      "text": "WELD",
+      "parent": "Removable head cowl"
+    },
+    {
+      "name": "Source badge",
+      "text": "Yb / FIBER SOURCE",
+      "parent": "Source lid"
+    },
+    {
+      "name": "Source badge index",
+      "text": "OPTICAL ENGINE   /   04",
+      "parent": "Source lid"
+    },
+    {
+      "name": "Status display",
+      "text": "SOURCE  /  READY",
+      "parent": "Service fascia"
+    }
+  ],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

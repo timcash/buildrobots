@@ -1,0 +1,290 @@
+[
+  {
+    "name": "world_to_floor",
+    "type": "fixed",
+    "parent": "world",
+    "child": "floor",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      0,
+      0
+    ],
+    "lower": 0,
+    "upper": 0,
+    "velocity": 0
+  },
+  {
+    "name": "J1",
+    "type": "revolute",
+    "parent": "floor",
+    "child": "link_1",
+    "origin": [
+      0.7874,
+      0.6858,
+      0.4808375
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "lower": -6.3,
+    "upper": 6.3,
+    "velocity": 0.2
+  },
+  {
+    "name": "J2",
+    "type": "revolute",
+    "parent": "link_1",
+    "child": "link_2",
+    "origin": [
+      0.159999735,
+      -0.125500489,
+      0.269888605
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "lower": -1.9,
+    "upper": 1.9,
+    "velocity": 0.2
+  },
+  {
+    "name": "J3",
+    "type": "revolute",
+    "parent": "link_2",
+    "child": "link_3",
+    "origin": [
+      0,
+      0,
+      0.6
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "lower": -4.2,
+    "upper": 1.53,
+    "velocity": 0.2
+  },
+  {
+    "name": "J4",
+    "type": "revolute",
+    "parent": "link_3",
+    "child": "link_4",
+    "origin": [
+      0.159,
+      0.125499999,
+      0.105000002
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "lower": -6.3,
+    "upper": 6.3,
+    "velocity": 0.2
+  },
+  {
+    "name": "J5",
+    "type": "revolute",
+    "parent": "link_4",
+    "child": "link_5",
+    "origin": [
+      0.4877,
+      -0.047833043,
+      0
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "lower": -6.3,
+    "upper": 6.3,
+    "velocity": 0.2
+  },
+  {
+    "name": "J6",
+    "type": "revolute",
+    "parent": "link_5",
+    "child": "link_6",
+    "origin": [
+      0,
+      0.047833043,
+      -0.0933
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "lower": -10,
+    "upper": 10,
+    "velocity": 0.2
+  },
+  {
+    "name": "link_6_to_end_effector",
+    "type": "fixed",
+    "parent": "link_6",
+    "child": "end_effector",
+    "origin": [
+      0.004682724,
+      0,
+      -0.398382724
+    ],
+    "rpy": [
+      3.141592654,
+      0.785398163,
+      -3.141592654
+    ],
+    "axis": [
+      0,
+      0,
+      0
+    ],
+    "lower": 0,
+    "upper": 0,
+    "velocity": 0
+  },
+  {
+    "name": "end_effector_to_tool0",
+    "type": "fixed",
+    "parent": "end_effector",
+    "child": "tool0",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      0,
+      0
+    ],
+    "lower": 0,
+    "upper": 0,
+    "velocity": 0
+  },
+  {
+    "name": "J9",
+    "type": "revolute",
+    "parent": "floor",
+    "child": "h_frame",
+    "origin": [
+      2.413,
+      0.6858,
+      0.0448788
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "lower": -3.141592654,
+    "upper": 3.141592654,
+    "velocity": 0.2
+  },
+  {
+    "name": "J7",
+    "type": "revolute",
+    "parent": "h_frame",
+    "child": "positioner_table_a",
+    "origin": [
+      -0.5,
+      0.62200026,
+      0.506
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "lower": -3.141592654,
+    "upper": 3.141592654,
+    "velocity": 0.2
+  },
+  {
+    "name": "J8",
+    "type": "revolute",
+    "parent": "h_frame",
+    "child": "positioner_table_b",
+    "origin": [
+      0.5,
+      0.62200026,
+      0.506
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "axis": [
+      0,
+      -1,
+      0
+    ],
+    "lower": -3.141592654,
+    "upper": 3.141592654,
+    "velocity": 0.2
+  }
+]

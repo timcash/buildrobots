@@ -1,0 +1,149 @@
+{
+  "issue": 478,
+  "branch": "codex/mobile-hud-20261109",
+  "checks": [
+    {
+      "title": "23. Landing page browser tests",
+      "command": "npm run test:browser -- test/browser/landing.spec.ts",
+      "status": "pass",
+      "elapsed": "24.910",
+      "timestamp": "2026-11-09T03:59:21.3401957Z",
+      "test-id": "78cab4ef82d9f1c0d8d12308ada8b6e7",
+      "artifact": "logs/78cab4ef82d9f1c0d8d12308ada8b6e7.log"
+    },
+    {
+      "title": "24. Homepage component slides browser tests",
+      "command": "npm run test:browser -- test/browser/components.spec.ts",
+      "status": "pass",
+      "elapsed": "74.025",
+      "timestamp": "2026-11-09T04:02:57.6363696Z",
+      "test-id": "ffa0cf64e564f646fc4619b479a535c7",
+      "artifact": "logs/ffa0cf64e564f646fc4619b479a535c7.log"
+    },
+    {
+      "title": "25. Website release check",
+      "command": "npm run check",
+      "status": "pass",
+      "elapsed": "7.894",
+      "timestamp": "2026-11-09T03:58:44.8173593Z",
+      "test-id": "10d02d093c2d03ffe988ad2ba4634be5",
+      "artifact": "logs/10d02d093c2d03ffe988ad2ba4634be5.log"
+    },
+    {
+      "title": "26. Mobile HUD browser QA",
+      "command": "npm run test:browser -- test/browser/mobile-hud.spec.ts",
+      "status": "pass",
+      "elapsed": "10.705",
+      "timestamp": "2026-11-09T03:58:53.7428276Z",
+      "test-id": "d9bfee5632644dae36471a563c06b292",
+      "artifact": "logs/d9bfee5632644dae36471a563c06b292.log"
+    },
+    {
+      "title": "27. Homepage media benchmark",
+      "command": "npm run bench:components",
+      "status": "pass",
+      "elapsed": "84.484",
+      "timestamp": "2026-11-09T03:55:32.969064Z",
+      "test-id": "d6601151bcba155936eacef933a31ed3",
+      "artifact": "logs/d6601151bcba155936eacef933a31ed3.log"
+    },
+    {
+      "title": "28. Native portrait source validation",
+      "command": "python ../../blender/buildrobots/portrait/check_native.py",
+      "status": "pass",
+      "elapsed": "2.516",
+      "timestamp": "2026-11-09T03:53:46.5332262Z",
+      "test-id": "36f6ab1aaa68b428f57429d7fc2a441d",
+      "artifact": "logs/36f6ab1aaa68b428f57429d7fc2a441d.log"
+    }
+  ],
+  "unitTests": 111,
+  "browserTests": 43,
+  "nativeFramingPoses": 2001,
+  "decodedVideoFrames": 1992,
+  "viewports": [
+    "360x800",
+    "390x844",
+    "1440x900",
+    "320x568",
+    "430x932",
+    "844x390",
+    "820x1180"
+  ],
+  "screenshotsInspected": true,
+  "mobileBenchmark": [
+    {
+      "strategy": "near",
+      "validRuns": 1,
+      "excludedRuns": [],
+      "initialMediaKB": 2549,
+      "initialLoadedVideos": 1,
+      "initialPlayingVideos": 1,
+      "totalMediaMB": 12.18,
+      "mediaRequests": 18,
+      "maxLoadedVideos": 3,
+      "maxPlayingVideos": 1,
+      "maxOffscreenPlaying": 0,
+      "offscreenPlayingMs": 0,
+      "playersCreated": 17,
+      "playersDestroyed": 14,
+      "maxAlivePlayers": 3,
+      "decoders": [
+        "FFmpegVideoDecoder"
+      ],
+      "readP95ms": 16.7,
+      "readOver20ms": 1,
+      "revisitP95ms": 16.8,
+      "revisitP99ms": 16.8,
+      "revisitOver20ms": 0,
+      "revisitDroppedEstimate": 0,
+      "flingP95ms": 16.7,
+      "longTasks": 2,
+      "longTaskMs": 414,
+      "readyOnArrival": "9/10",
+      "medianMsToMotion": 12,
+      "maxMsToMotion": 13,
+      "jsHeapMB": 3.93,
+      "maxPlayingWhileHidden": 0
+    }
+  ],
+  "desktopBenchmark": [
+    {
+      "strategy": "near",
+      "validRuns": 1,
+      "excludedRuns": [],
+      "initialMediaKB": 3072,
+      "initialLoadedVideos": 2,
+      "initialPlayingVideos": 1,
+      "totalMediaMB": 23.14,
+      "mediaRequests": 18,
+      "maxLoadedVideos": 3,
+      "maxPlayingVideos": 1,
+      "maxOffscreenPlaying": 0,
+      "offscreenPlayingMs": 0,
+      "playersCreated": 16,
+      "playersDestroyed": 13,
+      "maxAlivePlayers": 3,
+      "decoders": [
+        "FFmpegVideoDecoder"
+      ],
+      "readP95ms": 16.7,
+      "readOver20ms": 0,
+      "revisitP95ms": 16.7,
+      "revisitP99ms": 16.8,
+      "revisitOver20ms": 0,
+      "revisitDroppedEstimate": 0,
+      "flingP95ms": 16.8,
+      "longTasks": 1,
+      "longTaskMs": 53,
+      "readyOnArrival": "10/10",
+      "medianMsToMotion": 14,
+      "maxMsToMotion": 15,
+      "jsHeapMB": 3.56,
+      "maxPlayingWhileHidden": 0
+    }
+  ],
+  "hframe": "Reserved for separate worker and final integration review",
+  "merged": false,
+  "deployed": false
+}

@@ -1,0 +1,20 @@
+{
+  "source": "gradient-cli/urdf/v1/rosie_1400_v3",
+  "units": "meters and radians; Z-up link-local meshes",
+  "sources": {
+    "robot.urdf": "86408cd4d7856b12976a465bff410b25f32d6a676961249c223dffd6a580e8be",
+    "meshes/link_1.dae": "cb8a95f9baba6f09f5e758af5a692cc989e6f00a78c1106f33c754408b89d969",
+    "meshes/link_2.dae": "13e8a79b2d05380a0dbda04af9079aca1e4e1cab55170f296586feec1e301fc1",
+    "meshes/link_3.dae": "7ab79a072824ae95d669cc6391f0e5e46fdb3e593f41b7a46128dc886311204c",
+    "meshes/link_4.dae": "8d8455822196df9cd6a0d25f15f5f8a1ea7face4e3dc5a3fe752266ea37b6b6e",
+    "meshes/link_5.dae": "9f5e0bc5ed73a4a6054271d56c73e09b05f97622a42e7fabc43a638b224c27a3",
+    "meshes/link_6.dae": "7b79ab15b29f4985b20fbf26215d98876b959bd9c104e2d967504159a866dc05",
+    "meshes/end_effector.dae": "4d328bd26f265fb7e17346b9289087c536660c35fdcc17e00e300aa2a27ee342",
+    "meshes/h_frame.dae": "05dfeed569bd7118139a5274135e935d545c06a6c52511a8893d4d4ce748869b",
+    "meshes/positioner_table_a.dae": "64aa115048b67d2e40ffe0fbbd12be4768f2dabd16702f699d95d04d805c5209",
+    "meshes/positioner_table_b.dae": "89150214a9a897fdd87df6968bdc0fe4b7789a718dc6fb07df10a1f42c6f7ef9"
+  },
+  "assetSha256": "67eb98f5915ab875f6cd786efcbd67bfbf0a9eff74624ad79a3faffea1a53d71",
+  "jointDataSha256": "7863855eb5b25aa4540cd17c3fd7530645a3b7f913b885b9d682c2438969bc93",
+  "adaptation": "Source triangles retained with Draco quantization. Two arm instances and one shared J9/J7/J8 fixture are mounted inside the existing catalog container."
+}

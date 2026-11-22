@@ -1,0 +1,47 @@
+{
+  "key": "batteries-portrait",
+  "mode": "ground-camera",
+  "source": "portrait/scenes/batteries/batteries-portrait.blend",
+  "sourceSha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+  "sourceUnchanged": true,
+  "scene": "batteries/batteries-portrait-white.blend",
+  "sceneSha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea",
+  "bytes": 170021,
+  "approvedChanges": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "poses/60/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "changed": [
+    "objects/Studio ground/visible/camera",
+    "poses/1/Studio ground",
+    "poses/60/Studio ground",
+    "poses/120/Studio ground",
+    "poses/180/Studio ground",
+    "poses/241/Studio ground",
+    "render/film_transparent",
+    "render/output"
+  ],
+  "checkedKeys": 3538,
+  "checkedFrames": [
+    1,
+    60,
+    120,
+    180,
+    241
+  ],
+  "objectsBefore": 146,
+  "objectsAfter": 146,
+  "removedOverlays": [],
+  "overlayEvidence": null,
+  "cameraAttachedKept": [],
+  "remainingLabels": [],
+  "portable": true,
+  "reopened": true,
+  "status": "PASS"
+}

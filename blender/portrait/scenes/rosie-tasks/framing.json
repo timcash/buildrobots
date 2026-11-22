@@ -1,0 +1,19 @@
+{
+  "id": "rosie-tasks",
+  "source": "components\\rosie-tasks\\rosie-tasks.blend",
+  "sourceSha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+  "width": 720,
+  "height": 1280,
+  "frames": 144,
+  "fps": 24,
+  "checkedFrames": 145,
+  "projectedBounds": [
+    0.2197628766298294,
+    0.780237078666687,
+    0.3999999761581421,
+    0.9399999976158142
+  ],
+  "hudClearBelow": 0.4,
+  "samples": 16,
+  "renderer": "Cycles"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "weights": [
+    {
+      "source": 720,
+      "destination": 180,
+      "bitIdenticalWeights": true
+    },
+    {
+      "source": 588,
+      "destination": 430,
+      "bitIdenticalWeights": true
+    },
+    {
+      "source": 1280,
+      "destination": 670,
+      "bitIdenticalWeights": true
+    },
+    {
+      "source": 786,
+      "destination": 470,
+      "bitIdenticalWeights": true
+    },
+    {
+      "source": 31,
+      "destination": 55,
+      "bitIdenticalWeights": true
+    }
+  ],
+  "nativeFrame": "servomotor-portrait/frame_0145.png",
+  "outputSize": [
+    384,
+    314
+  ],
+  "maxPremultipliedDifference": 0.0,
+  "maxCompositedRgbDifference": 0,
+  "meanCompositedRgbDifference": 0.0,
+  "denseSeconds": 0.4359092996455729,
+  "sparseSeconds": 0.07327120006084442
+}

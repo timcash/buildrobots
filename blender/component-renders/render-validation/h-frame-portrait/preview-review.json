@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "reviewed_before_full_render": true,
+  "method": "Inspected all 13 native portrait previews in contact sheet, plus opening and active weld individually before starting four batches.",
+  "frames": [
+    1018,
+    1028,
+    1070,
+    1110,
+    1260,
+    1370,
+    1450,
+    1630,
+    1750,
+    1880,
+    2010,
+    2122,
+    2124
+  ],
+  "findings": [
+    "Whole cell, arms, stand and deck visible through turntable rotation.",
+    "Weld TCP and blue fixture readable at center of portrait close-up.",
+    "Overview provides requested top/lower calm space; close-up deck extends into lower HUD area, while weld remains central.",
+    "Approach and retreat progressively scale toward/from weld; matching overview camera at seam.",
+    "Native 720x1280 scene rendered at 50% preview, no landscape crop or baked text."
+  ],
+  "preview_sha256": {
+    "frame_1018.png": "0f990eb65975f1a14d34cd8953fe5827e293721e0450d61a1d6cf14d4b7c5697",
+    "frame_1028.png": "1360a5cc101abd09e5b1337b7729d3c6cda41aaa564f2a9e927c828d9b72c4e1",
+    "frame_1070.png": "7d34a06bf452cee5da6ad9096038fe921b744ebdc5b8bc5998dd41e3798211ea",
+    "frame_1110.png": "3af6255808dfd1d304ace629efc2d9c090a47d5d61e0d49dbf89eadfcbcd8e78",
+    "frame_1260.png": "9e1988bb587f236a012444743ef25b341f9dcf3dc23201d7488e81d2e7322146",
+    "frame_1370.png": "cdd506a91feb7b7fee2d4e6234ce3c4bc607303cf6968ee4a5264acfa3a38d03",
+    "frame_1450.png": "18d182aab94d982ed9e53b41c6d84b2257acbb50ee01be09bb404a2d9762e512",
+    "frame_1630.png": "1cd8404156c91e3014b0552d56150e31d3d8559902aee1e223e4fcabe447988d",
+    "frame_1750.png": "654785a8d2705f240589d134922586c05213f9b9cce8641d9969f741a9ad5656",
+    "frame_1880.png": "77cf98151ce2c4ad03fa55903dc5a2abc45f726a243376bc8605f341be06dff4",
+    "frame_2010.png": "3480701c8dc446ff49d40d5d2009a6aa62564dab72052132a96aba251b912bc3",
+    "frame_2122.png": "6160dac9097a3bbbd1feabf27e31db3c4c091085938340ad10cd841d23d3fcb4",
+    "frame_2124.png": "9748ef8a69886e2115199a853d160458edf919f1ac9ce687acbf4e9bfce80689"
+  }
+}

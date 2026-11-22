@@ -1,0 +1,16 @@
+{
+  "host": "build-1",
+  "root": "C:/amr-render/hframe-loop-20261109-gpu-0300",
+  "sha256": {
+    "h-frame-loop.blend": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+    "render_loop.py": "8f3326fe0d19584d8d1578928276f319babbabdf38276d6f3ae38d0422321419"
+  },
+  "security": "Existing identity; BatchMode=yes; StrictHostKeyChecking=yes; no security changes",
+  "cpu_frames": "Preserved separately in .render/h-frame/final-v1; never reused",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "memory_total_mib": 32607,
+    "idle_preflight_utilization_percent": 1
+  },
+  "preflight": "Verified build-1; documented Blender present; no existing blender/ffmpeg/UnrealEditor process."
+}

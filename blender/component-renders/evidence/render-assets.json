@@ -1,0 +1,119 @@
+﻿{
+    "host":  "BUILD-1",
+    "completed_at_utc":  "2026-11-07T17:43:23.3792996Z",
+    "staging_root":  "C:\\amr-render\\component-renders-20261107-render1728",
+    "master_sequences":  [
+                             {
+                                 "component":  "ai-chips",
+                                 "png_count":  241,
+                                 "folder":  "C:\\amr-render\\component-renders-20261107-render1728\\renders\\ai-chips\\final-frames"
+                             },
+                             {
+                                 "component":  "batteries",
+                                 "png_count":  241,
+                                 "folder":  "C:\\amr-render\\component-renders-20261107-render1728\\renders\\batteries\\final-frames"
+                             }
+                         ],
+    "files":  [
+                  {
+                      "path":  "blender/ai-chips/ai-chips-loop.blend",
+                      "bytes":  743373,
+                      "sha256":  "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9"
+                  },
+                  {
+                      "path":  "blender/ai-chips/create_scene.py",
+                      "bytes":  3850,
+                      "sha256":  "19bad8bd3308c6e7eb6eac929750929c244d16af12c1d1cb639eea493213e4e8"
+                  },
+                  {
+                      "path":  "blender/ai-chips/create_ai_chips.py",
+                      "bytes":  18053,
+                      "sha256":  "d884353986ea9ffb0e8af04a0d2a93e795e2da1b6593385576fafe3ae8c564b6"
+                  },
+                  {
+                      "path":  "blender/ai-chips/ai-chips.blend",
+                      "bytes":  742880,
+                      "sha256":  "483297a615ea17a6071a549c981b264107fd01d96cb63fc0f3992c952b87e2c1"
+                  },
+                  {
+                      "path":  "blender/batteries/batteries.blend",
+                      "bytes":  394166,
+                      "sha256":  "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252"
+                  },
+                  {
+                      "path":  "blender/batteries/create_scene.py",
+                      "bytes":  16511,
+                      "sha256":  "1581568ab4a6ef06f9dc87f7e4b75551d6664bd139d56338ff908684eddcc5b8"
+                  },
+                  {
+                      "path":  "blender/component-renders/render_remote.py",
+                      "bytes":  2247,
+                      "sha256":  "50c16f37519bd80e2b6a5b27d323dd28b9316bedcbb367ceb3ab986eb10b13f3"
+                  },
+                  {
+                      "path":  "blender/component-renders/encode_remote.py",
+                      "bytes":  2152,
+                      "sha256":  "45d3e757f21c3318086348d94a8c38b4412c5c9d4654630a7f048ed2cbb78d0b"
+                  },
+                  {
+                      "path":  "renders/ai-chips/ai-chips-loop.mp4",
+                      "bytes":  2186222,
+                      "sha256":  "c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9"
+                  },
+                  {
+                      "path":  "renders/ai-chips/ai-chips-poster.png",
+                      "bytes":  1137476,
+                      "sha256":  "5260d0cf9e536017cb9f7dc9de0f2213063ff690d2332cd51283e18002d12804"
+                  },
+                  {
+                      "path":  "renders/ai-chips/final-frames/frame_0001.png",
+                      "bytes":  1137476,
+                      "sha256":  "5260d0cf9e536017cb9f7dc9de0f2213063ff690d2332cd51283e18002d12804"
+                  },
+                  {
+                      "path":  "renders/ai-chips/final-frames/frame_0241.png",
+                      "bytes":  1137377,
+                      "sha256":  "7145d36bdbf748ff451e789a8c77f54481a7a72889732b629bf36a4aaa414b36"
+                  },
+                  {
+                      "path":  "renders/ai-chips/final-frames/render-provenance.json",
+                      "bytes":  2656,
+                      "sha256":  "e69df93a024b8979a01ecd861d0c181d17e8d0239f453804f7ca83ef356bba6b"
+                  },
+                  {
+                      "path":  "renders/ai-chips/encode-provenance.json",
+                      "bytes":  265,
+                      "sha256":  "462dbd9e679ff5148ae16de9b7888ed1df21c3df976d296cfab0e99cac7d2ea7"
+                  },
+                  {
+                      "path":  "renders/batteries/batteries-loop.mp4",
+                      "bytes":  1209927,
+                      "sha256":  "773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487"
+                  },
+                  {
+                      "path":  "renders/batteries/batteries-poster.png",
+                      "bytes":  1033542,
+                      "sha256":  "0da73d8bbb4b2c8f75996645a717b069b8c5c3f9fbff8619cc0e83d8d06b2525"
+                  },
+                  {
+                      "path":  "renders/batteries/final-frames/frame_0001.png",
+                      "bytes":  1033542,
+                      "sha256":  "0da73d8bbb4b2c8f75996645a717b069b8c5c3f9fbff8619cc0e83d8d06b2525"
+                  },
+                  {
+                      "path":  "renders/batteries/final-frames/frame_0241.png",
+                      "bytes":  1033640,
+                      "sha256":  "e901d4e779317ac2980330703ce2f1f2c31e33b6998131438e86a9e1cd6b4a79"
+                  },
+                  {
+                      "path":  "renders/batteries/final-frames/render-provenance.json",
+                      "bytes":  2653,
+                      "sha256":  "9e3b85182448ac83e393f9e1ad8b96bdbd29c5802959cd12ec1c9ad5d47207fe"
+                  },
+                  {
+                      "path":  "renders/batteries/encode-provenance.json",
+                      "bytes":  266,
+                      "sha256":  "7ae5f7db1787421cc2aad49dd169910522a4ef877330c69370984c8e4e514a10"
+                  }
+              ]
+}

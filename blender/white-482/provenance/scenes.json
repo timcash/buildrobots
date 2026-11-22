@@ -1,0 +1,2560 @@
+{
+  "servomotor-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/servomotor/servomotor.blend",
+      "sha256": "4a60c7bd06bc2ccb38d80e012f6b16789fcdd157f2b1c4a9d839a2508275e065",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-white.blend",
+      "bytes": 357901,
+      "sha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01  Stator callout",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "01  Stator label",
+        "type": "FONT",
+        "chain": [
+          "01  Stator callout",
+          "Orthographic product camera"
+        ],
+        "text": "01  STATOR"
+      },
+      {
+        "name": "01  Stator leader",
+        "type": "CURVE",
+        "chain": [
+          "01  Stator callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "01  Stator leader endpoint",
+        "type": "CURVE",
+        "chain": [
+          "01  Stator callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "01  Stator leader endpoint.001",
+        "type": "CURVE",
+        "chain": [
+          "01  Stator callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "02  Rotor callout",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "02  Rotor label",
+        "type": "FONT",
+        "chain": [
+          "02  Rotor callout",
+          "Orthographic product camera"
+        ],
+        "text": "02  ROTOR"
+      },
+      {
+        "name": "02  Rotor leader",
+        "type": "CURVE",
+        "chain": [
+          "02  Rotor callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "02  Rotor leader endpoint",
+        "type": "CURVE",
+        "chain": [
+          "02  Rotor callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "02  Rotor leader endpoint.001",
+        "type": "CURVE",
+        "chain": [
+          "02  Rotor callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "03  Shaft callout",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "03  Shaft label",
+        "type": "FONT",
+        "chain": [
+          "03  Shaft callout",
+          "Orthographic product camera"
+        ],
+        "text": "03  SHAFT"
+      },
+      {
+        "name": "03  Shaft leader",
+        "type": "CURVE",
+        "chain": [
+          "03  Shaft callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "03  Shaft leader endpoint",
+        "type": "CURVE",
+        "chain": [
+          "03  Shaft callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "03  Shaft leader endpoint.001",
+        "type": "CURVE",
+        "chain": [
+          "03  Shaft callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "04  Encoder callout",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "04  Encoder label",
+        "type": "FONT",
+        "chain": [
+          "04  Encoder callout",
+          "Orthographic product camera"
+        ],
+        "text": "04  ENCODER"
+      },
+      {
+        "name": "04  Encoder leader",
+        "type": "CURVE",
+        "chain": [
+          "04  Encoder callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "04  Encoder leader endpoint",
+        "type": "CURVE",
+        "chain": [
+          "04  Encoder callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "04  Encoder leader endpoint.001",
+        "type": "CURVE",
+        "chain": [
+          "04  Encoder callout",
+          "Orthographic product camera"
+        ],
+        "text": null
+      }
+    ],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "fe3b5ed189b605f42268fe0d2e7145939c61f543aa2583e94f0542598ce07090",
+      "frames": 217,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 8,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 172319537,
+      "meanRenderSeconds": 0.3277660328122328,
+      "workerRenderSeconds": 71.12522912025452,
+      "orderedFrameHashesSha256": "e3f1e1de74c79f86f5fbba5c2076d62f6968c8dd476b155c3ed3af697725c46d",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 217,
+      "renderedFrames": 217,
+      "loopFrames": 216
+    }
+  },
+  "reducer-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/reducer/reducer.blend",
+      "sha256": "0ae95f4cffbb568361fea11293c2df5f851031e411cf8f46d5c75b2914f59041",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-white.blend",
+      "bytes": 725227,
+      "sha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01  /  INPUT",
+        "type": "EMPTY",
+        "chain": [
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "01  /  INPUT.001",
+        "type": "FONT",
+        "chain": [
+          "01  /  INPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "01  /  INPUT"
+      },
+      {
+        "name": "02  /  FIXED",
+        "type": "EMPTY",
+        "chain": [
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "02  /  FIXED.001",
+        "type": "FONT",
+        "chain": [
+          "02  /  FIXED",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "02  /  FIXED"
+      },
+      {
+        "name": "03  /  FLEXIBLE",
+        "type": "EMPTY",
+        "chain": [
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "03  /  FLEXIBLE.001",
+        "type": "FONT",
+        "chain": [
+          "03  /  FLEXIBLE",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "03  /  FLEXIBLE"
+      },
+      {
+        "name": "04  /  OUTPUT",
+        "type": "EMPTY",
+        "chain": [
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "04  /  OUTPUT.001",
+        "type": "FONT",
+        "chain": [
+          "04  /  OUTPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "04  /  OUTPUT"
+      },
+      {
+        "name": "An elliptical cam turns inside a thin bearing.",
+        "type": "FONT",
+        "chain": [
+          "01  /  INPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "An elliptical cam turns inside a thin bearing."
+      },
+      {
+        "name": "Camera graphics",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Circular spline",
+        "type": "FONT",
+        "chain": [
+          "02  /  FIXED",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "Circular spline"
+      },
+      {
+        "name": "Flexspline",
+        "type": "FONT",
+        "chain": [
+          "03  /  FLEXIBLE",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "Flexspline"
+      },
+      {
+        "name": "IN MOTION",
+        "type": "EMPTY",
+        "chain": [
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "IN MOTION.001",
+        "type": "FONT",
+        "chain": [
+          "IN MOTION",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "IN MOTION"
+      },
+      {
+        "name": "One input turn moves the output back two teeth.",
+        "type": "FONT",
+        "chain": [
+          "IN MOTION",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "One input turn moves the output back two teeth."
+      },
+      {
+        "name": "Output flange",
+        "type": "FONT",
+        "chain": [
+          "04  /  OUTPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "Output flange"
+      },
+      {
+        "name": "The flange turns with the cup at 1/100 input speed.",
+        "type": "FONT",
+        "chain": [
+          "04  /  OUTPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "The flange turns with the cup at 1/100 input speed."
+      },
+      {
+        "name": "The rigid ring holds 202 internal teeth.",
+        "type": "FONT",
+        "chain": [
+          "02  /  FIXED",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "The rigid ring holds 202 internal teeth."
+      },
+      {
+        "name": "The thin cup flexes at its 200-tooth rim.",
+        "type": "FONT",
+        "chain": [
+          "03  /  FLEXIBLE",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "The thin cup flexes at its 200-tooth rim."
+      },
+      {
+        "name": "Two moving mesh zones",
+        "type": "FONT",
+        "chain": [
+          "IN MOTION",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "Two moving mesh zones"
+      },
+      {
+        "name": "Wave generator",
+        "type": "FONT",
+        "chain": [
+          "01  /  INPUT",
+          "Camera graphics",
+          "Orthographic camera"
+        ],
+        "text": "Wave generator"
+      }
+    ],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "13ee39bca76a4494e2d321965e5a5011573a2b94d64e84012a7fc67f812985da",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 205674689,
+      "meanRenderSeconds": 0.18566573309205875,
+      "workerRenderSeconds": 44.74544167518616,
+      "orderedFrameHashesSha256": "c58d9461d245ea63cbde362b91c7ed512cc65f6df2d5bb90d003d780ecbf6cf6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "ethercat-servo-drive-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/ethercat-servo-drive/ethercat-servo-drive.blend",
+      "sha256": "af43e2f301d953ec9bc3d23ec68bb869f3807d13eab159136570aacb8834e1fd",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-white.blend",
+      "bytes": 288525,
+      "sha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01 / PACKAGING",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "01 / PACKAGING"
+      },
+      {
+        "name": "02 / NETWORK",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "02 / NETWORK"
+      },
+      {
+        "name": "03 / CONTROL",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "03 / CONTROL"
+      },
+      {
+        "name": "04 / POWER",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "04 / POWER"
+      },
+      {
+        "name": "05 / THERMAL",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "05 / THERMAL"
+      },
+      {
+        "name": "ASSEMBLY",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "ASSEMBLY"
+      },
+      {
+        "name": "Active phase marker",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase marker.001",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase marker.002",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase marker.003",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase marker.004",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Aluminum fins transfer heat to the surrounding air.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Aluminum fins transfer heat to the surrounding air."
+      },
+      {
+        "name": "Camera-space captions",
+        "type": "EMPTY",
+        "chain": [
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Control board",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Control board"
+      },
+      {
+        "name": "DRIVE / 05",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "DRIVE / 05"
+      },
+      {
+        "name": "Drive closes",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Drive closes"
+      },
+      {
+        "name": "EtherCAT carries motion commands and drive status.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "EtherCAT carries motion commands and drive status."
+      },
+      {
+        "name": "EtherCAT ports",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "EtherCAT ports"
+      },
+      {
+        "name": "FUNCTIONAL CUTAWAY",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "FUNCTIONAL CUTAWAY"
+      },
+      {
+        "name": "Finned heat sink",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Finned heat sink"
+      },
+      {
+        "name": "IN MOTION",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "IN MOTION"
+      },
+      {
+        "name": "IN and OUT link the drive to its neighbors.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "IN and OUT link the drive to its neighbors."
+      },
+      {
+        "name": "Inactive phase marker",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Inactive phase marker.001",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Inactive phase marker.002",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Inactive phase marker.003",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Inactive phase marker.004",
+        "type": "MESH",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Synchronized motion",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Synchronized motion"
+      },
+      {
+        "name": "The controller uses feedback to correct motion.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "The controller uses feedback to correct motion."
+      },
+      {
+        "name": "The ports, boards and cover return to their seats.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "The ports, boards and cover return to their seats."
+      },
+      {
+        "name": "The side cover lifts to expose the electronics.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "The side cover lifts to expose the electronics."
+      },
+      {
+        "name": "The switches meter current into U, V and W.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "The switches meter current into U, V and W."
+      },
+      {
+        "name": "Three-phase inverter",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Three-phase inverter"
+      },
+      {
+        "name": "Vented enclosure",
+        "type": "FONT",
+        "chain": [
+          "Camera-space captions",
+          "Product camera"
+        ],
+        "text": "Vented enclosure"
+      }
+    ],
+    "remainingLabels": [
+      {
+        "name": "+",
+        "text": "+",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "DIGITAL MOTION CONTROL",
+        "text": "DIGITAL MOTION CONTROL",
+        "parent": "01B | Vented side cover"
+      },
+      {
+        "name": "DSP",
+        "text": "DSP",
+        "parent": "03 | Control and network PCB"
+      },
+      {
+        "name": "EC / 01",
+        "text": "EC / 01",
+        "parent": "01B | Vented side cover"
+      },
+      {
+        "name": "ESC",
+        "text": "ESC",
+        "parent": "03 | Control and network PCB"
+      },
+      {
+        "name": "FB",
+        "text": "FB",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "I/O",
+        "text": "I/O",
+        "parent": "03 | Control and network PCB"
+      },
+      {
+        "name": "IN",
+        "text": "IN",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "MOTION CONTROL",
+        "text": "MOTION CONTROL",
+        "parent": "03 | Control and network PCB"
+      },
+      {
+        "name": "OUT",
+        "text": "OUT",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "PHY",
+        "text": "PHY",
+        "parent": "03 | Control and network PCB"
+      },
+      {
+        "name": "SERVO DRIVE",
+        "text": "SERVO DRIVE",
+        "parent": "01B | Vented side cover"
+      },
+      {
+        "name": "STO",
+        "text": "STO",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "U",
+        "text": "U",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "V",
+        "text": "V",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "W",
+        "text": "W",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      },
+      {
+        "name": "−",
+        "text": "−",
+        "parent": "02 | EtherCAT IN / OUT and I/O fascia"
+      }
+    ],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "7ed3fc86f1c4197f23ba14e01df79ffc627955991f0c5ae44ab860de57ad3bf5",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 223351642,
+      "meanRenderSeconds": 0.38424657093538783,
+      "workerRenderSeconds": 92.60342359542847,
+      "orderedFrameHashesSha256": "5e70b1020a1bfcd73356afc253370baf1cee07ee2b0c34539735e66d72caacd2",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "industrial-camera-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/industrial-camera/industrial-camera.blend",
+      "sha256": "5769c4f5a9d27ebc9f319f9d0532e3e05ef368e07e387eb809fdd77c5eb5a4f0",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-white.blend",
+      "bytes": 642666,
+      "sha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01 / OPTICS",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "01 / OPTICS"
+      },
+      {
+        "name": "02 / CAPTURE",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "02 / CAPTURE"
+      },
+      {
+        "name": "03 / READOUT",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "03 / READOUT"
+      },
+      {
+        "name": "A short flash lights the passing part.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "A short flash lights the passing part."
+      },
+      {
+        "name": "ASSEMBLY",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "ASSEMBLY"
+      },
+      {
+        "name": "Camera-space phase captions",
+        "type": "EMPTY",
+        "chain": [
+          "Product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Curved glass brings the image into focus.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "Curved glass brings the image into focus."
+      },
+      {
+        "name": "Global-shutter CMOS",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "Global-shutter CMOS"
+      },
+      {
+        "name": "IN MOTION",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "IN MOTION"
+      },
+      {
+        "name": "Lens elements",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "Lens elements"
+      },
+      {
+        "name": "On the optical axis",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "On the optical axis"
+      },
+      {
+        "name": "Processing and Ethernet",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "Processing and Ethernet"
+      },
+      {
+        "name": "Strobe and capture",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "Strobe and capture"
+      },
+      {
+        "name": "The boards process and stream the image.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "The boards process and stream the image."
+      },
+      {
+        "name": "The lens and sensor return to alignment.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "The lens and sensor return to alignment."
+      },
+      {
+        "name": "The sensor exposes every pixel together.",
+        "type": "FONT",
+        "chain": [
+          "Camera-space phase captions",
+          "Product camera"
+        ],
+        "text": "The sensor exposes every pixel together."
+      }
+    ],
+    "remainingLabels": [
+      {
+        "name": "Housing mark",
+        "text": "MV / 03",
+        "parent": "Heat sink cover"
+      },
+      {
+        "name": "Housing specification",
+        "text": "GLOBAL SHUTTER",
+        "parent": "Heat sink cover"
+      }
+    ],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "437b69b76e7afb9c262bd1d93a8a8490c0b292ab62f4746a8318209bd9e78e2b",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 198437073,
+      "meanRenderSeconds": 0.4023612247957728,
+      "workerRenderSeconds": 96.96905517578125,
+      "orderedFrameHashesSha256": "48c2ee05a0e0b7437919a63ed1eab6c8ebc60327bc84bc0eabae41dc92033da7",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "industrial-fiber-laser-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/industrial-fiber-laser/industrial-fiber-laser.blend",
+      "sha256": "9f62b5bf9ec318bbbce2ca0fceb25abb1eba7c848066aef9e687889603694c98",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-white.blend",
+      "bytes": 270649,
+      "sha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "Active phase rail",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase rail.001",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase rail.002",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Active phase rail.003",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Amplify in the Yb coil",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Amplify in the Yb coil"
+      },
+      {
+        "name": "Close the optical engine",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Close the optical engine"
+      },
+      {
+        "name": "Combine pump light",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Combine pump light"
+      },
+      {
+        "name": "Fiber laser source",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Fiber laser source"
+      },
+      {
+        "name": "Focus light on the seam",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Focus light on the seam"
+      },
+      {
+        "name": "Guide light to the head",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "Guide light to the head"
+      },
+      {
+        "name": "Optical path step",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "01  PUMP DIODES"
+      },
+      {
+        "name": "Optical path step.001",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "02  GAIN FIBER"
+      },
+      {
+        "name": "Optical path step.002",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "03  DELIVERY FIBER"
+      },
+      {
+        "name": "Optical path step.003",
+        "type": "FONT",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": "04  PROCESSING HEAD"
+      },
+      {
+        "name": "Phase rail",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Phase rail.001",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Phase rail.002",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Phase rail.003",
+        "type": "MESH",
+        "chain": [
+          "Screen-aligned phase labels",
+          "Orthographic product camera"
+        ],
+        "text": null
+      },
+      {
+        "name": "Screen-aligned phase labels",
+        "type": "EMPTY",
+        "chain": [
+          "Orthographic product camera"
+        ],
+        "text": null
+      }
+    ],
+    "remainingLabels": [
+      {
+        "name": "Head badge",
+        "text": "WELD",
+        "parent": "Removable head cowl"
+      },
+      {
+        "name": "Source badge",
+        "text": "Yb / FIBER SOURCE",
+        "parent": "Source lid"
+      },
+      {
+        "name": "Source badge index",
+        "text": "OPTICAL ENGINE   /   04",
+        "parent": "Source lid"
+      },
+      {
+        "name": "Status display",
+        "text": "SOURCE  /  READY",
+        "parent": "Service fascia"
+      }
+    ],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "b8ba2b58c4c7cd7ff524855084d50338d2536029725151bf0a8f7e2a1651b214",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 8,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 236480535,
+      "meanRenderSeconds": 0.20474053220630187,
+      "workerRenderSeconds": 49.34246826171875,
+      "orderedFrameHashesSha256": "ef4ba6dabf983d12a82987fce7ce8716ccd57f61c33c06996d476cf0f6dc3867",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "ai-chips-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/ai-chips/ai-chips-loop.blend",
+      "sha256": "7c450d207ab0ff7a29ff015ddec40f7dc23afbd2f9c26538b1f643b4f0267df9",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-white.blend",
+      "bytes": 737369,
+      "sha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-desktop-preservation.json",
+    "backgroundMode": "ground-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/60/Studio ground",
+      "poses/120/Studio ground",
+      "poses/180/Studio ground",
+      "poses/241/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01   SENSOR INPUT",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "01   SENSOR INPUT"
+      },
+      {
+        "name": "02   ON-DEVICE INFERENCE",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "02   ON-DEVICE INFERENCE"
+      },
+      {
+        "name": "03   HEAT REMOVAL",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "03   HEAT REMOVAL"
+      },
+      {
+        "name": "Accelerator, memory and cooling on one board",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Accelerator, memory and cooling on one board"
+      },
+      {
+        "name": "Accelerator, memory and cooling on one board.001",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Accelerator, memory and cooling on one board"
+      },
+      {
+        "name": "Board and package traces carry data to the chip",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Board and package traces carry data to the chip"
+      },
+      {
+        "name": "EDGE AI MODULE",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "EDGE AI MODULE"
+      },
+      {
+        "name": "EDGE AI MODULE.001",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "EDGE AI MODULE"
+      },
+      {
+        "name": "The accelerator exchanges data with memory",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "The accelerator exchanges data with memory"
+      },
+      {
+        "name": "The thermal pad conducts heat to the finned sink",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "The thermal pad conducts heat to the finned sink"
+      }
+    ],
+    "remainingLabels": [
+      {
+        "name": "EDGE COMPUTE  /  06",
+        "text": "EDGE COMPUTE  /  06",
+        "parent": null
+      },
+      {
+        "name": "SENSOR I/O",
+        "text": "SENSOR I/O",
+        "parent": null
+      }
+    ],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "415b69cc28388259721635694d0d487f81c842aa11fac27167645c8fa916999c",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 176089818,
+      "meanRenderSeconds": 0.26833856452055493,
+      "workerRenderSeconds": 64.66959404945374,
+      "orderedFrameHashesSha256": "a2ce8a3b7e44cc8ae30c3b268a90938ff626d9b96a822c5c4f27f1d0ac2bfb49",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "batteries-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/batteries/batteries.blend",
+      "sha256": "7015ef4530a0916df139f9c6d55981f3f361381f11b53090c4c87f48ffbe4252",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-white.blend",
+      "bytes": 386471,
+      "sha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-desktop-preservation.json",
+    "backgroundMode": "ground-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/60/Studio ground",
+      "poses/120/Studio ground",
+      "poses/180/Studio ground",
+      "poses/241/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01 / CELLS",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "01 / CELLS"
+      },
+      {
+        "name": "02 / INTERCONNECT",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "02 / INTERCONNECT"
+      },
+      {
+        "name": "03 / MANAGEMENT",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "03 / MANAGEMENT"
+      },
+      {
+        "name": "BATTERY / 07",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "BATTERY / 07"
+      },
+      {
+        "name": "Busbars and sensing",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Busbars and sensing"
+      },
+      {
+        "name": "Conductors link cells; sense leads reach the controller.",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Conductors link cells; sense leads reach the controller."
+      },
+      {
+        "name": "Cylindrical cells sit in an insulating carrier.",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Cylindrical cells sit in an insulating carrier."
+      },
+      {
+        "name": "Energy storage",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Energy storage"
+      },
+      {
+        "name": "FUNCTIONAL CUTAWAY",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "FUNCTIONAL CUTAWAY"
+      },
+      {
+        "name": "ILLUSTRATIVE / NOT TO SCALE",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "ILLUSTRATIVE / NOT TO SCALE"
+      },
+      {
+        "name": "IN MOTION",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "IN MOTION"
+      },
+      {
+        "name": "IN MOTION.001",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "IN MOTION"
+      },
+      {
+        "name": "Monitor and protect",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Monitor and protect"
+      },
+      {
+        "name": "Stored energy for mobile robots",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Stored energy for mobile robots"
+      },
+      {
+        "name": "Stored energy for mobile robots.001",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "Stored energy for mobile robots"
+      },
+      {
+        "name": "The BMS monitors cell conditions and manages power.",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "The BMS monitors cell conditions and manages power."
+      },
+      {
+        "name": "The enclosure closes around the protected pack.",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "The enclosure closes around the protected pack."
+      },
+      {
+        "name": "The enclosure opens to reveal the cell array.",
+        "type": "FONT",
+        "chain": [
+          "Orthographic camera"
+        ],
+        "text": "The enclosure opens to reveal the cell array."
+      }
+    ],
+    "remainingLabels": [
+      {
+        "name": "BATTERY PACK",
+        "text": "BATTERY PACK",
+        "parent": "Cover lift"
+      },
+      {
+        "name": "BMS",
+        "text": "BMS",
+        "parent": "BMS lift"
+      },
+      {
+        "name": "ILLUSTRATIVE ASSEMBLY",
+        "text": "ILLUSTRATIVE ASSEMBLY",
+        "parent": "Cover lift"
+      }
+    ],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "7af6b754464bf2505236bd60923cc9cac0fde6689178008393f1e473db5bf04e",
+      "frames": 241,
+      "size": [
+        1280,
+        1024
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 164408081,
+      "meanRenderSeconds": 0.2837509861625576,
+      "workerRenderSeconds": 68.38398766517639,
+      "orderedFrameHashesSha256": "265048757ac3e2c28969ed82e8709660f99d762e33badf4ec909945dd7fb0576",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "rosie-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/rosie/rosie.blend",
+      "sha256": "682b6554c431b8e1e9eab274cb959e4fbdf5a50af3dd92fdd1e84c70152c4748",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-white.blend",
+      "bytes": 1982872,
+      "sha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio | shadow receiver",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio | shadow receiver/shadow_catcher",
+      "objects/Studio | shadow receiver/visible/camera",
+      "poses/1/Studio | shadow receiver",
+      "poses/48/Studio | shadow receiver",
+      "poses/96/Studio | shadow receiver",
+      "poses/144/Studio | shadow receiver",
+      "poses/193/Studio | shadow receiver",
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "0844a5fd16fb315f7cc22b3807a79b0e19614fdefbf93a9a10f2ea94b2d7ed1a",
+      "frames": 193,
+      "size": [
+        1280,
+        960
+      ],
+      "samples": 12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 104703060,
+      "meanRenderSeconds": 0.14932899400977892,
+      "workerRenderSeconds": 28.82049584388733,
+      "orderedFrameHashesSha256": "dc3a289ffd1462bcaa9c1b346f52f33eac161b01fd873c65515658ee3915a678",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 193,
+      "renderedFrames": 193,
+      "loopFrames": 192
+    }
+  },
+  "rosie-tasks-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/rosie-tasks/rosie-tasks.blend",
+      "sha256": "a194a51448bccfa124b362e46f671d08e61943c7721c3ef5d432d4b61e3a140c",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-white.blend",
+      "bytes": 3069179,
+      "sha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-desktop-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio | shadow receiver",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio | shadow receiver/shadow_catcher",
+      "objects/Studio | shadow receiver/visible/camera",
+      "poses/1/Studio | shadow receiver",
+      "poses/36/Studio | shadow receiver",
+      "poses/72/Studio | shadow receiver",
+      "poses/108/Studio | shadow receiver",
+      "poses/145/Studio | shadow receiver",
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [
+      {
+        "name": "01",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "01"
+      },
+      {
+        "name": "02",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "02"
+      },
+      {
+        "name": "03",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "03"
+      },
+      {
+        "name": "CUTTING",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "CUTTING"
+      },
+      {
+        "name": "PAINTING",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "PAINTING"
+      },
+      {
+        "name": "WELDING",
+        "type": "FONT",
+        "chain": [
+          "Hero camera"
+        ],
+        "text": "WELDING"
+      }
+    ],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "a50162ff8ae559ec4c05de7ccda84630facd6ee0280d5ef1d59d69c3a9488183",
+      "frames": 145,
+      "size": [
+        1440,
+        512
+      ],
+      "samples": 10,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 61971602,
+      "meanRenderSeconds": 0.14382553265012543,
+      "workerRenderSeconds": 20.85470223426819,
+      "orderedFrameHashesSha256": "e5d4ef99c1d6e58093a72620a40ac0b0d0e1b651b5f424e7f902c7642b870a29",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 145,
+      "renderedFrames": 145,
+      "loopFrames": 144
+    }
+  },
+  "servomotor-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/servomotor/servomotor-portrait.blend",
+      "sha256": "c03a1dbdd061ff56ff6b77307216f681cd98a0a336afa5fdfa676bee070130a3",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-white.blend",
+      "bytes": 314918,
+      "sha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/servomotor/servomotor-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "c20b24fd05f36cedff08f21a1bba242fed75d4b587fcdbced904fc8ec279ed3f",
+      "frames": 217,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 79508992,
+      "meanRenderSeconds": 0.28472048456218385,
+      "workerRenderSeconds": 61.7843451499939,
+      "orderedFrameHashesSha256": "8d2cb8bc43423439e34a7f691d4b9f9e377a9359d9b15b6b0032ad182a3e6649",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 217,
+      "renderedFrames": 217,
+      "loopFrames": 216
+    }
+  },
+  "reducer-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/reducer/reducer-portrait.blend",
+      "sha256": "72f28e390a50d3b0b820895a5f4855f4bfb18288171868a4914f157fabd525ea",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-white.blend",
+      "bytes": 683462,
+      "sha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/reducer/reducer-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "74d198b046d94ccd116879a93f7d10b32d71bb0793631be0677ac1f644b295aa",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 90324312,
+      "meanRenderSeconds": 0.13179512835142523,
+      "workerRenderSeconds": 31.76262593269348,
+      "orderedFrameHashesSha256": "bc8800a36708534b168e34e0986bada915a6616ab7947175b8273a357041fe9b",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "ethercat-servo-drive-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/ethercat-servo-drive/ethercat-servo-drive-portrait.blend",
+      "sha256": "f9025ddcb535febfe1b927fc637dbe0628627caee16b60bfc96db45b898db618",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-white.blend",
+      "bytes": 241639,
+      "sha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/ethercat-servo-drive/ethercat-servo-drive-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "64c303659644df2822dc8b384c82dd436a8d691c8405528b21c9ee1954fe478b",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 103479754,
+      "meanRenderSeconds": 0.3048881603969083,
+      "workerRenderSeconds": 73.47804665565491,
+      "orderedFrameHashesSha256": "42e6b2ec8bebbbfd9c5cc77b8689d921532fe9c428882ffb41bd05ba1b0e311e",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "industrial-camera-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/industrial-camera/industrial-camera-portrait.blend",
+      "sha256": "3d761128e3957dfacd95202f4d1883d6374f3e84771bfec0546773c92499afd4",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-white.blend",
+      "bytes": 600831,
+      "sha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-camera/industrial-camera-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "eb65c9a36ecea0128633b6fb54c6e87befbaf47d1b5ce16d21ec91f23f6beb3a",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 86080962,
+      "meanRenderSeconds": 0.3409388896340651,
+      "workerRenderSeconds": 82.16627240180969,
+      "orderedFrameHashesSha256": "8b1c3876476c5f2dfb2f78cdefd74b5cbed5d4b968c44ac70029fc5750b904e6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "industrial-fiber-laser-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/industrial-fiber-laser/industrial-fiber-laser-portrait.blend",
+      "sha256": "ed6c05df45fd8d85e85b7359f51608f19660791ce70bc239ca31c69addf0ab0a",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-white.blend",
+      "bytes": 223630,
+      "sha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/industrial-fiber-laser/industrial-fiber-laser-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff"
+    },
+    "changed": [
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "450336b67ddc7da05f852a4dd7d089b4fa422419d651c8d4af31d391f43d6b1e",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 96670484,
+      "meanRenderSeconds": 0.15842067255518744,
+      "workerRenderSeconds": 38.17938208580017,
+      "orderedFrameHashesSha256": "cda7f78cc102bbe15c9592ac1f5dcd9978012ccdd422c71d6631d5ab52775b12",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "ai-chips-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/ai-chips/ai-chips-portrait.blend",
+      "sha256": "c2fe6f3430ec69243647da4767ce618f2519ba943277b2d3c5ec1cfa07b7b884",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-white.blend",
+      "bytes": 519689,
+      "sha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/ai-chips/ai-chips-portrait-preservation.json",
+    "backgroundMode": "ground-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/60/Studio ground",
+      "poses/120/Studio ground",
+      "poses/180/Studio ground",
+      "poses/241/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "9edfdc2de8edfd59d37a451b09335fa1f83a2dd6b10fa24ddf46c430a112f118",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 115900321,
+      "meanRenderSeconds": 0.1594430875976056,
+      "workerRenderSeconds": 38.42578411102295,
+      "orderedFrameHashesSha256": "64fd63637e966431c091a7e6f1bbca8fe2224ab4b2c4f5f770088c00da350ae6",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "batteries-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/batteries/batteries-portrait.blend",
+      "sha256": "c928a8c68351d8679af4e799cc5fe43b75e3fee8721e588b606a512ece5bb2ff",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-white.blend",
+      "bytes": 170021,
+      "sha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/batteries/batteries-portrait-preservation.json",
+    "backgroundMode": "ground-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/60/Studio ground",
+      "poses/120/Studio ground",
+      "poses/180/Studio ground",
+      "poses/241/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "556e39e0112e91ed3014ee439a383d1c8f976f82020f79297b9a91a222b57fea",
+      "frames": 241,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 118154108,
+      "meanRenderSeconds": 0.17799673040872788,
+      "workerRenderSeconds": 42.89721202850342,
+      "orderedFrameHashesSha256": "2b525ba2239b46749afab048a0a08d6c327c491fca8e3ab206692d2943d67a88",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 241,
+      "renderedFrames": 241,
+      "loopFrames": 240
+    }
+  },
+  "rosie-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/rosie/rosie-portrait.blend",
+      "sha256": "0b53533cae6eb748a1117a2133d50d5adb1c5249329cb5fa4020ecd03bfc8672",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-white.blend",
+      "bytes": 1977845,
+      "sha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie/rosie-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio | shadow receiver",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio | shadow receiver/shadow_catcher",
+      "objects/Studio | shadow receiver/visible/camera",
+      "poses/1/Studio | shadow receiver",
+      "poses/48/Studio | shadow receiver",
+      "poses/96/Studio | shadow receiver",
+      "poses/144/Studio | shadow receiver",
+      "poses/193/Studio | shadow receiver",
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "5a351630eaef670d3323bd5e5306d3724f8088c9abeda4f6fefda7aec8efa653",
+      "frames": 193,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 61311124,
+      "meanRenderSeconds": 0.10900908183557381,
+      "workerRenderSeconds": 21.038752794265747,
+      "orderedFrameHashesSha256": "16899df4e369e841dff9f601a67cb2d4e495e27a8786ed8fe226942c92061540",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 193,
+      "renderedFrames": 193,
+      "loopFrames": 192
+    }
+  },
+  "rosie-tasks-portrait": {
+    "original": {
+      "path": "blender/buildrobots/portrait/scenes/rosie-tasks/rosie-tasks-portrait.blend",
+      "sha256": "d894cd4d5ab97c4edf9b0a30b6f7cf018f560a95e85c1599010cbb50df3895d1",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-white.blend",
+      "bytes": 3011427,
+      "sha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/rosie-tasks/rosie-tasks-portrait-preservation.json",
+    "backgroundMode": "backplate",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio | shadow receiver",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio | shadow receiver/shadow_catcher",
+      "objects/Studio | shadow receiver/visible/camera",
+      "poses/1/Studio | shadow receiver",
+      "poses/36/Studio | shadow receiver",
+      "poses/72/Studio | shadow receiver",
+      "poses/108/Studio | shadow receiver",
+      "poses/145/Studio | shadow receiver",
+      "render/compositor",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "32cb6470603b99ee8a8177e2c1156d195f12b4bd401067ef0462f1ffa8c8a5cd",
+      "frames": 145,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 16,
+      "denoiser": "OPTIX",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 43696199,
+      "meanRenderSeconds": 0.1421166074687037,
+      "workerRenderSeconds": 20.606908082962036,
+      "orderedFrameHashesSha256": "d6021245314d38244530002cea20caa97563ddceb971f4ba61323cdd694e5a3c",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1,
+      "last": 145,
+      "renderedFrames": 145,
+      "loopFrames": 144
+    }
+  },
+  "h-frame-desktop": {
+    "original": {
+      "path": "blender/buildrobots/components/h-frame/h-frame-loop.blend",
+      "sha256": "04e0a5483726e58ab4bf476e4f84a549a9fbd9358ab32e0db4c5207db7cb1fce",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-loop-white.blend",
+      "bytes": 23398502,
+      "sha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-desktop-preservation.json",
+    "backgroundMode": "ground-hidden-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/553/Studio ground",
+      "poses/601/Studio ground",
+      "poses/1018/Studio ground",
+      "poses/1106/Studio ground",
+      "poses/1149/Studio ground",
+      "poses/1570/Studio ground",
+      "poses/1658/Studio ground",
+      "poses/1697/Studio ground",
+      "poses/2122/Studio ground",
+      "poses/2124/Studio ground",
+      "poses/2212/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "78f93a6161ef6e504b53216c1a639efefc620c65bfc8b5f0f6a097fb911acc1e",
+      "frames": 554,
+      "size": [
+        1280,
+        720
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 534450831,
+      "meanRenderSeconds": 0.35353141226923424,
+      "workerRenderSeconds": 195.85640239715576,
+      "orderedFrameHashesSha256": "a8916948853291ececcb8a766119645360f471b9e284cc55b0cae97b7018f413",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1018,
+      "last": 2124,
+      "renderedFrames": 554,
+      "loopFrames": 553
+    }
+  },
+  "h-frame-portrait": {
+    "original": {
+      "path": "blender/buildrobots/components/h-frame/h-frame-portrait.blend",
+      "sha256": "7ec93d1582fdff445613b93ef0f100d0af475b7b20599f1130a33d9e9060a756",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-white.blend",
+      "bytes": 23397851,
+      "sha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-portrait-preservation.json",
+    "backgroundMode": "ground-hidden-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/553/Studio ground",
+      "poses/601/Studio ground",
+      "poses/1018/Studio ground",
+      "poses/1106/Studio ground",
+      "poses/1149/Studio ground",
+      "poses/1570/Studio ground",
+      "poses/1658/Studio ground",
+      "poses/1697/Studio ground",
+      "poses/2122/Studio ground",
+      "poses/2124/Studio ground",
+      "poses/2212/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "6b04515af9601b2a962b7546986b9405da5147faa67c329dfca212dbf4b75aa3",
+      "frames": 554,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 365413253,
+      "meanRenderSeconds": 0.2922009814947521,
+      "workerRenderSeconds": 161.87934374809265,
+      "orderedFrameHashesSha256": "84b856cf9f685df2a7a23e2202234e72041988d2ddfe57a8e902674e18fdb98e",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 1018,
+      "last": 2124,
+      "renderedFrames": 554,
+      "loopFrames": 553
+    }
+  },
+  "h-frame-mission": {
+    "original": {
+      "path": "blender/buildrobots/components/h-frame/h-frame.blend",
+      "sha256": "c6123e246bf1c4e5e015a140e220001fd1da3bc89a10112a5662d238f99f8b72",
+      "unchanged": true
+    },
+    "current": {
+      "path": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-white.blend",
+      "bytes": 23378943,
+      "sha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f"
+    },
+    "preservationReport": "blender/buildrobots/white-482/scenes-flat/h-frame/h-frame-mission-preservation.json",
+    "backgroundMode": "ground-hidden-camera",
+    "backgroundPolicy": {
+      "filmTransparent": true,
+      "composite": "straight native alpha over #ffffff",
+      "receiver": {
+        "name": "Studio ground",
+        "visibleCamera": false,
+        "shadowCatcher": false,
+        "otherRayVisibilityAndMaterial": "unchanged"
+      }
+    },
+    "changed": [
+      "objects/Studio ground/visible/camera",
+      "poses/1/Studio ground",
+      "poses/553/Studio ground",
+      "poses/601/Studio ground",
+      "poses/1106/Studio ground",
+      "poses/1149/Studio ground",
+      "poses/1658/Studio ground",
+      "poses/1697/Studio ground",
+      "poses/2212/Studio ground",
+      "render/film_transparent",
+      "render/output"
+    ],
+    "removedOverlays": [],
+    "remainingLabels": [],
+    "cameraAttachedKept": [],
+    "render": {
+      "sceneSha256": "4b506bbfae44b574dc2628a0180a0dcab9836f41a9efaff48aea0c7bbec5682f",
+      "frames": 138,
+      "size": [
+        1280,
+        720
+      ],
+      "samples": 10,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoisingUseGpu": true,
+      "rgbaBytes": 109653568,
+      "meanRenderSeconds": 0.23524405990821728,
+      "workerRenderSeconds": 32.463680267333984,
+      "orderedFrameHashesSha256": "10cf5aed6da5b08559915a7750ce9113bf513592853ceb5a551a8e3771ab8f7a",
+      "receiptAndContentVerification": "PASS"
+    },
+    "framePlan": {
+      "first": 601,
+      "last": 1697,
+      "renderedFrames": 138,
+      "loopFrames": 138
+    }
+  }
+}

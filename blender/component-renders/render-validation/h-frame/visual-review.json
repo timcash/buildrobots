@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex: visual inspection of actual decoded PNGs",
+  "evidence": [
+    "contact-sheet.png",
+    "smooth-transitions.png",
+    "loop-seam.png",
+    "decoded-0177.png"
+  ],
+  "observations": [
+    "Opening overview keeps both robots, H-frame turntable, fixtures, stands and skid in view.",
+    "Opening source 1070 visibly rotates the centered J9 table before the camera approach.",
+    "Decoded transition samples show a progressive zoom toward the weld and smooth return to the same overview.",
+    "Torch tip and bright weld region are near the center during close-up; surrounding arms are intentionally cropped.",
+    "Decoded last/first seam comparison is visually stable; all three encoded pixel seam thresholds pass.",
+    "Poster depicts the opening overview; production rig and original scene are preserved."
+  ],
+  "transition_encoded_frames": [
+    66,
+    86,
+    106,
+    126,
+    146,
+    166,
+    176,
+    366,
+    386,
+    406,
+    426,
+    446,
+    466,
+    486,
+    496
+  ],
+  "temporal_validation": "All three videos fully decoded; structural camera motion checked at every sampled source frame; decoded temporal samples inspected.",
+  "reviewed_media_sha256": {
+    "h-frame-loop.mp4": "f4850a5bc9ac49e8da53b0e0c09c5688a1a51f6350967ca1621a6765c5545e0f",
+    "h-frame-poster.jpg": "9a290d6374500dbf5ea3416111b73d5685ac327ea7dc3eea1bef32eb2faaf3a3",
+    "component-h-frame-small.mp4": "851b9ee380305ea9ca503ea58de7cfff530df24270fee6225dd30629ffc1ed8b",
+    "component-h-frame-small.jpg": "9d1485e892a40b411758eb0c0a5d26596292232d4dd4ff4b02d68e24423b080d",
+    "component-h-frame-large.mp4": "d7c964dd65150d4ae7d9aa5015f7be50bd8a1fbe49cfd6130f9e12f60b7dcc61",
+    "component-h-frame-large.jpg": "c089e5c719a2921c03457a3af467a437bdbe87f9978728d632efffcef8f9f594"
+  }
+}

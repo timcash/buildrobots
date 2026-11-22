@@ -1,0 +1,32 @@
+node_modules/
+dist/
+.wrangler/
+.env*
+.dev.vars*
+test-results/
+playwright-report/
+public/models/catalog/draco/
+
+# Template-style CLI, dashboard, and generated bundles
+bin/
+deploy/
+rust/target/
+ui/dist/
+ui/node_modules/
+python/__pycache__/
+*.pyc
+*.log
+logs/
+public/models/draco/
+.worker-deploy/
+video/out/
+# Blender frames and probes; only encode_landing.py writes under public/
+.render/
+video/cad/.pixi/
+!public/media/war-machine-poster.jpg
+!public/media/war-machine-poster-mobile.jpg
+# /components/ first-frame posters (scripts/encode-components.mjs)
+!public/media/component-*.jpg
+# Homepage mission posters (#480)
+!public/media/mission-components-4x.jpg
+!public/media/mission-components-4x-portrait.jpg
