@@ -201,14 +201,14 @@ async function showTeachingHud(cdp, chapter, actionText, highlightSelector = "")
         hud.setAttribute("data-tour-hud", "1");
         Object.assign(hud.style, {
           position: "fixed",
-          left: "18px",
-          bottom: "18px",
+          left: "16px",
+          top: "16px",
           zIndex: "2147483647",
-          maxWidth: "430px",
-          width: "calc(100vw - 36px)",
+          maxWidth: "410px",
+          width: "calc(100vw - 120px)",
           background: "rgba(8, 10, 13, 0.94)",
           color: "#f3f5f8",
-          padding: "16px 18px",
+          padding: "14px 16px",
           fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
           pointerEvents: "none",
           backdropFilter: "blur(8px)",
@@ -302,15 +302,28 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
   const pageErrors = [];
   const failedRequests = [];
 
+  const isBenignFavicon = (url) => /\/favicon\.ico(?:$|\?)/i.test(url || "");
+  let favicon404Count = 0;
+
   page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "error") {
+      const text = msg.text();
+      if (favicon404Count > 0 && /status of 404/.test(text)) {
+        favicon404Count -= 1;
+        return;
+      }
+      consoleErrors.push(text);
+    }
   });
   page.on("pageerror", (err) => {
     pageErrors.push(err.message || String(err));
   });
   page.on("response", (res) => {
     if (res.status() >= 400) {
-      // Expected 401 when verifying signed-out containment is ignored only during that explicit check.
+      if (res.status() === 404 && isBenignFavicon(res.url())) {
+        favicon404Count += 1;
+        return;
+      }
       failedRequests.push({ status: res.status(), url: res.url() });
     }
   });
@@ -466,7 +479,7 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
       await page.waitForSelector(".chat-panel", { timeout: 10_000 });
       const tourStamp = new Date().toISOString().slice(11, 19);
       const chatText = `Live tour check (${tourStamp} UTC): verifying multi-user component chat in Cloudflare D1`;
-      await page.fill("#hud-input", chatText);
+      await page.fill("#hud-prompt", chatText);
       const [chatRes] = await Promise.all([
         page.waitForResponse((r) => r.url().includes("/api/render/chats") && r.request().method() === "POST"),
         page.click("#hud-chat-send"),
@@ -481,7 +494,7 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
         await page.selectOption("#hud-model", "haiku");
         await page.selectOption("#hud-effort", "low");
         const prompt = `Live tour check (${tourStamp} UTC): confirm ${opts.sceneId}.blend exists and reply OK (no heavy render).`;
-        await page.fill("#hud-input", prompt);
+        await page.fill("#hud-prompt", prompt);
         await showTeachingHud(cdp, ch, "Submitting fast Claude Haiku 5.5 / Low prompt to Legion & watching the live component queue...", "#hud-send");
         const [promptRes] = await Promise.all([
           page.waitForResponse((r) => r.url().includes("/api/render/prompt") && r.request().method() === "POST"),
@@ -496,11 +509,11 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
           queueVisible > 0
             ? "Live component queue active at bottom! Waiting for Legion agent job to finish..."
             : "Prompt accepted by Legion! Waiting for job completion...",
-          queueVisible > 0 ? "#hud-queue-slot" : "#hud-status",
+          queueVisible > 0 ? "#hud-queue-slot" : "#hud-status-slot",
         );
         await page.waitForFunction(
           () => {
-            const el = document.querySelector("#hud-status");
+            const el = document.querySelector("#hud-status-slot");
             return Boolean(el && /Done|Failed/i.test(el.textContent || ""));
           },
           { timeout: opts.jobTimeoutMs },
