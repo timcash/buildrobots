@@ -35,6 +35,6 @@ destination_address = "timcash@gmail.com"
 crons = ["*/5 * * * *"]
 
 [vars]
-LEGION_RENDER_ORIGIN = "https://crossing-until-absorption-shows.trycloudflare.com"
+LEGION_RENDER_ORIGIN = "https://breaking-bra-davis-antivirus.trycloudflare.com"
 CF_ACCESS_TEAM_DOMAIN = "advancedmetalresearch.cloudflareaccess.com"
 CF_ACCESS_AUD = "4ec7f2b35dde427ec8bcbb67a94e692ba26ceec750291aaa1dc233b37f335683"
