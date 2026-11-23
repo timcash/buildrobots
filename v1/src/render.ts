@@ -1,4 +1,5 @@
 import "./render.css";
+import { setupSiteMenu } from "./site-menu.ts";
 import {
   EFFORT_LABELS,
   RENDER_MODELS,
@@ -519,17 +520,6 @@ function render(): void {
       : indexed.filter(({ scene }) => !isSceneHidden(scene));
 
     root.innerHTML = `
-      <div class="gallery-toolbar">
-        ${
-          viewingHidden
-            ? `<button type="button" class="gallery-pill" id="back-to-index">← Back to scenes</button>
-               <span class="gallery-status">Hidden items (${hiddenItems.length})</span>`
-            : ""
-        }
-        <button type="button" class="gallery-pill" id="toggle-gallery-loops" aria-pressed="${galleryLoopAll ? "true" : "false"}">
-          ${galleryLoopAll ? "Loops: All" : "Loops: Hover"}
-        </button>
-      </div>
       ${
         visibleItems.length === 0
           ? `<main class="gallery-empty"><p>${viewingHidden ? "No hidden items." : "All items are hidden."}</p></main>`
@@ -560,6 +550,15 @@ function render(): void {
             </main>`
       }
       <footer class="gallery-footer">
+        ${
+          viewingHidden
+            ? `<button type="button" class="gallery-pill" id="back-to-index">← Back to scenes</button>
+               <span class="gallery-status">Hidden items (${hiddenItems.length})</span>`
+            : ""
+        }
+        <button type="button" class="gallery-pill" id="toggle-gallery-loops" aria-pressed="${galleryLoopAll ? "true" : "false"}">
+          ${galleryLoopAll ? "Loops: All" : "Loops: Hover"}
+        </button>
         ${
           viewingHidden
             ? `<a href="#index" class="gallery-footer-link" id="toggle-hidden-view">← Back to render index (${indexed.length - hiddenItems.length})</a>`
@@ -630,38 +629,6 @@ function render(): void {
 
   root.innerHTML = `
     <div class="stage">
-      <header class="stage-topbar">
-        <button type="button" class="stage-back" id="stage-back" aria-label="Back to scenes">← Scenes</button>
-        ${
-          media.kind === "video"
-            ? `
-              <div class="thumb-controls">
-                <div class="thumb-header-row">
-                  ${scene.youtube_url ? `<a class="thumb-toggle thumb-yt-link" href="${esc(scene.youtube_url)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}
-                  <button type="button" class="thumb-toggle" id="thumb-toggle" aria-expanded="${thumbPickerOpen ? "true" : "false"}">
-                    Set thumbnail
-                  </button>
-                </div>
-                <div class="thumb-panel" id="thumb-panel" ${thumbPickerOpen ? "" : "hidden"}>
-                  <div class="thumb-meta">
-                    <span>Index thumbnail frame</span>
-                    <span id="thumb-readout">00:00.00 · f0</span>
-                  </div>
-                  <input id="thumb-scrubber" class="thumb-scrubber" type="range" min="0" max="10" step="0.01" value="0" aria-label="Video frame timeline" />
-                  <div class="thumb-actions">
-                    <button type="button" class="thumb-btn" id="thumb-prev-frame">-1f</button>
-                    <button type="button" class="thumb-btn" id="thumb-play-pause">Play</button>
-                    <button type="button" class="thumb-btn" id="thumb-next-frame">+1f</button>
-                    ${hasCustomThumb ? `<button type="button" class="thumb-btn" id="thumb-reset">Reset</button>` : ""}
-                    <button type="button" class="thumb-btn thumb-btn-primary" id="thumb-save">Use frame</button>
-                  </div>
-                  <div class="thumb-feedback" id="thumb-feedback" aria-live="polite">${esc(thumbFeedback)}</div>
-                </div>
-              </div>
-            `
-            : ""
-        }
-      </header>
       <div class="stage-media" id="stage-media" data-media-url="${esc(media.url)}">
         ${
           media.kind === "video"
@@ -671,7 +638,37 @@ function render(): void {
       </div>
       <div class="hud-dock">
         <div id="hud-status-slot"></div>
+        ${
+          media.kind === "video"
+            ? `
+              <div class="thumb-panel" id="thumb-panel" ${thumbPickerOpen ? "" : "hidden"}>
+                <div class="thumb-meta">
+                  <span>Index thumbnail frame</span>
+                  <span id="thumb-readout">00:00.00 · f0</span>
+                </div>
+                <input id="thumb-scrubber" class="thumb-scrubber" type="range" min="0" max="10" step="0.01" value="0" aria-label="Video frame timeline" />
+                <div class="thumb-actions">
+                  <button type="button" class="thumb-btn" id="thumb-prev-frame">-1f</button>
+                  <button type="button" class="thumb-btn" id="thumb-play-pause">Play</button>
+                  <button type="button" class="thumb-btn" id="thumb-next-frame">+1f</button>
+                  ${hasCustomThumb ? `<button type="button" class="thumb-btn" id="thumb-reset">Reset</button>` : ""}
+                  <button type="button" class="thumb-btn thumb-btn-primary" id="thumb-save">Use frame</button>
+                </div>
+                <div class="thumb-feedback" id="thumb-feedback" aria-live="polite">${esc(thumbFeedback)}</div>
+              </div>
+            `
+            : ""
+        }
         <form class="hud-box" id="hud-form">
+          <div class="hud-actions-row">
+            <button type="button" class="stage-back" id="stage-back" aria-label="Back to scenes">← Scenes</button>
+            ${scene.youtube_url ? `<a class="thumb-toggle thumb-yt-link" href="${esc(scene.youtube_url)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}
+            ${
+              media.kind === "video"
+                ? `<button type="button" class="thumb-toggle" id="thumb-toggle" aria-expanded="${thumbPickerOpen ? "true" : "false"}">Set thumbnail</button>`
+                : ""
+            }
+          </div>
           <div class="hud-controls">
             <select id="hud-model" class="hud-select" aria-label="Model">
               ${MODELS.map((m) => `<option value="${esc(m.id)}" ${m.id === selectedModelId ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
@@ -926,4 +923,5 @@ async function loadScenes(): Promise<void> {
   applyLocationHash();
 }
 
+setupSiteMenu();
 void loadScenes();

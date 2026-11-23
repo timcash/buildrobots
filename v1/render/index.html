@@ -9,6 +9,22 @@
     <title>Render · Build Robots</title>
   </head>
   <body class="render-page">
+    <nav class="site-menu" data-site-menu aria-label="Site menu">
+      <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
+      <div class="site-menu-panel" data-site-menu-panel hidden>
+        <ol class="site-menu-list">
+          <li><a href="/"><span>Home</span></a></li>
+          <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/render/"><span>Render</span></a></li>
+          <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/map/"><span>Map</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">Coming soon</span></a></li>
+        </ol>
+      </div>
+    </nav>
     <div id="render-app"></div>
     <script type="module" src="/src/render.ts"></script>
   </body>

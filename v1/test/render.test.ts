@@ -148,6 +148,7 @@ test("/api/render/catalog returns all 58 indexed .blend scenes with preview_url 
 });
 
 test("/render UI loops animated videos in gallery and stage, supports frame thumbnail selection, uses flat square styling, has no token/code input box, and includes all 4 timcash/agent options", () => {
+  const html = readFileSync(new URL("../render/index.html", import.meta.url), "utf8");
   const src = readFileSync(new URL("../src/render.ts", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/render.css", import.meta.url), "utf8");
   assert.doesNotMatch(src, /token-field|RENDER_AGENT_TOKEN|Operator access token/i);
@@ -162,6 +163,9 @@ test("/render UI loops animated videos in gallery and stage, supports frame thum
   assert.doesNotMatch(css, /backdrop-filter|box-shadow|linear-gradient|border-radius:\s*[1-9]/i);
   assert.doesNotMatch(css, /border(?:-(?:top|right|bottom|left))?\s*:\s*[1-9]/i, "render UI should not use visible borders");
   assert.doesNotMatch(css, /border-color\s*:/i, "render UI should not set border-color");
+  assert.match(html, /data-site-menu/);
+  assert.match(src, /setupSiteMenu\(\)/);
+  assert.doesNotMatch(src, /stage-topbar|gallery-toolbar/, "all buttons and fields belong on the bottom, leaving only video and top-right menu");
   assert.match(src, /RENDER_MODELS/);
   assert.match(src, /id="hud-model"/);
   assert.match(src, /id="hud-effort"/);
