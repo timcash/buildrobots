@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker, { applySiteContentToHtml, handleSiteContentApi, verifyCloudflareAccessJwt, type Env } from "../worker/index.ts";
+import worker, { applySiteContentToHtml, handleRenderApi, handleSiteContentApi, verifyCloudflareAccessJwt, type Env } from "../worker/index.ts";
 import type { Database, Statement } from "../worker/join-email.ts";
 
 function sqliteDatabase(): Database {
@@ -159,6 +159,8 @@ test("/render UI loops animated videos in gallery and stage, supports frame thum
   assert.match(src, /View hidden items/);
   assert.match(src, /scene-hide-btn/);
   assert.doesNotMatch(css, /backdrop-filter|box-shadow|linear-gradient|border-radius:\s*[1-9]/i);
+  assert.doesNotMatch(css, /border(?:-(?:top|right|bottom|left))?\s*:\s*[1-9]/i, "render UI should not use visible borders");
+  assert.doesNotMatch(css, /border-color\s*:/i, "render UI should not set border-color");
   for (const agent of ['"antigravity"', '"claude"', '"codex"', '"grok-build"']) {
     assert.ok(src.includes(agent), `missing agent option ${agent}`);
   }
@@ -213,6 +215,216 @@ test("/api/render/thumbnails persists, returns, and resets custom video frame th
   assert.equal(reset.status, 200);
   const afterReset = await worker.fetch(new Request("https://buildrobots.us/api/render/thumbnails"), env);
   assert.deepEqual(await afterReset.json(), { thumbnails: {} });
+});
+
+test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, geolocation, and updates job responses", async () => {
+  const keyPair = await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"],
+  );
+  const pubJwk = (await crypto.subtle.exportKey("jwk", keyPair.publicKey)) as JsonWebKey & { kid?: string };
+  pubJwk.kid = "chat-kid-1";
+
+  const makeJwt = async (payloadObj: Record<string, unknown>) => {
+    const hdr = toBase64Url(new TextEncoder().encode(JSON.stringify({ alg: "RS256", kid: "chat-kid-1" })));
+    const pay = toBase64Url(new TextEncoder().encode(JSON.stringify(payloadObj)));
+    const sig = new Uint8Array(
+      await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keyPair.privateKey, new TextEncoder().encode(`${hdr}.${pay}`)),
+    );
+    return `${hdr}.${pay}.${toBase64Url(sig)}`;
+  };
+
+  const mockFetch: typeof fetch = async (input) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.includes("/cdn-cgi/access/certs")) {
+      return new Response(JSON.stringify({ keys: [pubJwk] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (url.endsWith("/api/render/prompt")) {
+      return new Response(JSON.stringify({ job: { id: "job-abc-123", status: "running", logTail: "Starting render…" } }), {
+        status: 202,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (url.endsWith("/api/render/jobs/job-abc-123")) {
+      return new Response(
+        JSON.stringify({ job: { id: "job-abc-123", status: "completed", log: "Rendered servomotor cleanly." } }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    throw new Error(`Unexpected upstream URL: ${url}`);
+  };
+
+  const env = makeEnv({
+    LEGION_RENDER_ORIGIN: "https://legion.example.test",
+    CF_ACCESS_TEAM_DOMAIN: "amr-chat-test.cloudflareaccess.com",
+    CF_ACCESS_AUD: "chat-aud-123",
+  });
+
+  const jwt = await makeJwt({
+    aud: ["chat-aud-123"],
+    exp: Math.floor(Date.now() / 1000) + 300,
+    sub: "user-uuid-42",
+    email: "timcash@gmail.com",
+  });
+
+  // Unauthenticated GET /api/render/chats is rejected.
+  const unauthChats = await handleRenderApi(new Request("https://buildrobots.us/api/render/chats"), env, mockFetch);
+  assert.equal(unauthChats.status, 401);
+
+  // Submit a render chat prompt with IP + Cloudflare request.cf geolocation.
+  const promptReq = new Request("https://buildrobots.us/api/render/prompt", {
+    method: "POST",
+    headers: {
+      Origin: "https://buildrobots.us",
+      "Content-Type": "application/json",
+      Cookie: `CF_Authorization=${jwt}`,
+      "CF-Connecting-IP": "198.51.100.24",
+      "User-Agent": "BuildRobots-Test/1.0",
+    },
+    body: JSON.stringify({
+      scene_id: "servomotor-1",
+      blend: "servomotor.blend",
+      agent: "antigravity",
+      model: "neon",
+      mode: "full-access",
+      prompt: "Make the stator housing matte black",
+    }),
+  });
+  Object.defineProperty(promptReq, "cf", {
+    value: {
+      country: "US",
+      region: "Utah",
+      regionCode: "UT",
+      city: "Salt Lake City",
+      postalCode: "84101",
+      latitude: "40.7608",
+      longitude: "-111.8910",
+      timezone: "America/Denver",
+      continent: "NA",
+      colo: "SLC",
+      asn: 13335,
+      asOrganization: "Cloudflare, Inc.",
+    },
+  });
+
+  const promptRes = await handleRenderApi(promptReq, env, mockFetch);
+  assert.equal(promptRes.status, 202);
+
+  // Poll the job so the D1 log records the completed agent response.
+  const pollReq = new Request("https://buildrobots.us/api/render/jobs/job-abc-123", {
+    headers: { Cookie: `CF_Authorization=${jwt}` },
+  });
+  const pollRes = await handleRenderApi(pollReq, env, mockFetch);
+  assert.equal(pollRes.status, 200);
+
+  // Read back the persisted chat log from D1 via GET /api/render/chats.
+  const listRes = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats?scene_id=servomotor-1", {
+      headers: { Cookie: `CF_Authorization=${jwt}` },
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(listRes.status, 200);
+  const { chats } = (await listRes.json()) as {
+    chats: Array<{
+      user_id: string;
+      user_email: string;
+      ip_address: string;
+      country: string;
+      region: string;
+      region_code: string;
+      city: string;
+      postal_code: string;
+      latitude: string;
+      longitude: string;
+      timezone: string;
+      continent: string;
+      colo: string;
+      asn: string;
+      as_organization: string;
+      geo: Record<string, string>;
+      user_agent: string;
+      scene_id: string;
+      blend: string;
+      agent: string;
+      model: string;
+      mode: string;
+      prompt: string;
+      job_id: string;
+      status: string;
+      upstream_status: number;
+      response_text: string;
+    }>;
+  };
+  assert.equal(chats.length, 1);
+  const row = chats[0];
+  assert.equal(row.user_id, "user-uuid-42");
+  assert.equal(row.user_email, "timcash@gmail.com");
+  assert.equal(row.ip_address, "198.51.100.24");
+  assert.equal(row.country, "US");
+  assert.equal(row.region, "Utah");
+  assert.equal(row.region_code, "UT");
+  assert.equal(row.city, "Salt Lake City");
+  assert.equal(row.postal_code, "84101");
+  assert.equal(row.latitude, "40.7608");
+  assert.equal(row.longitude, "-111.8910");
+  assert.equal(row.timezone, "America/Denver");
+  assert.equal(row.continent, "NA");
+  assert.equal(row.colo, "SLC");
+  assert.equal(row.asn, "13335");
+  assert.equal(row.as_organization, "Cloudflare, Inc.");
+  assert.equal(row.geo.city, "Salt Lake City");
+  assert.equal(row.user_agent, "BuildRobots-Test/1.0");
+  assert.equal(row.scene_id, "servomotor-1");
+  assert.equal(row.blend, "servomotor.blend");
+  assert.equal(row.agent, "antigravity");
+  assert.equal(row.model, "neon");
+  assert.equal(row.mode, "full-access");
+  assert.equal(row.prompt, "Make the stator housing matte black");
+  assert.equal(row.job_id, "job-abc-123");
+  assert.equal(row.status, "completed");
+  assert.equal(row.upstream_status, 202);
+  assert.equal(row.response_text, "Rendered servomotor cleanly.");
+
+  // Even when Legion is unreachable, the chat attempt is still logged in D1 with error metadata.
+  const offlineEnv = makeEnv({
+    LEGION_RENDER_ORIGIN: "",
+    CF_ACCESS_TEAM_DOMAIN: "amr-chat-test.cloudflareaccess.com",
+    CF_ACCESS_AUD: "chat-aud-123",
+  });
+  const offlineReq = new Request("https://buildrobots.us/api/render/prompt", {
+    method: "POST",
+    headers: {
+      Origin: "https://buildrobots.us",
+      "Content-Type": "application/json",
+      Cookie: `CF_Authorization=${jwt}`,
+      "CF-Connecting-IP": "203.0.113.9",
+      "CF-IPCountry": "CA",
+    },
+    body: JSON.stringify({ scene_id: "reducer-1", blend: "reducer.blend", prompt: "Increase contrast" }),
+  });
+  const offlineRes = await handleRenderApi(offlineReq, offlineEnv, mockFetch);
+  assert.equal(offlineRes.status, 503);
+  const offlineList = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats", { headers: { Cookie: `CF_Authorization=${jwt}` } }),
+    offlineEnv,
+    mockFetch,
+  );
+  const offlineData = (await offlineList.json()) as {
+    chats: Array<{ user_id: string; ip_address: string; country: string; status: string; error: string; prompt: string }>;
+  };
+  assert.equal(offlineData.chats.length, 1);
+  assert.equal(offlineData.chats[0].user_id, "user-uuid-42");
+  assert.equal(offlineData.chats[0].ip_address, "203.0.113.9");
+  assert.equal(offlineData.chats[0].country, "CA");
+  assert.equal(offlineData.chats[0].status, "error");
+  assert.match(offlineData.chats[0].error, /not configured/i);
+  assert.equal(offlineData.chats[0].prompt, "Increase contrast");
 });
 
 test("/api/render/hidden hides and unhides scenes in D1", async () => {

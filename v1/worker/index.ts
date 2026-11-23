@@ -44,6 +44,7 @@ const json = (data: unknown, status = 200) =>
 const initialized = new WeakMap<Database, Promise<unknown>>();
 const renderThumbnailsInitialized = new WeakMap<Database, Promise<unknown>>();
 const renderHiddenInitialized = new WeakMap<Database, Promise<unknown>>();
+const renderChatLogsInitialized = new WeakMap<Database, Promise<unknown>>();
 const siteContentInitialized = new WeakMap<Database, Promise<unknown>>();
 const SITE_EDITOR_EMAIL = "timcash@gmail.com";
 const renderThumbnailSchema = `CREATE TABLE IF NOT EXISTS render_thumbnails (
@@ -56,6 +57,41 @@ const renderHiddenSchema = `CREATE TABLE IF NOT EXISTS render_hidden (
   scene_id TEXT PRIMARY KEY,
   hidden_at TEXT NOT NULL
 )`;
+const renderChatLogsSchema = `CREATE TABLE IF NOT EXISTS render_chat_logs (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  user_email TEXT NOT NULL DEFAULT '',
+  ip_address TEXT NOT NULL,
+  country TEXT NOT NULL DEFAULT '',
+  region TEXT NOT NULL DEFAULT '',
+  region_code TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  postal_code TEXT NOT NULL DEFAULT '',
+  latitude TEXT NOT NULL DEFAULT '',
+  longitude TEXT NOT NULL DEFAULT '',
+  timezone TEXT NOT NULL DEFAULT '',
+  continent TEXT NOT NULL DEFAULT '',
+  colo TEXT NOT NULL DEFAULT '',
+  asn TEXT NOT NULL DEFAULT '',
+  as_organization TEXT NOT NULL DEFAULT '',
+  geo_json TEXT NOT NULL DEFAULT '{}',
+  user_agent TEXT NOT NULL DEFAULT '',
+  scene_id TEXT NOT NULL DEFAULT '',
+  blend TEXT NOT NULL DEFAULT '',
+  agent TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  mode TEXT NOT NULL DEFAULT '',
+  prompt TEXT NOT NULL,
+  job_id TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'submitted',
+  upstream_status INTEGER NOT NULL DEFAULT 0,
+  response_text TEXT NOT NULL DEFAULT '',
+  error TEXT NOT NULL DEFAULT ''
+)`;
+const renderChatLogsCreatedIdx = `CREATE INDEX IF NOT EXISTS idx_render_chat_logs_created_at ON render_chat_logs (created_at DESC)`;
+const renderChatLogsJobIdx = `CREATE INDEX IF NOT EXISTS idx_render_chat_logs_job_id ON render_chat_logs (job_id)`;
 const siteContentSchema = `CREATE TABLE IF NOT EXISTS site_content (
   content_key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
@@ -87,6 +123,25 @@ async function ensureRenderHiddenTable(db: Database): Promise<void> {
     );
   }
   await renderHiddenInitialized.get(db);
+}
+
+async function ensureRenderChatLogsTable(db: Database): Promise<void> {
+  if (!renderChatLogsInitialized.has(db)) {
+    renderChatLogsInitialized.set(
+      db,
+      db
+        .batch([
+          db.prepare(renderChatLogsSchema),
+          db.prepare(renderChatLogsCreatedIdx),
+          db.prepare(renderChatLogsJobIdx),
+        ])
+        .catch((err) => {
+          renderChatLogsInitialized.delete(db);
+          throw err;
+        }),
+    );
+  }
+  await renderChatLogsInitialized.get(db);
 }
 
 async function ensureSiteContentTable(db: Database): Promise<void> {
@@ -298,7 +353,7 @@ export async function verifyCloudflareAccessJwt(
   teamDomain: string,
   expectedAud: string,
   fetchFn: typeof fetch = fetch,
-): Promise<{ ok: boolean; email?: string }> {
+): Promise<{ ok: boolean; email?: string; userId?: string }> {
   const parts = jwt.split(".");
   if (parts.length !== 3) return { ok: false };
   try {
@@ -307,6 +362,7 @@ export async function verifyCloudflareAccessJwt(
       aud?: string | string[];
       exp?: number;
       email?: string;
+      sub?: string;
     };
     if (header.alg !== "RS256" || !header.kid) return { ok: false };
     const now = Math.floor(Date.now() / 1000);
@@ -344,10 +400,114 @@ export async function verifyCloudflareAccessJwt(
     const signedData = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
     const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, sig, signedData);
     if (!valid) return { ok: false };
-    return { ok: true, email: typeof payload.email === "string" ? payload.email : undefined };
+    const email = typeof payload.email === "string" ? payload.email : undefined;
+    const userId = typeof payload.sub === "string" && payload.sub.trim() ? payload.sub.trim() : email;
+    return { ok: true, email, userId };
   } catch {
     return { ok: false };
   }
+}
+
+interface RenderAuthUser {
+  userId: string;
+  email: string;
+}
+
+interface RequestGeoMetadata {
+  ipAddress: string;
+  country: string;
+  region: string;
+  regionCode: string;
+  city: string;
+  postalCode: string;
+  latitude: string;
+  longitude: string;
+  timezone: string;
+  continent: string;
+  colo: string;
+  asn: string;
+  asOrganization: string;
+  geoJson: string;
+  userAgent: string;
+}
+
+function cfString(value: unknown): string {
+  if (typeof value === "string") return value.trim().slice(0, 200);
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return "";
+}
+
+function extractRequestGeo(request: Request): RequestGeoMetadata {
+  const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
+  const ipAddress =
+    request.headers.get("CF-Connecting-IP")?.trim() ||
+    request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
+    "unknown";
+  const country = cfString(cf?.country) || request.headers.get("CF-IPCountry")?.trim() || "";
+  const region = cfString(cf?.region);
+  const regionCode = cfString(cf?.regionCode);
+  const city = cfString(cf?.city);
+  const postalCode = cfString(cf?.postalCode);
+  const latitude = cfString(cf?.latitude);
+  const longitude = cfString(cf?.longitude);
+  const timezone = cfString(cf?.timezone);
+  const continent = cfString(cf?.continent);
+  const colo = cfString(cf?.colo);
+  const asn = cfString(cf?.asn);
+  const asOrganization = cfString(cf?.asOrganization);
+  const geoJson = JSON.stringify({
+    country,
+    region,
+    region_code: regionCode,
+    city,
+    postal_code: postalCode,
+    latitude,
+    longitude,
+    timezone,
+    continent,
+    colo,
+    asn,
+    as_organization: asOrganization,
+  });
+  const userAgent = (request.headers.get("User-Agent") || "").slice(0, 512);
+  return {
+    ipAddress: ipAddress.slice(0, 128),
+    country,
+    region,
+    regionCode,
+    city,
+    postalCode,
+    latitude,
+    longitude,
+    timezone,
+    continent,
+    colo,
+    asn,
+    asOrganization,
+    geoJson,
+    userAgent,
+  };
+}
+
+async function authenticateRenderRequest(
+  request: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+): Promise<{ error: Response } | { user: RenderAuthUser }> {
+  const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
+  const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
+  if (teamDomain && expectedAud) {
+    const jwt = readAccessJwtFromRequest(request);
+    if (!jwt) return { error: json({ error: "Cloudflare Access sign-in required." }, 401) };
+    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud, fetchFn);
+    if (!check.ok) return { error: json({ error: "Invalid or expired Cloudflare Access session." }, 401) };
+    const email = (check.email || request.headers.get("Cf-Access-Authenticated-User-Email") || "").trim();
+    const userId = (check.userId || request.headers.get("Cf-Access-Authenticated-User-Id") || email || "authenticated").trim();
+    return { user: { userId, email } };
+  }
+  const email = (request.headers.get("Cf-Access-Authenticated-User-Email") || "").trim();
+  const userId = (request.headers.get("Cf-Access-Authenticated-User-Id") || email || "local-dev").trim();
+  return { user: { userId, email } };
 }
 
 function isAllowedRenderOrigin(request: Request, env: Env): boolean {
@@ -367,16 +527,9 @@ function isAllowedRenderOrigin(request: Request, env: Env): boolean {
   return false;
 }
 
-async function requireRenderAuth(request: Request, env: Env): Promise<Response | null> {
-  const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
-  const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
-  if (teamDomain && expectedAud) {
-    const jwt = readAccessJwtFromRequest(request);
-    if (!jwt) return json({ error: "Cloudflare Access sign-in required." }, 401);
-    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud);
-    if (!check.ok) return json({ error: "Invalid or expired Cloudflare Access session." }, 401);
-  }
-  return null;
+async function requireRenderAuth(request: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response | null> {
+  const auth = await authenticateRenderRequest(request, env, fetchFn);
+  return "error" in auth ? auth.error : null;
 }
 
 function extractRenderToken(request: Request): string {
@@ -387,8 +540,8 @@ function extractRenderToken(request: Request): string {
   return "";
 }
 
-async function proxyLegionJson(url: string, init: RequestInit): Promise<Response> {
-  const upstream = await fetch(url, init);
+async function proxyLegionJson(url: string, init: RequestInit, fetchFn: typeof fetch = fetch): Promise<Response> {
+  const upstream = await fetchFn(url, init);
   const text = await upstream.text();
   return new Response(text, {
     status: upstream.status,
@@ -400,15 +553,20 @@ async function proxyLegionJson(url: string, init: RequestInit): Promise<Response
   });
 }
 
-export async function handleRenderApi(request: Request, env: Env): Promise<Response> {
-  const path = new URL(request.url).pathname;
+function truncateText(value: string, max = 32768): string {
+  return value.length > max ? value.slice(0, max) : value;
+}
+
+export async function handleRenderApi(request: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname;
   const origin = env.LEGION_RENDER_ORIGIN?.trim().replace(/\/+$/, "") || "";
 
   if (path === "/api/render/catalog") {
     if (request.method !== "GET") return json({ error: "Use GET." }, 405);
     if (origin) {
       try {
-        const res = await fetch(`${origin}/api/render/catalog`, {
+        const res = await fetchFn(`${origin}/api/render/catalog`, {
           headers: { Accept: "application/json" },
           signal: AbortSignal.timeout(5000),
         });
@@ -438,6 +596,71 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
         "X-Content-Type-Options": "nosniff",
       },
     });
+  }
+
+  if (path === "/api/render/chats") {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    const authErr = await requireRenderAuth(request, env, fetchFn);
+    if (authErr) return authErr;
+    const rawLimit = Number(url.searchParams.get("limit") || "50");
+    const limit = Number.isFinite(rawLimit) ? Math.min(200, Math.max(1, Math.floor(rawLimit))) : 50;
+    const sceneFilter = (url.searchParams.get("scene_id") || "").trim();
+    try {
+      await ensureRenderChatLogsTable(env.SIGNUPS);
+      type ChatRow = {
+        id: string;
+        created_at: string;
+        updated_at: string;
+        user_id: string;
+        user_email: string;
+        ip_address: string;
+        country: string;
+        region: string;
+        region_code: string;
+        city: string;
+        postal_code: string;
+        latitude: string;
+        longitude: string;
+        timezone: string;
+        continent: string;
+        colo: string;
+        asn: string;
+        as_organization: string;
+        geo_json: string;
+        user_agent: string;
+        scene_id: string;
+        blend: string;
+        agent: string;
+        model: string;
+        mode: string;
+        prompt: string;
+        job_id: string;
+        status: string;
+        upstream_status: number;
+        response_text: string;
+        error: string;
+      };
+      const stmt = sceneFilter
+        ? env.SIGNUPS.prepare(
+            "SELECT * FROM render_chat_logs WHERE scene_id = ? ORDER BY created_at DESC LIMIT ?",
+          ).bind(sceneFilter, limit)
+        : env.SIGNUPS.prepare(
+            "SELECT * FROM render_chat_logs ORDER BY created_at DESC LIMIT ?",
+          ).bind(limit);
+      const { results } = await stmt.all<ChatRow>();
+      const chats = results.map((row) => {
+        let geo: Record<string, unknown> = {};
+        try {
+          geo = JSON.parse(row.geo_json) as Record<string, unknown>;
+        } catch {
+          geo = {};
+        }
+        return { ...row, geo };
+      });
+      return json({ chats });
+    } catch {
+      return json({ chats: [] });
+    }
   }
 
   if (path === "/api/render/thumbnails") {
@@ -563,10 +786,14 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
     if (request.method !== "GET") return json({ error: "Use GET." }, 405);
     if (!origin) return json({ ok: false, offline: true, error: "Legion origin not configured." }, 503);
     try {
-      return await proxyLegionJson(`${origin}/api/render/health`, {
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(5000),
-      });
+      return await proxyLegionJson(
+        `${origin}/api/render/health`,
+        {
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(5000),
+        },
+        fetchFn,
+      );
     } catch {
       return json({ ok: false, offline: true, error: "Legion render server unreachable." }, 503);
     }
@@ -574,13 +801,44 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
 
   if (path === "/api/render/jobs" || /^\/api\/render\/jobs\/[a-zA-Z0-9_-]+$/.test(path)) {
     if (request.method !== "GET") return json({ error: "Use GET." }, 405);
-    const authErr = await requireRenderAuth(request, env);
+    const authErr = await requireRenderAuth(request, env, fetchFn);
     if (authErr) return authErr;
     if (!origin) return json({ jobs: [], offline: true, error: "Legion origin not configured." }, 503);
     try {
-      return await proxyLegionJson(`${origin}${path}`, {
+      const upstream = await fetchFn(`${origin}${path}`, {
         headers: { Accept: "application/json" },
         signal: AbortSignal.timeout(8000),
+      });
+      const text = await upstream.text();
+      const jobMatch = /^\/api\/render\/jobs\/([a-zA-Z0-9_-]+)$/.exec(path);
+      if (jobMatch && upstream.ok) {
+        try {
+          const parsed = JSON.parse(text) as {
+            job?: { status?: string; log?: string; logTail?: string; outputs?: unknown[] };
+          };
+          if (parsed.job && typeof parsed.job.status === "string") {
+            const logSummary = parsed.job.log || parsed.job.logTail || "";
+            const responseText = truncateText(
+              logSummary || (Array.isArray(parsed.job.outputs) ? JSON.stringify(parsed.job.outputs) : ""),
+            );
+            await ensureRenderChatLogsTable(env.SIGNUPS);
+            await env.SIGNUPS.prepare(
+              "UPDATE render_chat_logs SET updated_at = ?, status = ?, response_text = CASE WHEN ? <> '' THEN ? ELSE response_text END WHERE job_id = ?",
+            )
+              .bind(new Date().toISOString(), parsed.job.status.slice(0, 64), responseText, responseText, jobMatch[1])
+              .run();
+          }
+        } catch {
+          // Best-effort chat log sync; never disrupt job polling.
+        }
+      }
+      return new Response(text, {
+        status: upstream.status,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
       });
     } catch {
       return json({ jobs: [], offline: true, error: "Legion render server unreachable." }, 503);
@@ -589,11 +847,11 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
 
   if (/^\/api\/render\/outputs\/[a-f0-9]{16}\/[A-Za-z0-9._-]+$/.test(path)) {
     if (request.method !== "GET") return json({ error: "Use GET." }, 405);
-    const authErr = await requireRenderAuth(request, env);
+    const authErr = await requireRenderAuth(request, env, fetchFn);
     if (authErr) return authErr;
     if (!origin) return json({ error: "Legion origin not configured." }, 503);
     try {
-      const upstream = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
+      const upstream = await fetchFn(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
       return new Response(upstream.body, {
         status: upstream.status,
         headers: {
@@ -612,11 +870,8 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
     if (!isAllowedRenderOrigin(request, env)) {
       return json({ error: "Please submit from this website." }, 403);
     }
-    const authErr = await requireRenderAuth(request, env);
-    if (authErr) return authErr;
-    if (!origin) {
-      return json({ error: "Legion render dispatch is not configured." }, 503);
-    }
+    const auth = await authenticateRenderRequest(request, env, fetchFn);
+    if ("error" in auth) return auth.error;
     const ip = request.headers.get("CF-Connecting-IP") || "local-preview";
     if (!(await env.SIGNUP_LIMIT.limit({ key: `render:${ip}` })).success) {
       return json({ error: "Rate limit reached. Please wait a minute." }, 429);
@@ -625,17 +880,147 @@ export async function handleRenderApi(request: Request, env: Env): Promise<Respo
     if (rawBody.length > 32768) {
       return json({ error: "Prompt payload too large." }, 413);
     }
+    let parsedBody: Record<string, unknown> = {};
+    try {
+      const maybeObj = JSON.parse(rawBody) as unknown;
+      if (maybeObj && typeof maybeObj === "object" && !Array.isArray(maybeObj)) {
+        parsedBody = maybeObj as Record<string, unknown>;
+      }
+    } catch {
+      return json({ error: "Invalid JSON payload." }, 400);
+    }
+    const sceneId = typeof parsedBody.scene_id === "string" ? parsedBody.scene_id.trim().slice(0, 160) : "";
+    const blend = typeof parsedBody.blend === "string" ? parsedBody.blend.trim().slice(0, 512) : "";
+    const agent = typeof parsedBody.agent === "string" ? parsedBody.agent.trim().slice(0, 64) : "";
+    const model = typeof parsedBody.model === "string" ? parsedBody.model.trim().slice(0, 128) : "";
+    const mode = typeof parsedBody.mode === "string" ? parsedBody.mode.trim().slice(0, 64) : "";
+    const prompt = typeof parsedBody.prompt === "string" ? parsedBody.prompt.trim().slice(0, 16384) : "";
+    const geo = extractRequestGeo(request);
+    const chatId = crypto.randomUUID();
+    const now = new Date().toISOString();
+
+    const recordChatStart = async () => {
+      await ensureRenderChatLogsTable(env.SIGNUPS);
+      await env.SIGNUPS.prepare(
+        `INSERT INTO render_chat_logs (
+          id, created_at, updated_at, user_id, user_email, ip_address,
+          country, region, region_code, city, postal_code, latitude, longitude,
+          timezone, continent, colo, asn, as_organization, geo_json, user_agent,
+          scene_id, blend, agent, model, mode, prompt, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+        .bind(
+          chatId,
+          now,
+          now,
+          auth.user.userId,
+          auth.user.email,
+          geo.ipAddress,
+          geo.country,
+          geo.region,
+          geo.regionCode,
+          geo.city,
+          geo.postalCode,
+          geo.latitude,
+          geo.longitude,
+          geo.timezone,
+          geo.continent,
+          geo.colo,
+          geo.asn,
+          geo.asOrganization,
+          geo.geoJson,
+          geo.userAgent,
+          sceneId,
+          blend,
+          agent,
+          model,
+          mode,
+          prompt,
+          "submitted",
+        )
+        .run();
+    };
+
+    const recordChatOutcome = async (
+      jobId: string,
+      status: string,
+      upstreamStatus: number,
+      responseText: string,
+      errorMsg: string,
+    ) => {
+      try {
+        await env.SIGNUPS.prepare(
+          "UPDATE render_chat_logs SET updated_at = ?, job_id = ?, status = ?, upstream_status = ?, response_text = ?, error = ? WHERE id = ?",
+        )
+          .bind(
+            new Date().toISOString(),
+            jobId.slice(0, 128),
+            status.slice(0, 64),
+            upstreamStatus,
+            truncateText(responseText),
+            errorMsg.slice(0, 1024),
+            chatId,
+          )
+          .run();
+      } catch {
+        // Do not hide upstream response if D1 update fails.
+      }
+    };
+
+    try {
+      await recordChatStart();
+    } catch {
+      // Proceed even if D1 logging fails transiently.
+    }
+
+    if (!origin) {
+      await recordChatOutcome("", "error", 503, "", "Legion render dispatch is not configured.");
+      return json({ error: "Legion render dispatch is not configured." }, 503);
+    }
+
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     const serverToken = env.RENDER_AGENT_TOKEN?.trim() || extractRenderToken(request);
     if (serverToken) headers["X-Render-Token"] = serverToken;
     try {
-      return await proxyLegionJson(`${origin}/api/render/prompt`, {
+      const upstream = await fetchFn(`${origin}/api/render/prompt`, {
         method: "POST",
         headers,
         body: rawBody,
         signal: AbortSignal.timeout(15000),
       });
+      const text = await upstream.text();
+      let jobId = "";
+      let status = upstream.ok ? "accepted" : "failed";
+      let responseText = "";
+      let errorMsg = "";
+      try {
+        const respJson = JSON.parse(text) as {
+          job?: { id?: string; status?: string; log?: string; logTail?: string };
+          error?: string;
+        };
+        if (respJson.job) {
+          if (typeof respJson.job.id === "string") jobId = respJson.job.id;
+          if (typeof respJson.job.status === "string") status = respJson.job.status;
+          responseText = respJson.job.log || respJson.job.logTail || "";
+        }
+        if (typeof respJson.error === "string") errorMsg = respJson.error;
+      } catch {
+        responseText = text;
+      }
+      if (!upstream.ok && !errorMsg) {
+        errorMsg = `HTTP ${upstream.status}`;
+      }
+      await recordChatOutcome(jobId, status, upstream.status, responseText, errorMsg);
+      return new Response(text, {
+        status: upstream.status,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
     } catch {
+      await recordChatOutcome("", "error", 503, "", "Failed to reach Legion render backend.");
       return json({ error: "Failed to reach Legion render backend." }, 503);
     }
   }

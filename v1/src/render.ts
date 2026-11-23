@@ -476,6 +476,7 @@ async function submitPrompt(): Promise<void> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        scene_id: activeScene.id,
         agent: selectedAgent,
         model: selectedModel,
         mode: selectedMode,
@@ -896,6 +897,38 @@ async function loadRemoteHidden(): Promise<void> {
   }
 }
 
+function applyLocationHash(): void {
+  if (location.hash === "#hidden") {
+    activeScene = null;
+    activeMedia = null;
+    stopPolling();
+    viewingHidden = true;
+    render();
+    return;
+  }
+
+  // Support deep-linking directly to a scene via #scene=<id>
+  const hashMatch = /^#scene=(.+)$/.exec(location.hash);
+  if (hashMatch) {
+    const wanted = decodeURIComponent(hashMatch[1]);
+    const hit = scenes.find((s) => s.id === wanted || s.name === wanted);
+    if (hit) {
+      viewingHidden = false;
+      openScene(hit);
+      return;
+    }
+  }
+  activeScene = null;
+  activeMedia = null;
+  stopPolling();
+  viewingHidden = false;
+  render();
+}
+
+window.addEventListener("hashchange", () => {
+  if (scenes.length > 0) applyLocationHash();
+});
+
 async function loadScenes(): Promise<void> {
   let loaded: BlendScene[] = [];
   const [, , catalogResult] = await Promise.all([
@@ -950,24 +983,7 @@ async function loadScenes(): Promise<void> {
   }
 
   scenes = loaded;
-
-  if (location.hash === "#hidden") {
-    viewingHidden = true;
-    render();
-    return;
-  }
-
-  // Support deep-linking directly to a scene via #scene=<id>
-  const hashMatch = /^#scene=(.+)$/.exec(location.hash);
-  if (hashMatch) {
-    const wanted = decodeURIComponent(hashMatch[1]);
-    const hit = scenes.find((s) => s.id === wanted || s.name === wanted);
-    if (hit) {
-      openScene(hit);
-      return;
-    }
-  }
-  render();
+  applyLocationHash();
 }
 
 void loadScenes();
