@@ -1245,10 +1245,17 @@ test("fullscreen /user/ page and /api/user/* persist settings in D1, track login
 
 test("live chromedp/CDP teaching tour covers all 10 end-to-end buildrobots.us capabilities", async () => {
   const tourModulePath = "../scripts/live-tour.mjs";
-  const { TOUR_CHAPTERS } = (await import(tourModulePath)) as {
+  const { TOUR_CHAPTERS, parseCliArgs } = (await import(tourModulePath)) as {
     TOUR_CHAPTERS: Array<{ id: string; title: string; lesson: string; howToUse: string; route: string }>;
+    parseCliArgs: (argv: string[]) => { includeRender: boolean; renderModel: string; renderEffort: string };
   };
   assert.equal(TOUR_CHAPTERS.length, 10);
+  const defaults = parseCliArgs([]);
+  assert.equal(defaults.includeRender, false, "live render prompt must be opt-in only");
+  assert.equal(defaults.renderModel, "haiku");
+  assert.equal(defaults.renderEffort, "low");
+  const optIn = parseCliArgs(["--include-render"]);
+  assert.equal(optIn.includeRender, true);
   assert.deepEqual(
     TOUR_CHAPTERS.map((c) => c.id),
     [

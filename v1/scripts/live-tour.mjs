@@ -17,7 +17,7 @@
  *
  * Usage:
  *   node scripts/live-tour.mjs [--origin https://buildrobots.us] [--email timcash@gmail.com]
- *                              [--headed] [--fast] [--skip-render] [--cdp-url http://127.0.0.1:9222]
+ *                              [--headed] [--fast] [--include-render] [--cdp-url http://127.0.0.1:9222]
  */
 
 import assert from "node:assert/strict";
@@ -109,14 +109,17 @@ export const TOUR_CHAPTERS = [
   },
 ];
 
-function parseCliArgs(argv) {
+export function parseCliArgs(argv) {
   const opts = {
     origin: (process.env.TOUR_ORIGIN || "https://buildrobots.us").replace(/\/+$/, ""),
     email: (process.env.TOUR_EMAIL || "timcash@gmail.com").trim().toLowerCase(),
     gmailCmd: process.env.TOUR_GMAIL_CMD || "gmail",
     headed: process.env.TOUR_HEADED === "1",
     fast: process.env.TOUR_FAST === "1",
-    skipRender: process.env.TOUR_SKIP_RENDER === "1",
+    // Opt-in only: keep default tour runs at zero AI/cloud-GPU cost unless explicitly requested.
+    includeRender: process.env.TOUR_INCLUDE_RENDER === "1",
+    renderModel: (process.env.TOUR_RENDER_MODEL || "haiku").trim().toLowerCase(),
+    renderEffort: (process.env.TOUR_RENDER_EFFORT || "low").trim().toLowerCase(),
     cdpUrl: process.env.TOUR_CDP_URL || "",
     outDir: resolve(process.cwd(), "test-results/live-tour"),
     sceneId: process.env.TOUR_SCENE_ID || "e2e-machined-block",
@@ -129,7 +132,10 @@ function parseCliArgs(argv) {
     if (arg === "--headed") opts.headed = true;
     else if (arg === "--headless") opts.headed = false;
     else if (arg === "--fast") opts.fast = true;
-    else if (arg === "--skip-render") opts.skipRender = true;
+    else if (arg === "--include-render") opts.includeRender = true;
+    else if (arg === "--skip-render") opts.includeRender = false;
+    else if (arg === "--render-model" && argv[i + 1]) opts.renderModel = argv[++i].trim().toLowerCase();
+    else if (arg === "--render-effort" && argv[i + 1]) opts.renderEffort = argv[++i].trim().toLowerCase();
     else if (arg === "--origin" && argv[i + 1]) opts.origin = argv[++i].replace(/\/+$/, "");
     else if (arg === "--email" && argv[i + 1]) opts.email = argv[++i].trim().toLowerCase();
     else if (arg === "--cdp-url" && argv[i + 1]) opts.cdpUrl = argv[++i];
@@ -141,7 +147,8 @@ function parseCliArgs(argv) {
   --email <addr>       Authorized magic-link email (default: timcash@gmail.com)
   --headed             Show visible Chromium window while running the tour
   --fast               Shorter teaching pauses for CI / quick verification
-  --skip-render        Skip triggering a live Legion render job in chapter 8
+  --include-render     Opt-in: run ONE minimal live render test (haiku / low, no Vast.ai GPU)
+  --skip-render        Default: demonstrate Render Studio UI & D1 chat without AI/GPU usage
   --cdp-url <url>      Attach to an existing Chrome DevTools endpoint
   --out-dir <path>     Directory for step screenshots and report.json
   --scene <id>         Component scene id for chapter 8 (default: e2e-machined-block)`);
@@ -483,13 +490,20 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
       await showTeachingHud(cdp, ch, "Posted real team chat message saved in Cloudflare D1!", ".chat-panel");
       await sleep(Math.min(beatMs, 900));
 
-      let renderNote = "chat saved (render skipped via --skip-render)";
-      if (!opts.skipRender) {
-        await page.selectOption("#hud-model", "haiku");
-        await page.selectOption("#hud-effort", "low");
-        const prompt = `Live tour check (${tourStamp} UTC): confirm ${opts.sceneId}.blend exists and reply OK (no heavy render).`;
+      let renderNote = "chat saved (AI/cloud render off by default — pass --include-render when requested)";
+      let liveRenderDispatched = false;
+      if (opts.includeRender && !liveRenderDispatched) {
+        liveRenderDispatched = true;
+        await page.selectOption("#hud-model", opts.renderModel);
+        await page.selectOption("#hud-effort", opts.renderEffort);
+        const prompt = `Minimal tour check (${tourStamp} UTC): do NOT start Vast.ai; verify ${opts.sceneId}.blend exists locally and reply OK in 1 line.`;
         await page.fill("#hud-prompt", prompt);
-        await showTeachingHud(cdp, ch, "Submitting fast Claude Haiku 5.5 / Low prompt to Legion & watching the live component queue...", "#hud-send");
+        await showTeachingHud(
+          cdp,
+          ch,
+          `Opt-in one-time minimal render check (${opts.renderModel}/${opts.renderEffort}, no Vast.ai GPU) — watching live bottom queue...`,
+          "#hud-send",
+        );
         const [promptRes] = await Promise.all([
           page.waitForResponse((r) => r.url().includes("/api/render/prompt") && r.request().method() === "POST"),
           page.click("#hud-send"),
@@ -501,8 +515,8 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
           cdp,
           ch,
           queueVisible > 0
-            ? "Live component queue active at bottom! Waiting for Legion agent job to finish..."
-            : "Prompt accepted by Legion! Waiting for job completion...",
+            ? "Live component queue active at bottom! Waiting for minimal Legion check to finish..."
+            : "Minimal prompt accepted by Legion! Waiting for completion...",
           queueVisible > 0 ? "#hud-queue-slot" : "#hud-status-slot",
         );
         await page.waitForFunction(
@@ -512,7 +526,17 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
           },
           { timeout: opts.jobTimeoutMs },
         );
-        renderNote = `chat saved + live haiku/low prompt completed (queue seen: ${queueVisible > 0})`;
+        renderNote = `chat saved + 1 minimal ${opts.renderModel}/${opts.renderEffort} prompt completed (queue seen: ${queueVisible > 0})`;
+      } else {
+        await page.selectOption("#hud-model", opts.renderModel);
+        await page.selectOption("#hud-effort", opts.renderEffort);
+        await showTeachingHud(
+          cdp,
+          ch,
+          "Render Studio controls verified (Model + Effort auto-routing, zero AI/cloud usage unless --include-render is requested).",
+          "#hud-model",
+        );
+        await sleep(Math.min(beatMs, 700));
       }
       return `Component ${opts.sceneId}: ${renderNote}`;
     });
