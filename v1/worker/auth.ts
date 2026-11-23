@@ -1,4 +1,5 @@
 import type { Database } from "./join-email.ts";
+import { recordUserLogin } from "./user.ts";
 
 export interface SendEmailPayload {
   from: string | { email: string; name?: string };
@@ -362,6 +363,7 @@ export async function handleAuthRoute(
     const sessionToken = await signToken(sessionPayload, secret, "session-v1");
     const cookie = buildSessionCookie(sessionToken, SESSION_TTL_SEC, isSecure);
     const destination = sanitizeNextPath(body.next || check.payload.next);
+    await recordUserLogin(env.SIGNUPS, check.payload.sub, request);
 
     if (wantsJson) {
       const resp = jsonAuthResponse(

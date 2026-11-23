@@ -7,6 +7,11 @@ import {
   verifySessionCookie,
   type MagicLinkEnv,
 } from "./auth.ts";
+import {
+  getOrCreateUserProfile,
+  loadUserHistoryAndStats,
+  updateUserProfile,
+} from "./user.ts";
 export interface Env extends MagicLinkEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
@@ -1327,6 +1332,7 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
 const PROTECTED_EXTRA_PREFIXES = [
   "/supply-chain",
   "/render",
+  "/user",
   "/assembler",
   "/map",
   "/contracts",
@@ -1498,6 +1504,75 @@ export async function handleSiteContentApi(
   return json({ error: "Use GET or POST." }, 405);
 }
 
+export async function handleUserApi(
+  request: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+): Promise<Response> {
+  const auth = await authenticateRenderRequest(request, env, fetchFn);
+  if ("error" in auth) return auth.error;
+
+  const email = (auth.user.email || auth.user.userId || "").trim().toLowerCase();
+  if (!email) {
+    return json({ error: "Authenticated email required." }, 401);
+  }
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === "/api/user/profile") {
+    if (request.method === "GET") {
+      await ensureRenderChatLogsTable(env.SIGNUPS);
+      const [profile, activity] = await Promise.all([
+        getOrCreateUserProfile(env.SIGNUPS, email, request),
+        loadUserHistoryAndStats(env.SIGNUPS, email, auth.user.userId, { limit: 1 }),
+      ]);
+      return json({
+        profile,
+        stats: activity.stats,
+        can_edit_site: email === SITE_EDITOR_EMAIL,
+        logout_url: "/auth/logout",
+      });
+    }
+    if (request.method === "POST" || request.method === "PUT" || request.method === "PATCH") {
+      if (!isAllowedRenderOrigin(request, env)) {
+        return json({ error: "Please submit from this website." }, 403);
+      }
+      const ip = request.headers.get("CF-Connecting-IP") || "local-preview";
+      if (!(await env.SIGNUP_LIMIT.limit({ key: `user-profile:${ip}` })).success) {
+        return json({ error: "Too many profile updates. Wait a minute." }, 429);
+      }
+      let payload: Record<string, unknown>;
+      try {
+        payload = await body(request);
+      } catch {
+        return json({ error: "Invalid JSON payload." }, 400);
+      }
+      const updated = await updateUserProfile(env.SIGNUPS, email, request, payload);
+      if (!updated.ok) {
+        return json({ error: updated.error }, 400);
+      }
+      return json({ ok: true, profile: updated.profile });
+    }
+    return json({ error: "Use GET or POST." }, 405);
+  }
+
+  if (path === "/api/user/history") {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    await ensureRenderChatLogsTable(env.SIGNUPS);
+    const rawLimit = Number(url.searchParams.get("limit") || "100");
+    const limit = Number.isFinite(rawLimit) ? rawLimit : 100;
+    const data = await loadUserHistoryAndStats(env.SIGNUPS, email, auth.user.userId, {
+      kind: url.searchParams.get("kind") || "all",
+      scene: url.searchParams.get("scene") || "",
+      q: url.searchParams.get("q") || "",
+      limit,
+    });
+    return json(data);
+  }
+
+  return json({ error: "Not found." }, 404);
+}
+
 export default {
   scheduled(_controller: unknown, env: Env, ctx: { waitUntil(task: Promise<unknown>): void }) {
     ctx.waitUntil(retryJoinEmails(env));
@@ -1519,6 +1594,7 @@ export default {
     if (path === "/api/signup") return signup(request, env);
     if (path === "/api/site-content") return handleSiteContentApi(request, env);
     if (path === "/api/auth/session") return handleAuthSession(request, env);
+    if (path.startsWith("/api/user/")) return handleUserApi(request, env);
     if (path.startsWith("/api/render/")) return handleRenderApi(request, env);
     if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (isProtectedExtraPath(path)) {

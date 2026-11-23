@@ -22,6 +22,18 @@ export function setupSiteMenu(): void {
   const panel = root.querySelector<HTMLElement>("[data-site-menu-panel]");
   if (!trigger || !panel) return;
 
+  const list = panel.querySelector<HTMLOListElement>(".site-menu-list");
+  if (list && !list.querySelector('a[href="/user/"]')) {
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "/user/";
+    const label = document.createElement("span");
+    label.textContent = "Account";
+    link.appendChild(label);
+    li.appendChild(link);
+    list.appendChild(li);
+  }
+
   const setOpen = (open: boolean) => {
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;

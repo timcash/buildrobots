@@ -24,6 +24,8 @@ run_worker_first = [
   "/supply-chain/*",
   "/render",
   "/render/*",
+  "/user",
+  "/user/*",
   "/assembler",
   "/assembler/*",
   "/map",

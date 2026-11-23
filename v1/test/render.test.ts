@@ -1079,3 +1079,166 @@ test("email magic-link login protects workspace routes, enforces single-use scan
   assert.equal(logout.status, 303);
   assert.match(logout.headers.get("Set-Cookie") || "", /Max-Age=0/);
 });
+
+test("fullscreen /user/ page and /api/user/* persist settings in D1, track logins, and isolate per-user prompt & chat history", async () => {
+  const sentEmails: Array<{ to: string | string[]; text: string }> = [];
+  const env = makeEnv({
+    SESSION_SIGNING_KEY: "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    MAGIC_LINK_ALLOWLIST: JSON.stringify({
+      "buildrobots.us": ["timcash@gmail.com", "@advancedmetalresearch.com"],
+    }),
+    SEND_EMAIL: {
+      send: async (msg) => {
+        sentEmails.push({ to: msg.to, text: msg.text });
+      },
+    },
+  });
+
+  // Static /user/ UI enforces fullscreen borderless shell + top-right site menu.
+  const userHtml = readFileSync(new URL("../user/index.html", import.meta.url), "utf8");
+  const userCss = readFileSync(new URL("../src/user.css", import.meta.url), "utf8");
+  assert.match(userHtml, /data-site-menu/);
+  assert.match(userHtml, /id="user-app"/);
+  assert.match(userCss, /height:\s*100dvh/);
+  assert.doesNotMatch(userCss, /border-color|border-top|border-bottom|border-left|border-right|box-shadow/);
+
+  // Signed-out /user/ redirects 303 to /login?next=%2Fuser%2F, and /api/user/* returns 401.
+  const unauthPage = await worker.fetch(
+    new Request("https://buildrobots.us/user/", { headers: { Accept: "text/html" } }),
+    env,
+  );
+  assert.equal(unauthPage.status, 303);
+  assert.equal(unauthPage.headers.get("Location"), "/login?next=%2Fuser%2F");
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/user/profile"), env)).status, 401);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/user/history"), env)).status, 401);
+
+  const signIn = async (email: string) => {
+    const idx = sentEmails.length;
+    await worker.fetch(
+      new Request("https://buildrobots.us/api/auth/request-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email, next: "/user/" }),
+      }),
+      env,
+    );
+    const token = decodeURIComponent(
+      sentEmails[idx].text.match(/\/auth\/verify\?token=([A-Za-z0-9._~%-]+)/)![1],
+    );
+    const verify = await worker.fetch(
+      new Request("https://buildrobots.us/api/auth/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ token }),
+      }),
+      env,
+    );
+    assert.equal(verify.status, 200);
+    return (verify.headers.get("Set-Cookie") || "").split(";")[0];
+  };
+
+  const timCookie = await signIn("timcash@gmail.com");
+  const aliceCookie = await signIn("alice@advancedmetalresearch.com");
+
+  // Signed-in /user/ returns 200 and profile tracks login_count = 1 and can_edit_site = true.
+  const authedPage = await worker.fetch(
+    new Request("https://buildrobots.us/user/", { headers: { Cookie: timCookie } }),
+    env,
+  );
+  assert.equal(authedPage.status, 200);
+
+  const initialProfile = (await (
+    await worker.fetch(new Request("https://buildrobots.us/api/user/profile", { headers: { Cookie: timCookie } }), env)
+  ).json()) as { profile: { email: string; login_count: number; default_model: string }; can_edit_site: boolean };
+  assert.equal(initialProfile.profile.email, "timcash@gmail.com");
+  assert.equal(initialProfile.profile.login_count, 1);
+  assert.equal(initialProfile.profile.default_model, "opus");
+  assert.equal(initialProfile.can_edit_site, true);
+
+  // Reject invalid/superseded model in profile update.
+  const badUpdate = await worker.fetch(
+    new Request("https://buildrobots.us/api/user/profile", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ default_model: "opus-4.5" }),
+    }),
+    env,
+  );
+  assert.equal(badUpdate.status, 400);
+
+  // Save valid profile settings and verify persistence.
+  const saveRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/user/profile", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({
+        display_name: "Tim Cash",
+        role: "Founder",
+        bio: "Building industrial robots",
+        default_model: "gpt-6.2-sol",
+        default_effort: "ultra",
+        gallery_loop_all: true,
+      }),
+    }),
+    env,
+  );
+  assert.equal(saveRes.status, 200);
+  const saved = (await saveRes.json()) as {
+    ok: boolean;
+    profile: { display_name: string; role: string; bio: string; default_model: string; default_effort: string; gallery_loop_all: boolean };
+  };
+  assert.equal(saved.ok, true);
+  assert.equal(saved.profile.display_name, "Tim Cash");
+  assert.equal(saved.profile.role, "Founder");
+  assert.equal(saved.profile.default_model, "gpt-6.2-sol");
+  assert.equal(saved.profile.default_effort, "ultra");
+  assert.equal(saved.profile.gallery_loop_all, true);
+
+  // Record chats for Tim on two components, and one chat for Alice (must NOT appear in Tim's history).
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/render/chats", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ scene_id: "welding-cell", blend: "welding_cell.blend", message: "Check fixture clearance" }),
+    }),
+    env,
+  );
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/render/chats", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ scene_id: "elbow-joint", blend: "elbow.blend", message: "Switch housing finish to brushed aluminum" }),
+    }),
+    env,
+  );
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/render/chats", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: aliceCookie },
+      body: JSON.stringify({ scene_id: "welding-cell", blend: "welding_cell.blend", message: "Alice private note" }),
+    }),
+    env,
+  );
+
+  const timHistory = (await (
+    await worker.fetch(new Request("https://buildrobots.us/api/user/history", { headers: { Cookie: timCookie } }), env)
+  ).json()) as {
+    stats: { total_interactions: number; total_chats: number; components_touched: number };
+    components: Array<{ scene_id: string; total: number }>;
+    interactions: Array<{ prompt: string; scene_id: string }>;
+  };
+  assert.equal(timHistory.stats.total_interactions, 2);
+  assert.equal(timHistory.stats.total_chats, 2);
+  assert.equal(timHistory.stats.components_touched, 2);
+  assert.equal(timHistory.interactions.some((i) => i.prompt.includes("Alice")), false);
+
+  // Scene & search filtering works accurately.
+  const filteredHistory = (await (
+    await worker.fetch(
+      new Request("https://buildrobots.us/api/user/history?scene=elbow-joint&q=aluminum", { headers: { Cookie: timCookie } }),
+      env,
+    )
+  ).json()) as { interactions: Array<{ prompt: string; scene_id: string }> };
+  assert.equal(filteredHistory.interactions.length, 1);
+  assert.equal(filteredHistory.interactions[0].scene_id, "elbow-joint");
+});

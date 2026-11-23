@@ -1213,11 +1213,41 @@ window.addEventListener("hashchange", () => {
   if (scenes.length > 0) applyLocationHash();
 });
 
+async function loadUserPreferences(): Promise<void> {
+  try {
+    const res = await fetch("/api/user/profile", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as {
+      profile?: {
+        default_model?: string;
+        default_effort?: string;
+        gallery_loop_all?: boolean;
+      };
+    };
+    const pref = data.profile;
+    if (!pref) return;
+    const modelOpt = RENDER_MODELS.find((m) => m.id === (pref.default_model || "").trim().toLowerCase());
+    if (modelOpt) {
+      selectedModelId = modelOpt.id;
+      const effortCandidate = (pref.default_effort || "").toLowerCase() as RenderEffort;
+      selectedEffort = modelOpt.efforts.includes(effortCandidate)
+        ? effortCandidate
+        : modelOpt.defaultEffort;
+    }
+    if (typeof pref.gallery_loop_all === "boolean") {
+      galleryLoopAll = pref.gallery_loop_all;
+    }
+  } catch {
+    // Keep defaults if profile endpoint is unavailable.
+  }
+}
+
 async function loadScenes(): Promise<void> {
   let loaded: BlendScene[] = [];
-  const [, , catalogResult] = await Promise.all([
+  const [, , , catalogResult] = await Promise.all([
     loadRemoteThumbnails(),
     loadRemoteHidden(),
+    loadUserPreferences(),
     (async () => {
       try {
         const res = await fetch("/api/render/catalog", { cache: "no-store" });

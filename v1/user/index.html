@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="description" content="Build Robots Account — User Settings & Prompt History" />
+    <meta name="theme-color" content="#080a0d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23181c23'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23f3f5f8'/%3E%3C/svg%3E" />
+    <title>User · Build Robots</title>
+  </head>
+  <body class="user-page">
+    <nav class="site-menu" data-site-menu aria-label="Site menu">
+      <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
+      <div class="site-menu-panel" data-site-menu-panel hidden>
+        <ol class="site-menu-list">
+          <li><a href="/"><span>Home</span></a></li>
+          <li><a href="/user/"><span>Account</span></a></li>
+          <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/render/"><span>Render</span></a></li>
+          <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/map/"><span>Map</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">Coming soon</span></a></li>
+          <li><a href="/auth/logout"><span>Sign out</span></a></li>
+        </ol>
+      </div>
+    </nav>
+    <div id="user-app"></div>
+    <script type="module" src="/src/user.ts"></script>
+  </body>
+</html>

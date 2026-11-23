@@ -194,6 +194,7 @@ export default defineConfig({
         componentDetail: resolve(root, detailTemplate),
         utah: resolve(root, "utah/index.html"),
         render: resolve(root, "render/index.html"),
+        user: resolve(root, "user/index.html"),
       },
       output: { manualChunks: { three: ["three"] } },
     },
