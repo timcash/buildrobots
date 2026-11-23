@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { applySiteContentToHtml, handleRenderApi, handleSiteContentApi, verifyCloudflareAccessJwt, type Env } from "../worker/index.ts";
-import { RENDER_AGENTS, validateRenderAgentModel } from "../worker/render-models.ts";
+import { RENDER_MODELS, resolveRenderModelRoute } from "../worker/render-models.ts";
 import type { Database, Statement } from "../worker/join-email.ts";
 
 function sqliteDatabase(): Database {
@@ -162,58 +162,106 @@ test("/render UI loops animated videos in gallery and stage, supports frame thum
   assert.doesNotMatch(css, /backdrop-filter|box-shadow|linear-gradient|border-radius:\s*[1-9]/i);
   assert.doesNotMatch(css, /border(?:-(?:top|right|bottom|left))?\s*:\s*[1-9]/i, "render UI should not use visible borders");
   assert.doesNotMatch(css, /border-color\s*:/i, "render UI should not set border-color");
-  assert.match(src, /RENDER_AGENTS/);
-  const agentIds = RENDER_AGENTS.map((a) => a.id);
-  for (const agent of ["antigravity", "claude", "codex", "grok-build"]) {
-    assert.ok(agentIds.includes(agent as (typeof agentIds)[number]), `missing agent option ${agent}`);
-  }
+  assert.match(src, /RENDER_MODELS/);
+  assert.match(src, /id="hud-model"/);
+  assert.match(src, /id="hud-effort"/);
+  assert.doesNotMatch(src, /id="hud-agent"|id="hud-mode"/, "UI should only expose Model and Effort controls");
 });
 
-test("render model catalog offers newest model per series only and Worker rejects superseded models", async () => {
-  let totalModels = 0;
-  for (const agent of RENDER_AGENTS) {
-    const seenSeries = new Set<string>();
-    assert.ok(agent.models.length >= 1, `${agent.id} has at least one model`);
-    for (const model of agent.models) {
-      assert.ok(model.series.length > 0, `${agent.id}/${model.value} declares a series`);
-      assert.ok(!seenSeries.has(model.series), `${agent.id} duplicates series ${model.series}`);
-      seenSeries.add(model.series);
-      const checked = validateRenderAgentModel(agent.id, model.value);
-      assert.equal(checked.ok, true, `expected ${agent.id}/${model.value} to be allowed`);
-      totalModels++;
+test("render model catalog lists newest model per series only, auto-routes to timcash/agent providers with full-access, and rejects superseded models", async () => {
+  const seenSeries = new Set<string>();
+  const seenProviders = new Set<string>();
+  assert.ok(RENDER_MODELS.length >= 16, `expected expanded newest-per-series model list, got ${RENDER_MODELS.length}`);
+  for (const model of RENDER_MODELS) {
+    assert.ok(model.series.length > 0, `${model.id} declares a series`);
+    assert.ok(!seenSeries.has(model.series), `duplicate series ${model.series}`);
+    seenSeries.add(model.series);
+    seenProviders.add(model.provider);
+    assert.ok(model.efforts.includes(model.defaultEffort), `${model.id} defaultEffort is in efforts`);
+    for (const effort of model.efforts) {
+      const route = resolveRenderModelRoute(model.id, effort);
+      assert.equal(route.ok, true, `expected ${model.id}/${effort} to route cleanly`);
+      if (route.ok) {
+        assert.equal(route.agent, model.provider);
+        assert.equal(route.effort, effort);
+        assert.equal(route.mode, "full-access");
+      }
     }
   }
-  assert.ok(totalModels >= 18, `expected expanded newest-per-series model list, got ${totalModels}`);
+  for (const provider of ["antigravity", "claude", "codex", "grok-build"]) {
+    assert.ok(seenProviders.has(provider), `missing backend route for provider ${provider}`);
+  }
 
-  // Legacy antigravity "neon" alias normalizes to newest Gemini 4 Neon.
-  const neon = validateRenderAgentModel("antigravity", "neon");
-  assert.deepEqual(neon, { ok: true, agent: "antigravity", model: "gemini-4-neon-high" });
+  // Automatic backend provider routing + effort suffixing.
+  assert.deepEqual(resolveRenderModelRoute("opus", "max"), {
+    ok: true,
+    agent: "claude",
+    modelId: "opus",
+    providerModel: "opus",
+    effort: "max",
+    mode: "full-access",
+  });
+  assert.deepEqual(resolveRenderModelRoute("gpt-6.2-sol", "ultra"), {
+    ok: true,
+    agent: "codex",
+    modelId: "gpt-6.2-sol",
+    providerModel: "gpt-6.2-sol",
+    effort: "ultra",
+    mode: "full-access",
+  });
+  assert.deepEqual(resolveRenderModelRoute("grok-4.7", "medium"), {
+    ok: true,
+    agent: "grok-build",
+    modelId: "grok-4.7",
+    providerModel: "grok-4.7",
+    effort: "medium",
+    mode: "full-access",
+  });
+  assert.deepEqual(resolveRenderModelRoute("gemini-4-neon", "xhigh"), {
+    ok: true,
+    agent: "antigravity",
+    modelId: "gemini-4-neon",
+    providerModel: "gemini-4-neon-xhigh",
+    effort: "xhigh",
+    mode: "full-access",
+  });
+  assert.deepEqual(resolveRenderModelRoute("neon", ""), {
+    ok: true,
+    agent: "antigravity",
+    modelId: "gemini-4-neon",
+    providerModel: "gemini-4-neon-high",
+    effort: "high",
+    mode: "full-access",
+  });
+
+  // Unsupported effort for a model is rejected.
+  assert.equal(resolveRenderModelRoute("grok-4.7", "ultra").ok, false);
 
   // Superseded models from older versions of each series are rejected both directly and via /api/render/prompt.
   const env = makeEnv({ LEGION_RENDER_ORIGIN: "https://legion.example.test" });
-  for (const [agent, oldModel] of [
-    ["claude", "claude-opus-4-6"],
-    ["claude", "claude-sonnet-4-6"],
-    ["claude", "claude-haiku-4-5"],
-    ["codex", "gpt-5.4"],
-    ["codex", "gpt-6.1-sol"],
-    ["codex", "gpt-6-astra"],
-    ["codex", "gpt-5.6-terra"],
-    ["antigravity", "gemini-2.5-pro"],
-    ["antigravity", "gemini-2.5-flash"],
-    ["grok-build", "grok-4"],
-    ["grok-build", "grok-code-fast-1"],
-  ] as const) {
-    assert.equal(validateRenderAgentModel(agent, oldModel).ok, false, `expected ${agent}/${oldModel} rejected`);
+  for (const oldModel of [
+    "claude-opus-4-6",
+    "claude-sonnet-4-6",
+    "claude-haiku-4-5",
+    "gpt-5.4",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-5.6-terra",
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+    "grok-4",
+    "grok-code-fast-1",
+  ]) {
+    assert.equal(resolveRenderModelRoute(oldModel, "high").ok, false, `expected ${oldModel} rejected`);
     const res = await handleRenderApi(
       new Request("https://buildrobots.us/api/render/prompt", {
         method: "POST",
         headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json" },
-        body: JSON.stringify({ agent, model: oldModel, prompt: "Render test" }),
+        body: JSON.stringify({ model: oldModel, effort: "high", prompt: "Render test" }),
       }),
       env,
     );
-    assert.equal(res.status, 400, `expected 400 for superseded ${agent}/${oldModel}`);
+    assert.equal(res.status, 400, `expected 400 for superseded ${oldModel}`);
   }
 });
 
@@ -339,9 +387,8 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
     body: JSON.stringify({
       scene_id: "servomotor-1",
       blend: "servomotor.blend",
-      agent: "antigravity",
-      model: "neon",
-      mode: "full-access",
+      model: "gemini-4-neon",
+      effort: "xhigh",
       prompt: "Make the stator housing matte black",
     }),
   });
@@ -404,6 +451,7 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
       blend: string;
       agent: string;
       model: string;
+      effort: string;
       mode: string;
       prompt: string;
       job_id: string;
@@ -434,7 +482,8 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
   assert.equal(row.scene_id, "servomotor-1");
   assert.equal(row.blend, "servomotor.blend");
   assert.equal(row.agent, "antigravity");
-  assert.equal(row.model, "gemini-4-neon-high");
+  assert.equal(row.model, "gemini-4-neon-xhigh");
+  assert.equal(row.effort, "xhigh");
   assert.equal(row.mode, "full-access");
   assert.equal(row.prompt, "Make the stator housing matte black");
   assert.equal(row.job_id, "job-abc-123");

@@ -1,5 +1,11 @@
 import "./render.css";
-import { RENDER_AGENTS, type AgentKey, type AgentSpec } from "../worker/render-models.ts";
+import {
+  EFFORT_LABELS,
+  RENDER_MODELS,
+  getRenderModelOption,
+  type RenderEffort,
+  type RenderModelOption,
+} from "../worker/render-models.ts";
 
 interface BlendScene {
   id: string;
@@ -40,7 +46,7 @@ interface RenderJob {
 const THUMB_STORAGE_KEY = "buildrobots.render.thumbnails.v1";
 const HIDDEN_STORAGE_KEY = "buildrobots.render.hidden.v1";
 const FRAME_STEP = 1 / 24;
-const AGENTS: AgentSpec[] = RENDER_AGENTS;
+const MODELS: RenderModelOption[] = RENDER_MODELS;
 
 const root = document.getElementById("render-app");
 if (!root) throw new Error("Missing #render-app");
@@ -52,9 +58,8 @@ let viewingHidden = false;
 let galleryLoopAll = false;
 let activeScene: BlendScene | null = null;
 let activeMedia: { url: string; kind: "image" | "video" } | null = null;
-let selectedAgent: AgentKey = "antigravity";
-let selectedModel = AGENTS[0].models[0].value;
-let selectedMode = AGENTS[0].modes[0].value;
+let selectedModelId = MODELS[0].id;
+let selectedEffort: RenderEffort = MODELS[0].defaultEffort;
 let promptText = "";
 let sending = false;
 let activeJob: RenderJob | null = null;
@@ -67,10 +72,6 @@ let galleryObserver: IntersectionObserver | null = null;
 
 function esc(value: string): string {
   return value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch] ?? ch));
-}
-
-function getAgentSpec(id: AgentKey): AgentSpec {
-  return AGENTS.find((a) => a.id === id) ?? AGENTS[0];
 }
 
 function sceneKey(scene: BlendScene): string {
@@ -411,9 +412,8 @@ async function submitPrompt(): Promise<void> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         scene_id: activeScene.id,
-        agent: selectedAgent,
-        model: selectedModel,
-        mode: selectedMode,
+        model: selectedModelId,
+        effort: selectedEffort,
         blend: blendRef,
         prompt: promptText.trim(),
       }),
@@ -461,10 +461,11 @@ function renderStageStatus(): void {
     if (errorText) {
       statusSlot.innerHTML = `<button type="button" class="hud-status error" id="toggle-log">${esc(errorText)}</button>`;
     } else if (activeJob?.status === "running" || sending) {
+      const modelLabel = getRenderModelOption(selectedModelId).label;
       statusSlot.innerHTML = `
         <button type="button" class="hud-status" id="toggle-log">
           <span class="hud-pulse"></span>
-          <span>Running ${esc(getAgentSpec(selectedAgent).label)}…</span>
+          <span>Running ${esc(modelLabel)} (${esc(EFFORT_LABELS[selectedEffort])})…</span>
         </button>
         ${showLog && logText ? `<pre class="hud-log">${esc(logText)}</pre>` : ""}
       `;
@@ -610,7 +611,10 @@ function render(): void {
 
   disconnectGalleryObserver();
   const scene = activeScene;
-  const spec = getAgentSpec(selectedAgent);
+  const modelSpec = getRenderModelOption(selectedModelId);
+  if (!modelSpec.efforts.includes(selectedEffort)) {
+    selectedEffort = modelSpec.defaultEffort;
+  }
   const defaultVideo = sceneVideo(scene);
   const media =
     activeMedia || (defaultVideo ? { url: defaultVideo, kind: "video" as const } : { url: scenePreview(scene), kind: "image" as const });
@@ -661,14 +665,11 @@ function render(): void {
         <div id="hud-status-slot"></div>
         <form class="hud-box" id="hud-form">
           <div class="hud-controls">
-            <select id="hud-agent" class="hud-select" aria-label="Agent">
-              ${AGENTS.map((a) => `<option value="${esc(a.id)}" ${a.id === selectedAgent ? "selected" : ""}>${esc(a.label)}</option>`).join("")}
-            </select>
             <select id="hud-model" class="hud-select" aria-label="Model">
-              ${spec.models.map((m) => `<option value="${esc(m.value)}" ${m.value === selectedModel ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+              ${MODELS.map((m) => `<option value="${esc(m.id)}" ${m.id === selectedModelId ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
             </select>
-            <select id="hud-mode" class="hud-select" aria-label="Mode">
-              ${spec.modes.map((m) => `<option value="${esc(m.value)}" ${m.value === selectedMode ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+            <select id="hud-effort" class="hud-select" aria-label="Effort">
+              ${modelSpec.efforts.map((eff) => `<option value="${esc(eff)}" ${eff === selectedEffort ? "selected" : ""}>Effort: ${esc(EFFORT_LABELS[eff])}</option>`).join("")}
             </select>
           </div>
           <div class="hud-prompt-row">
@@ -768,21 +769,18 @@ function render(): void {
     render();
   });
 
-  root.querySelector<HTMLSelectElement>("#hud-agent")?.addEventListener("change", (e) => {
-    selectedAgent = (e.target as HTMLSelectElement).value as AgentKey;
-    const nextSpec = getAgentSpec(selectedAgent);
-    selectedModel = nextSpec.models[0].value;
-    selectedMode = nextSpec.modes[0].value;
+  root.querySelector<HTMLSelectElement>("#hud-model")?.addEventListener("change", (e) => {
+    selectedModelId = (e.target as HTMLSelectElement).value;
+    const nextSpec = getRenderModelOption(selectedModelId);
+    if (!nextSpec.efforts.includes(selectedEffort)) {
+      selectedEffort = nextSpec.defaultEffort;
+    }
     render();
     root.querySelector<HTMLInputElement>("#hud-prompt")?.focus();
   });
 
-  root.querySelector<HTMLSelectElement>("#hud-model")?.addEventListener("change", (e) => {
-    selectedModel = (e.target as HTMLSelectElement).value;
-  });
-
-  root.querySelector<HTMLSelectElement>("#hud-mode")?.addEventListener("change", (e) => {
-    selectedMode = (e.target as HTMLSelectElement).value;
+  root.querySelector<HTMLSelectElement>("#hud-effort")?.addEventListener("change", (e) => {
+    selectedEffort = (e.target as HTMLSelectElement).value as RenderEffort;
   });
 
   root.querySelector<HTMLInputElement>("#hud-prompt")?.addEventListener("input", (e) => {

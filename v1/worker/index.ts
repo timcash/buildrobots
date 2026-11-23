@@ -1,5 +1,5 @@
 import { JOIN_REQUEST, deliverJoinEmail, joinEmailSchema, notificationID, retryJoinEmails, type Database, type JoinEmail, type Submission } from "./join-email.ts";
-import { validateRenderAgentModel } from "./render-models.ts";
+import { resolveRenderModelRoute } from "./render-models.ts";
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
@@ -83,6 +83,7 @@ const renderChatLogsSchema = `CREATE TABLE IF NOT EXISTS render_chat_logs (
   blend TEXT NOT NULL DEFAULT '',
   agent TEXT NOT NULL DEFAULT '',
   model TEXT NOT NULL DEFAULT '',
+  effort TEXT NOT NULL DEFAULT '',
   mode TEXT NOT NULL DEFAULT '',
   prompt TEXT NOT NULL,
   job_id TEXT NOT NULL DEFAULT '',
@@ -136,6 +137,13 @@ async function ensureRenderChatLogsTable(db: Database): Promise<void> {
           db.prepare(renderChatLogsCreatedIdx),
           db.prepare(renderChatLogsJobIdx),
         ])
+        .then(async () => {
+          const columns = await db.prepare("PRAGMA table_info(render_chat_logs)").all<{ name: string }>();
+          if (columns.results.some((column) => column.name === "effort")) return;
+          await db.prepare("ALTER TABLE render_chat_logs ADD COLUMN effort TEXT NOT NULL DEFAULT ''").run().catch((err) => {
+            if (!/duplicate column/i.test(String(err))) throw err;
+          });
+        })
         .catch((err) => {
           renderChatLogsInitialized.delete(db);
           throw err;
@@ -633,6 +641,7 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
         blend: string;
         agent: string;
         model: string;
+        effort: string;
         mode: string;
         prompt: string;
         job_id: string;
@@ -892,17 +901,18 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
     }
     const sceneId = typeof parsedBody.scene_id === "string" ? parsedBody.scene_id.trim().slice(0, 160) : "";
     const blend = typeof parsedBody.blend === "string" ? parsedBody.blend.trim().slice(0, 512) : "";
-    const rawAgent = typeof parsedBody.agent === "string" ? parsedBody.agent.trim().slice(0, 64) : "";
     const rawModel = typeof parsedBody.model === "string" ? parsedBody.model.trim().slice(0, 128) : "";
-    const mode = typeof parsedBody.mode === "string" ? parsedBody.mode.trim().slice(0, 64) : "";
+    const rawEffort = typeof parsedBody.effort === "string" ? parsedBody.effort.trim().slice(0, 32) : "";
     const prompt = typeof parsedBody.prompt === "string" ? parsedBody.prompt.trim().slice(0, 16384) : "";
-    const modelCheck = validateRenderAgentModel(rawAgent, rawModel);
-    if (!modelCheck.ok) {
-      return json({ error: modelCheck.error }, 400);
+    const route = resolveRenderModelRoute(rawModel, rawEffort);
+    if (!route.ok) {
+      return json({ error: route.error }, 400);
     }
-    const agent = modelCheck.agent;
-    const model = modelCheck.model;
-    const forwardBody = JSON.stringify({ ...parsedBody, agent, model });
+    const agent = route.agent;
+    const model = route.providerModel;
+    const effort = route.effort;
+    const mode = route.mode;
+    const forwardBody = JSON.stringify({ ...parsedBody, agent, model, effort, mode });
     const geo = extractRequestGeo(request);
     const chatId = crypto.randomUUID();
     const now = new Date().toISOString();
@@ -914,8 +924,8 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
           id, created_at, updated_at, user_id, user_email, ip_address,
           country, region, region_code, city, postal_code, latitude, longitude,
           timezone, continent, colo, asn, as_organization, geo_json, user_agent,
-          scene_id, blend, agent, model, mode, prompt, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          scene_id, blend, agent, model, effort, mode, prompt, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
         .bind(
           chatId,
@@ -942,6 +952,7 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
           blend,
           agent,
           model,
+          effort,
           mode,
           prompt,
           "submitted",

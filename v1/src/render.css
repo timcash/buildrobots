@@ -499,7 +499,7 @@ a:focus-visible {
 
 .hud-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 8px;
   align-items: center;
 }
