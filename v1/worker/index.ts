@@ -81,6 +81,7 @@ const renderChatLogsSchema = `CREATE TABLE IF NOT EXISTS render_chat_logs (
   user_agent TEXT NOT NULL DEFAULT '',
   scene_id TEXT NOT NULL DEFAULT '',
   blend TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'render',
   agent TEXT NOT NULL DEFAULT '',
   model TEXT NOT NULL DEFAULT '',
   effort TEXT NOT NULL DEFAULT '',
@@ -94,6 +95,7 @@ const renderChatLogsSchema = `CREATE TABLE IF NOT EXISTS render_chat_logs (
 )`;
 const renderChatLogsCreatedIdx = `CREATE INDEX IF NOT EXISTS idx_render_chat_logs_created_at ON render_chat_logs (created_at DESC)`;
 const renderChatLogsJobIdx = `CREATE INDEX IF NOT EXISTS idx_render_chat_logs_job_id ON render_chat_logs (job_id)`;
+const renderChatLogsSceneIdx = `CREATE INDEX IF NOT EXISTS idx_render_chat_logs_scene_created ON render_chat_logs (scene_id, created_at DESC)`;
 const siteContentSchema = `CREATE TABLE IF NOT EXISTS site_content (
   content_key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
@@ -136,13 +138,21 @@ async function ensureRenderChatLogsTable(db: Database): Promise<void> {
           db.prepare(renderChatLogsSchema),
           db.prepare(renderChatLogsCreatedIdx),
           db.prepare(renderChatLogsJobIdx),
+          db.prepare(renderChatLogsSceneIdx),
         ])
         .then(async () => {
           const columns = await db.prepare("PRAGMA table_info(render_chat_logs)").all<{ name: string }>();
-          if (columns.results.some((column) => column.name === "effort")) return;
-          await db.prepare("ALTER TABLE render_chat_logs ADD COLUMN effort TEXT NOT NULL DEFAULT ''").run().catch((err) => {
-            if (!/duplicate column/i.test(String(err))) throw err;
-          });
+          const existing = new Set(columns.results.map((column) => column.name));
+          if (!existing.has("effort")) {
+            await db.prepare("ALTER TABLE render_chat_logs ADD COLUMN effort TEXT NOT NULL DEFAULT ''").run().catch((err) => {
+              if (!/duplicate column/i.test(String(err))) throw err;
+            });
+          }
+          if (!existing.has("kind")) {
+            await db.prepare("ALTER TABLE render_chat_logs ADD COLUMN kind TEXT NOT NULL DEFAULT 'render'").run().catch((err) => {
+              if (!/duplicate column/i.test(String(err))) throw err;
+            });
+          }
         })
         .catch((err) => {
           renderChatLogsInitialized.delete(db);
@@ -608,69 +618,308 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
   }
 
   if (path === "/api/render/chats") {
+    const auth = await authenticateRenderRequest(request, env, fetchFn);
+    if ("error" in auth) return auth.error;
+
+    type ChatRow = {
+      id: string;
+      created_at: string;
+      updated_at: string;
+      user_id: string;
+      user_email: string;
+      ip_address: string;
+      country: string;
+      region: string;
+      region_code: string;
+      city: string;
+      postal_code: string;
+      latitude: string;
+      longitude: string;
+      timezone: string;
+      continent: string;
+      colo: string;
+      asn: string;
+      as_organization: string;
+      geo_json: string;
+      user_agent: string;
+      scene_id: string;
+      blend: string;
+      kind: string;
+      agent: string;
+      model: string;
+      effort: string;
+      mode: string;
+      prompt: string;
+      job_id: string;
+      status: string;
+      upstream_status: number;
+      response_text: string;
+      error: string;
+    };
+
+    const hydrateChat = (row: ChatRow) => {
+      let geo: Record<string, unknown> = {};
+      try {
+        geo = JSON.parse(row.geo_json) as Record<string, unknown>;
+      } catch {
+        geo = {};
+      }
+      return { ...row, kind: row.kind || "render", geo };
+    };
+
+    if (request.method === "GET") {
+      const rawLimit = Number(url.searchParams.get("limit") || "50");
+      const limit = Number.isFinite(rawLimit) ? Math.min(200, Math.max(1, Math.floor(rawLimit))) : 50;
+      const sceneFilter = (url.searchParams.get("scene_id") || "").trim();
+      const blendFilter = (url.searchParams.get("blend") || "").trim().toLowerCase();
+      try {
+        await ensureRenderChatLogsTable(env.SIGNUPS);
+        const stmt =
+          sceneFilter && blendFilter
+            ? env.SIGNUPS.prepare(
+                "SELECT * FROM render_chat_logs WHERE scene_id = ? OR LOWER(blend) = ? ORDER BY created_at DESC LIMIT ?",
+              ).bind(sceneFilter, blendFilter, limit)
+            : sceneFilter
+              ? env.SIGNUPS.prepare(
+                  "SELECT * FROM render_chat_logs WHERE scene_id = ? ORDER BY created_at DESC LIMIT ?",
+                ).bind(sceneFilter, limit)
+              : env.SIGNUPS.prepare(
+                  "SELECT * FROM render_chat_logs ORDER BY created_at DESC LIMIT ?",
+                ).bind(limit);
+        const { results } = await stmt.all<ChatRow>();
+        return json({ chats: results.map(hydrateChat) });
+      } catch {
+        return json({ chats: [] });
+      }
+    }
+
+    if (request.method === "POST") {
+      if (!isAllowedRenderOrigin(request, env)) {
+        return json({ error: "Please submit from this website." }, 403);
+      }
+      const ip = request.headers.get("CF-Connecting-IP") || "local-preview";
+      if (!(await env.SIGNUP_LIMIT.limit({ key: `render-chat:${ip}` })).success) {
+        return json({ error: "Rate limit reached. Please wait a minute." }, 429);
+      }
+      const rawBody = await request.text();
+      if (rawBody.length > 16384) {
+        return json({ error: "Message payload too large." }, 413);
+      }
+      let parsedBody: Record<string, unknown>;
+      try {
+        const val = JSON.parse(rawBody) as unknown;
+        if (!val || typeof val !== "object" || Array.isArray(val)) throw new Error("invalid");
+        parsedBody = val as Record<string, unknown>;
+      } catch {
+        return json({ error: "Invalid JSON payload." }, 400);
+      }
+      const sceneId = typeof parsedBody.scene_id === "string" ? parsedBody.scene_id.trim().slice(0, 160) : "";
+      const blend = typeof parsedBody.blend === "string" ? parsedBody.blend.trim().slice(0, 512) : "";
+      const message =
+        typeof parsedBody.message === "string"
+          ? parsedBody.message.trim().slice(0, 4000)
+          : typeof parsedBody.prompt === "string"
+            ? parsedBody.prompt.trim().slice(0, 4000)
+            : "";
+      if (!sceneId) {
+        return json({ error: "scene_id is required." }, 400);
+      }
+      if (!message) {
+        return json({ error: "Message cannot be empty." }, 400);
+      }
+      const geo = extractRequestGeo(request);
+      const chatId = crypto.randomUUID();
+      const now = new Date().toISOString();
+      await ensureRenderChatLogsTable(env.SIGNUPS);
+      await env.SIGNUPS.prepare(
+        `INSERT INTO render_chat_logs (
+          id, created_at, updated_at, user_id, user_email, ip_address,
+          country, region, region_code, city, postal_code, latitude, longitude,
+          timezone, continent, colo, asn, as_organization, geo_json, user_agent,
+          scene_id, blend, kind, agent, model, effort, mode, prompt, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', '', '', ?, 'posted')`,
+      )
+        .bind(
+          chatId,
+          now,
+          now,
+          auth.user.userId,
+          auth.user.email,
+          geo.ipAddress,
+          geo.country,
+          geo.region,
+          geo.regionCode,
+          geo.city,
+          geo.postalCode,
+          geo.latitude,
+          geo.longitude,
+          geo.timezone,
+          geo.continent,
+          geo.colo,
+          geo.asn,
+          geo.asOrganization,
+          geo.geoJson,
+          geo.userAgent,
+          sceneId,
+          blend,
+          "chat",
+          message,
+        )
+        .run();
+
+      const saved = await env.SIGNUPS.prepare("SELECT * FROM render_chat_logs WHERE id = ?").bind(chatId).first<ChatRow>();
+      return json({ ok: true, chat: saved ? hydrateChat(saved) : { id: chatId, scene_id: sceneId, kind: "chat", prompt: message, user_id: auth.user.userId, user_email: auth.user.email, created_at: now } }, 201);
+    }
+
+    return json({ error: "Use GET or POST." }, 405);
+  }
+
+  if (path === "/api/render/queue") {
     if (request.method !== "GET") return json({ error: "Use GET." }, 405);
     const authErr = await requireRenderAuth(request, env, fetchFn);
     if (authErr) return authErr;
-    const rawLimit = Number(url.searchParams.get("limit") || "50");
-    const limit = Number.isFinite(rawLimit) ? Math.min(200, Math.max(1, Math.floor(rawLimit))) : 50;
+
     const sceneFilter = (url.searchParams.get("scene_id") || "").trim();
+    const blendFilter = (url.searchParams.get("blend") || "").trim().toLowerCase();
+    const cutoff = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+
+    type QueueRow = {
+      id: string;
+      job_id: string;
+      scene_id: string;
+      blend: string;
+      user_id: string;
+      user_email: string;
+      agent: string;
+      model: string;
+      effort: string;
+      mode: string;
+      prompt: string;
+      status: string;
+      created_at: string;
+      updated_at: string;
+    };
+
+    const normalizeBlendBase = (value: string) => value.split(/[\\/]/).pop()?.trim().toLowerCase() || value.trim().toLowerCase();
+    const matchesSceneFilter = (item: { scene_id: string; blend: string }): boolean => {
+      if (!sceneFilter && !blendFilter) return true;
+      if (sceneFilter && item.scene_id && item.scene_id.toLowerCase() === sceneFilter.toLowerCase()) return true;
+      const itemBase = normalizeBlendBase(item.blend);
+      if (blendFilter && itemBase && (itemBase === normalizeBlendBase(blendFilter) || item.blend.toLowerCase() === blendFilter)) {
+        return true;
+      }
+      if (sceneFilter && itemBase && itemBase === normalizeBlendBase(sceneFilter)) return true;
+      return false;
+    };
+
+    let dbRows: QueueRow[] = [];
     try {
       await ensureRenderChatLogsTable(env.SIGNUPS);
-      type ChatRow = {
-        id: string;
-        created_at: string;
-        updated_at: string;
-        user_id: string;
-        user_email: string;
-        ip_address: string;
-        country: string;
-        region: string;
-        region_code: string;
-        city: string;
-        postal_code: string;
-        latitude: string;
-        longitude: string;
-        timezone: string;
-        continent: string;
-        colo: string;
-        asn: string;
-        as_organization: string;
-        geo_json: string;
-        user_agent: string;
-        scene_id: string;
-        blend: string;
-        agent: string;
-        model: string;
-        effort: string;
-        mode: string;
-        prompt: string;
-        job_id: string;
-        status: string;
-        upstream_status: number;
-        response_text: string;
-        error: string;
-      };
-      const stmt = sceneFilter
-        ? env.SIGNUPS.prepare(
-            "SELECT * FROM render_chat_logs WHERE scene_id = ? ORDER BY created_at DESC LIMIT ?",
-          ).bind(sceneFilter, limit)
-        : env.SIGNUPS.prepare(
-            "SELECT * FROM render_chat_logs ORDER BY created_at DESC LIMIT ?",
-          ).bind(limit);
-      const { results } = await stmt.all<ChatRow>();
-      const chats = results.map((row) => {
-        let geo: Record<string, unknown> = {};
-        try {
-          geo = JSON.parse(row.geo_json) as Record<string, unknown>;
-        } catch {
-          geo = {};
-        }
-        return { ...row, geo };
-      });
-      return json({ chats });
+      const { results } = await env.SIGNUPS.prepare(
+        `SELECT id, job_id, scene_id, blend, user_id, user_email, agent, model, effort, mode, prompt, status, created_at, updated_at
+         FROM render_chat_logs
+         WHERE kind = 'render' AND status IN ('submitted', 'queued', 'accepted', 'running') AND created_at >= ?
+         ORDER BY created_at ASC
+         LIMIT 100`,
+      )
+        .bind(cutoff)
+        .all<QueueRow>();
+      dbRows = results;
     } catch {
-      return json({ chats: [] });
+      dbRows = [];
     }
+
+    type LegionJob = {
+      id?: string;
+      agent?: string;
+      model?: string;
+      effort?: string;
+      mode?: string;
+      prompt?: string;
+      blend?: string;
+      status?: string;
+      startedAt?: string;
+      log?: string;
+      logTail?: string;
+    };
+    const legionJobsById = new Map<string, LegionJob>();
+    if (origin) {
+      try {
+        const res = await fetchFn(`${origin}/api/render/jobs`, {
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { jobs?: LegionJob[] };
+          if (Array.isArray(data.jobs)) {
+            for (const job of data.jobs) {
+              if (job && typeof job.id === "string" && job.id) {
+                legionJobsById.set(job.id, job);
+              }
+            }
+          }
+        }
+      } catch {
+        // Keep D1 queue state when Legion is unreachable.
+      }
+    }
+
+    const activeQueue: QueueRow[] = [];
+    const seenJobIds = new Set<string>();
+
+    for (const row of dbRows) {
+      if (row.job_id) seenJobIds.add(row.job_id);
+      const liveJob = row.job_id ? legionJobsById.get(row.job_id) : undefined;
+      if (liveJob && typeof liveJob.status === "string" && liveJob.status !== "running" && liveJob.status !== "queued") {
+        // Reconcile finished Legion jobs back into D1 so they leave the active queue immediately.
+        const logSummary = truncateText(liveJob.log || liveJob.logTail || "");
+        try {
+          await env.SIGNUPS.prepare(
+            "UPDATE render_chat_logs SET updated_at = ?, status = ?, response_text = CASE WHEN ? <> '' THEN ? ELSE response_text END WHERE id = ?",
+          )
+            .bind(new Date().toISOString(), liveJob.status.slice(0, 64), logSummary, logSummary, row.id)
+            .run();
+        } catch {
+          // best-effort reconciliation
+        }
+        continue;
+      }
+      const item: QueueRow = {
+        ...row,
+        status: liveJob?.status || row.status,
+      };
+      if (matchesSceneFilter(item)) {
+        activeQueue.push(item);
+      }
+    }
+
+    // Include any live Legion running/queued jobs not yet in D1 (e.g. triggered directly on Legion).
+    for (const [jobId, liveJob] of legionJobsById.entries()) {
+      if (seenJobIds.has(jobId)) continue;
+      const st = (liveJob.status || "").toLowerCase();
+      if (st !== "running" && st !== "queued") continue;
+      const item: QueueRow = {
+        id: jobId,
+        job_id: jobId,
+        scene_id: "",
+        blend: typeof liveJob.blend === "string" ? liveJob.blend : "",
+        user_id: "legion",
+        user_email: "",
+        agent: typeof liveJob.agent === "string" ? liveJob.agent : "",
+        model: typeof liveJob.model === "string" ? liveJob.model : "",
+        effort: typeof liveJob.effort === "string" ? liveJob.effort : "",
+        mode: typeof liveJob.mode === "string" ? liveJob.mode : "full-access",
+        prompt: typeof liveJob.prompt === "string" ? liveJob.prompt : "",
+        status: st,
+        created_at: typeof liveJob.startedAt === "string" ? liveJob.startedAt : new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      if (matchesSceneFilter(item)) {
+        activeQueue.push(item);
+      }
+    }
+
+    return json({ queue: activeQueue });
   }
 
   if (path === "/api/render/thumbnails") {

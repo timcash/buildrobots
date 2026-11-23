@@ -44,6 +44,43 @@ interface RenderJob {
   outputs?: JobOutput[];
 }
 
+interface RenderChatEntry {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  user_id: string;
+  user_email: string;
+  scene_id: string;
+  blend: string;
+  kind: "chat" | "render";
+  agent: string;
+  model: string;
+  effort: string;
+  mode: string;
+  prompt: string;
+  job_id: string;
+  status: string;
+  response_text: string;
+  error: string;
+}
+
+interface RenderQueueItem {
+  id: string;
+  job_id: string;
+  scene_id: string;
+  blend: string;
+  user_id: string;
+  user_email: string;
+  agent: string;
+  model: string;
+  effort: string;
+  mode: string;
+  prompt: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
 const THUMB_STORAGE_KEY = "buildrobots.render.thumbnails.v1";
 const HIDDEN_STORAGE_KEY = "buildrobots.render.hidden.v1";
 const FRAME_STEP = 1 / 24;
@@ -63,12 +100,17 @@ let selectedModelId = MODELS[0].id;
 let selectedEffort: RenderEffort = MODELS[0].defaultEffort;
 let promptText = "";
 let sending = false;
+let sendingChat = false;
 let activeJob: RenderJob | null = null;
 let showLog = false;
 let errorText = "";
 let thumbPickerOpen = false;
 let thumbFeedback = "";
+let chatPanelOpen = false;
+let sceneChats: RenderChatEntry[] = [];
+let queueItems: RenderQueueItem[] = [];
 let pollTimer: number | null = null;
+let liveSyncTimer: number | null = null;
 let galleryObserver: IntersectionObserver | null = null;
 
 function esc(value: string): string {
@@ -77,6 +119,42 @@ function esc(value: string): string {
 
 function sceneKey(scene: BlendScene): string {
   return scene.name.toLowerCase();
+}
+
+function blendBaseName(value: string): string {
+  return value.split(/[\\/]/).pop()?.trim().toLowerCase() || value.trim().toLowerCase();
+}
+
+function sceneMatchesQueueItem(scene: BlendScene, item: RenderQueueItem): boolean {
+  if (item.scene_id && item.scene_id.toLowerCase() === scene.id.toLowerCase()) return true;
+  if (item.blend && blendBaseName(item.blend) === scene.name.toLowerCase()) return true;
+  return false;
+}
+
+function findSceneForQueueItem(item: RenderQueueItem): BlendScene | undefined {
+  return scenes.find((s) => sceneMatchesQueueItem(s, item));
+}
+
+function formatClock(iso: string): string {
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch {
+    return "";
+  }
+}
+
+function shortAuthor(email: string, userId: string): string {
+  const clean = (email || "").trim();
+  if (clean) return clean;
+  const uid = (userId || "").trim();
+  return uid ? uid.slice(0, 12) : "user";
+}
+
+function clipText(value: string, max = 140): string {
+  const clean = value.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
 }
 
 function loadLocalThumbnails(): Record<string, CustomThumbnail> {
@@ -346,9 +424,12 @@ function openScene(scene: BlendScene): void {
   errorText = "";
   thumbPickerOpen = false;
   thumbFeedback = "";
+  sceneChats = [];
   stopPolling();
   history.replaceState(null, "", `#scene=${encodeURIComponent(scene.id)}`);
   render();
+  void refreshSceneChats();
+  void refreshQueue();
   root?.querySelector<HTMLInputElement>("#hud-prompt")?.focus();
 }
 
@@ -360,9 +441,12 @@ function closeScene(): void {
   errorText = "";
   thumbPickerOpen = false;
   thumbFeedback = "";
+  chatPanelOpen = false;
+  sceneChats = [];
   stopPolling();
   history.replaceState(null, "", location.pathname);
   render();
+  void refreshQueue();
 }
 
 function stopPolling(): void {
@@ -401,10 +485,91 @@ async function pollJob(jobId: string): Promise<void> {
     if (data.job.status !== "running") {
       stopPolling();
       sending = false;
+      void refreshQueue();
+      void refreshSceneChats();
     }
     renderStageStatus();
   } catch {
     // ignore transient poll errors
+  }
+}
+
+async function refreshQueue(): Promise<void> {
+  try {
+    const res = await fetch("/api/render/queue", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { queue?: RenderQueueItem[] };
+    if (Array.isArray(data.queue)) {
+      queueItems = data.queue;
+      renderQueueSlots();
+    }
+  } catch {
+    // ignore transient network errors
+  }
+}
+
+async function refreshSceneChats(): Promise<void> {
+  const scene = activeScene;
+  if (!scene) return;
+  try {
+    const qs = new URLSearchParams({ scene_id: scene.id, blend: scene.name, limit: "60" });
+    const res = await fetch(`/api/render/chats?${qs.toString()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { chats?: RenderChatEntry[] };
+    if (activeScene?.id !== scene.id) return;
+    if (Array.isArray(data.chats)) {
+      sceneChats = [...data.chats].reverse();
+      renderSceneChatSlot();
+    }
+  } catch {
+    // ignore transient network errors
+  }
+}
+
+function startLiveSync(): void {
+  if (liveSyncTimer !== null) return;
+  liveSyncTimer = window.setInterval(() => {
+    if (document.hidden) return;
+    void refreshQueue();
+    if (activeScene) {
+      void refreshSceneChats();
+    }
+  }, 4000);
+}
+
+async function submitTeamChat(): Promise<void> {
+  if (!activeScene || !promptText.trim() || sendingChat) return;
+  sendingChat = true;
+  errorText = "";
+  renderStageStatus();
+  try {
+    const res = await fetch("/api/render/chats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        scene_id: activeScene.id,
+        blend: activeScene.name,
+        message: promptText.trim(),
+      }),
+    });
+    const payload = (await res.json()) as { chat?: RenderChatEntry; error?: string };
+    if (!res.ok) {
+      throw new Error(payload.error || `HTTP ${res.status}`);
+    }
+    promptText = "";
+    const inputEl = root?.querySelector<HTMLInputElement>("#hud-prompt");
+    if (inputEl) inputEl.value = "";
+    chatPanelOpen = true;
+    if (payload.chat) {
+      sceneChats = [...sceneChats, payload.chat];
+    }
+    renderSceneChatSlot();
+    void refreshSceneChats();
+  } catch (err) {
+    errorText = err instanceof Error ? err.message : String(err);
+  } finally {
+    sendingChat = false;
+    renderStageStatus();
   }
 }
 
@@ -440,11 +605,165 @@ async function submitPrompt(): Promise<void> {
     } else {
       sending = false;
     }
+    void refreshQueue();
+    void refreshSceneChats();
   } catch (err) {
     errorText = err instanceof Error ? err.message : String(err);
     sending = false;
   }
   renderStageStatus();
+}
+
+function renderQueueSlots(): void {
+  if (!root) return;
+
+  // 1. Render page (gallery) bottom queue + per-card badges
+  const galleryQueueSlot = root.querySelector<HTMLElement>("#gallery-queue-slot");
+  if (galleryQueueSlot) {
+    if (queueItems.length === 0) {
+      galleryQueueSlot.innerHTML = `<div class="queue-bar queue-bar-idle"><span class="queue-label">Queue (0) · Idle</span></div>`;
+    } else {
+      galleryQueueSlot.innerHTML = `
+        <section class="queue-panel" aria-label="Render processing queue">
+          <div class="queue-header">
+            <span class="hud-pulse"></span>
+            <span class="queue-label">Processing Queue (${queueItems.length})</span>
+          </div>
+          <div class="queue-list">
+            ${queueItems
+              .map((item) => {
+                const matched = findSceneForQueueItem(item);
+                const label = matched?.name || blendBaseName(item.blend) || item.scene_id || "render";
+                const meta = [item.status.toUpperCase(), item.model, item.effort, shortAuthor(item.user_email, item.user_id)]
+                  .filter(Boolean)
+                  .join(" · ");
+                return `
+                  <button type="button" class="queue-item" ${matched ? `data-queue-scene-id="${esc(matched.id)}"` : ""}>
+                    <span class="queue-item-top">
+                      <span class="queue-item-scene">${esc(label)}</span>
+                      <span class="queue-item-meta">${esc(meta)}</span>
+                    </span>
+                    ${item.prompt ? `<span class="queue-item-prompt">${esc(clipText(item.prompt, 120))}</span>` : ""}
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </section>
+      `;
+      galleryQueueSlot.querySelectorAll<HTMLButtonElement>("[data-queue-scene-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.queueSceneId || "";
+          const hit = scenes.find((s) => s.id === targetId);
+          if (hit) openScene(hit);
+        });
+      });
+    }
+    root.querySelectorAll<HTMLElement>("[data-card-queue-scene]").forEach((badge) => {
+      const id = badge.dataset.cardQueueScene || "";
+      const scene = scenes.find((s) => s.id === id);
+      const count = scene ? queueItems.filter((item) => sceneMatchesQueueItem(scene, item)).length : 0;
+      if (count > 0) {
+        badge.hidden = false;
+        badge.textContent = `${count} queued`;
+      } else {
+        badge.hidden = true;
+        badge.textContent = "";
+      }
+    });
+  }
+
+  // 2. Per-component stage page queue (only shown if THIS component has queued items)
+  const stageQueueSlot = root.querySelector<HTMLElement>("#hud-queue-slot");
+  if (stageQueueSlot && activeScene) {
+    const componentQueue = queueItems.filter((item) => sceneMatchesQueueItem(activeScene!, item));
+    if (componentQueue.length === 0) {
+      stageQueueSlot.innerHTML = "";
+    } else {
+      stageQueueSlot.innerHTML = `
+        <section class="queue-panel stage-queue-panel" aria-label="Queued items for ${esc(activeScene.name)}">
+          <div class="queue-header">
+            <span class="hud-pulse"></span>
+            <span class="queue-label">Queued (${componentQueue.length})</span>
+          </div>
+          <div class="queue-list">
+            ${componentQueue
+              .map((item) => {
+                const meta = [item.status.toUpperCase(), item.model, item.effort, shortAuthor(item.user_email, item.user_id)]
+                  .filter(Boolean)
+                  .join(" · ");
+                return `
+                  <div class="queue-item queue-item-static">
+                    <span class="queue-item-top">
+                      <span class="queue-item-meta">${esc(meta)}</span>
+                    </span>
+                    ${item.prompt ? `<span class="queue-item-prompt">${esc(clipText(item.prompt, 120))}</span>` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+  }
+}
+
+function renderSceneChatSlot(): void {
+  if (!root || !activeScene) return;
+  const chatToggle = root.querySelector<HTMLButtonElement>("#chat-toggle");
+  if (chatToggle) {
+    chatToggle.setAttribute("aria-expanded", chatPanelOpen ? "true" : "false");
+    chatToggle.textContent = sceneChats.length > 0 ? `Chat (${sceneChats.length})` : "Chat";
+  }
+  const slot = root.querySelector<HTMLElement>("#hud-chat-slot");
+  if (!slot) return;
+  if (!chatPanelOpen) {
+    slot.innerHTML = "";
+    return;
+  }
+  slot.innerHTML = `
+    <section class="chat-panel" id="chat-panel" aria-label="Component chat for ${esc(activeScene.name)}">
+      <div class="chat-header">
+        <span>Chat · ${esc(activeScene.name)} (${sceneChats.length})</span>
+        <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">Close</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        ${
+          sceneChats.length === 0
+            ? `<div class="chat-empty">No messages yet. Click Chat to talk with teammates on this component, or Render to run an AI edit.</div>`
+            : sceneChats
+                .map((entry) => {
+                  const isTeamChat = entry.kind === "chat";
+                  const badge = isTeamChat
+                    ? "CHAT"
+                    : [entry.model || "render", entry.effort, entry.status].filter(Boolean).join(" · ").toUpperCase();
+                  const reply = !isTeamChat ? entry.error || entry.response_text : "";
+                  return `
+                    <article class="chat-msg ${isTeamChat ? "chat-msg-team" : "chat-msg-render"}">
+                      <div class="chat-msg-meta">
+                        <span class="chat-msg-author">${esc(shortAuthor(entry.user_email, entry.user_id))}</span>
+                        <span class="chat-msg-tag">${esc(badge)}</span>
+                        <span class="chat-msg-time">${esc(formatClock(entry.created_at))}</span>
+                      </div>
+                      <div class="chat-msg-body">${esc(entry.prompt)}</div>
+                      ${reply ? `<div class="chat-msg-reply">${esc(clipText(reply, 220))}</div>` : ""}
+                    </article>
+                  `;
+                })
+                .join("")
+        }
+      </div>
+    </section>
+  `;
+  slot.querySelector<HTMLButtonElement>("#chat-close")?.addEventListener("click", () => {
+    chatPanelOpen = false;
+    renderSceneChatSlot();
+  });
+  const listEl = slot.querySelector<HTMLElement>("#chat-messages");
+  if (listEl) {
+    listEl.scrollTop = listEl.scrollHeight;
+  }
 }
 
 function renderStageStatus(): void {
@@ -504,7 +823,12 @@ function renderStageStatus(): void {
   const sendBtn = root.querySelector<HTMLButtonElement>("#hud-send");
   if (sendBtn) {
     sendBtn.disabled = sending;
-    sendBtn.textContent = sending ? "…" : "Send";
+    sendBtn.textContent = sending ? "…" : "Render";
+  }
+  const chatSendBtn = root.querySelector<HTMLButtonElement>("#hud-chat-send");
+  if (chatSendBtn) {
+    chatSendBtn.disabled = sendingChat;
+    chatSendBtn.textContent = sendingChat ? "…" : "Chat";
   }
 }
 
@@ -539,6 +863,7 @@ function render(): void {
                       </button>
                       <div class="scene-card-footer">
                         <button type="button" class="scene-tile-label" data-scene-idx="${idx}">${esc(scene.name)}</button>
+                        <span class="scene-queue-badge" data-card-queue-scene="${esc(scene.id)}" hidden></span>
                         <button type="button" class="scene-hide-btn" data-toggle-hide="${idx}" aria-label="${viewingHidden ? "Unhide" : "Hide"} ${esc(scene.name)}">
                           ${viewingHidden ? "Unhide" : "Hide"}
                         </button>
@@ -549,6 +874,7 @@ function render(): void {
                 .join("")}
             </main>`
       }
+      <div id="gallery-queue-slot" class="gallery-queue-slot"></div>
       <footer class="gallery-footer">
         ${
           viewingHidden
@@ -613,6 +939,7 @@ function render(): void {
       });
     });
     observeGalleryVideos();
+    renderQueueSlots();
     return;
   }
 
@@ -637,6 +964,8 @@ function render(): void {
         }
       </div>
       <div class="hud-dock">
+        <div id="hud-queue-slot"></div>
+        <div id="hud-chat-slot"></div>
         <div id="hud-status-slot"></div>
         ${
           media.kind === "video"
@@ -662,6 +991,9 @@ function render(): void {
         <form class="hud-box" id="hud-form">
           <div class="hud-actions-row">
             <button type="button" class="stage-back" id="stage-back" aria-label="Back to scenes">← Scenes</button>
+            <button type="button" class="thumb-toggle" id="chat-toggle" aria-expanded="${chatPanelOpen ? "true" : "false"}">
+              ${sceneChats.length > 0 ? `Chat (${sceneChats.length})` : "Chat"}
+            </button>
             ${scene.youtube_url ? `<a class="thumb-toggle thumb-yt-link" href="${esc(scene.youtube_url)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}
             ${
               media.kind === "video"
@@ -683,10 +1015,11 @@ function render(): void {
               class="hud-input"
               type="text"
               value="${esc(promptText)}"
-              placeholder="Prompt edits for ${esc(scene.name)}…"
+              placeholder="Chat with team or prompt edits for ${esc(scene.name)}…"
               autocomplete="off"
             />
-            <button id="hud-send" class="hud-send" type="submit" ${sending ? "disabled" : ""}>${sending ? "…" : "Send"}</button>
+            <button id="hud-chat-send" class="hud-chat-send" type="button" ${sendingChat ? "disabled" : ""}>${sendingChat ? "…" : "Chat"}</button>
+            <button id="hud-send" class="hud-send" type="submit" ${sending ? "disabled" : ""}>${sending ? "…" : "Render"}</button>
           </div>
         </form>
       </div>
@@ -699,6 +1032,14 @@ function render(): void {
   }
 
   root.querySelector<HTMLButtonElement>("#stage-back")?.addEventListener("click", closeScene);
+
+  root.querySelector<HTMLButtonElement>("#chat-toggle")?.addEventListener("click", () => {
+    chatPanelOpen = !chatPanelOpen;
+    renderSceneChatSlot();
+    if (chatPanelOpen) {
+      void refreshSceneChats();
+    }
+  });
 
   const thumbPanel = root.querySelector<HTMLElement>("#thumb-panel");
   const thumbToggle = root.querySelector<HTMLButtonElement>("#thumb-toggle");
@@ -792,12 +1133,18 @@ function render(): void {
     promptText = (e.target as HTMLInputElement).value;
   });
 
+  root.querySelector<HTMLButtonElement>("#hud-chat-send")?.addEventListener("click", () => {
+    void submitTeamChat();
+  });
+
   root.querySelector<HTMLFormElement>("#hud-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     void submitPrompt();
   });
 
   renderStageStatus();
+  renderQueueSlots();
+  renderSceneChatSlot();
 }
 
 window.addEventListener("keydown", (e) => {
@@ -921,6 +1268,8 @@ async function loadScenes(): Promise<void> {
 
   scenes = loaded;
   applyLocationHash();
+  void refreshQueue();
+  startLiveSync();
 }
 
 setupSiteMenu();

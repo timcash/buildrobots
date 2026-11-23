@@ -169,6 +169,10 @@ test("/render UI loops animated videos in gallery and stage, supports frame thum
   assert.match(src, /RENDER_MODELS/);
   assert.match(src, /id="hud-model"/);
   assert.match(src, /id="hud-effort"/);
+  assert.match(src, /id="chat-toggle"/);
+  assert.match(src, /id="hud-chat-send"/);
+  assert.match(src, /\/api\/render\/chats/);
+  assert.match(src, /\/api\/render\/queue/);
   assert.doesNotMatch(src, /id="hud-agent"|id="hud-mode"/, "UI should only expose Model and Effort controls");
 });
 
@@ -529,6 +533,170 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
   assert.equal(offlineData.chats[0].status, "error");
   assert.match(offlineData.chats[0].error, /not configured/i);
   assert.equal(offlineData.chats[0].prompt, "Increase contrast");
+});
+
+test("POST /api/render/chats saves multi-user component chats in D1 and GET /api/render/queue shows active jobs globally and per component", async () => {
+  const keyPair = await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"],
+  );
+  const pubJwk = (await crypto.subtle.exportKey("jwk", keyPair.publicKey)) as JsonWebKey & { kid?: string };
+  pubJwk.kid = "team-kid-1";
+
+  const makeJwt = async (sub: string, email: string) => {
+    const hdr = toBase64Url(new TextEncoder().encode(JSON.stringify({ alg: "RS256", kid: "team-kid-1" })));
+    const pay = toBase64Url(
+      new TextEncoder().encode(JSON.stringify({ aud: ["team-aud"], exp: Math.floor(Date.now() / 1000) + 300, sub, email })),
+    );
+    const sig = new Uint8Array(
+      await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keyPair.privateKey, new TextEncoder().encode(`${hdr}.${pay}`)),
+    );
+    return `${hdr}.${pay}.${toBase64Url(sig)}`;
+  };
+
+  let legionJobStatus = "running";
+  const mockFetch: typeof fetch = async (input) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.includes("/cdn-cgi/access/certs")) {
+      return new Response(JSON.stringify({ keys: [pubJwk] }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    if (url.endsWith("/api/render/prompt")) {
+      return new Response(JSON.stringify({ job: { id: "job-queue-1", status: "running" } }), {
+        status: 202,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (url.endsWith("/api/render/jobs")) {
+      return new Response(
+        JSON.stringify({
+          jobs: [
+            { id: "job-queue-1", status: legionJobStatus, blend: "servomotor.blend", model: "opus", effort: "high", log: "Done!" },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+
+  const env = makeEnv({
+    LEGION_RENDER_ORIGIN: "https://legion.example.test",
+    CF_ACCESS_TEAM_DOMAIN: "amr-team-test.cloudflareaccess.com",
+    CF_ACCESS_AUD: "team-aud",
+  });
+
+  const timJwt = await makeJwt("uid-tim", "timcash@gmail.com");
+  const alexJwt = await makeJwt("uid-alex", "alex@advancedmetalresearch.com");
+
+  // User 1 posts a team chat on servomotor.
+  const chat1 = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats", {
+      method: "POST",
+      headers: {
+        Origin: "https://buildrobots.us",
+        "Content-Type": "application/json",
+        Cookie: `CF_Authorization=${timJwt}`,
+        "CF-Connecting-IP": "198.51.100.10",
+        "CF-IPCountry": "US",
+      },
+      body: JSON.stringify({ scene_id: "servomotor-1", blend: "servomotor.blend", message: "Let's try matte black housing" }),
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(chat1.status, 201);
+
+  // User 2 replies on the same component.
+  const chat2 = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats", {
+      method: "POST",
+      headers: {
+        Origin: "https://buildrobots.us",
+        "Content-Type": "application/json",
+        Cookie: `CF_Authorization=${alexJwt}`,
+        "CF-Connecting-IP": "203.0.113.55",
+        "CF-IPCountry": "US",
+      },
+      body: JSON.stringify({ scene_id: "servomotor-1", blend: "servomotor.blend", message: "Agreed, running opus now" }),
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(chat2.status, 201);
+
+  // User 2 submits a render job on servomotor-1.
+  const renderRes = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/prompt", {
+      method: "POST",
+      headers: {
+        Origin: "https://buildrobots.us",
+        "Content-Type": "application/json",
+        Cookie: `CF_Authorization=${alexJwt}`,
+        "CF-Connecting-IP": "203.0.113.55",
+      },
+      body: JSON.stringify({ scene_id: "servomotor-1", blend: "servomotor.blend", model: "opus", effort: "high", prompt: "Matte black housing" }),
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(renderRes.status, 202);
+
+  // Component chat thread contains both teammates' chats and the render run.
+  const threadRes = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats?scene_id=servomotor-1", {
+      headers: { Cookie: `CF_Authorization=${timJwt}` },
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(threadRes.status, 200);
+  const { chats } = (await threadRes.json()) as {
+    chats: Array<{ kind: string; user_email: string; ip_address: string; prompt: string }>;
+  };
+  assert.equal(chats.length, 3);
+  assert.equal(chats.filter((c) => c.kind === "chat").length, 2);
+  assert.equal(chats.filter((c) => c.kind === "render").length, 1);
+
+  // Global queue shows the running item.
+  const globalQueue = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/queue", { headers: { Cookie: `CF_Authorization=${timJwt}` } }),
+    env,
+    mockFetch,
+  );
+  assert.equal(globalQueue.status, 200);
+  const globalData = (await globalQueue.json()) as { queue: Array<{ job_id: string; scene_id: string; status: string }> };
+  assert.equal(globalData.queue.length, 1);
+  assert.equal(globalData.queue[0].job_id, "job-queue-1");
+  assert.equal(globalData.queue[0].status, "running");
+
+  // Component queue shows it on servomotor-1 and is empty on another component.
+  const servoQueue = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/queue?scene_id=servomotor-1", {
+      headers: { Cookie: `CF_Authorization=${timJwt}` },
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(((await servoQueue.json()) as { queue: unknown[] }).queue.length, 1);
+
+  const otherQueue = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/queue?scene_id=reducer-1", {
+      headers: { Cookie: `CF_Authorization=${timJwt}` },
+    }),
+    env,
+    mockFetch,
+  );
+  assert.equal(((await otherQueue.json()) as { queue: unknown[] }).queue.length, 0);
+
+  // Once Legion marks the job completed, /api/render/queue reconciles it out of the active queue.
+  legionJobStatus = "completed";
+  const afterDone = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/queue", { headers: { Cookie: `CF_Authorization=${timJwt}` } }),
+    env,
+    mockFetch,
+  );
+  assert.equal(((await afterDone.json()) as { queue: unknown[] }).queue.length, 0);
 });
 
 test("/api/render/hidden hides and unhides scenes in D1", async () => {
