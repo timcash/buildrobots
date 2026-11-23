@@ -1,4 +1,5 @@
 import { JOIN_REQUEST, deliverJoinEmail, joinEmailSchema, notificationID, retryJoinEmails, type Database, type JoinEmail, type Submission } from "./join-email.ts";
+import { validateRenderAgentModel } from "./render-models.ts";
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
@@ -891,10 +892,17 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
     }
     const sceneId = typeof parsedBody.scene_id === "string" ? parsedBody.scene_id.trim().slice(0, 160) : "";
     const blend = typeof parsedBody.blend === "string" ? parsedBody.blend.trim().slice(0, 512) : "";
-    const agent = typeof parsedBody.agent === "string" ? parsedBody.agent.trim().slice(0, 64) : "";
-    const model = typeof parsedBody.model === "string" ? parsedBody.model.trim().slice(0, 128) : "";
+    const rawAgent = typeof parsedBody.agent === "string" ? parsedBody.agent.trim().slice(0, 64) : "";
+    const rawModel = typeof parsedBody.model === "string" ? parsedBody.model.trim().slice(0, 128) : "";
     const mode = typeof parsedBody.mode === "string" ? parsedBody.mode.trim().slice(0, 64) : "";
     const prompt = typeof parsedBody.prompt === "string" ? parsedBody.prompt.trim().slice(0, 16384) : "";
+    const modelCheck = validateRenderAgentModel(rawAgent, rawModel);
+    if (!modelCheck.ok) {
+      return json({ error: modelCheck.error }, 400);
+    }
+    const agent = modelCheck.agent;
+    const model = modelCheck.model;
+    const forwardBody = JSON.stringify({ ...parsedBody, agent, model });
     const geo = extractRequestGeo(request);
     const chatId = crypto.randomUUID();
     const now = new Date().toISOString();
@@ -985,7 +993,7 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
       const upstream = await fetchFn(`${origin}/api/render/prompt`, {
         method: "POST",
         headers,
-        body: rawBody,
+        body: forwardBody,
         signal: AbortSignal.timeout(15000),
       });
       const text = await upstream.text();

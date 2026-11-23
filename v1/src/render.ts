@@ -1,4 +1,5 @@
 import "./render.css";
+import { RENDER_AGENTS, type AgentKey, type AgentSpec } from "../worker/render-models.ts";
 
 interface BlendScene {
   id: string;
@@ -36,77 +37,10 @@ interface RenderJob {
   outputs?: JobOutput[];
 }
 
-type AgentKey = "antigravity" | "claude" | "codex" | "grok-build";
-
-interface AgentSpec {
-  id: AgentKey;
-  label: string;
-  models: Array<{ value: string; label: string }>;
-  modes: Array<{ value: string; label: string }>;
-}
-
 const THUMB_STORAGE_KEY = "buildrobots.render.thumbnails.v1";
 const HIDDEN_STORAGE_KEY = "buildrobots.render.hidden.v1";
 const FRAME_STEP = 1 / 24;
-
-const AGENTS: AgentSpec[] = [
-  {
-    id: "antigravity",
-    label: "Antigravity (agy)",
-    models: [
-      { value: "neon", label: "Neon (gemini-4-neon-high)" },
-      { value: "gemini-2.5-pro", label: "gemini-2.5-pro" },
-      { value: "gemini-2.5-flash", label: "gemini-2.5-flash" },
-    ],
-    modes: [
-      { value: "full-access", label: "full-access" },
-      { value: "auto", label: "auto" },
-      { value: "safe", label: "safe" },
-      { value: "plan", label: "plan" },
-    ],
-  },
-  {
-    id: "claude",
-    label: "Claude",
-    models: [
-      { value: "claude-opus-4-6", label: "claude-opus-4-6" },
-      { value: "claude-sonnet-4-6", label: "claude-sonnet-4-6" },
-      { value: "claude-haiku-4-5", label: "claude-haiku-4-5" },
-    ],
-    modes: [
-      { value: "full-access", label: "full-access" },
-      { value: "safe", label: "safe" },
-      { value: "plan", label: "plan" },
-    ],
-  },
-  {
-    id: "codex",
-    label: "Codex",
-    models: [
-      { value: "gpt-5.4", label: "gpt-5.4" },
-      { value: "o3", label: "o3" },
-      { value: "gpt-5.3-codex", label: "gpt-5.3-codex" },
-    ],
-    modes: [
-      { value: "full-access", label: "full-access" },
-      { value: "safe", label: "safe" },
-      { value: "plan", label: "plan" },
-    ],
-  },
-  {
-    id: "grok-build",
-    label: "Grok Build",
-    models: [
-      { value: "grok-4", label: "grok-4" },
-      { value: "grok-code-fast-1", label: "grok-code-fast-1" },
-    ],
-    modes: [
-      { value: "full-access", label: "full-access" },
-      { value: "safe", label: "safe" },
-      { value: "plan", label: "plan" },
-    ],
-  },
-];
+const AGENTS: AgentSpec[] = RENDER_AGENTS;
 
 const root = document.getElementById("render-app");
 if (!root) throw new Error("Missing #render-app");

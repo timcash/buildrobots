@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { applySiteContentToHtml, handleRenderApi, handleSiteContentApi, verifyCloudflareAccessJwt, type Env } from "../worker/index.ts";
+import { RENDER_AGENTS, validateRenderAgentModel } from "../worker/render-models.ts";
 import type { Database, Statement } from "../worker/join-email.ts";
 
 function sqliteDatabase(): Database {
@@ -161,8 +162,58 @@ test("/render UI loops animated videos in gallery and stage, supports frame thum
   assert.doesNotMatch(css, /backdrop-filter|box-shadow|linear-gradient|border-radius:\s*[1-9]/i);
   assert.doesNotMatch(css, /border(?:-(?:top|right|bottom|left))?\s*:\s*[1-9]/i, "render UI should not use visible borders");
   assert.doesNotMatch(css, /border-color\s*:/i, "render UI should not set border-color");
-  for (const agent of ['"antigravity"', '"claude"', '"codex"', '"grok-build"']) {
-    assert.ok(src.includes(agent), `missing agent option ${agent}`);
+  assert.match(src, /RENDER_AGENTS/);
+  const agentIds = RENDER_AGENTS.map((a) => a.id);
+  for (const agent of ["antigravity", "claude", "codex", "grok-build"]) {
+    assert.ok(agentIds.includes(agent as (typeof agentIds)[number]), `missing agent option ${agent}`);
+  }
+});
+
+test("render model catalog offers newest model per series only and Worker rejects superseded models", async () => {
+  let totalModels = 0;
+  for (const agent of RENDER_AGENTS) {
+    const seenSeries = new Set<string>();
+    assert.ok(agent.models.length >= 1, `${agent.id} has at least one model`);
+    for (const model of agent.models) {
+      assert.ok(model.series.length > 0, `${agent.id}/${model.value} declares a series`);
+      assert.ok(!seenSeries.has(model.series), `${agent.id} duplicates series ${model.series}`);
+      seenSeries.add(model.series);
+      const checked = validateRenderAgentModel(agent.id, model.value);
+      assert.equal(checked.ok, true, `expected ${agent.id}/${model.value} to be allowed`);
+      totalModels++;
+    }
+  }
+  assert.ok(totalModels >= 18, `expected expanded newest-per-series model list, got ${totalModels}`);
+
+  // Legacy antigravity "neon" alias normalizes to newest Gemini 4 Neon.
+  const neon = validateRenderAgentModel("antigravity", "neon");
+  assert.deepEqual(neon, { ok: true, agent: "antigravity", model: "gemini-4-neon-high" });
+
+  // Superseded models from older versions of each series are rejected both directly and via /api/render/prompt.
+  const env = makeEnv({ LEGION_RENDER_ORIGIN: "https://legion.example.test" });
+  for (const [agent, oldModel] of [
+    ["claude", "claude-opus-4-6"],
+    ["claude", "claude-sonnet-4-6"],
+    ["claude", "claude-haiku-4-5"],
+    ["codex", "gpt-5.4"],
+    ["codex", "gpt-6.1-sol"],
+    ["codex", "gpt-6-astra"],
+    ["codex", "gpt-5.6-terra"],
+    ["antigravity", "gemini-2.5-pro"],
+    ["antigravity", "gemini-2.5-flash"],
+    ["grok-build", "grok-4"],
+    ["grok-build", "grok-code-fast-1"],
+  ] as const) {
+    assert.equal(validateRenderAgentModel(agent, oldModel).ok, false, `expected ${agent}/${oldModel} rejected`);
+    const res = await handleRenderApi(
+      new Request("https://buildrobots.us/api/render/prompt", {
+        method: "POST",
+        headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json" },
+        body: JSON.stringify({ agent, model: oldModel, prompt: "Render test" }),
+      }),
+      env,
+    );
+    assert.equal(res.status, 400, `expected 400 for superseded ${agent}/${oldModel}`);
   }
 });
 
@@ -383,7 +434,7 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
   assert.equal(row.scene_id, "servomotor-1");
   assert.equal(row.blend, "servomotor.blend");
   assert.equal(row.agent, "antigravity");
-  assert.equal(row.model, "neon");
+  assert.equal(row.model, "gemini-4-neon-high");
   assert.equal(row.mode, "full-access");
   assert.equal(row.prompt, "Make the stator housing matte black");
   assert.equal(row.job_id, "job-abc-123");
