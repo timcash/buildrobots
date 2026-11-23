@@ -303,16 +303,13 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
   const failedRequests = [];
 
   const isBenignFavicon = (url) => /\/favicon\.ico(?:$|\?)/i.test(url || "");
-  let favicon404Count = 0;
 
   page.on("console", (msg) => {
     if (msg.type() === "error") {
+      const locUrl = msg.location()?.url || "";
       const text = msg.text();
-      if (favicon404Count > 0 && /status of 404/.test(text)) {
-        favicon404Count -= 1;
-        return;
-      }
-      consoleErrors.push(text);
+      if (isBenignFavicon(locUrl) && /status of 404/.test(text)) return;
+      consoleErrors.push(locUrl ? `${text} (${locUrl})` : text);
     }
   });
   page.on("pageerror", (err) => {
@@ -320,10 +317,7 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
   });
   page.on("response", (res) => {
     if (res.status() >= 400) {
-      if (res.status() === 404 && isBenignFavicon(res.url())) {
-        favicon404Count += 1;
-        return;
-      }
+      if (res.status() === 404 && isBenignFavicon(res.url())) return;
       failedRequests.push({ status: res.status(), url: res.url() });
     }
   });
