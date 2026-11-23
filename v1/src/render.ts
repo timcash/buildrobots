@@ -388,6 +388,14 @@ async function pollJob(jobId: string): Promise<void> {
     const latestOutput = data.job.outputs?.at(-1);
     if (latestOutput) {
       activeMedia = { url: latestOutput.url, kind: latestOutput.kind };
+      if (activeScene) {
+        if (latestOutput.kind === "video") {
+          activeScene.video_url = latestOutput.url;
+          activeScene.preview_video_url = latestOutput.url;
+        } else {
+          activeScene.preview_url = latestOutput.url;
+        }
+      }
     }
     if (data.job.status !== "running") {
       stopPolling();
