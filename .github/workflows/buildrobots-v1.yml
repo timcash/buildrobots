@@ -67,6 +67,8 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BUILDROBOTS_SESSION_SIGNING_KEY: ${{ secrets.BUILDROBOTS_SESSION_SIGNING_KEY }}
+          BUILDROBOTS_MAGIC_LINK_ALLOWLIST: ${{ secrets.BUILDROBOTS_MAGIC_LINK_ALLOWLIST }}
           DEPLOYMENT_SCOPE: ${{ inputs.deployment || 'auto' }}
           REF: ${{ github.ref }}
         run: |
@@ -101,4 +103,10 @@ jobs:
             node scripts/deploy-worker.mjs
           else
             npm run deploy
+          fi
+          if [ -n "$BUILDROBOTS_SESSION_SIGNING_KEY" ]; then
+            printf '%s' "$BUILDROBOTS_SESSION_SIGNING_KEY" | npx wrangler secret put SESSION_SIGNING_KEY
+          fi
+          if [ -n "$BUILDROBOTS_MAGIC_LINK_ALLOWLIST" ]; then
+            printf '%s' "$BUILDROBOTS_MAGIC_LINK_ALLOWLIST" | npx wrangler secret put MAGIC_LINK_ALLOWLIST
           fi

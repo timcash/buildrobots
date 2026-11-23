@@ -1,6 +1,13 @@
 import { JOIN_REQUEST, deliverJoinEmail, joinEmailSchema, notificationID, retryJoinEmails, type Database, type JoinEmail, type Submission } from "./join-email.ts";
 import { resolveRenderModelRoute } from "./render-models.ts";
-export interface Env {
+import {
+  buildLoginRedirectUrl,
+  handleAuthRoute,
+  isMagicLinkEnabledForHost,
+  verifySessionCookie,
+  type MagicLinkEnv,
+} from "./auth.ts";
+export interface Env extends MagicLinkEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
   SIGNUP_LIMIT: {
@@ -513,17 +520,38 @@ async function authenticateRenderRequest(
   env: Env,
   fetchFn: typeof fetch = fetch,
 ): Promise<{ error: Response } | { user: RenderAuthUser }> {
+  const host = new URL(request.url).hostname.toLowerCase();
+  const magicLinkEnabled = isMagicLinkEnabledForHost(env, host);
+  if (magicLinkEnabled) {
+    const session = await verifySessionCookie(request, env, host);
+    if (session.valid && session.email) {
+      return { user: { userId: session.email, email: session.email } };
+    }
+  }
+
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
   const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
   if (teamDomain && expectedAud) {
     const jwt = readAccessJwtFromRequest(request);
-    if (!jwt) return { error: json({ error: "Cloudflare Access sign-in required." }, 401) };
-    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud, fetchFn);
-    if (!check.ok) return { error: json({ error: "Invalid or expired Cloudflare Access session." }, 401) };
-    const email = (check.email || request.headers.get("Cf-Access-Authenticated-User-Email") || "").trim();
-    const userId = (check.userId || request.headers.get("Cf-Access-Authenticated-User-Id") || email || "authenticated").trim();
-    return { user: { userId, email } };
+    if (jwt) {
+      const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud, fetchFn);
+      if (check.ok) {
+        const email = (check.email || request.headers.get("Cf-Access-Authenticated-User-Email") || "").trim();
+        const userId = (check.userId || request.headers.get("Cf-Access-Authenticated-User-Id") || email || "authenticated").trim();
+        return { user: { userId, email } };
+      }
+      if (!magicLinkEnabled) {
+        return { error: json({ error: "Invalid or expired Cloudflare Access session." }, 401) };
+      }
+    } else if (!magicLinkEnabled) {
+      return { error: json({ error: "Cloudflare Access sign-in required." }, 401) };
+    }
   }
+
+  if (magicLinkEnabled) {
+    return { error: json({ error: "Sign-in required.", login_url: "/login" }, 401) };
+  }
+
   const email = (request.headers.get("Cf-Access-Authenticated-User-Email") || "").trim();
   const userId = (request.headers.get("Cf-Access-Authenticated-User-Id") || email || "local-dev").trim();
   return { user: { userId, email } };
@@ -1313,14 +1341,38 @@ export function isProtectedExtraPath(path: string): boolean {
 
 export async function handleAuthSession(request: Request, env: Env): Promise<Response> {
   if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+  const host = new URL(request.url).hostname.toLowerCase();
+  const magicLinkEnabled = isMagicLinkEnabledForHost(env, host);
+  if (magicLinkEnabled) {
+    const session = await verifySessionCookie(request, env, host);
+    if (session.valid && session.email) {
+      return json({
+        authenticated: true,
+        gateway: "buildrobots-magic-link",
+        email: session.email,
+        login_url: "/login",
+        logout_url: "/auth/logout",
+      });
+    }
+  }
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
   const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
   if (teamDomain && expectedAud) {
     const jwt = readAccessJwtFromRequest(request);
-    if (!jwt) return json({ authenticated: false, error: "Cloudflare Access sign-in required." }, 401);
-    const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud);
-    if (!check.ok) return json({ authenticated: false, error: "Invalid or expired Cloudflare Access session." }, 401);
-    return json({ authenticated: true, access_configured: true, email: check.email ?? null });
+    if (jwt) {
+      const check = await verifyCloudflareAccessJwt(jwt, teamDomain, expectedAud);
+      if (check.ok) {
+        return json({ authenticated: true, access_configured: true, email: check.email ?? null });
+      }
+      if (!magicLinkEnabled) {
+        return json({ authenticated: false, error: "Invalid or expired Cloudflare Access session." }, 401);
+      }
+    } else if (!magicLinkEnabled) {
+      return json({ authenticated: false, error: "Cloudflare Access sign-in required." }, 401);
+    }
+  }
+  if (magicLinkEnabled) {
+    return json({ authenticated: false, login_url: "/login", error: "Sign-in required." }, 401);
   }
   return json({ authenticated: true, access_configured: false });
 }
@@ -1330,6 +1382,11 @@ async function getAuthenticatedEmail(
   env: Env,
   fetchFn: typeof fetch = fetch,
 ): Promise<string | null> {
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (isMagicLinkEnabledForHost(env, host)) {
+    const session = await verifySessionCookie(request, env, host);
+    if (session.valid && session.email) return session.email.trim().toLowerCase();
+  }
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() || "";
   const expectedAud = env.CF_ACCESS_AUD?.trim() || "";
   if (!teamDomain || !expectedAud) return null;
@@ -1446,7 +1503,19 @@ export default {
     ctx.waitUntil(retryJoinEmails(env));
   },
   async fetch(request: Request, env: Env, ctx?: { waitUntil(task: Promise<unknown>): void }) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (
+      path === "/login" ||
+      path === "/login/" ||
+      path.startsWith("/auth/") ||
+      path === "/api/auth/request-link" ||
+      path === "/api/auth/verify" ||
+      path === "/api/auth/logout"
+    ) {
+      const authRes = await handleAuthRoute(request, env);
+      if (authRes) return authRes;
+    }
     if (path === "/api/signup") return signup(request, env);
     if (path === "/api/site-content") return handleSiteContentApi(request, env);
     if (path === "/api/auth/session") return handleAuthSession(request, env);
@@ -1454,7 +1523,22 @@ export default {
     if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (isProtectedExtraPath(path)) {
       const authErr = await requireRenderAuth(request, env);
-      if (authErr) return authErr;
+      if (authErr) {
+        const host = url.hostname.toLowerCase();
+        const accept = (request.headers.get("Accept") || "").toLowerCase();
+        const wantsJson = accept.includes("application/json") && !accept.includes("text/html");
+        if (isMagicLinkEnabledForHost(env, host) && (request.method === "GET" || request.method === "HEAD") && !wantsJson) {
+          return new Response(null, {
+            status: 303,
+            headers: {
+              Location: buildLoginRedirectUrl(url),
+              "Cache-Control": "private, no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
+        }
+        return authErr;
+      }
     }
     const response = await env.ASSETS.fetch(request);
     if ((path === "/" || path === "/index.html") && request.method === "GET" && response.ok) {

@@ -903,3 +903,179 @@ test("/api/site-content only lets timcash@gmail.com edit and serves live D1 upda
   assert.equal(resetRes.status, 200);
   assert.deepEqual(await resetRes.json(), { ok: true, content: {} });
 });
+
+test("email magic-link login protects workspace routes, enforces single-use scanner-safe links, supports domain allowlists, and issues HttpOnly session cookies", async () => {
+  const sentEmails: Array<{ from: unknown; to: string | string[]; subject: string; text: string; html?: string }> = [];
+  const env = makeEnv({
+    SESSION_SIGNING_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    MAGIC_LINK_ALLOWLIST: JSON.stringify({
+      "buildrobots.us": ["timcash@gmail.com", "@advancedmetalresearch.com", "@gradient-robotics.com"],
+    }),
+    MAGIC_LINK_FROM: "login@buildrobots.us",
+    SEND_EMAIL: {
+      send: async (msg) => {
+        sentEmails.push(msg);
+      },
+    },
+  });
+
+  // Public homepage stays open.
+  const home = await worker.fetch(new Request("https://buildrobots.us/"), env);
+  assert.equal(home.status, 200);
+
+  // Unauthenticated browser navigation to /render/ redirects 303 to branded /login?next=%2Frender%2F.
+  const unauthRender = await worker.fetch(
+    new Request("https://buildrobots.us/render/", { headers: { Accept: "text/html" } }),
+    env,
+  );
+  assert.equal(unauthRender.status, 303);
+  assert.equal(unauthRender.headers.get("Location"), "/login?next=%2Frender%2F");
+
+  // Unauthenticated JSON API request fails closed with 401.
+  const unauthApi = await worker.fetch(new Request("https://buildrobots.us/api/auth/session"), env);
+  assert.equal(unauthApi.status, 401);
+
+  // Branded /login page renders Build Robots dark UI with zero Cloudflare Access text.
+  const loginRes = await worker.fetch(new Request("https://buildrobots.us/login?next=%2Frender%2F"), env);
+  assert.equal(loginRes.status, 200);
+  assert.equal(loginRes.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(loginRes.headers.get("X-Content-Type-Options"), "nosniff");
+  const loginHtml = await loginRes.text();
+  assert.match(loginHtml, /Build Robots/);
+  assert.match(loginHtml, /Send sign-in link/);
+  assert.doesNotMatch(loginHtml, /cloudflareaccess/i);
+
+  // Non-allowlisted email gets uniform response without sending any email (no enumeration).
+  const deniedReq = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/request-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "email=outsider@evil.example&next=%2Frender%2F",
+    }),
+    env,
+  );
+  assert.equal(deniedReq.status, 303);
+  assert.equal(deniedReq.headers.get("Location"), "/login?sent=1&next=%2Frender%2F");
+  assert.equal(sentEmails.length, 0);
+
+  // Authorized email receives branded magic link email; unsafe open-redirect next=//evil.com is sanitized to /render/.
+  const okReq = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/request-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "email=timcash@gmail.com&next=%2F%2Fevil.example",
+    }),
+    env,
+  );
+  assert.equal(okReq.status, 303);
+  assert.equal(sentEmails.length, 1);
+  assert.equal(sentEmails[0].to, "timcash@gmail.com");
+  const tokenMatch = sentEmails[0].text.match(/https:\/\/buildrobots\.us\/auth\/verify\?token=([A-Za-z0-9._~%-]+)/);
+  assert.ok(tokenMatch, "expected verify link in magic-link email");
+  const token = decodeURIComponent(tokenMatch[1]);
+
+  // Scanner-safe GET /auth/verify does NOT consume the token (can be prefetched twice).
+  for (let i = 0; i < 2; i += 1) {
+    const getVerify = await worker.fetch(
+      new Request(`https://buildrobots.us/auth/verify?token=${encodeURIComponent(token)}`),
+      env,
+    );
+    assert.equal(getVerify.status, 200);
+    const verifyHtml = await getVerify.text();
+    assert.match(verifyHtml, /timcash@gmail\.com/);
+    assert.match(verifyHtml, /Continue to buildrobots\.us/);
+  }
+
+  // POST /api/auth/verify consumes token once, sets HttpOnly Secure cookie, and redirects to sanitized /render/.
+  const postVerify = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `token=${encodeURIComponent(token)}`,
+    }),
+    env,
+  );
+  assert.equal(postVerify.status, 303);
+  assert.equal(postVerify.headers.get("Location"), "/render/");
+  const setCookie = postVerify.headers.get("Set-Cookie") || "";
+  assert.match(setCookie, /^buildrobots_session=/);
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /Secure/);
+  assert.match(setCookie, /SameSite=Lax/);
+  const cookieHeader = setCookie.split(";")[0];
+
+  // Replay of same magic-link token must fail closed with 401.
+  const replay = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      body: `token=${encodeURIComponent(token)}`,
+    }),
+    env,
+  );
+  assert.equal(replay.status, 401);
+
+  // Authenticated session cookie grants access to /render/, /api/auth/session, /api/site-content (canEdit: true), and /api/render/chats.
+  const authedRender = await worker.fetch(
+    new Request("https://buildrobots.us/render/", { headers: { Cookie: cookieHeader } }),
+    env,
+  );
+  assert.equal(authedRender.status, 200);
+
+  const sessionRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/session", { headers: { Cookie: cookieHeader } }),
+    env,
+  );
+  assert.equal(sessionRes.status, 200);
+  const sessionBody = (await sessionRes.json()) as { authenticated: boolean; email: string; gateway: string };
+  assert.equal(sessionBody.authenticated, true);
+  assert.equal(sessionBody.email, "timcash@gmail.com");
+  assert.equal(sessionBody.gateway, "buildrobots-magic-link");
+
+  const editorRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/site-content", { headers: { Cookie: cookieHeader } }),
+    env,
+  );
+  assert.equal(editorRes.status, 200);
+  assert.equal(((await editorRes.json()) as { canEdit: boolean }).canEdit, true);
+
+  // Domain-allowlisted teammate (@advancedmetalresearch.com) can also sign in, with canEdit: false.
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/request-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email: "alice@advancedmetalresearch.com", next: "/supply-chain/" }),
+    }),
+    env,
+  );
+  assert.equal(sentEmails.length, 2);
+  const aliceToken = decodeURIComponent(
+    sentEmails[1].text.match(/\/auth\/verify\?token=([A-Za-z0-9._~%-]+)/)![1],
+  );
+  const aliceVerify = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ token: aliceToken }),
+    }),
+    env,
+  );
+  assert.equal(aliceVerify.status, 200);
+  const aliceBody = (await aliceVerify.json()) as { email: string; redirect_to: string };
+  assert.equal(aliceBody.email, "alice@advancedmetalresearch.com");
+  assert.equal(aliceBody.redirect_to, "/supply-chain/");
+  const aliceCookie = (aliceVerify.headers.get("Set-Cookie") || "").split(";")[0];
+  const aliceEditor = await worker.fetch(
+    new Request("https://buildrobots.us/api/site-content", { headers: { Cookie: aliceCookie } }),
+    env,
+  );
+  assert.equal(((await aliceEditor.json()) as { canEdit: boolean }).canEdit, false);
+
+  // Logout clears session cookie.
+  const logout = await worker.fetch(
+    new Request("https://buildrobots.us/auth/logout", { headers: { Cookie: cookieHeader } }),
+    env,
+  );
+  assert.equal(logout.status, 303);
+  assert.match(logout.headers.get("Set-Cookie") || "", /Max-Age=0/);
+});

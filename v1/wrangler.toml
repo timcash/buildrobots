@@ -15,7 +15,28 @@ zone_name = "buildrobots.us"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+run_worker_first = [
+  "/api/*",
+  "/login",
+  "/login/*",
+  "/auth/*",
+  "/supply-chain",
+  "/supply-chain/*",
+  "/render",
+  "/render/*",
+  "/assembler",
+  "/assembler/*",
+  "/map",
+  "/map/*",
+  "/contracts",
+  "/contracts/*",
+  "/policy",
+  "/policy/*",
+  "/workforce",
+  "/workforce/*",
+  "/mesh",
+  "/mesh/*",
+]
 
 [[d1_databases]]
 binding = "SIGNUPS"
@@ -31,10 +52,12 @@ simple = { limit = 10, period = 60 }
 name = "JOIN_EMAIL"
 destination_address = "timcash@gmail.com"
 
+[[send_email]]
+name = "SEND_EMAIL"
+
 [triggers]
 crons = ["*/5 * * * *"]
 
 [vars]
 LEGION_RENDER_ORIGIN = "https://breaking-bra-davis-antivirus.trycloudflare.com"
-CF_ACCESS_TEAM_DOMAIN = "advancedmetalresearch.cloudflareaccess.com"
-CF_ACCESS_AUD = "4ec7f2b35dde427ec8bcbb67a94e692ba26ceec750291aaa1dc233b37f335683"
+MAGIC_LINK_FROM = "login@buildrobots.us"
