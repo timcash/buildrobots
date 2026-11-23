@@ -1278,3 +1278,234 @@ test("live chromedp/CDP teaching tour covers all 10 end-to-end buildrobots.us ca
     assert.ok(chapter.route.startsWith("/"));
   }
 });
+
+test("owner-only /admin/ page auto-emails invites into D1 allowlist, enforces prompt/Vast.ai/Higgsfield quotas, and revokes access", async () => {
+  // Static check: /admin/ is NOT exposed statically on public/user/render pages, and admin CSS is borderless fullscreen.
+  const homeHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const renderHtml = readFileSync(new URL("../render/index.html", import.meta.url), "utf8");
+  const userHtml = readFileSync(new URL("../user/index.html", import.meta.url), "utf8");
+  const adminHtml = readFileSync(new URL("../admin/index.html", import.meta.url), "utf8");
+  const adminCss = readFileSync(new URL("../src/admin.css", import.meta.url), "utf8");
+  assert.doesNotMatch(homeHtml, /\/admin\//);
+  assert.doesNotMatch(renderHtml, /\/admin\//);
+  assert.doesNotMatch(userHtml, /\/admin\//);
+  assert.match(adminHtml, /id="admin-app"/);
+  assert.match(adminCss, /height:\s*100dvh/);
+  assert.doesNotMatch(adminCss, /border-color|border-top|border-bottom|border-left|border-right|box-shadow/);
+
+  const sentEmails: Array<{ to: string | string[]; subject: string; text: string }> = [];
+  const env = makeEnv({
+    LEGION_RENDER_ORIGIN: "https://legion.example.test",
+    SESSION_SIGNING_KEY: "11223344556677889900aabbccddeeff11223344556677889900aabbccddeeff",
+    MAGIC_LINK_ALLOWLIST: JSON.stringify({
+      "buildrobots.us": ["timcash@gmail.com", "@advancedmetalresearch.com"],
+    }),
+    SEND_EMAIL: {
+      send: async (msg) => {
+        sentEmails.push({ to: msg.to, subject: msg.subject, text: msg.text });
+      },
+    },
+  });
+
+  const signInFromEmail = async (email: string) => {
+    const idx = sentEmails.length;
+    await worker.fetch(
+      new Request("https://buildrobots.us/api/auth/request-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email, next: "/render/" }),
+      }),
+      env,
+    );
+    assert.ok(sentEmails.length > idx, `expected sign-in email for ${email}`);
+    const token = decodeURIComponent(
+      sentEmails[idx].text.match(/\/auth\/verify\?token=([A-Za-z0-9._~%-]+)/)![1],
+    );
+    const verify = await worker.fetch(
+      new Request("https://buildrobots.us/api/auth/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ token }),
+      }),
+      env,
+    );
+    assert.equal(verify.status, 200);
+    return (verify.headers.get("Set-Cookie") || "").split(";")[0];
+  };
+
+  // Signed-out /admin/ redirects to /login?next=%2Fadmin%2F; /api/admin/overview fails closed 401.
+  const unauthAdmin = await worker.fetch(
+    new Request("https://buildrobots.us/admin/", { headers: { Accept: "text/html" } }),
+    env,
+  );
+  assert.equal(unauthAdmin.status, 303);
+  assert.equal(unauthAdmin.headers.get("Location"), "/login?next=%2Fadmin%2F");
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/admin/overview"), env)).status, 401);
+
+  const timCookie = await signInFromEmail("timcash@gmail.com");
+  const aliceCookie = await signInFromEmail("alice@advancedmetalresearch.com");
+
+  // Non-admin user receives 403 Forbidden on /admin/ and all /api/admin/* endpoints.
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/admin/", { headers: { Cookie: aliceCookie } }), env)).status, 403);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/admin/overview", { headers: { Cookie: aliceCookie } }), env)).status, 403);
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request("https://buildrobots.us/api/admin/invites", {
+          method: "POST",
+          headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: aliceCookie },
+          body: JSON.stringify({ emails: "hacker@evil.example" }),
+        }),
+        env,
+      )
+    ).status,
+    403,
+  );
+
+  // Admin owner gets 200 on /admin/ and /api/admin/overview.
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/admin/", { headers: { Cookie: timCookie } }), env)).status, 200);
+  const overviewRes = await worker.fetch(new Request("https://buildrobots.us/api/admin/overview", { headers: { Cookie: timCookie } }), env);
+  assert.equal(overviewRes.status, 200);
+
+  // Before invite, external email cannot receive a login email.
+  const beforeCount = sentEmails.length;
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/request-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email: "guest@partner-robotics.example" }),
+    }),
+    env,
+  );
+  assert.equal(sentEmails.length, beforeCount);
+
+  // Admin invites guest@partner-robotics.example with custom quotas -> auto-sends branded invite email!
+  const inviteRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/invites", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({
+        emails: "guest@partner-robotics.example",
+        note: "Welcome to Build Robots!",
+        max_prompts_per_day: 2,
+        max_vast_minutes_per_day: 5,
+        max_higgsfield_minutes_per_day: 3,
+        send_email: true,
+      }),
+    }),
+    env,
+  );
+  assert.equal(inviteRes.status, 201);
+  const inviteBody = (await inviteRes.json()) as { ok: boolean; invited: Array<{ email: string; emailed: boolean }> };
+  assert.equal(inviteBody.ok, true);
+  assert.equal(inviteBody.invited[0].email, "guest@partner-robotics.example");
+  assert.equal(inviteBody.invited[0].emailed, true);
+
+  // Guest signs in directly using the emailed invite link!
+  const inviteMail = sentEmails[sentEmails.length - 1];
+  assert.equal(inviteMail.to, "guest@partner-robotics.example");
+  assert.match(inviteMail.subject, /invited to Build Robots/i);
+  const inviteToken = decodeURIComponent(
+    inviteMail.text.match(/\/auth\/verify\?token=([A-Za-z0-9._~%-]+)/)![1],
+  );
+  const guestVerify = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ token: inviteToken }),
+    }),
+    env,
+  );
+  assert.equal(guestVerify.status, 200);
+  const guestCookie = (guestVerify.headers.get("Set-Cookie") || "").split(";")[0];
+
+  // Mock Legion upstream for prompt quota tests.
+  const mockLegionFetch: typeof fetch = async () =>
+    new Response(JSON.stringify({ ok: true, job: { id: "abcd1234abcd1234", status: "running" } }), {
+      status: 202,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const sendPrompt = (cookie: string, prompt: string) =>
+    handleRenderApi(
+      new Request("https://buildrobots.us/api/render/prompt", {
+        method: "POST",
+        headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ scene_id: "e2e-machined-block", blend: "e2e-machined-block.blend", model: "haiku", effort: "low", prompt }),
+      }),
+      env,
+      mockLegionFetch,
+    );
+
+  // Guest has max 2 prompts/day: 1st & 2nd succeed, 3rd is blocked with 429 quota_type="prompt".
+  assert.equal((await sendPrompt(guestCookie, "Check object count")).status, 202);
+  assert.equal((await sendPrompt(guestCookie, "Check material list")).status, 202);
+  const thirdPrompt = await sendPrompt(guestCookie, "Third prompt should hit daily limit");
+  assert.equal(thirdPrompt.status, 429);
+  assert.equal(((await thirdPrompt.json()) as { quota_type: string }).quota_type, "prompt");
+
+  // Admin resets guest's daily usage, logs 5m of Vast.ai and 3m of Higgsfield -> cloud prompts blocked with 429!
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/usage/reset", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ email: "guest@partner-robotics.example" }),
+    }),
+    env,
+  );
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/usage/log", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ email: "guest@partner-robotics.example", kind: "vast", amount: 5 }),
+    }),
+    env,
+  );
+  const vastBlocked = await sendPrompt(guestCookie, "Render this scene on vast.ai RTX 4090");
+  assert.equal(vastBlocked.status, 429);
+  assert.equal(((await vastBlocked.json()) as { quota_type: string }).quota_type, "vast");
+
+  await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/usage/log", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ email: "guest@partner-robotics.example", kind: "higgsfield", amount: 3 }),
+    }),
+    env,
+  );
+  const higgsBlocked = await sendPrompt(guestCookie, "Generate video with higgsfield seedance");
+  assert.equal(higgsBlocked.status, 429);
+  assert.equal(((await higgsBlocked.json()) as { quota_type: string }).quota_type, "higgsfield");
+
+  // Admin updates global settings and revokes guest -> guest session immediately fails with 401.
+  const globalSave = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/settings", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({
+        default_max_prompts_per_day: 25,
+        default_max_vast_minutes_per_day: 20,
+        default_max_higgsfield_minutes_per_day: 12,
+        exempt_admin: true,
+      }),
+    }),
+    env,
+  );
+  assert.equal(globalSave.status, 200);
+
+  const revokeRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/users", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ email: "guest@partner-robotics.example", status: "revoked" }),
+    }),
+    env,
+  );
+  assert.equal(revokeRes.status, 200);
+
+  const revokedSession = await worker.fetch(
+    new Request("https://buildrobots.us/api/auth/session", { headers: { Cookie: guestCookie } }),
+    env,
+  );
+  assert.equal(revokedSession.status, 401);
+});

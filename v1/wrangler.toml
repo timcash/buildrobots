@@ -26,6 +26,8 @@ run_worker_first = [
   "/render/*",
   "/user",
   "/user/*",
+  "/admin",
+  "/admin/*",
   "/assembler",
   "/assembler/*",
   "/map",

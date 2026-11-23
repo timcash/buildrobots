@@ -195,6 +195,7 @@ export default defineConfig({
         utah: resolve(root, "utah/index.html"),
         render: resolve(root, "render/index.html"),
         user: resolve(root, "user/index.html"),
+        admin: resolve(root, "admin/index.html"),
       },
       output: { manualChunks: { three: ["three"] } },
     },

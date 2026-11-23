@@ -1,5 +1,6 @@
 import type { Database } from "./join-email.ts";
 import { recordUserLogin } from "./user.ts";
+import { getInvitedUser, isAdminEmail } from "./admin.ts";
 
 export interface SendEmailPayload {
   from: string | { email: string; name?: string };
@@ -210,6 +211,29 @@ export function isEmailAllowedForHost(env: MagicLinkEnv, host: string, email: st
   return false;
 }
 
+export async function isEmailAllowedForHostAsync(
+  env: MagicLinkEnv,
+  host: string,
+  email: string,
+): Promise<boolean> {
+  const normalized = email.trim().toLowerCase();
+  if (!EMAIL_RE.test(normalized)) return false;
+  try {
+    const invited = await getInvitedUser(env.SIGNUPS, normalized);
+    if (invited) {
+      if (invited.status === "revoked" && !isAdminEmail(normalized)) {
+        return false;
+      }
+      if (invited.status === "active") {
+        return true;
+      }
+    }
+  } catch {
+    // Fall through to static allowlist if D1 invite lookup fails transiently.
+  }
+  return isEmailAllowedForHost(env, host, normalized);
+}
+
 export function isMagicLinkEnabledForHost(env: MagicLinkEnv, host: string): boolean {
   const key = (env.SESSION_SIGNING_KEY ?? "").trim();
   if (key.length < 16) return false;
@@ -264,7 +288,7 @@ export async function verifySessionCookie(
   }
 
   const email = typeof payload.sub === "string" ? payload.sub.trim().toLowerCase() : "";
-  if (!isEmailAllowedForHost(env, host, email)) {
+  if (!(await isEmailAllowedForHostAsync(env, host, email))) {
     return { valid: false, reason: "subject_not_allowlisted" };
   }
 
@@ -421,7 +445,7 @@ async function handleRequestMagicLink(
   }
 
   const secret = (env.SESSION_SIGNING_KEY ?? "").trim();
-  const isAuthorized = secret.length >= 16 && isEmailAllowedForHost(env, host, email);
+  const isAuthorized = secret.length >= 16 && (await isEmailAllowedForHostAsync(env, host, email));
 
   if (isAuthorized) {
     const rateLimited = await checkAndIncrementRateLimit(env.SIGNUPS, host, email, nowSec);
@@ -494,6 +518,113 @@ async function handleRequestMagicLink(
   return redirectResponse(`/login?sent=1&next=${encodeURIComponent(next)}`);
 }
 
+const INVITE_TOKEN_TTL_SEC = 86_400; // 24 hours for admin invites
+
+export async function sendInviteMagicLink(
+  env: MagicLinkEnv,
+  originUrl: string,
+  rawEmail: string,
+  opts: { invitedBy: string; note?: string; next?: string } = { invitedBy: "" },
+  deps: MagicLinkDeps = {},
+): Promise<{ sent: boolean; error?: string }> {
+  const email = rawEmail.trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return { sent: false, error: "Invalid email address." };
+  const secret = (env.SESSION_SIGNING_KEY ?? "").trim();
+  if (secret.length < 16) return { sent: false, error: "SESSION_SIGNING_KEY is not configured." };
+
+  const url = new URL(originUrl);
+  const host = url.hostname.toLowerCase();
+  const nowSec = deps.nowSec ? deps.nowSec() : Math.floor(Date.now() / 1000);
+  const jti = randomHex(16);
+  const expiresAt = nowSec + INVITE_TOKEN_TTL_SEC;
+  const next = sanitizeNextPath(opts.next || DEFAULT_POST_LOGIN_PATH);
+
+  const payload: MagicTokenPayload = {
+    typ: "magic",
+    sub: email,
+    host,
+    jti,
+    next,
+    iat: nowSec,
+    exp: expiresAt,
+  };
+  const token = await signToken(payload, secret, "magic-v1");
+
+  await ensureAuthTables(env.SIGNUPS);
+  await env.SIGNUPS.batch([
+    env.SIGNUPS.prepare("DELETE FROM auth_magic_tokens WHERE expires_at <= ?").bind(nowSec),
+    env.SIGNUPS.prepare(
+      "INSERT INTO auth_magic_tokens (jti, email, host, expires_at) VALUES (?, ?, ?, ?)",
+    ).bind(jti, email, host, expiresAt),
+  ]);
+
+  const verifyUrl = `${url.origin}/auth/verify?token=${encodeURIComponent(token)}`;
+  const fromEmail = (env.MAGIC_LINK_FROM ?? "").trim() || "login@buildrobots.us";
+  const deliveryMap = parseDeliveryMap(env.MAGIC_LINK_DELIVERY_MAP);
+  const deliveryTo = deliveryMap[email] ?? email;
+  const noteText = (opts.note ?? "").trim();
+  const message: SendEmailPayload = {
+    from: { email: fromEmail, name: "Build Robots" },
+    to: deliveryTo,
+    subject: "You're invited to Build Robots",
+    text: [
+      `You've been invited to Build Robots (${host})${opts.invitedBy ? ` by ${opts.invitedBy}` : ""}.`,
+      ...(noteText ? ["", `Note: ${noteText}`] : []),
+      "",
+      "Open this single-use sign-in link (valid for 24 hours):",
+      verifyUrl,
+      "",
+      `After signing in, you can request a fresh link anytime at ${url.origin}/login.`,
+    ].join("\n"),
+    html: renderInviteEmailHtml(host, email, verifyUrl, opts.invitedBy, noteText),
+  };
+
+  try {
+    if (deps.sendEmail) {
+      await deps.sendEmail(message);
+      return { sent: true };
+    }
+    if (env.SEND_EMAIL) {
+      await env.SEND_EMAIL.send(message);
+      return { sent: true };
+    }
+    return { sent: false, error: "SEND_EMAIL binding is not configured." };
+  } catch (err) {
+    return { sent: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+function renderInviteEmailHtml(
+  host: string,
+  email: string,
+  verifyUrl: string,
+  invitedBy: string,
+  note: string,
+): string {
+  const safeHost = escapeHtml(host);
+  const safeEmail = escapeHtml(email);
+  const safeUrl = escapeHtml(verifyUrl);
+  const safeBy = escapeHtml(invitedBy);
+  const safeNote = escapeHtml(note);
+  return `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:32px 16px;background:#080a0d;color:#f3f5f8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:440px;margin:0 auto;background:#111419;">
+      <tr>
+        <td style="padding:28px 24px;">
+          <div style="font-size:15px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#f3f5f8;margin-bottom:4px;">Build Robots</div>
+          <div style="font-size:12px;color:#939aa5;margin-bottom:16px;">Invitation for ${safeEmail}${safeBy ? ` · from ${safeBy}` : ""}</div>
+          ${safeNote ? `<p style="margin:0 0 18px;padding:10px 12px;background:#181c23;color:#d8dee6;font-size:12px;line-height:1.45;">${safeNote}</p>` : ""}
+          <a href="${safeUrl}" style="display:inline-block;padding:12px 20px;background:#f3f5f8;color:#080a0d;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">Accept Invite &amp; Sign In</a>
+          <p style="margin:20px 0 8px;font-size:12px;line-height:1.5;color:#939aa5;">This single-use link expires in 24 hours. Anytime after, sign in at https://${safeHost}/login.</p>
+          <p style="margin:0;font-size:11px;line-height:1.4;color:#656d78;word-break:break-all;">${safeUrl}</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
 async function validateMagicToken(
   token: string,
   env: MagicLinkEnv,
@@ -524,7 +655,7 @@ async function validateMagicToken(
   }
 
   const email = typeof payload.sub === "string" ? payload.sub.trim().toLowerCase() : "";
-  if (!isEmailAllowedForHost(env, host, email)) {
+  if (!(await isEmailAllowedForHostAsync(env, host, email))) {
     return { valid: false, reason: "subject_not_allowlisted" };
   }
 

@@ -4,6 +4,7 @@ import {
   buildLoginRedirectUrl,
   handleAuthRoute,
   isMagicLinkEnabledForHost,
+  sendInviteMagicLink,
   verifySessionCookie,
   type MagicLinkEnv,
 } from "./auth.ts";
@@ -12,6 +13,20 @@ import {
   loadUserHistoryAndStats,
   updateUserProfile,
 } from "./user.ts";
+import {
+  checkUserPromptQuota,
+  detectPromptCloudUsage,
+  getEffectiveUserLimits,
+  getUserDailyUsage,
+  isAdminEmail,
+  loadAdminOverview,
+  parseOptionalLimit,
+  recordUsageEntry,
+  resetUserDailyUsage,
+  updateGlobalRateLimits,
+  updateUserControlRecord,
+  upsertInvitedUser,
+} from "./admin.ts";
 export interface Env extends MagicLinkEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
@@ -1119,6 +1134,46 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
             )
               .bind(new Date().toISOString(), parsed.job.status.slice(0, 64), responseText, responseText, jobMatch[1])
               .run();
+
+            const normalizedStatus = parsed.job.status.toLowerCase();
+            if (normalizedStatus === "completed" || normalizedStatus === "failed") {
+              const jobRow = await env.SIGNUPS.prepare(
+                "SELECT user_email, user_id, scene_id, prompt, created_at FROM render_chat_logs WHERE job_id = ? LIMIT 1",
+              )
+                .bind(jobMatch[1])
+                .first<{ user_email: string; user_id: string; scene_id: string; prompt: string; created_at: string }>();
+              if (jobRow) {
+                const jobEmail = (jobRow.user_email || jobRow.user_id || "").trim().toLowerCase();
+                const combined = `${jobRow.prompt || ""}\n${responseText}`;
+                const detected = detectPromptCloudUsage(combined);
+                const startedMs = Date.parse(jobRow.created_at || "");
+                const elapsedMin = Number.isFinite(startedMs)
+                  ? Math.max(0.25, Math.min(240, (Date.now() - startedMs) / 60_000))
+                  : 0.5;
+                if (detected.usesVast) {
+                  await recordUsageEntry(env.SIGNUPS, {
+                    id: `job:${jobMatch[1]}:vast`,
+                    email: jobEmail,
+                    kind: "vast",
+                    amount: elapsedMin,
+                    sceneId: jobRow.scene_id,
+                    jobId: jobMatch[1],
+                    note: "Vast.ai GPU render time",
+                  });
+                }
+                if (detected.usesHiggsfield) {
+                  await recordUsageEntry(env.SIGNUPS, {
+                    id: `job:${jobMatch[1]}:higgsfield`,
+                    email: jobEmail,
+                    kind: "higgsfield",
+                    amount: elapsedMin,
+                    sceneId: jobRow.scene_id,
+                    jobId: jobMatch[1],
+                    note: "Higgsfield generation time",
+                  });
+                }
+              }
+            }
           }
         } catch {
           // Best-effort chat log sync; never disrupt job polling.
@@ -1189,6 +1244,21 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
     const route = resolveRenderModelRoute(rawModel, rawEffort);
     if (!route.ok) {
       return json({ error: route.error }, 400);
+    }
+    const quotaEmail = (auth.user.email || auth.user.userId || "").trim().toLowerCase();
+    if (quotaEmail && quotaEmail !== "local-dev") {
+      const quotaCheck = await checkUserPromptQuota(env.SIGNUPS, quotaEmail, prompt);
+      if (!quotaCheck.allowed) {
+        return json(
+          {
+            error: quotaCheck.error,
+            quota_type: quotaCheck.quota_type,
+            limits: quotaCheck.limits,
+            usage: quotaCheck.usage,
+          },
+          429,
+        );
+      }
     }
     const agent = route.agent;
     const model = route.providerModel;
@@ -1270,6 +1340,16 @@ export async function handleRenderApi(request: Request, env: Env, fetchFn: typeo
 
     try {
       await recordChatStart();
+      if (quotaEmail && quotaEmail !== "local-dev") {
+        await recordUsageEntry(env.SIGNUPS, {
+          id: `prompt:${chatId}`,
+          email: quotaEmail,
+          kind: "prompt",
+          amount: 1,
+          sceneId,
+          note: `${model}/${effort}`,
+        });
+      }
     } catch {
       // Proceed even if D1 logging fails transiently.
     }
@@ -1333,6 +1413,7 @@ const PROTECTED_EXTRA_PREFIXES = [
   "/supply-chain",
   "/render",
   "/user",
+  "/admin",
   "/assembler",
   "/map",
   "/contracts",
@@ -1522,14 +1603,18 @@ export async function handleUserApi(
   if (path === "/api/user/profile") {
     if (request.method === "GET") {
       await ensureRenderChatLogsTable(env.SIGNUPS);
-      const [profile, activity] = await Promise.all([
+      const [profile, activity, limits, usage] = await Promise.all([
         getOrCreateUserProfile(env.SIGNUPS, email, request),
         loadUserHistoryAndStats(env.SIGNUPS, email, auth.user.userId, { limit: 1 }),
+        getEffectiveUserLimits(env.SIGNUPS, email),
+        getUserDailyUsage(env.SIGNUPS, email),
       ]);
       return json({
         profile,
         stats: activity.stats,
+        quota: { limits, usage },
         can_edit_site: email === SITE_EDITOR_EMAIL,
+        is_admin: isAdminEmail(email),
         logout_url: "/auth/logout",
       });
     }
@@ -1573,6 +1658,169 @@ export async function handleUserApi(
   return json({ error: "Not found." }, 404);
 }
 
+export async function handleAdminApi(
+  request: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+): Promise<Response> {
+  const auth = await authenticateRenderRequest(request, env, fetchFn);
+  if ("error" in auth) return auth.error;
+  const adminEmail = (auth.user.email || auth.user.userId || "").trim().toLowerCase();
+  if (!isAdminEmail(adminEmail)) {
+    return json({ error: "Admin access is restricted to timcash@gmail.com." }, 403);
+  }
+
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === "/api/admin/overview") {
+    if (request.method !== "GET") return json({ error: "Use GET." }, 405);
+    const overview = await loadAdminOverview(env.SIGNUPS);
+    return json({ admin_email: adminEmail, ...overview });
+  }
+
+  if (request.method !== "POST") return json({ error: "Use POST." }, 405);
+  if (!isAllowedRenderOrigin(request, env)) {
+    return json({ error: "Please submit from this website." }, 403);
+  }
+
+  let payload: Record<string, unknown>;
+  try {
+    payload = await body(request);
+  } catch {
+    return json({ error: "Invalid JSON payload." }, 400);
+  }
+
+  if (path === "/api/admin/settings") {
+    const updated = await updateGlobalRateLimits(env.SIGNUPS, adminEmail, payload);
+    if (!updated.ok) return json({ error: updated.error }, 400);
+    return json({ ok: true, settings: updated.settings });
+  }
+
+  if (path === "/api/admin/invites") {
+    const rawEmails = payload.emails ?? payload.email;
+    const candidates: string[] = [];
+    if (typeof rawEmails === "string") {
+      for (const token of rawEmails.split(/[\s,;]+/)) {
+        const cleaned = token.trim().toLowerCase();
+        if (cleaned) candidates.push(cleaned);
+      }
+    } else if (Array.isArray(rawEmails)) {
+      for (const item of rawEmails) {
+        if (typeof item === "string") {
+          const cleaned = item.trim().toLowerCase();
+          if (cleaned) candidates.push(cleaned);
+        }
+      }
+    }
+    const unique = Array.from(new Set(candidates)).slice(0, 50);
+    if (unique.length === 0) {
+      return json({ error: "Provide at least one email address to invite." }, 400);
+    }
+
+    const note = typeof payload.note === "string" ? payload.note.trim().slice(0, 200) : "";
+    const sendEmail = payload.send_email !== false;
+    const promptsLim = parseOptionalLimit(payload.max_prompts_per_day);
+    if (!promptsLim.ok) return json({ error: promptsLim.error }, 400);
+    const vastLim = parseOptionalLimit(payload.max_vast_minutes_per_day);
+    if (!vastLim.ok) return json({ error: vastLim.error }, 400);
+    const higgsLim = parseOptionalLimit(payload.max_higgsfield_minutes_per_day);
+    if (!higgsLim.ok) return json({ error: higgsLim.error }, 400);
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const invalid: string[] = [];
+    const invited: Array<{ email: string; emailed: boolean; email_error?: string }> = [];
+
+    for (const candidate of unique) {
+      if (!emailRe.test(candidate)) {
+        invalid.push(candidate);
+        continue;
+      }
+      await upsertInvitedUser(env.SIGNUPS, {
+        email: candidate,
+        invitedBy: adminEmail,
+        note,
+        maxPromptsPerDay: promptsLim.value,
+        maxVastMinutesPerDay: vastLim.value,
+        maxHiggsfieldMinutesPerDay: higgsLim.value,
+        incrementInviteCount: true,
+      });
+      let emailed = false;
+      let emailError: string | undefined;
+      if (sendEmail) {
+        const mailRes = await sendInviteMagicLink(env, url.origin, candidate, {
+          invitedBy: adminEmail,
+          note,
+          next: "/render/",
+        });
+        emailed = mailRes.sent;
+        emailError = mailRes.error;
+      }
+      invited.push({ email: candidate, emailed, ...(emailError ? { email_error: emailError } : {}) });
+    }
+
+    if (invited.length === 0) {
+      return json({ error: "No valid email addresses found.", invalid }, 400);
+    }
+    return json({ ok: true, invited, invalid }, 201);
+  }
+
+  if (path === "/api/admin/invites/resend") {
+    const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ error: "Valid email required." }, 400);
+    }
+    const record = await upsertInvitedUser(env.SIGNUPS, {
+      email,
+      invitedBy: adminEmail,
+      incrementInviteCount: true,
+    });
+    const mailRes = await sendInviteMagicLink(env, url.origin, email, {
+      invitedBy: adminEmail,
+      note: record.note,
+      next: "/render/",
+    });
+    return json({ ok: true, email, emailed: mailRes.sent, ...(mailRes.error ? { email_error: mailRes.error } : {}) });
+  }
+
+  if (path === "/api/admin/users") {
+    const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+    const updated = await updateUserControlRecord(env.SIGNUPS, email, adminEmail, payload);
+    if (!updated.ok) return json({ error: updated.error }, 400);
+    return json({ ok: true, user: updated.user });
+  }
+
+  if (path === "/api/admin/usage/reset") {
+    const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+    if (!email) return json({ error: "email required." }, 400);
+    await resetUserDailyUsage(env.SIGNUPS, email);
+    return json({ ok: true, email });
+  }
+
+  if (path === "/api/admin/usage/log") {
+    const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+    const kind = payload.kind;
+    const amount = Number(payload.amount);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Valid email required." }, 400);
+    if (kind !== "prompt" && kind !== "vast" && kind !== "higgsfield") {
+      return json({ error: 'kind must be "prompt", "vast", or "higgsfield".' }, 400);
+    }
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 10_000) {
+      return json({ error: "amount must be a positive number." }, 400);
+    }
+    await recordUsageEntry(env.SIGNUPS, {
+      email,
+      kind,
+      amount,
+      sceneId: typeof payload.scene_id === "string" ? payload.scene_id : "",
+      note: typeof payload.note === "string" ? payload.note : "Logged by admin",
+    });
+    return json({ ok: true });
+  }
+
+  return json({ error: "Not found." }, 404);
+}
+
 export default {
   scheduled(_controller: unknown, env: Env, ctx: { waitUntil(task: Promise<unknown>): void }) {
     ctx.waitUntil(retryJoinEmails(env));
@@ -1594,12 +1842,13 @@ export default {
     if (path === "/api/signup") return signup(request, env);
     if (path === "/api/site-content") return handleSiteContentApi(request, env);
     if (path === "/api/auth/session") return handleAuthSession(request, env);
+    if (path.startsWith("/api/admin/")) return handleAdminApi(request, env);
     if (path.startsWith("/api/user/")) return handleUserApi(request, env);
     if (path.startsWith("/api/render/")) return handleRenderApi(request, env);
     if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (isProtectedExtraPath(path)) {
-      const authErr = await requireRenderAuth(request, env);
-      if (authErr) {
+      const auth = await authenticateRenderRequest(request, env);
+      if ("error" in auth) {
         const host = url.hostname.toLowerCase();
         const accept = (request.headers.get("Accept") || "").toLowerCase();
         const wantsJson = accept.includes("application/json") && !accept.includes("text/html");
@@ -1613,7 +1862,17 @@ export default {
             },
           });
         }
-        return authErr;
+        return auth.error;
+      }
+      if ((path === "/admin" || path.startsWith("/admin/")) && !isAdminEmail(auth.user.email)) {
+        return new Response("Forbidden", {
+          status: 403,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
       }
     }
     const response = await env.ASSETS.fetch(request);

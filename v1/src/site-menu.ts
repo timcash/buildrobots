@@ -34,6 +34,31 @@ export function setupSiteMenu(): void {
     list.appendChild(li);
   }
 
+  // Reveal the owner-only Admin link exclusively for timcash@gmail.com without causing 401s on public pages.
+  if (list && !list.querySelector('a[href="/admin/"]')) {
+    void fetch("/api/site-content", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { canEdit?: boolean } | null) => {
+        if (!data?.canEdit || list.querySelector('a[href="/admin/"]')) return;
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "/admin/";
+        const label = document.createElement("span");
+        label.textContent = "Admin";
+        link.appendChild(label);
+        li.appendChild(link);
+        const accountLink = list.querySelector('a[href="/user/"]')?.closest("li");
+        if (accountLink) {
+          list.insertBefore(li, accountLink);
+        } else {
+          list.appendChild(li);
+        }
+      })
+      .catch(() => {
+        // Ignore when running offline or without API backend.
+      });
+  }
+
   const setOpen = (open: boolean) => {
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
