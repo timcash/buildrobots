@@ -31,6 +31,7 @@ Actions:
   clean     Remove generated local state
   deploy    Build and copy artifacts to deploy/local
   dev       Start the test dashboard without running tests
+  tour      Run the live chromedp/CDP interactive teaching tour of buildrobots.us
   help      Show this help
 
 Examples:
@@ -102,6 +103,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		err = runDeploy(stdout, stderr)
 	case "dev":
 		err = runDev(args[1:], stdout, stderr)
+	case "tour":
+		err = runTour(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown action %q\n\n%s", args[0], usage)
 		return 2
@@ -632,6 +635,15 @@ func noneOrISOTimestamp(value string) bool {
 	}
 	_, err := time.Parse(time.RFC3339Nano, value)
 	return err == nil
+}
+
+func runTour(args []string, stdout, stderr io.Writer) error {
+	root, err := projectRoot()
+	if err != nil {
+		return err
+	}
+	scriptArgs := append([]string{filepath.Join("scripts", "live-tour.mjs")}, args...)
+	return runExternalCommand(root, stdout, stderr, "node", scriptArgs...)
 }
 
 func runExternal(dir string, stdout, stderr io.Writer, name string, args ...string) error {

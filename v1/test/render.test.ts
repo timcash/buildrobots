@@ -1242,3 +1242,32 @@ test("fullscreen /user/ page and /api/user/* persist settings in D1, track login
   assert.equal(filteredHistory.interactions.length, 1);
   assert.equal(filteredHistory.interactions[0].scene_id, "elbow-joint");
 });
+
+test("live chromedp/CDP teaching tour covers all 10 end-to-end buildrobots.us capabilities", async () => {
+  const tourModulePath = "../scripts/live-tour.mjs";
+  const { TOUR_CHAPTERS } = (await import(tourModulePath)) as {
+    TOUR_CHAPTERS: Array<{ id: string; title: string; lesson: string; howToUse: string; route: string }>;
+  };
+  assert.equal(TOUR_CHAPTERS.length, 10);
+  assert.deepEqual(
+    TOUR_CHAPTERS.map((c) => c.id),
+    [
+      "landing-story",
+      "component-detail",
+      "facility-tour-3d",
+      "utah-plan",
+      "join-membership",
+      "magic-link-login",
+      "render-gallery-queue",
+      "render-component-chat-prompt",
+      "user-account-history",
+      "site-editor-logout",
+    ],
+  );
+  for (const chapter of TOUR_CHAPTERS) {
+    assert.ok(chapter.title.length > 0);
+    assert.ok(chapter.lesson.length > 10);
+    assert.ok(chapter.howToUse.length > 10);
+    assert.ok(chapter.route.startsWith("/"));
+  }
+});

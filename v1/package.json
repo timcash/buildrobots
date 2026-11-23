@@ -12,6 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "test:browser": "playwright test",
+    "tour:live": "node scripts/live-tour.mjs",
+    "tour:demo": "node scripts/live-tour.mjs --headed",
     "bench:components": "playwright test -c test/bench/playwright.config.ts",
     "video:weld": "node video/weld-timeline.mjs",
     "check": "npm test && npm run build && wrangler deploy --dry-run",
