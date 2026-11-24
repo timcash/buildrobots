@@ -661,5 +661,24 @@
     "timestamp": "none",
     "title": "34. Go render-worker action contract",
     "update_docs": "none"
+  },
+  {
+    "artifact": "none",
+    "code_to_pass": "none",
+    "command": "npm run test:browser -- test/browser/video.spec.ts",
+    "elapsed": "0",
+    "end_to_end_test": "none",
+    "group": "Website",
+    "notes": "- Exercises every /video/ composer function end-to-end: site menu link, 39-clip catalog & sharp 0px layout, Source tab preview / Set In-Point / + Add, V1/V2/MIX/A1 timeline drag-move & left/right trim handles, blend zone drag, A1 audio selection, bi-directional Video/Rendered-MP4/Timeline sync, Play/Pause/Space/-1f/+1f transport, Clip Settings controls (Start, Duration, Framing, Blend, Audio, Left/Right, Duplicate, Remove), Config (Ambient Audio & Zoom), Menu (Light Mode, Clear Timeline, Run Test Tour, Download), in-browser Canvas+WebAudio Render, and reload persistence.",
+    "output": "",
+    "reasoning": "Verify every interactive function of the /video/ multi-track composer end-to-end in Chromium.",
+    "refactor": "none",
+    "regression_metric": "testlist_command",
+    "status": "pending",
+    "test-id": "",
+    "test_first": "none",
+    "timestamp": "none",
+    "title": "35. Video composer browser tests",
+    "update_docs": "none"
   }
 ]

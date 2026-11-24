@@ -15,6 +15,7 @@
     "test:render": "playwright test test/browser/render.spec.ts",
     "test:video": "playwright test test/browser/video.spec.ts",
     "test:render:live": "node scripts/render-live-test.mjs",
+    "test:video:live": "node scripts/video-live-test.mjs",
     "render:worker": "node scripts/render-worker.mjs",
     "tour:live": "node scripts/live-tour.mjs",
     "tour:demo": "node scripts/live-tour.mjs --headed",

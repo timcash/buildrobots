@@ -38,8 +38,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Fetch the Blender source and landing video
-        run: git lfs pull --include="v1/blender/war-machine.blend,v1/public/media/*" --exclude=""
+      - name: Fetch the Blender source, landing video, and composer video media
+        run: git lfs pull --include="v1/blender/war-machine.blend,v1/public/media/*,v1/public/video/*" --exclude=""
       - uses: actions/setup-node@v4
         with:
           node-version: 24

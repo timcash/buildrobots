@@ -908,6 +908,9 @@ function renderAll(): void {
 // ============================================================
 // IN-BROWSER CANVAS + WEBAUDIO RENDER ENGINE
 // ============================================================
+let blurBufCanvas: HTMLCanvasElement | null = null;
+let blurBufCtx: CanvasRenderingContext2D | null = null;
+
 function drawMediaToCanvas(
   ctx: CanvasRenderingContext2D,
   media: HTMLVideoElement | HTMLImageElement,
@@ -926,12 +929,25 @@ function drawMediaToCanvas(
   const containScale = Math.min(W / mw, H / mh);
 
   if (mode === "blur_bg" || (mode === "ken_burns" && mh > mw)) {
-    ctx.save();
-    ctx.filter = "blur(18px) brightness(0.45) saturate(0.6)";
-    const bw = mw * coverScale;
-    const bh = mh * coverScale;
-    ctx.drawImage(media, (W - bw) / 2, (H - bh) / 2, bw, bh);
-    ctx.restore();
+    // Fast downscale-upscale backdrop blur (avoids CPU-heavy 1280x720 ctx.filter blur stalls)
+    if (!blurBufCanvas) {
+      blurBufCanvas = document.createElement("canvas");
+      blurBufCanvas.width = 48;
+      blurBufCanvas.height = 27;
+      blurBufCtx = blurBufCanvas.getContext("2d");
+    }
+    if (blurBufCtx && blurBufCanvas) {
+      const bScale = Math.max(48 / mw, 27 / mh);
+      const bw = mw * bScale;
+      const bh = mh * bScale;
+      blurBufCtx.clearRect(0, 0, 48, 27);
+      blurBufCtx.drawImage(media, (48 - bw) / 2, (27 - bh) / 2, bw, bh);
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.globalAlpha = 0.45;
+      ctx.drawImage(blurBufCanvas, 0, 0, W, H);
+      ctx.restore();
+    }
     const zoom = mode === "ken_burns" ? 1 + 0.06 * progress : 1;
     const fw = mw * containScale * zoom;
     const fh = mh * containScale * zoom;
@@ -1020,68 +1036,97 @@ async function renderInBrowser(): Promise<void> {
       showStatus(5 + Math.round(((i + 1) / uniqueIds.length) * 15), `Loaded ${i + 1}/${uniqueIds.length} assets...`);
     }
 
+    // Paint initial frame before creating captureStream so Chromium's CanvasCaptureHandler starts live
+    ctx.fillStyle = "#070708";
+    ctx.fillRect(0, 0, W, H);
+    const firstMedia = mediaPool.get(placed[0].asset_id);
+    if (firstMedia) {
+      const mw = firstMedia instanceof HTMLVideoElement ? firstMedia.videoWidth : firstMedia.naturalWidth;
+      const mh = firstMedia instanceof HTMLVideoElement ? firstMedia.videoHeight : firstMedia.naturalHeight;
+      drawMediaToCanvas(ctx, firstMedia, mw, mh, placed[0].mode, 0, W, H);
+    }
+
     const stream = canvas.captureStream(FPS);
+    let hasLiveAudio = false;
 
     let audioKindGain: Record<string, GainNode> | null = null;
     if (state.project.ambient_audio && typeof AudioContext !== "undefined") {
       audioCtx = new AudioContext();
-      const dest = audioCtx.createMediaStreamDestination();
-      const master = audioCtx.createGain();
-      master.gain.value = 0.25;
-      master.connect(dest);
-
-      const nBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 3, audioCtx.sampleRate);
-      const ch = nBuf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < ch.length; i++) {
-        const w = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + w * 0.029;
-        b1 = 0.985 * b1 + w * 0.032;
-        b2 = 0.950 * b2 + w * 0.048;
-        ch[i] = (b0 + b1 + b2 + w * 0.01) * 0.4;
+      if (audioCtx.state === "suspended") {
+        await Promise.race([
+          audioCtx.resume().catch(() => {}),
+          new Promise<void>((r) => setTimeout(r, 200)),
+        ]);
       }
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = nBuf;
-      noise.loop = true;
-      const lp = audioCtx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 720;
-      noise.connect(lp).connect(master);
-      noise.start();
+      if (audioCtx.state === "running") {
+        const dest = audioCtx.createMediaStreamDestination();
+        const master = audioCtx.createGain();
+        master.gain.value = 0.25;
+        master.connect(dest);
 
-      const hum = audioCtx.createOscillator();
-      hum.type = "sine";
-      hum.frequency.value = 60;
-      const humG = audioCtx.createGain();
-      humG.gain.value = 0.14;
-      hum.connect(humG).connect(master);
-      hum.start();
+        const nBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 3, audioCtx.sampleRate);
+        const ch = nBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < ch.length; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          ch[i] = (b0 + b1 + b2 + w * 0.01) * 0.4;
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = nBuf;
+        noise.loop = true;
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 720;
+        noise.connect(lp).connect(master);
+        noise.start();
 
-      const makeLayer = (type: OscillatorType, freq: number) => {
-        const o = audioCtx!.createOscillator();
-        o.type = type;
-        o.frequency.value = freq;
-        const g = audioCtx!.createGain();
-        g.gain.value = 0.001;
-        o.connect(g).connect(master);
-        o.start();
-        return g;
-      };
-      audioKindGain = {
-        servo: makeLayer("triangle", 290),
-        cnc: makeLayer("sawtooth", 190),
-        weld: makeLayer("sawtooth", 120),
-        sim: makeLayer("sine", 240),
-      };
+        const hum = audioCtx.createOscillator();
+        hum.type = "sine";
+        hum.frequency.value = 60;
+        const humG = audioCtx.createGain();
+        humG.gain.value = 0.14;
+        hum.connect(humG).connect(master);
+        hum.start();
 
-      const audioTrack = dest.stream.getAudioTracks()[0];
-      if (audioTrack) stream.addTrack(audioTrack);
+        const makeLayer = (type: OscillatorType, freq: number) => {
+          const o = audioCtx!.createOscillator();
+          o.type = type;
+          o.frequency.value = freq;
+          const g = audioCtx!.createGain();
+          g.gain.value = 0.001;
+          o.connect(g).connect(master);
+          o.start();
+          return g;
+        };
+        audioKindGain = {
+          servo: makeLayer("triangle", 290),
+          cnc: makeLayer("sawtooth", 190),
+          weld: makeLayer("sawtooth", 120),
+          sim: makeLayer("sine", 240),
+        };
+
+        const audioTrack = dest.stream.getAudioTracks()[0];
+        if (audioTrack) {
+          stream.addTrack(audioTrack);
+          hasLiveAudio = true;
+        }
+      }
     }
 
-    const mimeTypes = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+    const mimeTypes = hasLiveAudio
+      ? ["video/webm;codecs=vp8,opus", "video/webm;codecs=vp9,opus", "video/webm"]
+      : ["video/webm;codecs=vp8", "video/webm;codecs=vp9", "video/webm"];
     const mimeType = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || "";
     const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 4_500_000 } : undefined);
     const chunks: BlobPart[] = [];
+    let recorderErr: string | null = null;
+    recorder.onerror = (e: Event) => {
+      const err = (e as ErrorEvent & { error?: Error }).error;
+      recorderErr = String(err?.message || err || "MediaRecorder error");
+    };
     recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
     const stopped = new Promise<Blob>((resolve) => {
       recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || "video/webm" }));
@@ -1194,14 +1239,24 @@ async function renderInBrowser(): Promise<void> {
           ctx.fillRect(0, 0, W, H);
         }
 
-        setPlayhead(t, { selectActive: true, syncProgram: false, forceSeek: false });
+        state.playheadSec = t;
+        $("#playhead").style.left = `${t * state.pxPerSec}px`;
+        $("#monitorTc").textContent = fmtTC(t);
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     });
 
-    recorder.stop();
+    if (recorder.state === "recording") {
+      recorder.stop();
+    }
     const blob = await stopped;
+    if (recorderErr) {
+      throw new Error(recorderErr);
+    }
+    if (!blob.size) {
+      throw new Error(`Browser MediaRecorder produced an empty video buffer (mime=${mimeType || "default"}, audio=${hasLiveAudio}).`);
+    }
     if (state.renderedBlobUrl) URL.revokeObjectURL(state.renderedBlobUrl);
     state.renderedBlobUrl = URL.createObjectURL(blob);
 
@@ -1447,7 +1502,13 @@ async function init(): Promise<void> {
     const vid = $<HTMLVideoElement>("#sourceVideo");
     const c = state.project.clips.find((x) => x.uid === state.selectedUid);
     if (c && c.asset_id === state.sourceAssetId && !vid.classList.contains("hidden")) {
-      c.ss = Number(vid.currentTime.toFixed(1));
+      const a = state.byId.get(c.asset_id);
+      const maxSafe = a?.safe_end || a?.duration || 10;
+      const maxSs = Math.max(0, Number((maxSafe - 0.8).toFixed(1)));
+      c.ss = Math.min(maxSs, Math.max(0, Number(vid.currentTime.toFixed(1))));
+      if (a?.safe_end && c.ss + c.dur > a.safe_end) {
+        c.dur = Math.max(0.8, Number((a.safe_end - c.ss).toFixed(1)));
+      }
       markDirty();
       renderTimeline();
       renderInspector();
