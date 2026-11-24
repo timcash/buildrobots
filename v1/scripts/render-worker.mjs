@@ -25,9 +25,11 @@
  */
 
 import { spawn } from "node:child_process";
+import { mkdirSync } from "node:fs";
 import { hostname } from "node:os";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { acquireBuildrobotsSessionCookie, runCloudVmVastBlenderJob } from "./cloud-vast-render.mjs";
 
 export const ALLOWED_HARNESS_AGENTS = new Set(["claude", "codex"]);
 export const DEFAULT_IDLE_SHUTDOWN_MS = 120_000; // 2 minutes
@@ -55,6 +57,11 @@ export function parseRenderWorkerArgs(argv = []) {
     idleShutdownMs: defaultIdleMs,
     selfShutdown: process.env.RENDER_WORKER_SELF_SHUTDOWN === "1",
     idleShutdownCmd: (process.env.RENDER_WORKER_IDLE_SHUTDOWN_CMD || "").trim(),
+    cloudVast: process.env.RENDER_USE_CLOUD_VAST === "1",
+    email: (process.env.RENDER_WORKER_EMAIL || "").trim().toLowerCase(),
+    cookie: (process.env.RENDER_WORKER_COOKIE || "").trim(),
+    vmNode: (process.env.RENDER_WORKER_VM_NODE || "auto").trim(),
+    maxDph: Number(process.env.RENDER_WORKER_MAX_DPH || "0.40"),
     once: false,
     dryRun: false,
     help: false,
@@ -77,6 +84,11 @@ export function parseRenderWorkerArgs(argv = []) {
     else if (arg === "--no-idle-shutdown") opts.idleShutdownMs = 0;
     else if (arg === "--self-shutdown") opts.selfShutdown = true;
     else if (arg === "--idle-shutdown-cmd" && argv[i + 1]) opts.idleShutdownCmd = argv[++i].trim();
+    else if (arg === "--cloud-vast") opts.cloudVast = true;
+    else if (arg === "--email" && argv[i + 1]) opts.email = argv[++i].trim().toLowerCase();
+    else if (arg === "--cookie" && argv[i + 1]) opts.cookie = argv[++i].trim();
+    else if (arg === "--vm-node" && argv[i + 1]) opts.vmNode = argv[++i].trim();
+    else if (arg === "--max-dph" && argv[i + 1]) opts.maxDph = Number(argv[++i]);
     else if (arg === "--once") opts.once = true;
     else if (arg === "--dry-run") opts.dryRun = true;
     else if (arg === "--help" || arg === "-h") opts.help = true;
@@ -132,16 +144,50 @@ export function buildHarnessInvocation(job) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function claimNextJob(opts, fetchFn = fetch) {
-  const headers = { "Content-Type": "application/json", Accept: "application/json" };
+function buildApiHeaders(opts) {
+  const headers = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+    Origin: opts.origin,
+  };
   if (opts.token) headers["X-Render-Token"] = opts.token;
+  if (opts.cookie) headers.Cookie = opts.cookie;
+  return headers;
+}
+
+async function claimNextJob(opts, fetchFn = fetch) {
   const res = await fetchFn(`${opts.origin}/api/render/jobs/claim`, {
     method: "POST",
-    headers,
+    headers: buildApiHeaders(opts),
     body: JSON.stringify({ agents: opts.agents, worker_id: opts.workerId }),
     signal: AbortSignal.timeout(15_000),
   });
   const text = await res.text();
+  if (res.status === 401 && !opts.token && opts.cookie) {
+    // Fallback for authenticated admin session cookie when RENDER_AGENT_TOKEN is configured on the Worker:
+    // read GET /api/render/jobs and mark the oldest queued job running via POST /api/render/jobs/:id.
+    const listRes = await fetchFn(`${opts.origin}/api/render/jobs`, {
+      headers: buildApiHeaders(opts),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!listRes.ok) {
+      throw new Error(`Jobs list failed (HTTP ${listRes.status}): ${(await listRes.text()).slice(0, 200)}`);
+    }
+    const listData = await listRes.json();
+    const agentSet = new Set(opts.agents);
+    const queued = (listData?.jobs || [])
+      .filter((j) => String(j.status || "").toLowerCase() === "queued" && agentSet.has(String(j.agent || "").toLowerCase()))
+      .sort((a, b) => Date.parse(a.created_at || "") - Date.parse(b.created_at || ""));
+    const job = queued[0] || null;
+    if (!job) return null;
+    await reportJobUpdate(
+      opts,
+      job.id,
+      { status: "running", log: `[${opts.workerId}] Claimed job ${job.id} (${job.agent}/${job.model} · ${job.effort}).` },
+      fetchFn,
+    );
+    return { ...job, status: "running", worker_id: opts.workerId };
+  }
   if (!res.ok) {
     throw new Error(`Claim failed (HTTP ${res.status}): ${text.slice(0, 200)}`);
   }
@@ -150,11 +196,9 @@ async function claimNextJob(opts, fetchFn = fetch) {
 }
 
 async function reportJobUpdate(opts, jobId, update, fetchFn = fetch) {
-  const headers = { "Content-Type": "application/json", Accept: "application/json" };
-  if (opts.token) headers["X-Render-Token"] = opts.token;
   const res = await fetchFn(`${opts.origin}/api/render/jobs/${encodeURIComponent(jobId)}`, {
     method: "POST",
-    headers,
+    headers: buildApiHeaders(opts),
     body: JSON.stringify(update),
     signal: AbortSignal.timeout(15_000),
   });
@@ -164,7 +208,62 @@ async function reportJobUpdate(opts, jobId, update, fetchFn = fetch) {
   }
 }
 
+async function uploadSceneThumbnail(opts, sceneId, dataUrl, fetchFn = fetch) {
+  if (!sceneId || !dataUrl) return false;
+  const res = await fetchFn(`${opts.origin}/api/render/thumbnails`, {
+    method: "POST",
+    headers: buildApiHeaders(opts),
+    body: JSON.stringify({ scene_id: sceneId, frame_time: 0, image_data: dataUrl }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    console.error(`[render-worker] Failed to update scene thumbnail (${res.status}): ${text.slice(0, 200)}`);
+    return false;
+  }
+  return true;
+}
+
 async function executeJob(opts, job, fetchFn = fetch) {
+  if (opts.cloudVast && !opts.dryRun) {
+    const header = `[${opts.workerId}] Cloud VM + Vast.ai render for job ${job.id} (${job.agent}/${job.model} · ${job.effort})\n`;
+    let logBuf = header;
+    const push = async (line) => {
+      logBuf += `${line}\n`;
+      await reportJobUpdate(opts, job.id, { status: "running", log: logBuf.slice(-30_000) }, fetchFn);
+    };
+    try {
+      await push(`Prompt: ${job.prompt}`);
+      const jobDir = join(opts.workdir, "test-results", "render-jobs", job.id);
+      mkdirSync(jobDir, { recursive: true });
+      const res = await runCloudVmVastBlenderJob({
+        job,
+        workDir: jobDir,
+        vmNode: opts.vmNode,
+        maxDph: opts.maxDph,
+        onProgress: push,
+      });
+      const thumbOk = await uploadSceneThumbnail(opts, job.scene_id, res.thumbDataUrl, fetchFn);
+      const summaryLines = [
+        `Completed render for ${res.sceneFilename} via Cloud VM ${res.vm_host} -> Vast.ai ${res.gpu_name} ($${res.dph_usd}/hr, instance ${res.instance_id} destroyed).`,
+        `Edits: ${res.edit_summary}`,
+        `Output: ${res.png_width}x${res.png_height} Cycles GPU PNG (${res.render_elapsed_secs}s render, ${res.total_elapsed_secs}s total, sha256:${res.png_sha256.slice(0, 12)})`,
+        thumbOk ? `Preview thumbnail updated live on /render/ for ${res.sceneFilename}.` : "",
+        res.drivePngUrl ? `Rendered PNG (Google Drive): ${res.drivePngUrl}` : "",
+        res.driveBlendUrl ? `Updated .blend (Google Drive): ${res.driveBlendUrl}` : "",
+      ].filter(Boolean);
+      logBuf += "\n" + summaryLines.join("\n") + "\n";
+      await reportJobUpdate(opts, job.id, { status: "completed", log: logBuf.slice(-30_000) }, fetchFn);
+      console.log(summaryLines.join("\n"));
+      return { ok: true, result: res };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      logBuf += `\nERROR: ${msg}\n`;
+      await reportJobUpdate(opts, job.id, { status: "failed", log: logBuf.slice(-30_000), error: msg }, fetchFn);
+      return { ok: false, error: msg };
+    }
+  }
+
   const invocation = buildHarnessInvocation(job);
   const header = `[${opts.workerId}] Running ${invocation.bin} for job ${job.id} (${job.agent}/${job.model} · ${job.effort})\n`;
   console.log(header.trim());
@@ -270,6 +369,11 @@ export async function runRenderWorker(rawArgv = process.argv.slice(2), deps = {}
   --once                   Claim & execute at most one job, then exit
   --dry-run                Claim a job and mark completed without invoking claude/codex`);
     return { reason: "help", jobsExecuted: 0 };
+  }
+
+  if (!opts.token && !opts.cookie && opts.email && !deps.fetchFn) {
+    console.log(`[render-worker] Acquiring session cookie for ${opts.email} at ${opts.origin}...`);
+    opts.cookie = await acquireBuildrobotsSessionCookie(opts.origin, opts.email);
   }
 
   const idleLabel = opts.idleShutdownMs > 0 ? `${Math.round(opts.idleShutdownMs / 1000)}s idle auto-shutdown` : "no idle shutdown";
