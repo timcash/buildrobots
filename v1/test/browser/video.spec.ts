@@ -446,10 +446,34 @@ test("5. Menu Run Test Tour (7/7 steps) and in-browser Canvas+WebAudio Render en
   await page.click("#btnRender");
   await expect(page.locator("#statusText")).toContainText("ready in Rendered MP4", { timeout: 25000 });
   await expect(page.locator("#viewProgram")).toHaveClass(/active/);
-  const renderedSrc = await page.locator("#programVideo").getAttribute("src");
-  const downloadHref = await page.locator("#btnDownload").getAttribute("href");
-  expect(renderedSrc).toMatch(/^blob:/);
-  expect(downloadHref).toBe(renderedSrc);
+  const renderedSrc1 = await page.locator("#programVideo").getAttribute("src");
+  const downloadHref1 = await page.locator("#btnDownload").getAttribute("href");
+  expect(renderedSrc1).toMatch(/^blob:/);
+  expect(downloadHref1).toBe(renderedSrc1);
+
+  // Move clips around AFTER first render, resize duration, and click Render AGAIN -> updates composed video
+  const c0 = (await page.locator('#laneV1 .clip-block[data-index="0"]').boundingBox())!;
+  const c1 = (await page.locator('#laneV2 .clip-block[data-index="1"]').boundingBox())!;
+  await page.mouse.move(c0.x + c0.width / 2, c0.y + c0.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(c1.x + c1.width * 0.85, c0.y + c0.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator('#laneV1 .clip-block[data-index="0"] .clip-label')).toContainText("robot-03.webp");
+  await page.locator('#laneV1 .clip-block[data-index="0"]').click();
+  await page.evaluate(() => {
+    const dur = document.querySelector<HTMLInputElement>("#inspDur")!;
+    dur.value = "1.1";
+    dur.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  await page.click("#btnRender");
+  await expect(page.locator("#statusText")).toContainText("Rendered 1.6s", { timeout: 25000 });
+  await expect(page.locator("#viewProgram")).toHaveClass(/active/);
+  const renderedSrc2 = await page.locator("#programVideo").getAttribute("src");
+  const downloadHref2 = await page.locator("#btnDownload").getAttribute("href");
+  expect(renderedSrc2).toMatch(/^blob:/);
+  expect(renderedSrc2).not.toBe(renderedSrc1);
+  expect(downloadHref2).toBe(renderedSrc2);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

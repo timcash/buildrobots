@@ -354,11 +354,35 @@ try {
       null,
       { timeout: 30000 },
     );
-    const src = await page.locator("#programVideo").getAttribute("src");
-    const dl = await page.locator("#btnDownload").getAttribute("href");
-    assert(src?.startsWith("blob:"), `Expected blob: render src, got ${src}`);
-    assert(dl === src, "Download href not updated to rendered blob");
-    return `7/7 Tour passed + MediaRecorder rendered ${src.slice(0, 24)}...`;
+    const src1 = await page.locator("#programVideo").getAttribute("src");
+    const dl1 = await page.locator("#btnDownload").getAttribute("href");
+    assert(src1?.startsWith("blob:"), `Expected blob: render src, got ${src1}`);
+    assert(dl1 === src1, "Download href not updated to rendered blob");
+
+    // Drag-reorder clips AFTER first render, duplicate a video clip, and re-render -> composed video updates itself
+    const c0 = await page.locator('#laneV1 .clip-block[data-index="0"]').boundingBox();
+    const c1 = await page.locator('#laneV2 .clip-block[data-index="1"]').boundingBox();
+    await page.mouse.move(c0.x + c0.width / 2, c0.y + c0.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(c1.x + c1.width * 0.85, c0.y + c0.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await page.locator('#laneV1 .clip-block[data-index="0"]').click();
+    await page.click("#btnDupClip");
+    await page.click("#btnRender");
+    await page.waitForFunction(
+      (prevSrc) => {
+        const st = document.querySelector("#statusText")?.textContent || "";
+        const curSrc = document.querySelector("#programVideo")?.getAttribute("src") || "";
+        return st.includes("ready in Rendered MP4") && curSrc.startsWith("blob:") && curSrc !== prevSrc;
+      },
+      src1,
+      { timeout: 35000 },
+    );
+    const src2 = await page.locator("#programVideo").getAttribute("src");
+    const dl2 = await page.locator("#btnDownload").getAttribute("href");
+    assert(src2 && src2 !== src1, "Re-render after reorder/duplicate did not produce a new blob");
+    assert(dl2 === src2, "Download href not updated after second render");
+    return `7/7 Tour passed + rendered & re-rendered after reorder/duplicate (${src1.slice(0, 18)} -> ${src2.slice(0, 18)})`;
   });
 
   await step("Zero browser console or page errors", async () => {

@@ -134,10 +134,11 @@ function $<T extends HTMLElement>(sel: string): T {
 }
 
 function fmtTC(sec: number): string {
-  const s = Math.max(0, sec);
-  const mins = Math.floor(s / 60);
-  const secs = Math.floor(s % 60);
-  const frames = Math.floor((s - Math.floor(s)) * FPS);
+  const totalFrames = Math.max(0, Math.round(sec * FPS));
+  const frames = totalFrames % FPS;
+  const totalSecs = Math.floor(totalFrames / FPS);
+  const mins = Math.floor(totalSecs / 60);
+  const secs = totalSecs % 60;
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${pad(mins)}:${pad(secs)}:${pad(frames)}`;
 }
@@ -980,6 +981,7 @@ async function renderInBrowser(): Promise<void> {
   }
 
   stopLivePlay();
+  $<HTMLVideoElement>("#programVideo").pause();
   state.rendering = true;
   const btnRender = $<HTMLButtonElement>("#btnRender");
   btnRender.disabled = true;
@@ -990,6 +992,8 @@ async function renderInBrowser(): Promise<void> {
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
+  canvas.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;pointer-events:none;";
+  document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d")!;
 
   const bufA = document.createElement("canvas");
@@ -1004,22 +1008,29 @@ async function renderInBrowser(): Promise<void> {
 
   const mediaPool = new Map<string, HTMLVideoElement | HTMLImageElement>();
   let audioCtx: AudioContext | null = null;
+  let captureStream: MediaStream | null = null;
 
   try {
     showStatus(5, "Loading timeline clips for browser render...");
-    const uniqueIds = [...new Set(placed.map((c) => c.asset_id))];
-    for (let i = 0; i < uniqueIds.length; i++) {
-      const a = state.byId.get(uniqueIds[i]);
+    // Share <img> elements by asset_id, but give each video clip its own <video> keyed by clip.uid
+    // so duplicated or reordered clips sharing the same source video never collide during crossfades.
+    for (let i = 0; i < placed.length; i++) {
+      const c = placed[i];
+      const a = state.byId.get(c.asset_id);
       if (!a) continue;
       if (a.kind === "image") {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        await new Promise<void>((res, rej) => {
-          img.onload = () => res();
-          img.onerror = () => rej(new Error(`Failed to load ${a.title}`));
-          img.src = a.mediaUrl;
-        });
-        mediaPool.set(a.id, img);
+        let img = mediaPool.get(a.id) as HTMLImageElement | undefined;
+        if (!img) {
+          img = new Image();
+          img.crossOrigin = "anonymous";
+          await new Promise<void>((res, rej) => {
+            img!.onload = () => res();
+            img!.onerror = () => rej(new Error(`Failed to load ${a.title}`));
+            img!.src = a.mediaUrl;
+          });
+          mediaPool.set(a.id, img);
+        }
+        mediaPool.set(c.uid, img);
       } else {
         const vid = document.createElement("video");
         vid.crossOrigin = "anonymous";
@@ -1027,19 +1038,30 @@ async function renderInBrowser(): Promise<void> {
         vid.playsInline = true;
         vid.preload = "auto";
         await new Promise<void>((res, rej) => {
-          vid.onloadeddata = () => res();
-          vid.onerror = () => rej(new Error(`Failed to load ${a.title}`));
+          const timer = window.setTimeout(() => rej(new Error(`Timed out loading ${a.title}`)), 15_000);
+          vid.onloadeddata = () => { window.clearTimeout(timer); res(); };
+          vid.onerror = () => { window.clearTimeout(timer); rej(new Error(`Failed to load ${a.title}`)); };
           vid.src = a.mediaUrl;
         });
-        mediaPool.set(a.id, vid);
+        // Pre-seek trimmed video clips to their in-point (ss) before recording starts
+        const maxStart = Math.max(0, (vid.duration || a.duration || 10) - 0.1);
+        const startAt = Math.min(Math.max(0, Number(c.ss || 0)), maxStart);
+        if (startAt > 0.05) {
+          await new Promise<void>((res) => {
+            const timer = window.setTimeout(() => res(), 2500);
+            vid.addEventListener("seeked", () => { window.clearTimeout(timer); res(); }, { once: true });
+            try { vid.currentTime = startAt; } catch { window.clearTimeout(timer); res(); }
+          });
+        }
+        mediaPool.set(c.uid, vid);
       }
-      showStatus(5 + Math.round(((i + 1) / uniqueIds.length) * 15), `Loaded ${i + 1}/${uniqueIds.length} assets...`);
+      showStatus(5 + Math.round(((i + 1) / placed.length) * 15), `Loaded ${i + 1}/${placed.length} clips...`);
     }
 
     // Paint initial frame before creating captureStream so Chromium's CanvasCaptureHandler starts live
     ctx.fillStyle = "#070708";
     ctx.fillRect(0, 0, W, H);
-    const firstMedia = mediaPool.get(placed[0].asset_id);
+    const firstMedia = mediaPool.get(placed[0].uid) || mediaPool.get(placed[0].asset_id);
     if (firstMedia) {
       const mw = firstMedia instanceof HTMLVideoElement ? firstMedia.videoWidth : firstMedia.naturalWidth;
       const mh = firstMedia instanceof HTMLVideoElement ? firstMedia.videoHeight : firstMedia.naturalHeight;
@@ -1047,6 +1069,8 @@ async function renderInBrowser(): Promise<void> {
     }
 
     const stream = canvas.captureStream(FPS);
+    captureStream = stream;
+    const videoTrack = stream.getVideoTracks()[0] as (MediaStreamTrack & { requestFrame?: () => void }) | undefined;
     let hasLiveAudio = false;
 
     let audioKindGain: Record<string, GainNode> | null = null;
@@ -1134,22 +1158,26 @@ async function renderInBrowser(): Promise<void> {
 
     const activeVideos = new Map<string, HTMLVideoElement>();
     const syncClipVideo = (c: PlacedClip, t: number): HTMLVideoElement | HTMLImageElement | null => {
-      const m = mediaPool.get(c.asset_id) || null;
+      const m = mediaPool.get(c.uid) || mediaPool.get(c.asset_id) || null;
       if (!m) return null;
       if (m instanceof HTMLVideoElement) {
-        const target = Math.max(0, c.ss + (t - c.start));
+        const maxT = Math.max(0, (m.duration || 10) - 0.04);
+        const target = Math.min(maxT, Math.max(0, c.ss + (t - c.start)));
         if (!activeVideos.has(c.uid)) {
-          m.currentTime = target;
+          if (Math.abs(m.currentTime - target) > 0.08) {
+            try { m.currentTime = target; } catch { /* ignore */ }
+          }
           void m.play().catch(() => {});
           activeVideos.set(c.uid, m);
         } else if (Math.abs(m.currentTime - target) > 0.25) {
-          m.currentTime = target;
+          try { m.currentTime = target; } catch { /* ignore */ }
         }
       }
       return m;
     };
 
     recorder.start(250);
+    videoTrack?.requestFrame?.();
     const t0 = performance.now();
 
     await new Promise<void>((resolve) => {
@@ -1239,6 +1267,7 @@ async function renderInBrowser(): Promise<void> {
           ctx.fillRect(0, 0, W, H);
         }
 
+        videoTrack?.requestFrame?.();
         state.playheadSec = t;
         $("#playhead").style.left = `${t * state.pxPerSec}px`;
         $("#monitorTc").textContent = fmtTC(t);
@@ -1248,6 +1277,7 @@ async function renderInBrowser(): Promise<void> {
     });
 
     if (recorder.state === "recording") {
+      videoTrack?.requestFrame?.();
       recorder.stop();
     }
     const blob = await stopped;
@@ -1262,17 +1292,27 @@ async function renderInBrowser(): Promise<void> {
 
     const pv = $<HTMLVideoElement>("#programVideo");
     pv.src = state.renderedBlobUrl;
+    pv.currentTime = 0;
     pv.load();
+    setPlayhead(0, { selectActive: true, syncProgram: false, forceSeek: false });
     setMonitorTab("program");
     const dl = $<HTMLAnchorElement>("#btnDownload");
     dl.href = state.renderedBlobUrl;
     dl.download = "rosie-custom-edit.webm";
 
-    const mb = (blob.size / (1024 * 1024)).toFixed(1);
-    showStatus(100, `Rendered ${total.toFixed(1)}s (${mb} MB) — ready in Rendered MP4 & Menu → Download Video`);
+    const sizeLabel = blob.size >= 1024 * 1024
+      ? `${(blob.size / (1024 * 1024)).toFixed(1)} MB`
+      : `${Math.max(1, Math.round(blob.size / 1024))} KB`;
+    showStatus(100, `Rendered ${total.toFixed(1)}s (${sizeLabel}) — ready in Rendered MP4 & Menu → Download Video`);
   } catch (err) {
     showStatus(100, `Render error: ${String((err as Error)?.message || err)}`, null, true);
   } finally {
+    if (captureStream) {
+      for (const track of captureStream.getTracks()) {
+        try { track.stop(); } catch { /* ignore */ }
+      }
+    }
+    canvas.remove();
     for (const m of mediaPool.values()) {
       if (m instanceof HTMLVideoElement) m.pause();
     }
