@@ -18,6 +18,7 @@
     "tour:live": "node scripts/live-tour.mjs",
     "tour:demo": "node scripts/live-tour.mjs --headed",
     "tour:render-once": "node scripts/live-tour.mjs --headed --include-render",
+    "test:prod-infra": "node scripts/prod-infra-e2e.mjs",
     "bench:components": "playwright test -c test/bench/playwright.config.ts",
     "video:weld": "node video/weld-timeline.mjs",
     "check": "npm test && npm run build && wrangler deploy --dry-run",
