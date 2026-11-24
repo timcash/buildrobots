@@ -61,30 +61,40 @@
 
       <section class="panel monitor-panel">
         <div class="monitor-tabs">
-          <button class="mtab active" data-mtab="program">Video</button>
-          <button class="mtab" data-mtab="mix">Blend Preview</button>
+          <button class="mtab active" data-mtab="live">Video</button>
+          <button class="mtab" data-mtab="program">Rendered MP4</button>
           <button class="mtab" data-mtab="source">Source</button>
           <div class="monitor-tc" id="monitorTc">00:00:00</div>
         </div>
 
         <div class="monitor-stage">
-          <div class="stage-view active" id="viewProgram">
+          <!-- LIVE SYNCED TIMELINE VIDEO VIEW -->
+          <div class="stage-view active" id="viewLive">
+            <div class="live-viewport" id="liveViewport">
+              <div class="live-layer" id="liveLayerA">
+                <video id="liveVidA" muted playsinline preload="auto" class="hidden"></video>
+                <img id="liveImgA" class="hidden" alt="" />
+              </div>
+              <div class="live-layer" id="liveLayerB">
+                <video id="liveVidB" muted playsinline preload="auto" class="hidden"></video>
+                <img id="liveImgB" class="hidden" alt="" />
+              </div>
+              <div class="live-empty hidden" id="liveEmpty">Add clips to the timeline</div>
+            </div>
+            <div class="transport-bar">
+              <button class="btn btn-sm" id="btnLivePlay">Play</button>
+              <button class="btn btn-sm" id="btnStepPrev">-1f</button>
+              <button class="btn btn-sm" id="btnStepNext">+1f</button>
+              <input type="range" id="liveScrubber" min="0" max="100" value="0" step="1" aria-label="Video timeline scrubber" />
+            </div>
+          </div>
+
+          <!-- RENDERED OUTPUT PLAYER -->
+          <div class="stage-view" id="viewProgram">
             <video id="programVideo" controls playsinline preload="metadata" poster="/video/rosie-showcase-poster.webp" src="/video/rosie-showcase.mp4"></video>
           </div>
 
-          <div class="stage-view" id="viewMix">
-            <div class="mix-viewport" id="mixViewport">
-              <div class="mix-layer" id="mixLayerA"></div>
-              <div class="mix-layer" id="mixLayerB"></div>
-            </div>
-            <div class="mix-controls">
-              <button class="btn btn-sm" id="btnMixPlay">Play</button>
-              <button class="btn btn-sm" id="btnStepPrev">-1f</button>
-              <button class="btn btn-sm" id="btnStepNext">+1f</button>
-              <input type="range" id="mixScrubber" min="0" max="100" value="0" step="1" />
-            </div>
-          </div>
-
+          <!-- SOURCE CLIP PREVIEW -->
           <div class="stage-view" id="viewSource">
             <div class="source-viewport" id="sourceViewport">
               <video id="sourceVideo" controls playsinline class="hidden"></video>
@@ -122,7 +132,9 @@
             <div class="track-lane lane-mix" id="laneMix"></div>
             <div class="track-lane lane-v2" id="laneV2"></div>
             <div class="track-lane lane-a1" id="laneA1"></div>
+            <div class="drop-indicator hidden" id="dropIndicator"></div>
             <div class="playhead" id="playhead">
+              <div class="playhead-handle" id="playheadHandle" title="Drag playhead"></div>
               <div class="playhead-line"></div>
             </div>
           </div>
