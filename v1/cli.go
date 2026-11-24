@@ -32,6 +32,8 @@ Actions:
   deploy    Build and copy artifacts to deploy/local
   dev       Start the test dashboard without running tests
   tour      Run the live chromedp/CDP interactive teaching tour of buildrobots.us
+  render-test Start a live shareable webpage and run automated tests for /render/
+  render-worker Run an isolated Claude/Codex + Vast.ai pull-worker against buildrobots.us
   help      Show this help
 
 Examples:
@@ -44,6 +46,7 @@ Examples:
   ./rosie.sh buildrobots v1 clean
   ./rosie.sh buildrobots v1 deploy
   ./rosie.sh buildrobots v1 dev --port 5192
+  ./rosie.sh buildrobots v1 render-test --port 5195
 `
 
 var runExternalCommand = runExternal
@@ -105,6 +108,10 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		err = runDev(args[1:], stdout, stderr)
 	case "tour":
 		err = runTour(args[1:], stdout, stderr)
+	case "render-test":
+		err = runRenderTest(args[1:], stdout, stderr)
+	case "render-worker":
+		err = runRenderWorker(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown action %q\n\n%s", args[0], usage)
 		return 2
@@ -643,6 +650,24 @@ func runTour(args []string, stdout, stderr io.Writer) error {
 		return err
 	}
 	scriptArgs := append([]string{filepath.Join("scripts", "live-tour.mjs")}, args...)
+	return runExternalCommand(root, stdout, stderr, "node", scriptArgs...)
+}
+
+func runRenderTest(args []string, stdout, stderr io.Writer) error {
+	root, err := projectRoot()
+	if err != nil {
+		return err
+	}
+	scriptArgs := append([]string{filepath.Join("scripts", "render-live-test.mjs")}, args...)
+	return runExternalCommand(root, stdout, stderr, "node", scriptArgs...)
+}
+
+func runRenderWorker(args []string, stdout, stderr io.Writer) error {
+	root, err := projectRoot()
+	if err != nil {
+		return err
+	}
+	scriptArgs := append([]string{filepath.Join("scripts", "render-worker.mjs")}, args...)
 	return runExternalCommand(root, stdout, stderr, "node", scriptArgs...)
 }
 

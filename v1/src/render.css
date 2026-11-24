@@ -157,6 +157,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   border: 0;
   background: var(--paper);
 }
@@ -888,7 +889,7 @@ a:focus-visible {
     font-size: 11px;
   }
   .gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     padding: max(56px, calc(env(safe-area-inset-top) + 48px)) 10px 10px;
   }

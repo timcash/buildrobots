@@ -460,7 +460,7 @@ export async function runLiveTour(rawArgv = process.argv.slice(2)) {
       await showTeachingHud(cdp, ch, `Render Studio loaded ${cardCount} scenes with borderless gallery & live bottom queue.`, "#gallery-queue-slot");
       await sleep(beatMs);
 
-      const loopBtn = page.locator("#loop-toggle");
+      const loopBtn = page.locator("#toggle-gallery-loops");
       if (await loopBtn.count()) {
         await loopBtn.click();
         await sleep(Math.min(beatMs, 600));

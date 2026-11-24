@@ -499,13 +499,23 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
   assert.equal(row.upstream_status, 202);
   assert.equal(row.response_text, "Rendered servomotor cleanly.");
 
-  // Even when Legion is unreachable, the chat attempt is still logged in D1 with error metadata.
-  const offlineEnv = makeEnv({
+  // Without LEGION_RENDER_ORIGIN, /api/render/prompt queues directly in Cloudflare D1 (no Legion needed),
+  // /api/render/health reports healthy cloudflare-d1 mode, and /api/render/jobs/:id reads & updates the D1 job.
+  const d1OnlyEnv = makeEnv({
     LEGION_RENDER_ORIGIN: "",
     CF_ACCESS_TEAM_DOMAIN: "amr-chat-test.cloudflareaccess.com",
     CF_ACCESS_AUD: "chat-aud-123",
   });
-  const offlineReq = new Request("https://buildrobots.us/api/render/prompt", {
+  const d1Health = await handleRenderApi(new Request("https://buildrobots.us/api/render/health"), d1OnlyEnv, mockFetch);
+  assert.equal(d1Health.status, 200);
+  assert.deepEqual(await d1Health.json(), {
+    ok: true,
+    mode: "cloudflare-d1",
+    queued: 0,
+    autoscale: { configured: false, idle_shutdown_seconds: 120 },
+  });
+
+  const d1PromptReq = new Request("https://buildrobots.us/api/render/prompt", {
     method: "POST",
     headers: {
       Origin: "https://buildrobots.us",
@@ -514,25 +524,74 @@ test("/api/render/prompt logs chats to Cloudflare D1 with user_id, ip_address, g
       "CF-Connecting-IP": "203.0.113.9",
       "CF-IPCountry": "CA",
     },
-    body: JSON.stringify({ scene_id: "reducer-1", blend: "reducer.blend", prompt: "Increase contrast" }),
+    body: JSON.stringify({ scene_id: "reducer-1", blend: "reducer.blend", model: "haiku", effort: "low", prompt: "Increase contrast" }),
   });
-  const offlineRes = await handleRenderApi(offlineReq, offlineEnv, mockFetch);
-  assert.equal(offlineRes.status, 503);
-  const offlineList = await handleRenderApi(
-    new Request("https://buildrobots.us/api/render/chats", { headers: { Cookie: `CF_Authorization=${jwt}` } }),
-    offlineEnv,
+  const d1PromptRes = await handleRenderApi(d1PromptReq, d1OnlyEnv, mockFetch);
+  assert.equal(d1PromptRes.status, 202);
+  const d1PromptBody = (await d1PromptRes.json()) as { ok: boolean; mode: string; job: { id: string; status: string } };
+  assert.equal(d1PromptBody.ok, true);
+  assert.equal(d1PromptBody.mode, "cloudflare-d1");
+  assert.equal(d1PromptBody.job.status, "queued");
+  assert.ok(d1PromptBody.job.id.length > 0);
+
+  const d1JobGet = await handleRenderApi(
+    new Request(`https://buildrobots.us/api/render/jobs/${d1PromptBody.job.id}`, { headers: { Cookie: `CF_Authorization=${jwt}` } }),
+    d1OnlyEnv,
     mockFetch,
   );
-  const offlineData = (await offlineList.json()) as {
-    chats: Array<{ user_id: string; ip_address: string; country: string; status: string; error: string; prompt: string }>;
+  assert.equal(d1JobGet.status, 200);
+  assert.equal(((await d1JobGet.json()) as { job: { status: string } }).job.status, "queued");
+
+  const d1JobUpdate = await handleRenderApi(
+    new Request(`https://buildrobots.us/api/render/jobs/${d1PromptBody.job.id}`, {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: `CF_Authorization=${jwt}` },
+      body: JSON.stringify({ status: "completed", log: "Rendered via remote worker without Legion." }),
+    }),
+    d1OnlyEnv,
+    mockFetch,
+  );
+  assert.equal(d1JobUpdate.status, 200);
+  assert.equal(((await d1JobUpdate.json()) as { job: { status: string } }).job.status, "completed");
+
+  const d1List = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/chats", { headers: { Cookie: `CF_Authorization=${jwt}` } }),
+    d1OnlyEnv,
+    mockFetch,
+  );
+  const d1Data = (await d1List.json()) as {
+    chats: Array<{ user_id: string; ip_address: string; country: string; status: string; response_text: string; prompt: string }>;
   };
-  assert.equal(offlineData.chats.length, 1);
-  assert.equal(offlineData.chats[0].user_id, "user-uuid-42");
-  assert.equal(offlineData.chats[0].ip_address, "203.0.113.9");
-  assert.equal(offlineData.chats[0].country, "CA");
-  assert.equal(offlineData.chats[0].status, "error");
-  assert.match(offlineData.chats[0].error, /not configured/i);
-  assert.equal(offlineData.chats[0].prompt, "Increase contrast");
+  assert.equal(d1Data.chats.length, 1);
+  assert.equal(d1Data.chats[0].user_id, "user-uuid-42");
+  assert.equal(d1Data.chats[0].ip_address, "203.0.113.9");
+  assert.equal(d1Data.chats[0].country, "CA");
+  assert.equal(d1Data.chats[0].status, "completed");
+  assert.match(d1Data.chats[0].response_text, /without Legion/i);
+  assert.equal(d1Data.chats[0].prompt, "Increase contrast");
+
+  // If an optional external origin returns non-JSON (e.g. Cloudflare 530 "error code: 1016"),
+  // the Worker MUST return valid JSON instead of forwarding plain text that breaks res.json().
+  const brokenUpstreamEnv = makeEnv({ LEGION_RENDER_ORIGIN: "https://dead-tunnel.trycloudflare.com" });
+  const cf530Fetch: typeof fetch = async () =>
+    new Response("error code: 1016", { status: 530, headers: { "Content-Type": "text/plain; charset=UTF-8" } });
+  const badHealth = await handleRenderApi(new Request("https://buildrobots.us/api/render/health"), brokenUpstreamEnv, cf530Fetch);
+  assert.equal(badHealth.status, 503);
+  assert.match(badHealth.headers.get("Content-Type") || "", /application\/json/);
+  assert.match(((await badHealth.json()) as { error: string }).error, /1016/);
+
+  const badPrompt = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/prompt", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json" },
+      body: JSON.stringify({ scene_id: "reducer-1", blend: "reducer.blend", model: "haiku", effort: "low", prompt: "Test" }),
+    }),
+    brokenUpstreamEnv,
+    cf530Fetch,
+  );
+  assert.equal(badPrompt.status, 503);
+  assert.match(badPrompt.headers.get("Content-Type") || "", /application\/json/);
+  assert.match(((await badPrompt.json()) as { error: string }).error, /1016/);
 });
 
 test("POST /api/render/chats saves multi-user component chats in D1 and GET /api/render/queue shows active jobs globally and per component", async () => {
@@ -1508,4 +1567,302 @@ test("owner-only /admin/ page auto-emails invites into D1 allowlist, enforces pr
     env,
   );
   assert.equal(revokedSession.status, 401);
+});
+
+test("live shareable /render/ test automation CLI parses flags cleanly and live-tour uses #toggle-gallery-loops", async () => {
+  const liveTourSrc = readFileSync(new URL("../scripts/live-tour.mjs", import.meta.url), "utf8");
+  assert.match(liveTourSrc, /#toggle-gallery-loops/);
+  assert.doesNotMatch(liveTourSrc, /#loop-toggle/);
+
+  const liveRenderModulePath = "../scripts/render-live-test.mjs";
+  const { RENDER_TEST_STEPS, parseRenderLiveArgs } = (await import(liveRenderModulePath)) as {
+    RENDER_TEST_STEPS: Array<{ id: string; title: string; description: string }>;
+    parseRenderLiveArgs: (argv: string[]) => {
+      host: string;
+      port: number;
+      workerPort: number;
+      autoRun: boolean;
+      headed: boolean;
+      fast: boolean;
+      origin: string;
+    };
+  };
+
+  assert.equal(RENDER_TEST_STEPS.length, 8);
+  assert.deepEqual(
+    RENDER_TEST_STEPS.map((s) => s.id),
+    [
+      "gallery-load",
+      "gallery-loops",
+      "hide-unhide-d1",
+      "stage-model-routing",
+      "team-chat-d1",
+      "thumbnail-scrubber-d1",
+      "render-prompt-queue",
+      "mobile-layout",
+    ],
+  );
+
+  const defaults = parseRenderLiveArgs([]);
+  assert.equal(defaults.host, "0.0.0.0");
+  assert.equal(defaults.port, 5195);
+  assert.equal(defaults.workerPort, 5196);
+  assert.equal(defaults.autoRun, false);
+  assert.equal(defaults.headed, false);
+
+  const parsed = parseRenderLiveArgs([
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "5201",
+    "--worker-port",
+    "5202",
+    "--auto-run",
+    "--fast",
+    "--origin",
+    "https://buildrobots.us/",
+  ]);
+  assert.equal(parsed.host, "127.0.0.1");
+  assert.equal(parsed.port, 5201);
+  assert.equal(parsed.workerPort, 5202);
+  assert.equal(parsed.autoRun, true);
+  assert.equal(parsed.fast, true);
+  assert.equal(parsed.origin, "https://buildrobots.us");
+});
+
+test("isolated render worker claims only claude/codex D1 jobs via X-Render-Token, builds official CLI harnesses, and /generate/ separates Higgsfield", async () => {
+  const env = makeEnv({ RENDER_AGENT_TOKEN: "worker-secret-token-123" });
+
+  // Queue a grok job (should be skipped by claude/codex worker) and a claude + codex job.
+  for (const [model, effort, prompt] of [
+    ["grok-4.7", "high", "Grok edit"],
+    ["opus", "high", "Edit bevels and render on Vast.ai"],
+    ["gpt-6.2-sol", "medium", "Adjust shader roughness and render on Vast.ai"],
+  ]) {
+    const res = await handleRenderApi(
+      new Request("https://buildrobots.us/api/render/prompt", {
+        method: "POST",
+        headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json" },
+        body: JSON.stringify({ scene_id: "ai-chips-loop", blend: "ai-chips-loop.blend", model, effort, prompt }),
+      }),
+      env,
+    );
+    assert.equal(res.status, 202);
+  }
+
+  // Missing token is rejected 401 when RENDER_AGENT_TOKEN is configured.
+  const noTokenClaim = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/jobs/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ agents: ["claude", "codex"], worker_id: "gcp-vm-1" }),
+    }),
+    env,
+  );
+  assert.equal(noTokenClaim.status, 401);
+
+  // Worker 1 claims the Claude job atomically.
+  const claim1 = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/jobs/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Render-Token": "worker-secret-token-123" },
+      body: JSON.stringify({ agents: ["claude", "codex"], worker_id: "gcp-vm-1" }),
+    }),
+    env,
+  );
+  assert.equal(claim1.status, 200);
+  const body1 = (await claim1.json()) as { job: { id: string; agent: string; model: string; status: string } };
+  assert.equal(body1.job.agent, "claude");
+  assert.equal(body1.job.status, "running");
+
+  // Worker 2 claims the Codex job (never double-claims Worker 1's job, skips grok).
+  const claim2 = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/jobs/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Render-Token": "worker-secret-token-123" },
+      body: JSON.stringify({ agents: ["claude", "codex"], worker_id: "gcp-vm-2" }),
+    }),
+    env,
+  );
+  const body2 = (await claim2.json()) as { job: { id: string; agent: string; status: string } };
+  assert.equal(body2.job.agent, "codex");
+  assert.notEqual(body2.job.id, body1.job.id);
+
+  // Third claim returns null because only the grok job remains queued.
+  const claim3 = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/jobs/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Render-Token": "worker-secret-token-123" },
+      body: JSON.stringify({ agents: ["claude", "codex"], worker_id: "gcp-vm-3" }),
+    }),
+    env,
+  );
+  assert.equal(((await claim3.json()) as { job: unknown }).job, null);
+
+  // Verify isolated pull-worker builds official claude and codex CLI invocations and rejects others.
+  const workerModulePath = "../scripts/render-worker.mjs";
+  const { buildHarnessInvocation } = (await import(workerModulePath)) as {
+    buildHarnessInvocation: (job: { id: string; agent: string; model: string; effort: string; blend: string; prompt: string }) => {
+      bin: string;
+      args: string[];
+    };
+  };
+  const claudeCmd = buildHarnessInvocation({
+    id: body1.job.id,
+    agent: "claude",
+    model: "opus",
+    effort: "high",
+    blend: "ai-chips-loop.blend",
+    prompt: "Edit bevels",
+  });
+  assert.equal(claudeCmd.bin, "claude");
+  assert.ok(claudeCmd.args.includes("-p"));
+  assert.ok(claudeCmd.args.includes("--model"));
+  assert.ok(claudeCmd.args.includes("opus"));
+  assert.ok(claudeCmd.args.includes("--effort"));
+
+  const codexCmd = buildHarnessInvocation({
+    id: body2.job.id,
+    agent: "codex",
+    model: "gpt-6.2-sol",
+    effort: "medium",
+    blend: "ai-chips-loop.blend",
+    prompt: "Adjust roughness",
+  });
+  assert.equal(codexCmd.bin, "codex");
+  assert.equal(codexCmd.args[0], "exec");
+  assert.ok(codexCmd.args.includes("--model"));
+  assert.ok(codexCmd.args.includes("gpt-6.2-sol"));
+
+  assert.throws(() =>
+    buildHarnessInvocation({
+      id: "x",
+      agent: "grok-build",
+      model: "grok-4.7",
+      effort: "high",
+      blend: "a.blend",
+      prompt: "nope",
+    }),
+  );
+
+  // Separate /generate/ page exists, is protected behind auth, and /admin/ UI no longer exposes Higgsfield.
+  const generateHtml = readFileSync(new URL("../generate/index.html", import.meta.url), "utf8");
+  const adminSrc = readFileSync(new URL("../src/admin.ts", import.meta.url), "utf8");
+  assert.match(generateHtml, /id="generate-app"/);
+  assert.doesNotMatch(adminSrc, /Higgsfield Today|invite-max-higgs|global-higgs/);
+
+  const accessEnv = makeEnv({
+    CF_ACCESS_TEAM_DOMAIN: "amr-test.cloudflareaccess.com",
+    CF_ACCESS_AUD: "test-aud-tag",
+  });
+  const unauthGen = await worker.fetch(new Request("https://buildrobots.us/generate/"), accessEnv);
+  assert.equal(unauthGen.status, 401);
+});
+
+test("on-demand scale-to-zero wakes GCP VM on queued claude/codex jobs and worker shuts down after 2 minutes idle", async () => {
+  // 1. Worker GCP Compute Engine RS256 wake-up on POST /api/render/prompt.
+  const keyPair = await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"],
+  );
+  const pkcs8 = Buffer.from(await crypto.subtle.exportKey("pkcs8", keyPair.privateKey)).toString("base64");
+  const pem = `-----BEGIN PRIVATE KEY-----\n${pkcs8.match(/.{1,64}/g)!.join("\n")}\n-----END PRIVATE KEY-----\n`;
+
+  const calledUrls: string[] = [];
+  const mockGcpFetch: typeof fetch = async (input) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    calledUrls.push(url);
+    if (url.includes("oauth2.googleapis.com/token")) {
+      return new Response(JSON.stringify({ access_token: "ya29.test-token" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (url.includes("/instances/render-vm-1/start")) {
+      return new Response(JSON.stringify({ status: "RUNNING" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+
+  const gcpEnv = makeEnv({
+    GCP_RENDER_PROJECT: "amr-robotics-prod",
+    GCP_RENDER_ZONE: "us-central1-a",
+    GCP_RENDER_INSTANCE: "render-vm-1",
+    GCP_RENDER_SA_JSON: JSON.stringify({
+      client_email: "render-waker@amr-robotics-prod.iam.gserviceaccount.com",
+      private_key: pem,
+    }),
+  });
+
+  const healthRes = await handleRenderApi(new Request("https://buildrobots.us/api/render/health"), gcpEnv, mockGcpFetch);
+  const healthBody = (await healthRes.json()) as { autoscale: { configured: boolean; idle_shutdown_seconds: number } };
+  assert.equal(healthBody.autoscale.configured, true);
+  assert.equal(healthBody.autoscale.idle_shutdown_seconds, 120);
+
+  const promptRes = await handleRenderApi(
+    new Request("https://buildrobots.us/api/render/prompt", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json" },
+      body: JSON.stringify({ scene_id: "ai-chips-loop", blend: "ai-chips-loop.blend", model: "opus", effort: "high", prompt: "Render on Vast.ai" }),
+    }),
+    gcpEnv,
+    mockGcpFetch,
+  );
+  assert.equal(promptRes.status, 202);
+  const promptBody = (await promptRes.json()) as { autoscale_triggered: boolean };
+  assert.equal(promptBody.autoscale_triggered, true);
+  assert.ok(calledUrls.some((u) => u.includes("oauth2.googleapis.com/token")));
+  assert.ok(
+    calledUrls.some((u) =>
+      u.includes("compute.googleapis.com/compute/v1/projects/amr-robotics-prod/zones/us-central1-a/instances/render-vm-1/start"),
+    ),
+  );
+
+  // 2. Isolated render-worker defaults to 120s idle auto-shutdown and invokes shutdown hook when > 2 minutes pass with no job.
+  const workerModulePath = "../scripts/render-worker.mjs";
+  const { DEFAULT_IDLE_SHUTDOWN_MS, parseRenderWorkerArgs, runRenderWorker } = (await import(workerModulePath)) as {
+    DEFAULT_IDLE_SHUTDOWN_MS: number;
+    parseRenderWorkerArgs: (argv: string[]) => { idleShutdownMs: number; selfShutdown: boolean };
+    runRenderWorker: (
+      argv: string[],
+      deps: {
+        fetchFn: typeof fetch;
+        nowFn: () => number;
+        sleepFn: (ms: number) => Promise<void>;
+        onIdleShutdown: (info: { workerId: string; idleMs: number; jobsExecuted: number }) => Promise<void>;
+      },
+    ) => Promise<{ reason: string; jobsExecuted: number }>;
+  };
+
+  assert.equal(DEFAULT_IDLE_SHUTDOWN_MS, 120_000);
+  assert.equal(parseRenderWorkerArgs([]).idleShutdownMs, 120_000);
+  assert.equal(parseRenderWorkerArgs(["--idle-shutdown-sec", "120", "--self-shutdown"]).selfShutdown, true);
+
+  let fakeNow = 1_000_000;
+  let shutdownCalled = false;
+  let shutdownIdleMs = 0;
+  const result = await runRenderWorker(["--origin", "https://buildrobots.us", "--poll-ms", "30000", "--idle-shutdown-sec", "120"], {
+    fetchFn: async () =>
+      new Response(JSON.stringify({ ok: true, job: null }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    nowFn: () => fakeNow,
+    sleepFn: async (ms) => {
+      fakeNow += ms;
+    },
+    onIdleShutdown: async (info) => {
+      shutdownCalled = true;
+      shutdownIdleMs = info.idleMs;
+    },
+  });
+
+  assert.equal(result.reason, "idle-shutdown");
+  assert.equal(result.jobsExecuted, 0);
+  assert.equal(shutdownCalled, true);
+  assert.ok(shutdownIdleMs >= 120_000, `expected >= 120000ms idle before shutdown, got ${shutdownIdleMs}`);
 });

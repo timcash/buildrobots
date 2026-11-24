@@ -25,10 +25,64 @@ func TestRunHelpDocumentsActions(t *testing.T) {
 	if code := Run([]string{"help"}, &stdout, &stderr); code != 0 {
 		t.Fatalf("Run(help) code = %d, stderr = %s", code, stderr.String())
 	}
-	for _, action := range []string{"install", "lint", "format", "build", "test", "clean", "deploy", "dev"} {
+	for _, action := range []string{"install", "lint", "format", "build", "test", "clean", "deploy", "dev", "render-test"} {
 		if !strings.Contains(stdout.String(), action) {
 			t.Fatalf("help is missing %q:\n%s", action, stdout.String())
 		}
+	}
+}
+
+func TestRunRenderTestDispatchesLiveScript(t *testing.T) {
+	root := newFixtureRoot(t)
+	withWorkingDirectory(t, root)
+
+	previous := runExternalCommand
+	var gotName string
+	var gotArgs []string
+	runExternalCommand = func(_ string, _, _ io.Writer, name string, args ...string) error {
+		gotName = name
+		gotArgs = append([]string(nil), args...)
+		return nil
+	}
+	t.Cleanup(func() { runExternalCommand = previous })
+
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"render-test", "--port", "5195", "--auto-run"}, &stdout, &stderr); code != 0 {
+		t.Fatalf("Run(render-test) code = %d, stderr = %s", code, stderr.String())
+	}
+	if gotName != "node" {
+		t.Fatalf("render-test command = %q, want node", gotName)
+	}
+	wantScript := filepath.Join("scripts", "render-live-test.mjs")
+	if len(gotArgs) != 4 || gotArgs[0] != wantScript || gotArgs[1] != "--port" || gotArgs[2] != "5195" || gotArgs[3] != "--auto-run" {
+		t.Fatalf("render-test args = %#v, want [%q --port 5195 --auto-run]", gotArgs, wantScript)
+	}
+}
+
+func TestRunRenderWorkerDispatchesPullWorker(t *testing.T) {
+	root := newFixtureRoot(t)
+	withWorkingDirectory(t, root)
+
+	previous := runExternalCommand
+	var gotName string
+	var gotArgs []string
+	runExternalCommand = func(_ string, _, _ io.Writer, name string, args ...string) error {
+		gotName = name
+		gotArgs = append([]string(nil), args...)
+		return nil
+	}
+	t.Cleanup(func() { runExternalCommand = previous })
+
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"render-worker", "--once", "--dry-run"}, &stdout, &stderr); code != 0 {
+		t.Fatalf("Run(render-worker) code = %d, stderr = %s", code, stderr.String())
+	}
+	if gotName != "node" {
+		t.Fatalf("render-worker command = %q, want node", gotName)
+	}
+	wantScript := filepath.Join("scripts", "render-worker.mjs")
+	if len(gotArgs) != 3 || gotArgs[0] != wantScript || gotArgs[1] != "--once" || gotArgs[2] != "--dry-run" {
+		t.Fatalf("render-worker args = %#v, want [%q --once --dry-run]", gotArgs, wantScript)
 	}
 }
 

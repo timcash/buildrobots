@@ -37,7 +37,7 @@ interface JobOutput {
 
 interface RenderJob {
   id: string;
-  status: "running" | "completed" | "failed";
+  status: "queued" | "running" | "completed" | "failed";
   exitCode?: number | null;
   log?: string;
   logTail?: string;
@@ -463,12 +463,35 @@ function startPolling(jobId: string): void {
   }, 1800);
 }
 
+async function readJsonPayload<T>(res: Response): Promise<{ data: T | null; rawText: string }> {
+  const rawText = await res.text();
+  if (!rawText.trim()) return { data: null, rawText };
+  try {
+    return { data: JSON.parse(rawText) as T, rawText };
+  } catch {
+    return { data: null, rawText };
+  }
+}
+
+function formatApiError(status: number, payloadError: string | undefined, rawText: string): string {
+  if (payloadError && payloadError.trim()) return payloadError.trim();
+  const trimmed = rawText.replace(/\s+/g, " ").trim();
+  const cfError = /^error code:\s*(\d+)/i.exec(trimmed);
+  if (cfError) {
+    return `Render backend is offline (Cloudflare error ${cfError[1]}, HTTP ${status}).`;
+  }
+  if (trimmed && !/^</.test(trimmed)) {
+    return `HTTP ${status}: ${trimmed.slice(0, 180)}`;
+  }
+  return `Request failed (HTTP ${status}).`;
+}
+
 async function pollJob(jobId: string): Promise<void> {
   try {
     const res = await fetch(`/api/render/jobs/${encodeURIComponent(jobId)}`, { cache: "no-store" });
     if (!res.ok) return;
-    const data = (await res.json()) as { job?: RenderJob };
-    if (!data.job) return;
+    const { data } = await readJsonPayload<{ job?: RenderJob }>(res);
+    if (!data?.job) return;
     activeJob = data.job;
     const latestOutput = data.job.outputs?.at(-1);
     if (latestOutput) {
@@ -482,7 +505,7 @@ async function pollJob(jobId: string): Promise<void> {
         }
       }
     }
-    if (data.job.status !== "running") {
+    if (data.job.status !== "running" && data.job.status !== "queued") {
       stopPolling();
       sending = false;
       void refreshQueue();
@@ -552,9 +575,9 @@ async function submitTeamChat(): Promise<void> {
         message: promptText.trim(),
       }),
     });
-    const payload = (await res.json()) as { chat?: RenderChatEntry; error?: string };
-    if (!res.ok) {
-      throw new Error(payload.error || `HTTP ${res.status}`);
+    const { data: payload, rawText } = await readJsonPayload<{ chat?: RenderChatEntry; error?: string }>(res);
+    if (!res.ok || !payload) {
+      throw new Error(formatApiError(res.status, payload?.error, rawText));
     }
     promptText = "";
     const inputEl = root?.querySelector<HTMLInputElement>("#hud-prompt");
@@ -592,15 +615,18 @@ async function submitPrompt(): Promise<void> {
         prompt: promptText.trim(),
       }),
     });
-    const payload = (await res.json()) as { job?: RenderJob; error?: string };
-    if (!res.ok) {
-      throw new Error(payload.error || `HTTP ${res.status}`);
+    const { data: payload, rawText } = await readJsonPayload<{ job?: RenderJob; error?: string }>(res);
+    if (!res.ok || !payload) {
+      throw new Error(formatApiError(res.status, payload?.error, rawText));
     }
     promptText = "";
     const inputEl = root?.querySelector<HTMLInputElement>("#hud-prompt");
     if (inputEl) inputEl.value = "";
     if (payload.job) {
       activeJob = payload.job;
+      if (payload.job.status === "queued") {
+        sending = false;
+      }
       startPolling(payload.job.id);
     } else {
       sending = false;
@@ -788,6 +814,15 @@ function renderStageStatus(): void {
     const logText = activeJob?.log || activeJob?.logTail || "";
     if (errorText) {
       statusSlot.innerHTML = `<button type="button" class="hud-status error" id="toggle-log">${esc(errorText)}</button>`;
+    } else if (activeJob?.status === "queued") {
+      const modelLabel = getRenderModelOption(selectedModelId).label;
+      statusSlot.innerHTML = `
+        <button type="button" class="hud-status" id="toggle-log">
+          <span class="hud-pulse"></span>
+          <span>Queued ${esc(modelLabel)} (${esc(EFFORT_LABELS[selectedEffort])}) · click for log</span>
+        </button>
+        ${showLog && logText ? `<pre class="hud-log">${esc(logText)}</pre>` : ""}
+      `;
     } else if (activeJob?.status === "running" || sending) {
       const modelLabel = getRenderModelOption(selectedModelId).label;
       statusSlot.innerHTML = `

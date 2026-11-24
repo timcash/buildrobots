@@ -191,24 +191,6 @@ function renderUsersHtml(): string {
                 aria-label="Max Vast.ai minutes per day for ${esc(u.email)}"
               />
             </div>
-
-            <div class="usage-box">
-              <div class="usage-head">
-                <span>Higgsfield min / day</span>
-                <span class="usage-val">${u.today_usage.higgsfield_minutes} / ${u.effective_limits.exempt ? "∞" : u.effective_limits.max_higgsfield_minutes_per_day}m</span>
-              </div>
-              <input
-                type="number"
-                min="0"
-                max="100000"
-                class="usage-input"
-                data-limit-field="higgsfield"
-                data-email="${esc(u.email)}"
-                placeholder="Default (${overview!.settings.default_max_higgsfield_minutes_per_day})"
-                value="${u.max_higgsfield_minutes_per_day !== null ? String(u.max_higgsfield_minutes_per_day) : ""}"
-                aria-label="Max Higgsfield minutes per day for ${esc(u.email)}"
-              />
-            </div>
           </div>
 
           <div class="user-card-actions">
@@ -276,9 +258,9 @@ function renderApp(): void {
             <div class="stat-cell"><span class="stat-val">${overview.users.length}</span><span class="stat-lbl">Users</span></div>
             <div class="stat-cell"><span class="stat-val">${overview.totals_today.prompts}</span><span class="stat-lbl">Prompts Today</span></div>
             <div class="stat-cell"><span class="stat-val">${overview.totals_today.vast_minutes}m</span><span class="stat-lbl">Vast.ai Today</span></div>
-            <div class="stat-cell"><span class="stat-val">${overview.totals_today.higgsfield_minutes}m</span><span class="stat-lbl">Higgsfield Today</span></div>
           </div>
           <a class="btn primary" href="/render/">Render Studio</a>
+          <a class="btn" href="/generate/">Generate</a>
           <a class="btn" href="/user/">Account</a>
         </div>
       </header>
@@ -308,10 +290,6 @@ function renderApp(): void {
                   <label for="invite-max-vast">Vast min/day</label>
                   <input id="invite-max-vast" type="number" min="0" max="100000" placeholder="${s.default_max_vast_minutes_per_day}" />
                 </div>
-                <div class="field">
-                  <label for="invite-max-higgs">Higgs min/day</label>
-                  <input id="invite-max-higgs" type="number" min="0" max="100000" placeholder="${s.default_max_higgsfield_minutes_per_day}" />
-                </div>
               </div>
               <label class="toggle-field" for="invite-send-email">
                 <span>Automatically send sign-in invite email</span>
@@ -337,10 +315,6 @@ function renderApp(): void {
               <div class="field">
                 <label for="global-vast">Default max Vast.ai GPU minutes / day</label>
                 <input id="global-vast" type="number" min="0" max="100000" value="${s.default_max_vast_minutes_per_day}" required />
-              </div>
-              <div class="field">
-                <label for="global-higgs">Default max Higgsfield minutes / day</label>
-                <input id="global-higgs" type="number" min="0" max="100000" value="${s.default_max_higgsfield_minutes_per_day}" required />
               </div>
               <label class="toggle-field" for="global-exempt-admin">
                 <span>Exempt admin (timcash@gmail.com) from caps</span>
@@ -394,7 +368,6 @@ function bindUserCardActions(): void {
         const card = btn.closest("[data-user-card]");
         const pVal = (card?.querySelector<HTMLInputElement>('[data-limit-field="prompts"]')?.value ?? "").trim();
         const vVal = (card?.querySelector<HTMLInputElement>('[data-limit-field="vast"]')?.value ?? "").trim();
-        const hVal = (card?.querySelector<HTMLInputElement>('[data-limit-field="higgsfield"]')?.value ?? "").trim();
         btn.disabled = true;
         try {
           const res = await fetch("/api/admin/users", {
@@ -404,7 +377,6 @@ function bindUserCardActions(): void {
               email,
               max_prompts_per_day: pVal === "" ? null : Number(pVal),
               max_vast_minutes_per_day: vVal === "" ? null : Number(vVal),
-              max_higgsfield_minutes_per_day: hVal === "" ? null : Number(hVal),
             }),
           });
           const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
@@ -489,7 +461,6 @@ function bindEvents(): void {
     const note = ((document.getElementById("invite-note") as HTMLInputElement | null)?.value || "").trim();
     const maxP = ((document.getElementById("invite-max-prompts") as HTMLInputElement | null)?.value || "").trim();
     const maxV = ((document.getElementById("invite-max-vast") as HTMLInputElement | null)?.value || "").trim();
-    const maxH = ((document.getElementById("invite-max-higgs") as HTMLInputElement | null)?.value || "").trim();
     const sendEmail = Boolean((document.getElementById("invite-send-email") as HTMLInputElement | null)?.checked);
     if (!emails) return;
 
@@ -506,7 +477,6 @@ function bindEvents(): void {
           send_email: sendEmail,
           max_prompts_per_day: maxP === "" ? null : Number(maxP),
           max_vast_minutes_per_day: maxV === "" ? null : Number(maxV),
-          max_higgsfield_minutes_per_day: maxH === "" ? null : Number(maxH),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -536,7 +506,6 @@ function bindEvents(): void {
     if (busySettings) return;
     const p = Number((document.getElementById("global-prompts") as HTMLInputElement | null)?.value || "20");
     const v = Number((document.getElementById("global-vast") as HTMLInputElement | null)?.value || "15");
-    const h = Number((document.getElementById("global-higgs") as HTMLInputElement | null)?.value || "10");
     const exempt = Boolean((document.getElementById("global-exempt-admin") as HTMLInputElement | null)?.checked);
 
     busySettings = true;
@@ -549,7 +518,6 @@ function bindEvents(): void {
         body: JSON.stringify({
           default_max_prompts_per_day: p,
           default_max_vast_minutes_per_day: v,
-          default_max_higgsfield_minutes_per_day: h,
           exempt_admin: exempt,
         }),
       });

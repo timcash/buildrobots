@@ -24,6 +24,8 @@ run_worker_first = [
   "/supply-chain/*",
   "/render",
   "/render/*",
+  "/generate",
+  "/generate/*",
   "/user",
   "/user/*",
   "/admin",
@@ -63,5 +65,4 @@ name = "SEND_EMAIL"
 crons = ["*/5 * * * *"]
 
 [vars]
-LEGION_RENDER_ORIGIN = "https://breaking-bra-davis-antivirus.trycloudflare.com"
 MAGIC_LINK_FROM = "login@buildrobots.us"

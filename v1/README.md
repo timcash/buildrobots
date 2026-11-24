@@ -17,6 +17,7 @@ All project files stay within this folder; the root CLI only dispatches to it.
 ./rosie.sh buildrobots v1 clean
 ./rosie.sh buildrobots v1 deploy
 ./rosie.sh buildrobots v1 dev --port 5192
+./rosie.sh buildrobots v1 render-test --port 5195
 ```
 
 The dashboard opens at `http://127.0.0.1:5192/buildrobots/v1/` and waits for
