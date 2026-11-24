@@ -7,6 +7,7 @@ export interface SiteMenuItem {
 export const SITE_MENU_ITEMS: SiteMenuItem[] = [
   { label: "Supply Chain", href: "/supply-chain/", comingSoon: true },
   { label: "Render", href: "/render/" },
+  { label: "Video", href: "/video/" },
   { label: "Assembler", href: "/assembler/", comingSoon: true },
   { label: "Map", href: "/map/", comingSoon: true },
   { label: "Contracts", href: "/contracts/", comingSoon: true },

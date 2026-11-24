@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="description" content="Build Robots Video Composer — multi-track timeline and blend studio" />
+    <meta name="theme-color" content="#070708" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23f0f0f0'/%3E%3C/svg%3E" />
+    <title>Video · Build Robots</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><a href="/">BUILD ROBOTS</a> / VIDEO</div>
+      <div class="top-actions">
+        <button class="btn btn-primary" id="btnRender">Render</button>
+        <div class="dropdown">
+          <button class="btn" id="btnMenu">Menu</button>
+          <div class="dropdown-panel hidden" id="panelMenu">
+            <button class="menu-item" id="btnTheme">Light Mode</button>
+            <button class="menu-item" id="btnTour">Run Test Tour</button>
+            <div class="menu-sep"></div>
+            <a class="menu-item" id="btnDownload" href="/video/rosie-showcase.mp4" download="rosie-showcase.mp4">Download Video</a>
+            <a class="menu-item hidden" id="menuDriveLink" target="_blank" rel="noopener">Open in Drive</a>
+            <button class="menu-item danger" id="btnClearTimeline">Clear Timeline</button>
+            <div class="menu-sep"></div>
+            <a class="menu-item" href="/">Home</a>
+            <a class="menu-item" href="/render/">Render</a>
+            <a class="menu-item" href="/video/">Video</a>
+            <a class="menu-item" href="/generate/">Generate</a>
+            <a class="menu-item" href="/user/">Account</a>
+            <a class="menu-item" href="/auth/logout">Sign out</a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button class="btn" id="btnConfig">Config</button>
+          <div class="dropdown-panel config-panel hidden" id="panelConfig">
+            <label class="cfg-check">
+              <input type="checkbox" id="chkAmbient" checked />
+              <span>Ambient Audio</span>
+            </label>
+            <div class="cfg-field">
+              <div class="cfg-row"><span>Timeline Zoom</span><strong id="cfgZoomVal">44px/s</strong></div>
+              <input type="range" id="tlZoom" min="22" max="110" value="44" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-strip hidden" id="statusStrip">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="status-text" id="statusText"></span>
+      <a class="status-link hidden" id="driveLink" target="_blank" rel="noopener">Open in Drive</a>
+    </div>
+
+    <main class="workspace">
+      <aside class="panel bin-panel">
+        <div class="panel-head">CLIPS</div>
+        <div class="bin-grid" id="binGrid"></div>
+      </aside>
+
+      <section class="panel monitor-panel">
+        <div class="monitor-tabs">
+          <button class="mtab active" data-mtab="program">Video</button>
+          <button class="mtab" data-mtab="mix">Blend Preview</button>
+          <button class="mtab" data-mtab="source">Source</button>
+          <div class="monitor-tc" id="monitorTc">00:00:00</div>
+        </div>
+
+        <div class="monitor-stage">
+          <div class="stage-view active" id="viewProgram">
+            <video id="programVideo" controls playsinline preload="metadata" poster="/video/rosie-showcase-poster.webp" src="/video/rosie-showcase.mp4"></video>
+          </div>
+
+          <div class="stage-view" id="viewMix">
+            <div class="mix-viewport" id="mixViewport">
+              <div class="mix-layer" id="mixLayerA"></div>
+              <div class="mix-layer" id="mixLayerB"></div>
+            </div>
+            <div class="mix-controls">
+              <button class="btn btn-sm" id="btnMixPlay">Play</button>
+              <button class="btn btn-sm" id="btnStepPrev">-1f</button>
+              <button class="btn btn-sm" id="btnStepNext">+1f</button>
+              <input type="range" id="mixScrubber" min="0" max="100" value="0" step="1" />
+            </div>
+          </div>
+
+          <div class="stage-view" id="viewSource">
+            <div class="source-viewport" id="sourceViewport">
+              <video id="sourceVideo" controls playsinline class="hidden"></video>
+              <img id="sourceImg" class="hidden" alt="" />
+              <div class="source-empty" id="sourceEmpty">Click a clip to preview</div>
+            </div>
+            <div class="source-bar">
+              <button class="btn btn-sm" id="btnSetInFromSource">Set In-Point</button>
+              <button class="btn btn-sm btn-primary" id="btnAddFromSource">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel inspector-panel">
+        <div class="panel-head">CLIP SETTINGS</div>
+        <div class="inspector-body" id="inspectorBody">
+          <div class="empty-note">Click a clip on the timeline.</div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="timeline-shell">
+      <div class="timeline-viewport">
+        <div class="track-labels">
+          <div class="track-label v1">V1</div>
+          <div class="track-label blend-row">MIX</div>
+          <div class="track-label v2">V2</div>
+          <div class="track-label a1">A1</div>
+        </div>
+
+        <div class="timeline-scroll" id="timelineScroll">
+          <div class="timeline-canvas" id="timelineCanvas">
+            <div class="track-lane lane-v1" id="laneV1"></div>
+            <div class="track-lane lane-mix" id="laneMix"></div>
+            <div class="track-lane lane-v2" id="laneV2"></div>
+            <div class="track-lane lane-a1" id="laneA1"></div>
+            <div class="playhead" id="playhead">
+              <div class="playhead-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/video.ts"></script>
+  </body>
+</html>

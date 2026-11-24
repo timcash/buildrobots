@@ -1944,6 +1944,7 @@ export async function handleRenderApi(
 const PROTECTED_EXTRA_PREFIXES = [
   "/supply-chain",
   "/render",
+  "/video",
   "/generate",
   "/user",
   "/admin",
@@ -2354,6 +2355,67 @@ export async function handleAdminApi(
   return json({ error: "Not found." }, 404);
 }
 
+async function handleVideoApi(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const auth = await authenticateRenderRequest(request, env);
+  if ("error" in auth) return auth.error;
+
+  const owner = (auth.user.email || "local").trim().toLowerCase() || "local";
+  if (path === "/api/video/project") {
+    if (!env.SIGNUPS) {
+      return request.method === "GET" ? json({ ok: true, project: null }) : json({ ok: true });
+    }
+    await env.SIGNUPS.prepare(
+      `CREATE TABLE IF NOT EXISTS video_projects (
+        owner_email TEXT PRIMARY KEY,
+        project_json TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )`
+    ).run();
+
+    if (request.method === "GET") {
+      const row = await env.SIGNUPS.prepare(
+        "SELECT project_json, updated_at FROM video_projects WHERE owner_email = ? LIMIT 1"
+      )
+        .bind(owner)
+        .first<{ project_json: string; updated_at: number }>();
+      if (!row?.project_json) return json({ ok: true, project: null });
+      try {
+        return json({ ok: true, project: JSON.parse(row.project_json), updated_at: row.updated_at });
+      } catch {
+        return json({ ok: true, project: null });
+      }
+    }
+
+    if (request.method === "POST") {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Invalid JSON." }, 400);
+      }
+      const raw = JSON.stringify(body ?? {});
+      if (raw.length > 500_000) return json({ error: "Project payload too large." }, 413);
+      const now = Date.now();
+      await env.SIGNUPS.prepare(
+        `INSERT INTO video_projects (owner_email, project_json, updated_at)
+         VALUES (?, ?, ?)
+         ON CONFLICT(owner_email) DO UPDATE SET
+           project_json = excluded.project_json,
+           updated_at = excluded.updated_at`
+      )
+        .bind(owner, raw, now)
+        .run();
+      return json({ ok: true, updated_at: now });
+    }
+
+    return json({ error: "Method not allowed." }, 405);
+  }
+
+  return json({ error: "Not found." }, 404);
+}
+
 export default {
   scheduled(_controller: unknown, env: Env, ctx: { waitUntil(task: Promise<unknown>): void }) {
     ctx.waitUntil(retryJoinEmails(env));
@@ -2377,6 +2439,7 @@ export default {
     if (path === "/api/auth/session") return handleAuthSession(request, env);
     if (path.startsWith("/api/admin/")) return handleAdminApi(request, env);
     if (path.startsWith("/api/user/")) return handleUserApi(request, env);
+    if (path.startsWith("/api/video/")) return handleVideoApi(request, env);
     if (path.startsWith("/api/render/")) return handleRenderApi(request, env, fetch, ctx);
     if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (isProtectedExtraPath(path)) {

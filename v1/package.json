@@ -13,6 +13,7 @@
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "test:browser": "playwright test",
     "test:render": "playwright test test/browser/render.spec.ts",
+    "test:video": "playwright test test/browser/video.spec.ts",
     "test:render:live": "node scripts/render-live-test.mjs",
     "render:worker": "node scripts/render-worker.mjs",
     "tour:live": "node scripts/live-tour.mjs",

@@ -805,6 +805,7 @@ test("main page stays open to the public while all 8 extra menu pages and /api/a
   for (const path of [
     "/supply-chain/",
     "/render/",
+    "/video/",
     "/assembler/",
     "/map/",
     "/contracts/",
@@ -818,7 +819,7 @@ test("main page stays open to the public while all 8 extra menu pages and /api/a
   }
 });
 
-test("homepage top-right menu lists all 8 pages in order with Coming soon labels", () => {
+test("homepage top-right menu lists all 9 pages in order with Coming soon labels", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
   assert.match(css, /\.site-menu \{[^}]*position: fixed;[^}]*top: var\(--edge-top, 20px\);[^}]*right: var\(--edge-right, 20px\);/);
@@ -829,6 +830,7 @@ test("homepage top-right menu lists all 8 pages in order with Coming soon labels
   assert.deepEqual(links, [
     ["Supply Chain", "/supply-chain/"],
     ["Render", "/render/"],
+    ["Video", "/video/"],
     ["Assembler", "/assembler/"],
     ["Map", "/map/"],
     ["Contracts", "/contracts/"],
