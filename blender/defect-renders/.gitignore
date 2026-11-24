@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+output/
+output_v2/
+validation/
+validation_v2/
+generated-blends/
+Saira.ttf
