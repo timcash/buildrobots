@@ -2472,6 +2472,46 @@ export default {
       }
     }
     const response = await env.ASSETS.fetch(request);
+    if (
+      path.startsWith("/video/") &&
+      /\.(mp4|webm)$/i.test(path) &&
+      (request.method === "GET" || request.method === "HEAD") &&
+      response.status === 200
+    ) {
+      const rangeHeader = request.headers.get("Range");
+      if (rangeHeader && request.method === "GET") {
+        const m = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+        if (m) {
+          const buf = await response.arrayBuffer();
+          const total = buf.byteLength;
+          let start = m[1] ? Number(m[1]) : 0;
+          let end = m[2] ? Number(m[2]) : total - 1;
+          if (!m[1] && m[2]) {
+            const suffix = Number(m[2]);
+            start = Math.max(0, total - suffix);
+            end = total - 1;
+          }
+          if (start >= total || start > end || start < 0) {
+            return new Response(null, {
+              status: 416,
+              headers: { "Content-Range": `bytes */${total}`, "Accept-Ranges": "bytes" },
+            });
+          }
+          end = Math.min(end, total - 1);
+          const slice = buf.slice(start, end + 1);
+          const headers = new Headers(response.headers);
+          headers.set("Accept-Ranges", "bytes");
+          headers.set("Content-Range", `bytes ${start}-${end}/${total}`);
+          headers.set("Content-Length", String(slice.byteLength));
+          return new Response(slice, { status: 206, headers });
+        }
+      }
+      if (!response.headers.get("Accept-Ranges")) {
+        const headers = new Headers(response.headers);
+        headers.set("Accept-Ranges", "bytes");
+        return new Response(response.body, { status: response.status, headers });
+      }
+    }
     if ((path === "/" || path === "/index.html") && request.method === "GET" && response.ok) {
       const contentType = response.headers.get("Content-Type") || "";
       if (contentType.includes("text/html") || contentType === "") {

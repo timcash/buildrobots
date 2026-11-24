@@ -84,9 +84,10 @@ try {
       const buf = new Uint8Array(await r.arrayBuffer());
       const headText = new TextDecoder().decode(buf.slice(0, 64));
       assert(!headText.includes("git-lfs.github.com"), `${p} is a Git LFS pointer file instead of real MP4!`);
-      assert(r.status === 206 || r.status === 200, `${p} returned HTTP ${r.status}`);
+      assert(r.status === 206, `${p} expected HTTP 206 Partial Content for Range request, got HTTP ${r.status}`);
+      assert(r.headers.get("accept-ranges") === "bytes", `${p} missing Accept-Ranges: bytes`);
       assert(headText.includes("ftyp"), `${p} missing MP4 ftyp header`);
-      checks.push(`${p.split("/").pop()}:${r.status}`);
+      checks.push(`${p.split("/").pop()}:${r.status}(${r.headers.get("content-range")})`);
     }
     return checks.join(", ");
   });
