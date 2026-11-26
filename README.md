@@ -18,6 +18,7 @@ npm run check          # Node unit tests, tsc, Vite build, wrangler dry-run
 npm run test:browser   # Playwright browser test suite
 npm run test:video     # End-to-end Playwright suite for /video/
 npm run test:video:live # Live end-to-end Playwright runner against https://buildrobots.us/video/
+npm run test:admin     # Playwright browser test for /admin/ D1 permissions DB editor
 go test ./...          # Go CLI and module tests
 go run . dev           # Start the interactive test dashboard (http://127.0.0.1:5192/buildrobots/v1/)
 go run . test          # Run test.json inventory rows
@@ -36,6 +37,14 @@ The `/video/` multi-track studio (`v1/video/index.html`, `v1/src/video.ts`, `v1/
 
 - `cd v1 && npm run test:video` runs [`v1/test/browser/video.spec.ts`](v1/test/browser/video.spec.ts) (5 serial Playwright tests exercising every `/video/` control, reload persistence, the 7/7 test tour, and real in-browser rendering with zero console/page errors).
 - `cd v1 && npm run test:video:live` runs [`v1/scripts/video-live-test.mjs`](v1/scripts/video-live-test.mjs) directly against `https://buildrobots.us/video/`, verifying real Git LFS MP4 binary + HTTP byte-range delivery, every interactive control, live Cloudflare D1 persistence across reload, and clean backup/restore of the saved D1 project.
+
+## Admin Access & Permissions Database (`/admin/`)
+
+Hosted entirely on Cloudflare Workers + D1 (`buildrobots-v1-signups`), `/admin/` (`v1/admin/index.html`, `v1/src/admin.ts`, `v1/worker/admin.ts`) provides an owner-only database editor for managing user access across every gated site page (`render`, `video`, `supply-chain`, `generate`, `assembler`, `map`, `contracts`, `policy`, `workforce`, `mesh`):
+
+- **D1 tables:** `access_groups`, `user_groups`, and `user_page_permissions` alongside `invited_users`, `rate_limit_settings`, and `usage_ledger`.
+- **Query & filter:** filter users, groups, and pages by text/tokens (`group:<slug>`, `page:<slug>`, `status:active`), group dropdown, page dropdown, and access state (`Allowed` / `Denied`).
+- **1-click toggles:** turn any page `ON` / `OFF` per user (explicit override `ON*` / `OFF*`) or per group (`Groups` table), bulk-toggle a page across filtered users, assign/remove group chips inline, and enforce HTTP `403` at the Cloudflare Worker edge on both HTML pages and `/api/render/*` + `/api/video/*`.
 
 ## Deployment
 

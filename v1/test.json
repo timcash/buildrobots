@@ -680,5 +680,24 @@
     "timestamp": "none",
     "title": "35. Video composer browser tests",
     "update_docs": "none"
+  },
+  {
+    "artifact": "none",
+    "code_to_pass": "none",
+    "command": "npm run test:browser -- test/browser/admin.spec.ts",
+    "elapsed": "0",
+    "end_to_end_test": "none",
+    "group": "Website",
+    "notes": "- Exercises /admin/ D1 permissions database editor: querying users by group/page/access, creating custom access groups, assigning users to groups, 1-click toggling user and group page permissions (render, video, supply-chain, etc.), bulk toggles, Pages directory queries, and D1 reload persistence.",
+    "output": "",
+    "reasoning": "Verify the /admin/ database editor for group and page permissions persists cleanly to Cloudflare D1 with zero console errors.",
+    "refactor": "none",
+    "regression_metric": "testlist_command",
+    "status": "pending",
+    "test-id": "",
+    "test_first": "none",
+    "timestamp": "none",
+    "title": "36. Admin permissions DB browser tests",
+    "update_docs": "none"
   }
 ]

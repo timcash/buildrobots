@@ -14,6 +14,7 @@
     "test:browser": "playwright test",
     "test:render": "playwright test test/browser/render.spec.ts",
     "test:video": "playwright test test/browser/video.spec.ts",
+    "test:admin": "playwright test test/browser/admin.spec.ts",
     "test:render:live": "node scripts/render-live-test.mjs",
     "test:video:live": "node scripts/video-live-test.mjs",
     "render:worker": "node scripts/render-worker.mjs",

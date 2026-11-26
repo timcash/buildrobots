@@ -14,17 +14,27 @@ import {
   updateUserProfile,
 } from "./user.ts";
 import {
+  bulkUpdatePermissions,
+  canUserAccessPage,
   checkUserPromptQuota,
+  deleteAccessGroup,
   detectPromptCloudUsage,
   getEffectiveUserLimits,
+  getUserAccessSummary,
   getUserDailyUsage,
   isAdminEmail,
   loadAdminOverview,
+  pageSlugFromPath,
   parseOptionalLimit,
   recordUsageEntry,
   resetUserDailyUsage,
+  setGroupPagePermission,
+  setUserGroupMembership,
+  setUserGroups,
+  setUserPagePermission,
   updateGlobalRateLimits,
   updateUserControlRecord,
+  upsertAccessGroup,
   upsertInvitedUser,
 } from "./admin.ts";
 export interface Env extends MagicLinkEnv {
@@ -602,7 +612,12 @@ function isAllowedRenderOrigin(request: Request, env: Env): boolean {
 
 async function requireRenderAuth(request: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response | null> {
   const auth = await authenticateRenderRequest(request, env, fetchFn);
-  return "error" in auth ? auth.error : null;
+  if ("error" in auth) return auth.error;
+  if (auth.user.email && env.SIGNUPS) {
+    const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "render");
+    if (!allowed) return json({ error: 'Access to "render" is not enabled for your account.' }, 403);
+  }
+  return null;
 }
 
 function extractRenderToken(request: Request): string {
@@ -842,6 +857,10 @@ export async function handleRenderApi(
   if (path === "/api/render/chats") {
     const auth = await authenticateRenderRequest(request, env, fetchFn);
     if ("error" in auth) return auth.error;
+    if (auth.user.email && env.SIGNUPS) {
+      const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "render");
+      if (!allowed) return json({ error: 'Access to "render" is not enabled for your account.' }, 403);
+    }
 
     type ChatRow = {
       id: string;
@@ -1701,6 +1720,10 @@ export async function handleRenderApi(
     }
     const auth = await authenticateRenderRequest(request, env, fetchFn);
     if ("error" in auth) return auth.error;
+    if (auth.user.email && env.SIGNUPS) {
+      const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "render");
+      if (!allowed) return json({ error: 'Access to "render" is not enabled for your account.' }, 403);
+    }
     const ip = request.headers.get("CF-Connecting-IP") || "local-preview";
     if (!(await env.SIGNUP_LIMIT.limit({ key: `render:${ip}` })).success) {
       return json({ error: "Rate limit reached. Please wait a minute." }, 429);
@@ -1967,10 +1990,16 @@ export async function handleAuthSession(request: Request, env: Env): Promise<Res
   if (magicLinkEnabled) {
     const session = await verifySessionCookie(request, env, host);
     if (session.valid && session.email) {
+      const access = env.SIGNUPS
+        ? await getUserAccessSummary(env.SIGNUPS, session.email).catch(() => null)
+        : null;
       return json({
         authenticated: true,
         gateway: "buildrobots-magic-link",
         email: session.email,
+        is_admin: isAdminEmail(session.email),
+        groups: access?.groups ?? [],
+        allowed_pages: access?.allowed_pages ?? [],
         login_url: "/login",
         logout_url: "/auth/logout",
       });
@@ -2279,6 +2308,17 @@ export async function handleAdminApi(
         maxHiggsfieldMinutesPerDay: higgsLim.value,
         incrementInviteCount: true,
       });
+      if (Array.isArray(payload.groups)) {
+        const gIds = payload.groups.filter((g): g is string => typeof g === "string");
+        await setUserGroups(env.SIGNUPS, candidate, gIds, adminEmail);
+      }
+      if (Array.isArray(payload.pages)) {
+        const pSlugs = payload.pages.filter((p): p is string => typeof p === "string");
+        await bulkUpdatePermissions(env.SIGNUPS, adminEmail, { mode: "user-all", email: candidate, allowed: false });
+        for (const slug of pSlugs) {
+          await setUserPagePermission(env.SIGNUPS, candidate, slug, true, adminEmail);
+        }
+      }
       let emailed = false;
       let emailError: string | undefined;
       if (sendEmail) {
@@ -2352,6 +2392,60 @@ export async function handleAdminApi(
     return json({ ok: true });
   }
 
+  if (path === "/api/admin/groups") {
+    if (payload.action === "delete") {
+      const id = typeof payload.id === "string" ? payload.id : "";
+      const del = await deleteAccessGroup(env.SIGNUPS, id);
+      if (!del.ok) return json({ error: del.error }, 400);
+      return json(del);
+    }
+    const saved = await upsertAccessGroup(env.SIGNUPS, {
+      id: typeof payload.id === "string" ? payload.id : undefined,
+      name: typeof payload.name === "string" ? payload.name : undefined,
+      description: typeof payload.description === "string" ? payload.description : undefined,
+      pages: payload.pages,
+    });
+    if (!saved.ok) return json({ error: saved.error }, 400);
+    return json(saved);
+  }
+
+  if (path === "/api/admin/groups/members") {
+    const email = typeof payload.email === "string" ? payload.email : "";
+    if (Array.isArray(payload.groups)) {
+      const gIds = payload.groups.filter((g): g is string => typeof g === "string");
+      const res = await setUserGroups(env.SIGNUPS, email, gIds, adminEmail);
+      if (!res.ok) return json({ error: res.error }, 400);
+      return json(res);
+    }
+    const groupId = typeof payload.group_id === "string" ? payload.group_id : "";
+    const member = Boolean(payload.member);
+    const res = await setUserGroupMembership(env.SIGNUPS, email, groupId, member, adminEmail);
+    if (!res.ok) return json({ error: res.error }, 400);
+    return json(res);
+  }
+
+  if (path === "/api/admin/permissions/toggle") {
+    const target = typeof payload.target === "string" ? payload.target : "user";
+    const page = typeof payload.page === "string" ? payload.page : "";
+    if (target === "group") {
+      const groupId = typeof payload.group_id === "string" ? payload.group_id : "";
+      const res = await setGroupPagePermission(env.SIGNUPS, groupId, page, Boolean(payload.allowed));
+      if (!res.ok) return json({ error: res.error }, 400);
+      return json(res);
+    }
+    const email = typeof payload.email === "string" ? payload.email : "";
+    const allowed = payload.allowed === null ? null : Boolean(payload.allowed);
+    const res = await setUserPagePermission(env.SIGNUPS, email, page, allowed, adminEmail);
+    if (!res.ok) return json({ error: res.error }, 400);
+    return json(res);
+  }
+
+  if (path === "/api/admin/permissions/bulk") {
+    const res = await bulkUpdatePermissions(env.SIGNUPS, adminEmail, payload);
+    if (!res.ok) return json({ error: res.error }, 400);
+    return json(res);
+  }
+
   return json({ error: "Not found." }, 404);
 }
 
@@ -2360,6 +2454,12 @@ async function handleVideoApi(request: Request, env: Env): Promise<Response> {
   const path = url.pathname;
   const auth = await authenticateRenderRequest(request, env);
   if ("error" in auth) return auth.error;
+  if (auth.user.email && env.SIGNUPS) {
+    const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "video");
+    if (!allowed) {
+      return json({ error: 'Access to "video" is not enabled for your account.' }, 403);
+    }
+  }
 
   const owner = (auth.user.email || "local").trim().toLowerCase() || "local";
   if (path === "/api/video/project") {
@@ -2469,6 +2569,25 @@ export default {
             "X-Content-Type-Options": "nosniff",
           },
         });
+      }
+      const gatedSlug = pageSlugFromPath(path);
+      if (gatedSlug && auth.user.email && env.SIGNUPS) {
+        const permitted = await canUserAccessPage(env.SIGNUPS, auth.user.email, gatedSlug);
+        if (!permitted) {
+          const accept = (request.headers.get("Accept") || "").toLowerCase();
+          if (accept.includes("application/json") && !accept.includes("text/html")) {
+            return json({ error: `Access to "${gatedSlug}" is not enabled for your account.`, page: gatedSlug }, 403);
+          }
+          const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Access Restricted · Build Robots</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a0d;color:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.card{max-width:460px;padding:28px;background:#101318;border:1px solid #262f3e}h1{margin:0 0 10px;font-size:18px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}p{margin:0 0 16px;color:rgba(243,245,248,.75);font-size:14px;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap}a{display:inline-flex;align-items:center;height:34px;padding:0 12px;background:#171c24;color:#f3f5f8;text-decoration:none;font-family:ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em}a.primary{background:#f3f5f8;color:#080a0d}</style></head><body><main class="card"><h1>Access Restricted</h1><p>Your account (<strong>${escapeHtmlText(auth.user.email)}</strong>) does not currently have permission to view <code>/${escapeHtmlText(gatedSlug)}/</code>. Ask <code>timcash@gmail.com</code> to enable this page in Admin.</p><div class="row"><a class="primary" href="/">Home</a><a href="/user/">Account</a><a href="/auth/logout">Sign out</a></div></main></body></html>`;
+          return new Response(html, {
+            status: 403,
+            headers: {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "private, no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
+        }
       }
     }
     const response = await env.ASSETS.fetch(request);

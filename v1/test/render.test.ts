@@ -1569,6 +1569,65 @@ test("owner-only /admin/ page auto-emails invites into D1 allowlist, enforces pr
     env,
   );
   assert.equal(revokedSession.status, 401);
+
+  // Page & Group Permissions DB: create group, assign user, enforce 403 on blocked pages & APIs, toggle ON -> 200!
+  const createGroupRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/groups", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ id: "supply-only", name: "Supply Only", pages: ["supply-chain"] }),
+    }),
+    env,
+  );
+  assert.equal(createGroupRes.status, 200);
+
+  const assignGroupRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/groups/members", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ email: "alice@advancedmetalresearch.com", group_id: "supply-only", member: true }),
+    }),
+    env,
+  );
+  assert.equal(assignGroupRes.status, 200);
+
+  // Alice now has supply-chain (200), but NOT video or render (403 on pages and APIs).
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/supply-chain/", { headers: { Cookie: aliceCookie } }), env)).status, 200);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/video/", { headers: { Cookie: aliceCookie } }), env)).status, 403);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/video/project", { headers: { Cookie: aliceCookie } }), env)).status, 403);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/render/", { headers: { Cookie: aliceCookie } }), env)).status, 403);
+
+  // 1-click user override toggles video ON for Alice -> /video/ & /api/video/project immediately return 200!
+  const grantVideoRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/permissions/toggle", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ target: "user", email: "alice@advancedmetalresearch.com", page: "video", allowed: true }),
+    }),
+    env,
+  );
+  assert.equal(grantVideoRes.status, 200);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/video/", { headers: { Cookie: aliceCookie } }), env)).status, 200);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/video/project", { headers: { Cookie: aliceCookie } }), env)).status, 200);
+
+  // Toggling render ON at the group level immediately grants Alice /render/ too!
+  const groupToggleRes = await worker.fetch(
+    new Request("https://buildrobots.us/api/admin/permissions/toggle", {
+      method: "POST",
+      headers: { Origin: "https://buildrobots.us", "Content-Type": "application/json", Cookie: timCookie },
+      body: JSON.stringify({ target: "group", group_id: "supply-only", page: "render", allowed: true }),
+    }),
+    env,
+  );
+  assert.equal(groupToggleRes.status, 200);
+  assert.equal((await worker.fetch(new Request("https://buildrobots.us/render/", { headers: { Cookie: aliceCookie } }), env)).status, 200);
+
+  // /api/auth/session reports Alice's groups and allowed_pages accurately.
+  const aliceSessRes = await worker.fetch(new Request("https://buildrobots.us/api/auth/session", { headers: { Cookie: aliceCookie } }), env);
+  assert.equal(aliceSessRes.status, 200);
+  const aliceSess = (await aliceSessRes.json()) as { groups: string[]; allowed_pages: string[] };
+  assert.deepEqual(aliceSess.groups, ["supply-only"]);
+  assert.deepEqual(aliceSess.allowed_pages.sort(), ["render", "supply-chain", "video"]);
 });
 
 test("live shareable /render/ test automation CLI parses flags cleanly and live-tour uses #toggle-gallery-loops", async () => {

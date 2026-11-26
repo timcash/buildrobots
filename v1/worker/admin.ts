@@ -6,6 +6,51 @@ export function isAdminEmail(email: string | null | undefined): boolean {
   return (email ?? "").trim().toLowerCase() === ADMIN_EMAIL;
 }
 
+export interface SitePermissionPage {
+  slug: string;
+  label: string;
+  href: string;
+  description: string;
+}
+
+export const SITE_PERMISSION_PAGES: readonly SitePermissionPage[] = [
+  { slug: "render", label: "Render", href: "/render/", description: "3D Blender render studio & GPU queue" },
+  { slug: "video", label: "Video", href: "/video/", description: "Multi-track video composer & renderer" },
+  { slug: "supply-chain", label: "Supply Chain", href: "/supply-chain/", description: "Domestic robotics supply-chain workspace" },
+  { slug: "generate", label: "Generate", href: "/generate/", description: "AI asset & scene generation workspace" },
+  { slug: "assembler", label: "Assembler", href: "/assembler/", description: "Robot cell assembly workspace" },
+  { slug: "map", label: "Map", href: "/map/", description: "U.S. manufacturing & deployment map" },
+  { slug: "contracts", label: "Contracts", href: "/contracts/", description: "Procurement & manufacturing contracts" },
+  { slug: "policy", label: "Policy", href: "/policy/", description: "Robotics policy & trade-group workspace" },
+  { slug: "workforce", label: "Workforce", href: "/workforce/", description: "Technician & operator training portal" },
+  { slug: "mesh", label: "Mesh", href: "/mesh/", description: "Compute & robot mesh status" },
+] as const;
+
+export const VALID_PAGE_SLUGS = new Set(SITE_PERMISSION_PAGES.map((p) => p.slug));
+
+export function normalizePageSlug(raw: string | null | undefined): string | null {
+  const cleaned = (raw ?? "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
+  return VALID_PAGE_SLUGS.has(cleaned) ? cleaned : null;
+}
+
+export function pageSlugFromPath(path: string): string | null {
+  const seg = path.replace(/^\/+/, "").split("/")[0]?.toLowerCase() || "";
+  return VALID_PAGE_SLUGS.has(seg) ? seg : null;
+}
+
+export interface AccessGroupRow {
+  id: string;
+  name: string;
+  description: string;
+  pages: string[];
+  member_count: number;
+  members: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export type PagePermissionSource = "admin" | "override-allow" | "override-deny" | "group" | "default" | "none";
+
 export interface GlobalRateLimits {
   default_max_prompts_per_day: number;
   default_max_vast_minutes_per_day: number;
@@ -99,6 +144,58 @@ const usageLedgerSchema = `CREATE TABLE IF NOT EXISTS usage_ledger (
 const usageLedgerEmailDayIdx = `CREATE INDEX IF NOT EXISTS idx_usage_ledger_email_day ON usage_ledger (email, day_utc, kind)`;
 const usageLedgerCreatedIdx = `CREATE INDEX IF NOT EXISTS idx_usage_ledger_created ON usage_ledger (created_at DESC)`;
 
+const accessGroupsSchema = `CREATE TABLE IF NOT EXISTS access_groups (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  pages_json TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`;
+const userGroupsSchema = `CREATE TABLE IF NOT EXISTS user_groups (
+  email TEXT NOT NULL,
+  group_id TEXT NOT NULL,
+  assigned_at TEXT NOT NULL,
+  assigned_by TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (email, group_id)
+)`;
+const userGroupsGroupIdx = `CREATE INDEX IF NOT EXISTS idx_user_groups_group_id ON user_groups (group_id)`;
+const userPagePermissionsSchema = `CREATE TABLE IF NOT EXISTS user_page_permissions (
+  email TEXT NOT NULL,
+  page_slug TEXT NOT NULL,
+  allowed INTEGER NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (email, page_slug)
+)`;
+
+const DEFAULT_ACCESS_GROUPS: Array<{ id: string; name: string; description: string; pages: string[] }> = [
+  {
+    id: "all-access",
+    name: "All Access",
+    description: "Full access to every gated Build Robots workspace page",
+    pages: SITE_PERMISSION_PAGES.map((p) => p.slug),
+  },
+  {
+    id: "render-studio",
+    name: "Render Studio",
+    description: "3D Blender render studio & generation tools",
+    pages: ["render", "generate"],
+  },
+  {
+    id: "video-team",
+    name: "Video Team",
+    description: "Video composer and render studio access",
+    pages: ["video", "render"],
+  },
+  {
+    id: "supply-chain",
+    name: "Supply Chain",
+    description: "Supply chain, map, contracts, policy, workforce, and mesh",
+    pages: ["supply-chain", "map", "contracts", "policy", "workforce", "mesh"],
+  },
+];
+
 const adminTablesInitialized = new WeakMap<Database, Promise<unknown>>();
 
 export async function ensureAdminTables(db: Database): Promise<void> {
@@ -112,7 +209,38 @@ export async function ensureAdminTables(db: Database): Promise<void> {
           db.prepare(usageLedgerSchema),
           db.prepare(usageLedgerEmailDayIdx),
           db.prepare(usageLedgerCreatedIdx),
+          db.prepare(accessGroupsSchema),
+          db.prepare(userGroupsSchema),
+          db.prepare(userGroupsGroupIdx),
+          db.prepare(userPagePermissionsSchema),
         ])
+        .then(async () => {
+          const seeded = await db
+            .prepare("SELECT id FROM rate_limit_settings WHERE id = 'groups_seeded'")
+            .first<{ id: string }>();
+          if (!seeded) {
+            const now = new Date().toISOString();
+            const stmts = DEFAULT_ACCESS_GROUPS.map((g) =>
+              db
+                .prepare(
+                  `INSERT OR IGNORE INTO access_groups (id, name, description, pages_json, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?)`,
+                )
+                .bind(g.id, g.name, g.description, JSON.stringify(g.pages), now, now),
+            );
+            stmts.push(
+              db
+                .prepare(
+                  `INSERT OR IGNORE INTO rate_limit_settings (
+                     id, default_max_prompts_per_day, default_max_vast_minutes_per_day,
+                     default_max_higgsfield_minutes_per_day, exempt_admin, updated_at, updated_by
+                   ) VALUES ('groups_seeded', 0, 0, 0, 1, ?, 'system')`,
+                )
+                .bind(now),
+            );
+            await db.batch(stmts);
+          }
+        })
         .catch((err) => {
           adminTablesInitialized.delete(db);
           throw err;
@@ -594,19 +722,467 @@ export interface AdminDirectoryUser {
   max_higgsfield_minutes_per_day: number | null;
   effective_limits: EffectiveUserLimits;
   today_usage: DailyUsageTotals;
+  groups: string[];
+  page_overrides: Record<string, boolean>;
+  effective_pages: Record<string, boolean>;
+  page_sources: Record<string, PagePermissionSource>;
+}
+
+export interface AdminPageSummary extends SitePermissionPage {
+  enabled_user_count: number;
+  group_count: number;
+}
+
+function parsePagesJson(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const out: string[] = [];
+    for (const item of parsed) {
+      if (typeof item !== "string") continue;
+      if (item === "*") return SITE_PERMISSION_PAGES.map((p) => p.slug);
+      const slug = normalizePageSlug(item);
+      if (slug && !out.includes(slug)) out.push(slug);
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+export function normalizeGroupId(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+}
+
+export function computeEffectiveUserPages(
+  email: string,
+  status: "active" | "revoked",
+  groupIds: string[],
+  groupsById: Map<string, { pages: string[] }>,
+  overrides: Record<string, boolean>,
+): { effective: Record<string, boolean>; sources: Record<string, PagePermissionSource> } {
+  const effective: Record<string, boolean> = {};
+  const sources: Record<string, PagePermissionSource> = {};
+
+  if (isAdminEmail(email)) {
+    for (const p of SITE_PERMISSION_PAGES) {
+      effective[p.slug] = true;
+      sources[p.slug] = "admin";
+    }
+    return { effective, sources };
+  }
+
+  if (status === "revoked") {
+    for (const p of SITE_PERMISSION_PAGES) {
+      effective[p.slug] = false;
+      sources[p.slug] = "none";
+    }
+    return { effective, sources };
+  }
+
+  const validGroupIds = groupIds.filter((gid) => groupsById.has(gid));
+  const groupAllowedSet = new Set<string>();
+  for (const gid of validGroupIds) {
+    for (const slug of groupsById.get(gid)!.pages) {
+      groupAllowedSet.add(slug);
+    }
+  }
+  const hasGroups = validGroupIds.length > 0;
+
+  for (const p of SITE_PERMISSION_PAGES) {
+    if (Object.prototype.hasOwnProperty.call(overrides, p.slug)) {
+      const allowed = Boolean(overrides[p.slug]);
+      effective[p.slug] = allowed;
+      sources[p.slug] = allowed ? "override-allow" : "override-deny";
+    } else if (hasGroups) {
+      const allowed = groupAllowedSet.has(p.slug);
+      effective[p.slug] = allowed;
+      sources[p.slug] = allowed ? "group" : "none";
+    } else {
+      effective[p.slug] = true;
+      sources[p.slug] = "default";
+    }
+  }
+  return { effective, sources };
+}
+
+export async function getUserAccessSummary(
+  db: Database,
+  rawEmail: string,
+): Promise<{
+  groups: string[];
+  allowed_pages: string[];
+  effective_pages: Record<string, boolean>;
+}> {
+  const email = rawEmail.trim().toLowerCase();
+  if (!email) {
+    const all = SITE_PERMISSION_PAGES.map((p) => p.slug);
+    return {
+      groups: [],
+      allowed_pages: all,
+      effective_pages: Object.fromEntries(all.map((s) => [s, true])),
+    };
+  }
+  if (isAdminEmail(email)) {
+    const all = SITE_PERMISSION_PAGES.map((p) => p.slug);
+    return {
+      groups: [],
+      allowed_pages: all,
+      effective_pages: Object.fromEntries(all.map((s) => [s, true])),
+    };
+  }
+  await ensureAdminTables(db);
+  const [invite, userGroupsRes, allGroupsRes, overridesRes] = await Promise.all([
+    getInvitedUser(db, email),
+    db.prepare("SELECT group_id FROM user_groups WHERE email = ?").bind(email).all<{ group_id: string }>(),
+    db.prepare("SELECT id, pages_json FROM access_groups").all<{ id: string; pages_json: string }>(),
+    db.prepare("SELECT page_slug, allowed FROM user_page_permissions WHERE email = ?").bind(email).all<{ page_slug: string; allowed: number }>(),
+  ]);
+
+  const groupsById = new Map<string, { pages: string[] }>();
+  for (const g of allGroupsRes.results) {
+    groupsById.set(g.id, { pages: parsePagesJson(g.pages_json) });
+  }
+  const groupIds = userGroupsRes.results.map((r) => r.group_id).filter((id) => groupsById.has(id));
+  const overrides: Record<string, boolean> = {};
+  for (const row of overridesRes.results) {
+    const slug = normalizePageSlug(row.page_slug);
+    if (slug) overrides[slug] = Boolean(row.allowed);
+  }
+  const status = invite?.status === "revoked" ? "revoked" : "active";
+  const { effective } = computeEffectiveUserPages(email, status, groupIds, groupsById, overrides);
+  return {
+    groups: groupIds,
+    allowed_pages: SITE_PERMISSION_PAGES.filter((p) => effective[p.slug]).map((p) => p.slug),
+    effective_pages: effective,
+  };
+}
+
+export async function canUserAccessPage(
+  db: Database,
+  rawEmail: string | null | undefined,
+  rawPageSlug: string,
+): Promise<boolean> {
+  const slug = normalizePageSlug(rawPageSlug);
+  if (!slug) return true;
+  const email = (rawEmail ?? "").trim().toLowerCase();
+  if (!email) return true; // local unauthenticated dev mode
+  if (isAdminEmail(email)) return true;
+  const summary = await getUserAccessSummary(db, email);
+  return Boolean(summary.effective_pages[slug]);
+}
+
+export async function upsertAccessGroup(
+  db: Database,
+  input: { id?: string; name?: string; description?: string; pages?: unknown },
+): Promise<{ ok: true; group: AccessGroupRow } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const rawName = typeof input.name === "string" ? input.name.trim().slice(0, 80) : "";
+  const id = normalizeGroupId(typeof input.id === "string" && input.id.trim() ? input.id : rawName);
+  if (!id) {
+    return { ok: false, error: "Provide a valid group name or slug." };
+  }
+  const existing = await db
+    .prepare("SELECT * FROM access_groups WHERE id = ?")
+    .bind(id)
+    .first<{ id: string; name: string; description: string; pages_json: string; created_at: string; updated_at: string }>();
+
+  const name = rawName || existing?.name || id;
+  const description =
+    typeof input.description === "string" ? input.description.trim().slice(0, 200) : (existing?.description ?? "");
+
+  let pages = existing ? parsePagesJson(existing.pages_json) : [];
+  if (Array.isArray(input.pages)) {
+    const next: string[] = [];
+    for (const item of input.pages) {
+      if (typeof item !== "string") continue;
+      if (item === "*") {
+        pages = SITE_PERMISSION_PAGES.map((p) => p.slug);
+        break;
+      }
+      const slug = normalizePageSlug(item);
+      if (slug && !next.includes(slug)) next.push(slug);
+    }
+    if (!input.pages.includes("*")) pages = next;
+  }
+
+  const now = new Date().toISOString();
+  await db
+    .prepare(
+      `INSERT INTO access_groups (id, name, description, pages_json, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         name = excluded.name,
+         description = excluded.description,
+         pages_json = excluded.pages_json,
+         updated_at = excluded.updated_at`,
+    )
+    .bind(id, name, description, JSON.stringify(pages), existing?.created_at || now, now)
+    .run();
+
+  const membersRes = await db
+    .prepare("SELECT email FROM user_groups WHERE group_id = ? ORDER BY email ASC")
+    .bind(id)
+    .all<{ email: string }>();
+  const members = membersRes.results.map((r) => r.email);
+
+  return {
+    ok: true,
+    group: {
+      id,
+      name,
+      description,
+      pages,
+      member_count: members.length,
+      members,
+      created_at: existing?.created_at || now,
+      updated_at: now,
+    },
+  };
+}
+
+export async function deleteAccessGroup(
+  db: Database,
+  rawId: string,
+): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const id = normalizeGroupId(rawId);
+  if (!id) return { ok: false, error: "Valid group id required." };
+  await db.batch([
+    db.prepare("DELETE FROM user_groups WHERE group_id = ?").bind(id),
+    db.prepare("DELETE FROM access_groups WHERE id = ?").bind(id),
+  ]);
+  return { ok: true, id };
+}
+
+export async function setGroupPagePermission(
+  db: Database,
+  rawGroupId: string,
+  rawPageSlug: string,
+  allowed: boolean,
+): Promise<{ ok: true; group_id: string; page: string; allowed: boolean; pages: string[] } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const groupId = normalizeGroupId(rawGroupId);
+  const slug = normalizePageSlug(rawPageSlug);
+  if (!groupId) return { ok: false, error: "Valid group_id required." };
+  if (!slug) return { ok: false, error: `Unknown page "${rawPageSlug}".` };
+
+  const row = await db
+    .prepare("SELECT id, pages_json FROM access_groups WHERE id = ?")
+    .bind(groupId)
+    .first<{ id: string; pages_json: string }>();
+  if (!row) return { ok: false, error: `Group "${groupId}" not found.` };
+
+  const set = new Set(parsePagesJson(row.pages_json));
+  if (allowed) set.add(slug);
+  else set.delete(slug);
+  const pages = SITE_PERMISSION_PAGES.map((p) => p.slug).filter((s) => set.has(s));
+  const now = new Date().toISOString();
+
+  await db
+    .prepare("UPDATE access_groups SET pages_json = ?, updated_at = ? WHERE id = ?")
+    .bind(JSON.stringify(pages), now, groupId)
+    .run();
+
+  return { ok: true, group_id: groupId, page: slug, allowed, pages };
+}
+
+export async function setUserGroupMembership(
+  db: Database,
+  rawEmail: string,
+  rawGroupId: string,
+  member: boolean,
+  adminEmail: string,
+): Promise<{ ok: true; email: string; group_id: string; member: boolean } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const email = rawEmail.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Valid email required." };
+  const groupId = normalizeGroupId(rawGroupId);
+  if (!groupId) return { ok: false, error: "Valid group_id required." };
+
+  const exists = await db.prepare("SELECT id FROM access_groups WHERE id = ?").bind(groupId).first<{ id: string }>();
+  if (!exists) return { ok: false, error: `Group "${groupId}" not found.` };
+
+  if (member) {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO user_groups (email, group_id, assigned_at, assigned_by)
+         VALUES (?, ?, ?, ?)`,
+      )
+      .bind(email, groupId, new Date().toISOString(), adminEmail)
+      .run();
+  } else {
+    await db
+      .prepare("DELETE FROM user_groups WHERE email = ? AND group_id = ?")
+      .bind(email, groupId)
+      .run();
+  }
+  return { ok: true, email, group_id: groupId, member };
+}
+
+export async function setUserGroups(
+  db: Database,
+  rawEmail: string,
+  rawGroupIds: string[],
+  adminEmail: string,
+): Promise<{ ok: true; email: string; groups: string[] } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const email = rawEmail.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Valid email required." };
+
+  const allGroups = await db.prepare("SELECT id FROM access_groups").all<{ id: string }>();
+  const validSet = new Set(allGroups.results.map((g) => g.id));
+  const cleanIds = Array.from(new Set(rawGroupIds.map(normalizeGroupId).filter((id) => validSet.has(id))));
+  const now = new Date().toISOString();
+
+  const stmts = [db.prepare("DELETE FROM user_groups WHERE email = ?").bind(email)];
+  for (const gid of cleanIds) {
+    stmts.push(
+      db
+        .prepare("INSERT OR IGNORE INTO user_groups (email, group_id, assigned_at, assigned_by) VALUES (?, ?, ?, ?)")
+        .bind(email, gid, now, adminEmail),
+    );
+  }
+  await db.batch(stmts);
+  return { ok: true, email, groups: cleanIds };
+}
+
+export async function setUserPagePermission(
+  db: Database,
+  rawEmail: string,
+  rawPageSlug: string,
+  allowed: boolean | null,
+  adminEmail: string,
+): Promise<{ ok: true; email: string; page: string; allowed: boolean | null } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const email = rawEmail.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Valid email required." };
+  if (isAdminEmail(email) && allowed === false) {
+    return { ok: false, error: "Cannot disable page access for the primary admin account." };
+  }
+  const slug = normalizePageSlug(rawPageSlug);
+  if (!slug) return { ok: false, error: `Unknown page "${rawPageSlug}".` };
+
+  if (allowed === null) {
+    await db
+      .prepare("DELETE FROM user_page_permissions WHERE email = ? AND page_slug = ?")
+      .bind(email, slug)
+      .run();
+  } else {
+    await db
+      .prepare(
+        `INSERT INTO user_page_permissions (email, page_slug, allowed, updated_at, updated_by)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(email, page_slug) DO UPDATE SET
+           allowed = excluded.allowed,
+           updated_at = excluded.updated_at,
+           updated_by = excluded.updated_by`,
+      )
+      .bind(email, slug, allowed ? 1 : 0, new Date().toISOString(), adminEmail)
+      .run();
+  }
+  return { ok: true, email, page: slug, allowed };
+}
+
+export async function bulkUpdatePermissions(
+  db: Database,
+  adminEmail: string,
+  input: Record<string, unknown>,
+): Promise<{ ok: true; updated: number } | { ok: false; error: string }> {
+  await ensureAdminTables(db);
+  const now = new Date().toISOString();
+  const mode = typeof input.mode === "string" ? input.mode.trim() : "";
+
+  if (mode === "user-all") {
+    const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Valid email required." };
+    const allowed = input.allowed === null ? null : Boolean(input.allowed);
+    if (isAdminEmail(email) && allowed === false) {
+      return { ok: false, error: "Cannot disable pages for the primary admin account." };
+    }
+    if (allowed === null) {
+      await db.prepare("DELETE FROM user_page_permissions WHERE email = ?").bind(email).run();
+      return { ok: true, updated: SITE_PERMISSION_PAGES.length };
+    }
+    const stmts = SITE_PERMISSION_PAGES.map((p) =>
+      db
+        .prepare(
+          `INSERT INTO user_page_permissions (email, page_slug, allowed, updated_at, updated_by)
+           VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(email, page_slug) DO UPDATE SET
+             allowed = excluded.allowed,
+             updated_at = excluded.updated_at,
+             updated_by = excluded.updated_by`,
+        )
+        .bind(email, p.slug, allowed ? 1 : 0, now, adminEmail),
+    );
+    await db.batch(stmts);
+    return { ok: true, updated: stmts.length };
+  }
+
+  if (mode === "group-all") {
+    const groupId = normalizeGroupId(typeof input.group_id === "string" ? input.group_id : "");
+    if (!groupId) return { ok: false, error: "Valid group_id required." };
+    const allowed = Boolean(input.allowed);
+    const pages = allowed ? SITE_PERMISSION_PAGES.map((p) => p.slug) : [];
+    await db
+      .prepare("UPDATE access_groups SET pages_json = ?, updated_at = ? WHERE id = ?")
+      .bind(JSON.stringify(pages), now, groupId)
+      .run();
+    return { ok: true, updated: SITE_PERMISSION_PAGES.length };
+  }
+
+  if (mode === "page-users") {
+    const slug = normalizePageSlug(typeof input.page === "string" ? input.page : "");
+    if (!slug) return { ok: false, error: "Valid page slug required." };
+    const emails = Array.isArray(input.emails)
+      ? input.emails
+          .filter((e): e is string => typeof e === "string")
+          .map((e) => e.trim().toLowerCase())
+          .filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && !isAdminEmail(e))
+      : [];
+    if (emails.length === 0) return { ok: true, updated: 0 };
+    const allowed = input.allowed === null ? null : Boolean(input.allowed);
+    const stmts = emails.map((email) =>
+      allowed === null
+        ? db.prepare("DELETE FROM user_page_permissions WHERE email = ? AND page_slug = ?").bind(email, slug)
+        : db
+            .prepare(
+              `INSERT INTO user_page_permissions (email, page_slug, allowed, updated_at, updated_by)
+               VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT(email, page_slug) DO UPDATE SET
+                 allowed = excluded.allowed,
+                 updated_at = excluded.updated_at,
+                 updated_by = excluded.updated_by`,
+            )
+            .bind(email, slug, allowed ? 1 : 0, now, adminEmail),
+    );
+    await db.batch(stmts);
+    return { ok: true, updated: stmts.length };
+  }
+
+  return { ok: false, error: "Unsupported bulk permission mode." };
 }
 
 export async function loadAdminOverview(db: Database, dayUtc = todayUtcString()): Promise<{
   day_utc: string;
   settings: GlobalRateLimits;
   totals_today: DailyUsageTotals;
+  pages: AdminPageSummary[];
+  groups: AccessGroupRow[];
   users: AdminDirectoryUser[];
   recent_usage: UsageLedgerEntry[];
 }> {
   await ensureAdminTables(db);
   const settings = await getGlobalRateLimits(db);
 
-  const [invitesRes, profilesRes, usageByEmailRes, recentUsageRes] = await Promise.all([
+  const [invitesRes, profilesRes, usageByEmailRes, recentUsageRes, groupsRes, userGroupsRes, userOverridesRes] = await Promise.all([
     db.prepare("SELECT * FROM invited_users ORDER BY updated_at DESC").all<InvitedUserRow>(),
     db
       .prepare("SELECT email, display_name, role, login_count, last_seen_at, last_location FROM user_profiles ORDER BY last_seen_at DESC")
@@ -631,6 +1207,15 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
     db
       .prepare("SELECT * FROM usage_ledger ORDER BY created_at DESC LIMIT 60")
       .all<UsageLedgerEntry>(),
+    db
+      .prepare("SELECT * FROM access_groups ORDER BY name ASC")
+      .all<{ id: string; name: string; description: string; pages_json: string; created_at: string; updated_at: string }>(),
+    db
+      .prepare("SELECT email, group_id FROM user_groups ORDER BY email ASC")
+      .all<{ email: string; group_id: string }>(),
+    db
+      .prepare("SELECT email, page_slug, allowed FROM user_page_permissions")
+      .all<{ email: string; page_slug: string; allowed: number }>(),
   ]);
 
   const usageMap = new Map<string, DailyUsageTotals>();
@@ -652,6 +1237,41 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
     usageMap.set(email, cur);
   }
 
+  const membersByGroup = new Map<string, string[]>();
+  const groupsByEmail = new Map<string, string[]>();
+  for (const ug of userGroupsRes.results) {
+    const email = ug.email.trim().toLowerCase();
+    const gid = ug.group_id;
+    if (!membersByGroup.has(gid)) membersByGroup.set(gid, []);
+    membersByGroup.get(gid)!.push(email);
+    if (!groupsByEmail.has(email)) groupsByEmail.set(email, []);
+    groupsByEmail.get(email)!.push(gid);
+  }
+
+  const groups: AccessGroupRow[] = groupsRes.results.map((g) => {
+    const members = membersByGroup.get(g.id) ?? [];
+    return {
+      id: g.id,
+      name: g.name,
+      description: g.description || "",
+      pages: parsePagesJson(g.pages_json),
+      member_count: members.length,
+      members,
+      created_at: g.created_at || "",
+      updated_at: g.updated_at || "",
+    };
+  });
+  const groupsById = new Map<string, { pages: string[] }>(groups.map((g) => [g.id, { pages: g.pages }]));
+
+  const overridesByEmail = new Map<string, Record<string, boolean>>();
+  for (const ov of userOverridesRes.results) {
+    const email = ov.email.trim().toLowerCase();
+    const slug = normalizePageSlug(ov.page_slug);
+    if (!slug) continue;
+    if (!overridesByEmail.has(email)) overridesByEmail.set(email, {});
+    overridesByEmail.get(email)![slug] = Boolean(ov.allowed);
+  }
+
   const invitesByEmail = new Map<string, InvitedUserRow>();
   for (const inv of invitesRes.results) {
     invitesByEmail.set(inv.email.trim().toLowerCase(), inv);
@@ -669,6 +1289,8 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
     ...invitesByEmail.keys(),
     ...profilesByEmail.keys(),
     ...usageMap.keys(),
+    ...groupsByEmail.keys(),
+    ...overridesByEmail.keys(),
   ]);
 
   const users: AdminDirectoryUser[] = Array.from(allEmails)
@@ -685,11 +1307,21 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
         inv && inv.max_higgsfield_minutes_per_day !== null && inv.max_higgsfield_minutes_per_day !== undefined
           ? Number(inv.max_higgsfield_minutes_per_day)
           : null;
+      const status = inv?.status === "revoked" ? ("revoked" as const) : ("active" as const);
+      const userGroupIds = (groupsByEmail.get(email) ?? []).filter((gid) => groupsById.has(gid));
+      const userOverrides = overridesByEmail.get(email) ?? {};
+      const { effective: effectivePages, sources: pageSources } = computeEffectiveUserPages(
+        email,
+        status,
+        userGroupIds,
+        groupsById,
+        userOverrides,
+      );
       return {
         email,
         display_name: prof?.display_name || "",
         role: prof?.role || "",
-        status: inv?.status === "revoked" ? ("revoked" as const) : ("active" as const),
+        status,
         source: inv && prof ? ("both" as const) : inv ? ("invited" as const) : ("profile" as const),
         note: inv?.note || "",
         invited_at: inv?.invited_at || "",
@@ -708,6 +1340,10 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
           exempt: isAdminEmail(email) && settings.exempt_admin,
         },
         today_usage: today,
+        groups: userGroupIds,
+        page_overrides: userOverrides,
+        effective_pages: effectivePages,
+        page_sources: pageSources,
       };
     })
     .sort((a, b) => {
@@ -717,10 +1353,18 @@ export async function loadAdminOverview(db: Database, dayUtc = todayUtcString())
       return bTime.localeCompare(aTime) || a.email.localeCompare(b.email);
     });
 
+  const pages: AdminPageSummary[] = SITE_PERMISSION_PAGES.map((p) => ({
+    ...p,
+    enabled_user_count: users.filter((u) => u.effective_pages[p.slug]).length,
+    group_count: groups.filter((g) => g.pages.includes(p.slug)).length,
+  }));
+
   return {
     day_utc: dayUtc,
     settings,
     totals_today: totalsToday,
+    pages,
+    groups,
     users,
     recent_usage: recentUsageRes.results,
   };
