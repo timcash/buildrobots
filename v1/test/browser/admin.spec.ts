@@ -45,8 +45,8 @@ test("admin database editor queries groups & pages, toggles permissions, and per
   await expect(page.locator('tr[data-group-row="qa-supply"] button[data-page="supply-chain"]')).toHaveText("ON");
   await expect(page.locator('tr[data-group-row="qa-supply"] button[data-page="video"]')).toHaveText("OFF");
 
-  // 3. Invite a test user directly into qa-supply (send_email unchecked)
-  const testEmail = "qa-perm-user@example.com";
+  // 3. Invite a fresh test user directly into qa-supply (send_email unchecked)
+  const testEmail = `qa-perm-${Date.now()}@example.com`;
   await page.fill("#invite-emails", testEmail);
   await page.locator('#invite-groups-grid input[value="qa-supply"]').check();
   await page.locator("#invite-send-email").uncheck();

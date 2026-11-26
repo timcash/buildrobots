@@ -914,7 +914,7 @@ let blurBufCtx: CanvasRenderingContext2D | null = null;
 
 function drawMediaToCanvas(
   ctx: CanvasRenderingContext2D,
-  media: HTMLVideoElement | HTMLImageElement,
+  media: HTMLVideoElement | HTMLImageElement | HTMLCanvasElement,
   mw: number,
   mh: number,
   mode: string,
@@ -1006,31 +1006,47 @@ async function renderInBrowser(): Promise<void> {
   bufB.height = H;
   const ctxB = bufB.getContext("2d")!;
 
-  const mediaPool = new Map<string, HTMLVideoElement | HTMLImageElement>();
+  const mediaPool = new Map<string, HTMLVideoElement | HTMLImageElement | HTMLCanvasElement>();
   let audioCtx: AudioContext | null = null;
   let captureStream: MediaStream | null = null;
 
+  const mediaSize = (m: HTMLVideoElement | HTMLImageElement | HTMLCanvasElement): [number, number] => {
+    if (m instanceof HTMLVideoElement) return [m.videoWidth, m.videoHeight];
+    if (m instanceof HTMLCanvasElement) return [m.width, m.height];
+    return [m.naturalWidth, m.naturalHeight];
+  };
+
   try {
     showStatus(5, "Loading timeline clips for browser render...");
-    // Share <img> elements by asset_id, but give each video clip its own <video> keyed by clip.uid
-    // so duplicated or reordered clips sharing the same source video never collide during crossfades.
+    // Share <img> (pre-scaled to <= 1280px offscreen canvas for fast CPU rendering) by asset_id,
+    // and give each video clip its own <video> keyed by clip.uid so duplicates never collide.
     for (let i = 0; i < placed.length; i++) {
       const c = placed[i];
       const a = state.byId.get(c.asset_id);
       if (!a) continue;
       if (a.kind === "image") {
-        let img = mediaPool.get(a.id) as HTMLImageElement | undefined;
-        if (!img) {
-          img = new Image();
+        let cached = mediaPool.get(a.id) as HTMLImageElement | HTMLCanvasElement | undefined;
+        if (!cached) {
+          const img = new Image();
           img.crossOrigin = "anonymous";
           await new Promise<void>((res, rej) => {
-            img!.onload = () => res();
-            img!.onerror = () => rej(new Error(`Failed to load ${a.title}`));
-            img!.src = a.mediaUrl;
+            img.onload = () => res();
+            img.onerror = () => rej(new Error(`Failed to load ${a.title}`));
+            img.src = a.mediaUrl;
           });
-          mediaPool.set(a.id, img);
+          if (img.naturalWidth > W || img.naturalHeight > H) {
+            const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+            const pre = document.createElement("canvas");
+            pre.width = Math.max(2, Math.round(img.naturalWidth * scale));
+            pre.height = Math.max(2, Math.round(img.naturalHeight * scale));
+            pre.getContext("2d")!.drawImage(img, 0, 0, pre.width, pre.height);
+            cached = pre;
+          } else {
+            cached = img;
+          }
+          mediaPool.set(a.id, cached);
         }
-        mediaPool.set(c.uid, img);
+        mediaPool.set(c.uid, cached);
       } else {
         const vid = document.createElement("video");
         vid.crossOrigin = "anonymous";
@@ -1063,8 +1079,7 @@ async function renderInBrowser(): Promise<void> {
     ctx.fillRect(0, 0, W, H);
     const firstMedia = mediaPool.get(placed[0].uid) || mediaPool.get(placed[0].asset_id);
     if (firstMedia) {
-      const mw = firstMedia instanceof HTMLVideoElement ? firstMedia.videoWidth : firstMedia.naturalWidth;
-      const mh = firstMedia instanceof HTMLVideoElement ? firstMedia.videoHeight : firstMedia.naturalHeight;
+      const [mw, mh] = mediaSize(firstMedia);
       drawMediaToCanvas(ctx, firstMedia, mw, mh, placed[0].mode, 0, W, H);
     }
 
@@ -1157,7 +1172,7 @@ async function renderInBrowser(): Promise<void> {
     });
 
     const activeVideos = new Map<string, HTMLVideoElement>();
-    const syncClipVideo = (c: PlacedClip, t: number): HTMLVideoElement | HTMLImageElement | null => {
+    const syncClipVideo = (c: PlacedClip, t: number): HTMLVideoElement | HTMLImageElement | HTMLCanvasElement | null => {
       const m = mediaPool.get(c.uid) || mediaPool.get(c.asset_id) || null;
       if (!m) return null;
       if (m instanceof HTMLVideoElement) {
@@ -1206,13 +1221,11 @@ async function renderInBrowser(): Promise<void> {
           const mB = syncClipVideo(clipB, t);
           const p = Math.max(0, Math.min(1, (t - activeBlend.start) / activeBlend.dur));
           if (mA) {
-            const mw = mA instanceof HTMLVideoElement ? mA.videoWidth : mA.naturalWidth;
-            const mh = mA instanceof HTMLVideoElement ? mA.videoHeight : mA.naturalHeight;
+            const [mw, mh] = mediaSize(mA);
             drawMediaToCanvas(ctxA, mA, mw, mh, clipA.mode, (t - clipA.start) / clipA.dur, W, H);
           }
           if (mB) {
-            const mw = mB instanceof HTMLVideoElement ? mB.videoWidth : mB.naturalWidth;
-            const mh = mB instanceof HTMLVideoElement ? mB.videoHeight : mB.naturalHeight;
+            const [mw, mh] = mediaSize(mB);
             drawMediaToCanvas(ctxB, mB, mw, mh, clipB.mode, (t - clipB.start) / clipB.dur, W, H);
           }
 
@@ -1253,8 +1266,7 @@ async function renderInBrowser(): Promise<void> {
         } else if (curClip) {
           const m = syncClipVideo(curClip, t);
           if (m) {
-            const mw = m instanceof HTMLVideoElement ? m.videoWidth : m.naturalWidth;
-            const mh = m instanceof HTMLVideoElement ? m.videoHeight : m.naturalHeight;
+            const [mw, mh] = mediaSize(m);
             drawMediaToCanvas(ctx, m, mw, mh, curClip.mode, (t - curClip.start) / curClip.dur, W, H);
           }
         }
@@ -1277,6 +1289,10 @@ async function renderInBrowser(): Promise<void> {
     });
 
     if (recorder.state === "recording") {
+      if (chunks.length === 0) {
+        videoTrack?.requestFrame?.();
+        await new Promise((r) => setTimeout(r, 300));
+      }
       videoTrack?.requestFrame?.();
       recorder.stop();
     }
