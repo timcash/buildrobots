@@ -1,0 +1,24 @@
+{
+  "name": "buildrobots",
+  "repo": "https://github.com/timcash/buildrobots",
+  "cli_version": "0.1.0",
+  "runtime_version": "5.1",
+  "protocol_version": 1,
+  "runtime": {
+    "language": "python-blender",
+    "blender_dir": "blender",
+    "renders_dir": "renders",
+    "scene_scripts": [
+      "create_scene.py",
+      "create_task_scene.py",
+      "verify.py"
+    ],
+    "min_blender_version": "5.1"
+  },
+  "paths": {
+    "cli_dir": "cli",
+    "dist_dir": "dist",
+    "logs_dir": "logs",
+    "code_path": "/code"
+  }
+}
