@@ -25,7 +25,7 @@
     "bench:components": "playwright test -c test/bench/playwright.config.ts",
     "video:weld": "node video/weld-timeline.mjs",
     "check": "npm test && npm run build && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy --keep-vars"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
