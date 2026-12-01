@@ -1,6 +1,7 @@
 import type { Database } from "./join-email.ts";
 import { recordUserLogin } from "./user.ts";
 import { getInvitedUser, isAdminEmail } from "./admin.ts";
+import { isEmailMemberOfAnyAccount } from "./accounts.ts";
 
 export interface SendEmailPayload {
   from: string | { email: string; name?: string };
@@ -190,11 +191,20 @@ export function parseDeliveryMap(raw: string | undefined): Record<string, string
   }
 }
 
+function isBuildrobotsFamilyHost(host: string): boolean {
+  const h = host.trim().toLowerCase();
+  return h === "buildrobots.us" || h.endsWith(".buildrobots.us");
+}
+
 function allowedRulesForHost(env: MagicLinkEnv, host: string): string[] {
   const map = parseAllowlistMap(env.MAGIC_LINK_ALLOWLIST);
-  const exact = map[host.toLowerCase()] ?? [];
-  const wildcard = map["*"] ?? [];
-  return exact.length > 0 ? exact : wildcard;
+  const norm = host.toLowerCase();
+  const exact = map[norm] ?? [];
+  if (exact.length > 0) return exact;
+  if (isBuildrobotsFamilyHost(norm) && (map["buildrobots.us"]?.length ?? 0) > 0) {
+    return map["buildrobots.us"]!;
+  }
+  return map["*"] ?? [];
 }
 
 export function isEmailAllowedForHost(env: MagicLinkEnv, host: string, email: string): boolean {
@@ -227,6 +237,9 @@ export async function isEmailAllowedForHostAsync(
       if (invited.status === "active") {
         return true;
       }
+    }
+    if (await isEmailMemberOfAnyAccount(env.SIGNUPS, normalized)) {
+      return true;
     }
   } catch {
     // Fall through to static allowlist if D1 invite lookup fails transiently.
@@ -283,7 +296,12 @@ export async function verifySessionCookie(
   if (typeof payload.exp !== "number" || payload.exp <= nowSec) {
     return { valid: false, reason: "session_expired" };
   }
-  if (payload.host !== host.toLowerCase()) {
+  const normHost = host.toLowerCase();
+  const payloadHost = typeof payload.host === "string" ? payload.host.toLowerCase() : "";
+  const hostMatches =
+    payloadHost === normHost ||
+    (isBuildrobotsFamilyHost(payloadHost) && isBuildrobotsFamilyHost(normHost));
+  if (!hostMatches) {
     return { valid: false, reason: "wrong_host" };
   }
 
@@ -385,7 +403,7 @@ export async function handleAuthRoute(
       exp: nowSec + SESSION_TTL_SEC,
     };
     const sessionToken = await signToken(sessionPayload, secret, "session-v1");
-    const cookie = buildSessionCookie(sessionToken, SESSION_TTL_SEC, isSecure);
+    const cookie = buildSessionCookie(sessionToken, SESSION_TTL_SEC, isSecure, host);
     const destination = sanitizeNextPath(body.next || check.payload.next);
     await recordUserLogin(env.SIGNUPS, check.payload.sub, request);
 
@@ -412,7 +430,7 @@ export async function handleAuthRoute(
     if (pathname === "/auth/logout" && request.method !== "GET" && request.method !== "POST") {
       return methodNotAllowed();
     }
-    const clearCookie = buildSessionCookie("", 0, isSecure);
+    const clearCookie = buildSessionCookie("", 0, isSecure, host);
     if (prefersJson(request)) {
       const resp = jsonAuthResponse({ ok: true }, 200);
       resp.headers.append("Set-Cookie", clearCookie);
@@ -647,7 +665,12 @@ async function validateMagicToken(
   if (typeof payload.exp !== "number" || payload.exp <= nowSec) {
     return { valid: false, reason: "expired" };
   }
-  if (payload.host !== host.toLowerCase()) {
+  const normHost = host.toLowerCase();
+  const payloadHost = typeof payload.host === "string" ? payload.host.toLowerCase() : "";
+  const hostMatches =
+    payloadHost === normHost ||
+    (isBuildrobotsFamilyHost(payloadHost) && isBuildrobotsFamilyHost(normHost));
+  if (!hostMatches) {
     return { valid: false, reason: "wrong_host" };
   }
   if (!payload.jti || !/^[a-f0-9]{16,64}$/.test(payload.jti)) {
@@ -1085,7 +1108,7 @@ function prefersJson(request: Request): boolean {
   return accept.includes("application/json") || contentType.includes("application/json");
 }
 
-function buildSessionCookie(value: string, maxAgeSec: number, isSecure: boolean): string {
+function buildSessionCookie(value: string, maxAgeSec: number, isSecure: boolean, host = ""): string {
   const parts = [
     `${SESSION_COOKIE_NAME}=${value}`,
     "Path=/",
@@ -1093,6 +1116,9 @@ function buildSessionCookie(value: string, maxAgeSec: number, isSecure: boolean)
     "SameSite=Lax",
     `Max-Age=${maxAgeSec}`,
   ];
+  if (isSecure && isBuildrobotsFamilyHost(host)) {
+    parts.push("Domain=.buildrobots.us");
+  }
   if (isSecure) parts.push("Secure");
   return parts.join("; ");
 }

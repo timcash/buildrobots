@@ -22,14 +22,24 @@ import (
 
 const usage = `usage: buildrobots v1 <action> [flags]
 
-Actions:
+Platform & Live Delivery (LoopClimber / Dialtone Earth model):
+  auth      PKCE one-click CLI sign-in: login <email>, whoami, logout
+  admin     Superuser & account RBAC: accounts, create-account, users, grant, revoke, devices
+  code      Self-hosted R2 git code portal: info, push, clone, pull (zero GitHub)
+  pull      Pull latest linear trunk directly from buildrobots.us/buildrobots/code
+  push      Push changed blobs to isolated TEST preview lane (--test "msg", MAIN untouched)
+  watch     Watch edits and live-update TEST preview lane (~1s, MAIN untouched)
+  promote   Run live test gate on test.buildrobots.us and atomically flip MAIN (or --discard)
+  rollback  Instant <50ms rollback or roll-forward of MAIN (--rev <N>)
+  deploy    Local bundle (default) or Cloudflare Worker deploy (--dry-run | --live, --keep-vars)
+
+Local Toolchain & Build Robots Studio:
   install   Download Go/Rust modules and install UI dependencies
   lint      Check Go, Python, Rust, and TypeScript sources
   format    Format Go and Rust sources
   build     Build the Go wrapper, Rust worker, and web UI
-  test      Run test.json rows, optionally with --filter <title>
+  test      Run test.json rows (--filter <title>) or live workbench suite (--live | --cloudflare)
   clean     Remove generated local state
-  deploy    Build and copy artifacts to deploy/local
   dev       Start the test dashboard without running tests
   tour      Run the live chromedp/CDP interactive teaching tour of buildrobots.us
   render-test Start a live shareable webpage and run automated tests for /render/
@@ -37,16 +47,14 @@ Actions:
   help      Show this help
 
 Examples:
-  ./rosie.sh buildrobots v1 install
-  ./rosie.sh buildrobots v1 lint
-  ./rosie.sh buildrobots v1 format
-  ./rosie.sh buildrobots v1 build
-  ./rosie.sh buildrobots v1 test
-  ./rosie.sh buildrobots v1 test --filter "06. Python unit tests"
-  ./rosie.sh buildrobots v1 clean
-  ./rosie.sh buildrobots v1 deploy
-  ./rosie.sh buildrobots v1 dev --port 5192
-  ./rosie.sh buildrobots v1 render-test --port 5195
+  ./buildrobots.sh auth login timcash@gmail.com
+  ./buildrobots.sh watch
+  ./buildrobots.sh push --test "WIP layout tweak"
+  ./buildrobots.sh test --live
+  ./buildrobots.sh promote "Ship verified update"
+  ./buildrobots.sh rollback --rev 1
+  ./buildrobots.sh admin create-account acme --admin founder@acme.com
+  ./buildrobots.sh deploy --dry-run
 `
 
 var runExternalCommand = runExternal
@@ -90,6 +98,22 @@ func Run(args []string, stdout, stderr io.Writer) int {
 
 	var err error
 	switch args[0] {
+	case "auth":
+		err = runAuthCmd(args[1:], stdout, stderr)
+	case "admin":
+		err = runAdminCmd(args[1:], stdout, stderr)
+	case "code":
+		err = runCodeCmd(args[1:], stdout, stderr)
+	case "pull":
+		err = runCodePull(args[1:], stdout, stderr)
+	case "push":
+		err = runPushCmd(args[1:], stdout, stderr)
+	case "watch":
+		err = runWatchCmd(args[1:], stdout, stderr)
+	case "promote":
+		err = runPromoteCmd(args[1:], stdout, stderr)
+	case "rollback":
+		err = runRollbackCmd(args[1:], stdout, stderr)
 	case "install":
 		err = runInstall(stdout, stderr)
 	case "lint":
@@ -99,11 +123,15 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case "build":
 		err = runBuild(stdout, stderr)
 	case "test":
-		err = runTest(args[1:], stdout, stderr)
+		if hasLiveTestFlag(args[1:]) {
+			err = runLiveTestCmd(stripLiveFlag(args[1:]), stdout, stderr)
+		} else {
+			err = runTest(args[1:], stdout, stderr)
+		}
 	case "clean":
 		err = runClean(stdout)
 	case "deploy":
-		err = runDeploy(stdout, stderr)
+		err = runWorkerCloudflareDeploy(args[1:], stdout, stderr)
 	case "dev":
 		err = runDev(args[1:], stdout, stderr)
 	case "tour":

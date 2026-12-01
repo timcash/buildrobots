@@ -20,6 +20,7 @@ import {
   deleteAccessGroup,
   detectPromptCloudUsage,
   getEffectiveUserLimits,
+  getInvitedUser,
   getUserAccessSummary,
   getUserDailyUsage,
   isAdminEmail,
@@ -37,12 +38,47 @@ import {
   upsertAccessGroup,
   upsertInvitedUser,
 } from "./admin.ts";
+import {
+  canUserAccessToolViaAccounts,
+  hasTestWorkbenchAccess,
+  isEmailMemberOfAnyAccount,
+  isSiteSuperuser,
+  listUserAccountMemberships,
+} from "./accounts.ts";
+import { handleCliAuthRoute } from "./cli-auth.ts";
+import { handleAccountRoute } from "./account-pages.ts";
+import {
+  getCatalogStub,
+  handleLiveCodeRoute,
+  tryServeLaneAsset,
+  type R2BucketLike,
+} from "./live-code.ts";
+import {
+  createTestEmailSink,
+  modeResponseHeaders,
+  resolveEnvContext,
+  resolveRuntimeMode,
+  type DurableObjectStubLike,
+} from "./runtime-mode.ts";
+import { handleTestControlRoute } from "./test-control.ts";
+export { SiteCatalog } from "./site-catalog.ts";
+
 export interface Env extends MagicLinkEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
   SIGNUP_LIMIT: {
     limit(input: { key: string }): Promise<{ success: boolean }>;
   };
+  REGISTRY?: R2BucketLike;
+  SITE_CATALOG?: {
+    idFromName(name: string): unknown;
+    get(id: unknown): DurableObjectStubLike;
+  };
+  BROWSER?: unknown;
+  OWNER_EMAIL?: string;
+  LIVE_ORIGIN?: string;
+  LIVE_CONTROL_TOKEN?: string;
+  TEST_CONTROL_TOKEN?: string;
   PREVIEW_ORIGINS?: string;
   JOIN_EMAIL?: { send(message: JoinEmail): Promise<unknown> };
   LEGION_RENDER_ORIGIN?: string;
@@ -55,6 +91,25 @@ export interface Env extends MagicLinkEnv {
   GCP_RENDER_SA_JSON?: string;
   CF_ACCESS_TEAM_DOMAIN?: string;
   CF_ACCESS_AUD?: string;
+}
+
+async function canUserAccessToolEffective(
+  env: Env,
+  rawEmail: string | null | undefined,
+  pageSlug: string,
+): Promise<boolean> {
+  const email = (rawEmail ?? "").trim().toLowerCase();
+  if (!email || !env.SIGNUPS) return true;
+  if (await isSiteSuperuser(env.SIGNUPS, email, env)) return true;
+  const viaAccount = await canUserAccessToolViaAccounts(env.SIGNUPS, email, pageSlug, env);
+  if (viaAccount) return true;
+  const legacyInvite = await getInvitedUser(env.SIGNUPS, email).catch(() => null);
+  const inAnyAccount = await isEmailMemberOfAnyAccount(env.SIGNUPS, email, env).catch(() => false);
+  // If managed solely through a tenant account (not legacy global invite), deny tools not granted by their account admin.
+  if (inAnyAccount && !legacyInvite) {
+    return false;
+  }
+  return canUserAccessPage(env.SIGNUPS, email, pageSlug);
 }
 // consent_version is kept for schema compatibility and as historical evidence. Values starting
 // "buildrobots-interest-" record the email-updates consent given on the earlier newsletter forms.
@@ -614,7 +669,7 @@ async function requireRenderAuth(request: Request, env: Env, fetchFn: typeof fet
   const auth = await authenticateRenderRequest(request, env, fetchFn);
   if ("error" in auth) return auth.error;
   if (auth.user.email && env.SIGNUPS) {
-    const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "render");
+    const allowed = await canUserAccessToolEffective(env, auth.user.email, "render");
     if (!allowed) return json({ error: 'Access to "render" is not enabled for your account.' }, 403);
   }
   return null;
@@ -2166,18 +2221,24 @@ export async function handleUserApi(
   if (path === "/api/user/profile") {
     if (request.method === "GET") {
       await ensureRenderChatLogsTable(env.SIGNUPS);
-      const [profile, activity, limits, usage] = await Promise.all([
+      const [profile, activity, limits, usage, accounts, superuser, testAccess] = await Promise.all([
         getOrCreateUserProfile(env.SIGNUPS, email, request),
         loadUserHistoryAndStats(env.SIGNUPS, email, auth.user.userId, { limit: 1 }),
         getEffectiveUserLimits(env.SIGNUPS, email),
         getUserDailyUsage(env.SIGNUPS, email),
+        listUserAccountMemberships(env.SIGNUPS, email, env),
+        isSiteSuperuser(env.SIGNUPS, email, env),
+        hasTestWorkbenchAccess(env.SIGNUPS, email, env),
       ]);
       return json({
         profile,
         stats: activity.stats,
         quota: { limits, usage },
-        can_edit_site: email === SITE_EDITOR_EMAIL,
-        is_admin: isAdminEmail(email),
+        accounts,
+        is_superuser: superuser,
+        test_access: testAccess,
+        can_edit_site: superuser || email === SITE_EDITOR_EMAIL,
+        is_admin: superuser || isAdminEmail(email),
         logout_url: "/auth/logout",
       });
     }
@@ -2455,7 +2516,7 @@ async function handleVideoApi(request: Request, env: Env): Promise<Response> {
   const auth = await authenticateRenderRequest(request, env);
   if ("error" in auth) return auth.error;
   if (auth.user.email && env.SIGNUPS) {
-    const allowed = await canUserAccessPage(env.SIGNUPS, auth.user.email, "video");
+    const allowed = await canUserAccessToolEffective(env, auth.user.email, "video");
     if (!allowed) {
       return json({ error: 'Access to "video" is not enabled for your account.' }, 403);
     }
@@ -2516,13 +2577,38 @@ async function handleVideoApi(request: Request, env: Env): Promise<Response> {
   return json({ error: "Not found." }, 404);
 }
 
-export default {
+const workerHandler = {
   scheduled(_controller: unknown, env: Env, ctx: { waitUntil(task: Promise<unknown>): void }) {
     ctx.waitUntil(retryJoinEmails(env));
   },
-  async fetch(request: Request, env: Env, ctx?: { waitUntil(task: Promise<unknown>): void }) {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(task: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     const path = url.pathname;
+    const runtimeMode = await resolveRuntimeMode(request, env);
+    const envCtx = resolveEnvContext(runtimeMode);
+    const effectiveEnv: Env =
+      runtimeMode === "test"
+        ? {
+            ...env,
+            SEND_EMAIL: createTestEmailSink(getCatalogStub(env, "test:global"), "auth"),
+            JOIN_EMAIL: createTestEmailSink(getCatalogStub(env, "test:global"), "join"),
+          }
+        : env;
+
+    const attachModeHeaders = (res: Response): Response => {
+      if (runtimeMode !== "test") return res;
+      const h = new Headers(res.headers);
+      for (const [k, v] of Object.entries(modeResponseHeaders(envCtx))) {
+        h.set(k, v);
+      }
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    };
+
+    // 1. PKCE CLI Auth routes (/api/auth/cli/*, /auth/cli/approve)
+    const cliAuthRes = await handleCliAuthRoute(request, effectiveEnv, { runtimeMode });
+    if (cliAuthRes) return attachModeHeaders(cliAuthRes);
+
+    // 2. Magic-link web auth routes
     if (
       path === "/login" ||
       path === "/login/" ||
@@ -2531,24 +2617,39 @@ export default {
       path === "/api/auth/verify" ||
       path === "/api/auth/logout"
     ) {
-      const authRes = await handleAuthRoute(request, env);
-      if (authRes) return authRes;
+      const authRes = await handleAuthRoute(request, effectiveEnv);
+      if (authRes) return attachModeHeaders(authRes);
     }
-    if (path === "/api/signup") return signup(request, env);
-    if (path === "/api/site-content") return handleSiteContentApi(request, env);
-    if (path === "/api/auth/session") return handleAuthSession(request, env);
-    if (path.startsWith("/api/admin/")) return handleAdminApi(request, env);
-    if (path.startsWith("/api/user/")) return handleUserApi(request, env);
-    if (path.startsWith("/api/video/")) return handleVideoApi(request, env);
-    if (path.startsWith("/api/render/")) return handleRenderApi(request, env, fetch, ctx);
-    if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
+
+    // 3. test.buildrobots.us Live Workbench & Test Control routes
+    const testCtrlRes = await handleTestControlRoute(request, effectiveEnv, (innerReq) =>
+      workerHandler.fetch(innerReq, env, ctx),
+    );
+    if (testCtrlRes) return testCtrlRes;
+
+    // 4. Self-hosted R2 code portal, deployments, logs, and /api/code/*
+    const codeRes = await handleLiveCodeRoute(request, effectiveEnv);
+    if (codeRes) return attachModeHeaders(codeRes);
+
+    // 5. Multi-tenant accounts & superuser admin (/buildrobots/admin, /<account>/, /<account>/admin, /api/accounts/*)
+    const accountRes = await handleAccountRoute(request, effectiveEnv);
+    if (accountRes) return attachModeHeaders(accountRes);
+
+    if (path === "/api/signup") return attachModeHeaders(await signup(request, effectiveEnv));
+    if (path === "/api/site-content") return attachModeHeaders(await handleSiteContentApi(request, effectiveEnv));
+    if (path === "/api/auth/session") return attachModeHeaders(await handleAuthSession(request, effectiveEnv));
+    if (path.startsWith("/api/admin/")) return attachModeHeaders(await handleAdminApi(request, effectiveEnv));
+    if (path.startsWith("/api/user/")) return attachModeHeaders(await handleUserApi(request, effectiveEnv));
+    if (path.startsWith("/api/video/")) return attachModeHeaders(await handleVideoApi(request, effectiveEnv));
+    if (path.startsWith("/api/render/")) return attachModeHeaders(await handleRenderApi(request, effectiveEnv, fetch, ctx));
+    if (path.startsWith("/api/")) return attachModeHeaders(json({ error: "Not found." }, 404));
     if (isProtectedExtraPath(path)) {
-      const auth = await authenticateRenderRequest(request, env);
+      const auth = await authenticateRenderRequest(request, effectiveEnv);
       if ("error" in auth) {
         const host = url.hostname.toLowerCase();
         const accept = (request.headers.get("Accept") || "").toLowerCase();
         const wantsJson = accept.includes("application/json") && !accept.includes("text/html");
-        if (isMagicLinkEnabledForHost(env, host) && (request.method === "GET" || request.method === "HEAD") && !wantsJson) {
+        if (isMagicLinkEnabledForHost(effectiveEnv, host) && (request.method === "GET" || request.method === "HEAD") && !wantsJson) {
           return new Response(null, {
             status: 303,
             headers: {
@@ -2560,7 +2661,10 @@ export default {
         }
         return auth.error;
       }
-      if ((path === "/admin" || path.startsWith("/admin/")) && !isAdminEmail(auth.user.email)) {
+      if (
+        (path === "/admin" || path.startsWith("/admin/")) &&
+        !(await isSiteSuperuser(effectiveEnv.SIGNUPS, auth.user.email, effectiveEnv))
+      ) {
         return new Response("Forbidden", {
           status: 403,
           headers: {
@@ -2571,14 +2675,14 @@ export default {
         });
       }
       const gatedSlug = pageSlugFromPath(path);
-      if (gatedSlug && auth.user.email && env.SIGNUPS) {
-        const permitted = await canUserAccessPage(env.SIGNUPS, auth.user.email, gatedSlug);
+      if (gatedSlug && auth.user.email && effectiveEnv.SIGNUPS) {
+        const permitted = await canUserAccessToolEffective(effectiveEnv, auth.user.email, gatedSlug);
         if (!permitted) {
           const accept = (request.headers.get("Accept") || "").toLowerCase();
           if (accept.includes("application/json") && !accept.includes("text/html")) {
             return json({ error: `Access to "${gatedSlug}" is not enabled for your account.`, page: gatedSlug }, 403);
           }
-          const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Access Restricted · Build Robots</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a0d;color:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.card{max-width:460px;padding:28px;background:#101318;border:1px solid #262f3e}h1{margin:0 0 10px;font-size:18px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}p{margin:0 0 16px;color:rgba(243,245,248,.75);font-size:14px;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap}a{display:inline-flex;align-items:center;height:34px;padding:0 12px;background:#171c24;color:#f3f5f8;text-decoration:none;font-family:ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em}a.primary{background:#f3f5f8;color:#080a0d}</style></head><body><main class="card"><h1>Access Restricted</h1><p>Your account (<strong>${escapeHtmlText(auth.user.email)}</strong>) does not currently have permission to view <code>/${escapeHtmlText(gatedSlug)}/</code>. Ask <code>timcash@gmail.com</code> to enable this page in Admin.</p><div class="row"><a class="primary" href="/">Home</a><a href="/user/">Account</a><a href="/auth/logout">Sign out</a></div></main></body></html>`;
+          const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Access Restricted · Build Robots</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a0d;color:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.card{max-width:460px;padding:28px;background:#101318;border:1px solid #262f3e}h1{margin:0 0 10px;font-size:18px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}p{margin:0 0 16px;color:rgba(243,245,248,.75);font-size:14px;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap}a{display:inline-flex;align-items:center;height:34px;padding:0 12px;background:#171c24;color:#f3f5f8;text-decoration:none;font-family:ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em}a.primary{background:#f3f5f8;color:#080a0d}</style></head><body><main class="card"><h1>Access Restricted</h1><p>Your account (<strong>${escapeHtmlText(auth.user.email)}</strong>) does not currently have permission to view <code>/${escapeHtmlText(gatedSlug)}/</code>. Ask your account admin or <code>timcash@gmail.com</code> to enable this tool.</p><div class="row"><a class="primary" href="/">Home</a><a href="/user/">Account</a><a href="/auth/logout">Sign out</a></div></main></body></html>`;
           return new Response(html, {
             status: 403,
             headers: {
@@ -2590,7 +2694,14 @@ export default {
         }
       }
     }
-    const response = await env.ASSETS.fetch(request);
+
+    // 6. Serve R2 TEST/MAIN lane override if active; otherwise fall back to bundled static ASSETS
+    if (runtimeMode === "test" || (!path.startsWith("/video/media/") && !path.startsWith("/media/"))) {
+      const laneRes = await tryServeLaneAsset(request, effectiveEnv, runtimeMode);
+      if (laneRes) return attachModeHeaders(laneRes);
+    }
+
+    const response = await effectiveEnv.ASSETS.fetch(request);
     if (
       path.startsWith("/video/") &&
       /\.(mp4|webm)$/i.test(path) &&
@@ -2645,6 +2756,8 @@ export default {
         }
       }
     }
-    return response;
+    return attachModeHeaders(response);
   },
 };
+
+export default workerHandler;

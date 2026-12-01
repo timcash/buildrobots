@@ -67,11 +67,24 @@ interface UserHistoryEntry {
   country: string;
 }
 
+interface UserAccountSummary {
+  slug: string;
+  label: string;
+  is_superuser: boolean;
+  role: string;
+  test_access: boolean;
+  can_admin: boolean;
+  tools: string[];
+}
+
 const root = document.getElementById("user-app");
 if (!root) throw new Error("Missing #user-app");
 
 let profile: UserProfile | null = null;
 let canEditSite = false;
+let isSuperuser = false;
+let testAccess = false;
+let userAccounts: UserAccountSummary[] = [];
 let stats: UserStats = {
   total_interactions: 0,
   total_prompts: 0,
@@ -281,9 +294,25 @@ function renderApp(): void {
             <div class="user-title-row">
               <h1 class="user-title" id="user-header-name">${esc(displayName)}</h1>
               ${profile.role ? `<span class="user-badge">${esc(profile.role)}</span>` : ""}
-              ${canEditSite ? `<span class="user-badge editor">Site Editor</span>` : ""}
+              ${isSuperuser ? `<span class="user-badge editor">Superuser</span>` : canEditSite ? `<span class="user-badge editor">Site Editor</span>` : ""}
             </div>
             <p class="user-sub">${esc(subParts.join(" · "))}</p>
+            ${
+              userAccounts.length > 0 || isSuperuser || testAccess
+                ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+                    ${isSuperuser ? `<a class="component-pill" href="/buildrobots/admin">Superuser Admin ↗</a><a class="component-pill" href="/buildrobots/code">Code Portal ↗</a><a class="component-pill" href="/buildrobots/deployments">Deployments ↗</a>` : ""}
+                    ${testAccess || isSuperuser ? `<a class="component-pill" href="https://test.buildrobots.us/">Test Workbench ↗</a>` : ""}
+                    ${userAccounts
+                      .map(
+                        (a) =>
+                          `<a class="component-pill" href="/${esc(a.slug)}/">${esc(a.label)} (${esc(a.role)}) ↗</a>${
+                            a.can_admin ? `<a class="component-pill" href="/${esc(a.slug)}/admin">${esc(a.slug)} Admin ↗</a>` : ""
+                          }`,
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
           </div>
         </div>
         <div class="user-topbar-right">
@@ -524,9 +553,15 @@ async function loadUserData(): Promise<void> {
       profile: UserProfile;
       stats?: UserStats;
       can_edit_site?: boolean;
+      is_superuser?: boolean;
+      test_access?: boolean;
+      accounts?: UserAccountSummary[];
     };
     profile = pData.profile;
     canEditSite = Boolean(pData.can_edit_site);
+    isSuperuser = Boolean(pData.is_superuser);
+    testAccess = Boolean(pData.test_access);
+    userAccounts = Array.isArray(pData.accounts) ? pData.accounts : [];
     if (pData.stats) stats = pData.stats;
   }
 

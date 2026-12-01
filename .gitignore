@@ -11,3 +11,7 @@ v1/deploy/
 v1/ui/node_modules/
 v1/ui/dist/
 *.log
+
+# Local CLI tokens and toolchain cache
+.buildrobots/
+.tools/

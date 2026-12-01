@@ -11,45 +11,35 @@ zone_name = "buildrobots.us"
 pattern = "www.buildrobots.us/*"
 zone_name = "buildrobots.us"
 
+[[routes]]
+pattern = "test.buildrobots.us/*"
+zone_name = "buildrobots.us"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = [
-  "/api/*",
-  "/login",
-  "/login/*",
-  "/auth/*",
-  "/supply-chain",
-  "/supply-chain/*",
-  "/render",
-  "/render/*",
-  "/video",
-  "/video/*",
-  "/generate",
-  "/generate/*",
-  "/user",
-  "/user/*",
-  "/admin",
-  "/admin/*",
-  "/assembler",
-  "/assembler/*",
-  "/map",
-  "/map/*",
-  "/contracts",
-  "/contracts/*",
-  "/policy",
-  "/policy/*",
-  "/workforce",
-  "/workforce/*",
-  "/mesh",
-  "/mesh/*",
-]
+run_worker_first = true
 
 [[d1_databases]]
 binding = "SIGNUPS"
 database_name = "buildrobots-v1-signups"
 database_id = "f8c19ddc-1774-4adf-bbaa-f70afd07eafd"
+
+[[r2_buckets]]
+binding = "REGISTRY"
+bucket_name = "buildrobots-registry"
+
+[[durable_objects.bindings]]
+name = "SITE_CATALOG"
+class_name = "SiteCatalog"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SiteCatalog"]
+
+[browser]
+binding = "BROWSER"
 
 [[ratelimits]]
 name = "SIGNUP_LIMIT"
@@ -68,3 +58,5 @@ crons = ["*/5 * * * *"]
 
 [vars]
 MAGIC_LINK_FROM = "login@buildrobots.us"
+OWNER_EMAIL = "timcash@gmail.com"
+LIVE_ORIGIN = "https://buildrobots.us"

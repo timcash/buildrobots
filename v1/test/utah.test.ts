@@ -105,7 +105,7 @@ test("the Worker no longer renders /utah/: it is a static page, and the old API 
   assert.equal(await (await worker.fetch(new Request("https://buildrobots.us/utah/"), env)).text(), "asset /utah/");
   assert.equal((await worker.fetch(new Request("https://buildrobots.us/api/utah"), env)).status, 404);
   const wrangler = readFileSync(file("wrangler.toml"), "utf8");
-  assert.match(wrangler, /run_worker_first = \[[\s\S]*"\/api\/\*"[\s\S]*\]/);
+  assert.match(wrangler, /run_worker_first = (true|\[[\s\S]*"\/api\/\*"[\s\S]*\])/);
   assert.doesNotMatch(wrangler, /utah/);
   assert.doesNotMatch(readFileSync(file("public/_headers"), "utf8"), /utah/);
 });
