@@ -81,21 +81,9 @@ export function renderVideoScreen(slide: Slide, options: {
       </section>`;
 }
 
-function aspectLayout(ratio: number): { layout: "wide" | "cinema" | "specimen"; badge: string } {
-  if (ratio > 2.0) return { layout: "wide", badge: `${ratio.toFixed(2)}:1` };
-  if (ratio >= 1.65) return { layout: "cinema", badge: "16:9" };
-  if (Math.abs(ratio - 4 / 3) < 0.04) return { layout: "specimen", badge: "4:3" };
-  return { layout: "specimen", badge: "5:4" };
-}
-
-export function renderComponentScreens(base = "/") {
+export function renderComponentScreens(_base = "/") {
   return slides
     .map((slide, index) => {
-      const url = (path: string) => `${base}${path}`;
-      const { small, large, portrait } = mediaFor(slide.id).renditions;
-      const ratio = large.width / large.height;
-      const ratioStr = ratio.toFixed(4);
-      const { layout, badge } = aspectLayout(ratio);
       const slideNum = pad(index + 1);
       const alias = index === 0 ? `\n        <span id="components" class="anchor-alias"></span>` : "";
       const partChips = slide.parts
@@ -103,16 +91,7 @@ export function renderComponentScreens(base = "/") {
         .join("");
       const topic = `${slide.name}: ${slide.collaborate}`;
       return `
-      <section class="screen-render backdrop-section deck-slide${portrait ? " mobile-hud" : ""}" id="${slide.id}" data-layout="${layout}" data-slide-chapter="${escape(slide.chapter)}" data-aspect-label="${badge}" aria-labelledby="${slide.id}-title"${ratio > 2 ? " data-wide" : ""} style="--ar: ${ratioStr}">${alias}
-        <figure class="render-media full-video-stage" data-chamber="${layout}">
-          <div class="render-frame" data-slide-media data-name="${escape(slide.name)}" data-small="${url(small.video)}" data-large="${url(large.video)}"${portrait ? ` data-portrait="${url(portrait.video)}"` : ""} data-ar="${ratioStr}" data-media="idle">
-            <picture>
-            ${portrait ? `<source media="(max-aspect-ratio: 1/1)" srcset="${url(portrait.poster)}" width="${portrait.width}" height="${portrait.height}" />` : ""}
-            <img class="render-poster" src="${url(small.poster)}" srcset="${url(small.poster)} ${small.width}w, ${url(large.poster)} ${large.width}w" sizes="100vw" width="${large.width}" height="${large.height}" alt="${escape(altText(slide))}" loading="lazy" decoding="async" />
-            </picture>
-            <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
-          </div>
-        </figure>
+      <section class="screen-render deck-slide" id="${slide.id}" data-layout="text" data-slide-chapter="${escape(slide.chapter)}" aria-labelledby="${slide.id}-title">${alias}
         <div class="slide-overlay-top">
           <p class="panel-index"><span class="panel-num">${slideNum}</span> / ${DECK_TOTAL} <span class="panel-tag">${escape(slide.chapter)}</span> <span class="panel-part">${escape(slide.name)}</span></p>
           <h2 id="${slide.id}-title" class="corner-title" data-content-key="${escape(slide.id)}.title">${escape(slide.headline)}</h2>

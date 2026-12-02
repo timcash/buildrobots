@@ -500,40 +500,10 @@ func renderComponentIndexGo(slides []slideRecord, prefix string) string {
 	return b.String()
 }
 
-func renderComponentScreensGo(slides []slideRecord, mediaMap map[string]mediaRecord, base string) string {
+func renderComponentScreensGo(slides []slideRecord, _ map[string]mediaRecord, _ string) string {
 	deckTotal := fmt.Sprintf("%02d", len(slides)+4)
 	var b strings.Builder
 	for i, s := range slides {
-		m := mediaMap[s.ID]
-		small := m.Renditions.Small
-		large := m.Renditions.Large
-		portrait := m.Renditions.Portrait
-		ratio := float64(large.Width) / float64(max(1, large.Height))
-		ratioStr := fmt.Sprintf("%.4f", ratio)
-		mobileHUD := ""
-		portraitData := ""
-		portraitSource := ""
-		if portrait != nil && portrait.Video != "" {
-			mobileHUD = " mobile-hud"
-			portraitData = fmt.Sprintf(` data-portrait="%s%s"`, base, portrait.Video)
-			portraitSource = fmt.Sprintf(`<source media="(max-aspect-ratio: 1/1)" srcset="%s%s" width="%d" height="%d" />`,
-				base, portrait.Poster, portrait.Width, portrait.Height)
-		}
-		layout := "specimen"
-		badge := "5:4"
-		if ratio > 2.0 {
-			layout = "wide"
-			badge = fmt.Sprintf("%.2f:1", ratio)
-		} else if ratio >= 1.65 {
-			layout = "cinema"
-			badge = "16:9"
-		} else if ratio > 1.29 && ratio < 1.38 {
-			badge = "4:3"
-		}
-		wideAttr := ""
-		if ratio > 2.0 {
-			wideAttr = " data-wide"
-		}
 		alias := ""
 		if i == 0 {
 			alias = "\n        <span id=\"components\" class=\"anchor-alias\"></span>"
@@ -544,16 +514,7 @@ func renderComponentScreensGo(slides []slideRecord, mediaMap map[string]mediaRec
 		}
 		topic := fmt.Sprintf("%s: %s", s.Name, s.Collaborate)
 		fmt.Fprintf(&b, `
-      <section class="screen-render backdrop-section deck-slide%s" id="%s" data-layout="%s" data-slide-chapter="%s" data-aspect-label="%s" aria-labelledby="%s-title"%s style="--ar: %s">%s
-        <figure class="render-media full-video-stage" data-chamber="%s">
-          <div class="render-frame" data-slide-media data-name="%s" data-small="%s%s" data-large="%s%s"%s data-ar="%s" data-media="idle">
-            <picture>
-            %s
-            <img class="render-poster" src="%s%s" srcset="%s%s %dw, %s%s %dw" sizes="100vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async" />
-            </picture>
-            <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
-          </div>
-        </figure>
+      <section class="screen-render deck-slide" id="%s" data-layout="text" data-slide-chapter="%s" aria-labelledby="%s-title">%s
         <div class="slide-overlay-top">
           <p class="panel-index"><span class="panel-num">%02d</span> / %s <span class="panel-tag">%s</span> <span class="panel-part">%s</span></p>
           <h2 id="%s-title" class="corner-title" data-content-key="%s.title">%s</h2>
@@ -567,11 +528,7 @@ func renderComponentScreensGo(slides []slideRecord, mediaMap map[string]mediaRec
           </div>
         </div>
       </section>`,
-			mobileHUD, s.ID, layout, escapeHTMLStrict(s.Chapter), badge, s.ID, wideAttr, ratioStr, alias,
-			layout,
-			escapeHTMLStrict(s.Name), base, small.Video, base, large.Video, portraitData, ratioStr,
-			portraitSource,
-			base, small.Poster, base, small.Poster, small.Width, base, large.Poster, large.Width, large.Width, large.Height, escapeHTMLStrict(slideAltText(s)),
+			s.ID, escapeHTMLStrict(s.Chapter), s.ID, alias,
 			i+2, deckTotal, escapeHTMLStrict(s.Chapter), escapeHTMLStrict(s.Name),
 			s.ID, escapeHTMLStrict(s.ID), escapeHTMLStrict(s.Headline),
 			escapeHTMLStrict(s.ID), escapeHTMLStrict(s.Story),

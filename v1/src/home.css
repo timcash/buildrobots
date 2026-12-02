@@ -49,13 +49,14 @@ html.slide-deck-ready body.landing-page {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #ffffff;
+  background: transparent;
+  z-index: 2;
 }
 
 .deck-slide {
   position: relative;
   min-height: 100dvh;
-  background: #ffffff;
+  background: transparent;
   color: var(--ink);
   overflow: hidden;
 }
@@ -131,7 +132,7 @@ html.slide-deck-ready body.landing-page {
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Minimal Greyscale Top HUD */
+/* Minimal Greyscale Top HUD (transparent — no box behind header) */
 .deck-hud-top {
   position: fixed;
   top: 2px;
@@ -144,8 +145,8 @@ html.slide-deck-ready body.landing-page {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid #ececec;
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .hud-brand {
@@ -249,32 +250,41 @@ html.slide-deck-ready body.landing-page {
   letter-spacing: 0.06em;
 }
 
-/* Full-Screen Seamless White-Studio Video Stage — Exact Native Aspect Ratio, Zero Cropping */
-.full-video-stage {
-  position: absolute;
+/* Single Persistent Full-Screen Background Video — plays uninterrupted behind all slides */
+.bg-video-stage {
+  position: fixed;
   inset: 0;
-  margin: 0;
   width: 100%;
   height: 100%;
   background: #ffffff;
   z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--hud-top-h) + 8px) 0 12px 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mission-frame,
-.render-frame {
+body[data-active-slide="plan"] .bg-video-stage,
+body[data-active-slide="membership"] .bg-video-stage,
+body[data-active-slide="join"] .bg-video-stage {
+  opacity: 0.14;
+}
+
+.bg-video-frame {
   position: relative;
   width: 100%;
   height: 100%;
   background: #ffffff;
   overflow: hidden;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.render-poster,
-.render-frame video {
+body[data-active-slide="top"] .bg-video-frame {
+  transform: translateY(11%);
+}
+
+.bg-video-frame picture,
+.bg-video-frame img,
+.bg-video-frame video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -283,34 +293,24 @@ html.slide-deck-ready body.landing-page {
   object-position: center;
 }
 
-.mission-frame img,
-.mission-frame video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-}
-
-.landing-main [data-slide-media] video {
+.bg-video-frame video {
   opacity: 0;
-  transition: opacity 220ms ease-out;
+  transition: opacity 280ms ease-out;
 }
 
-.landing-main [data-slide-media][data-ready] video {
+.bg-video-frame[data-ready] video {
   opacity: 1;
 }
 
-/* Floating Minimal Greyscale HUD Copy Overlays (leaves the center/right full-screen video uninterrupted) */
+/* Floating Minimal Greyscale Text Overlays — zero background boxes */
 .slide-overlay-top {
   position: absolute;
   top: calc(var(--hud-top-h) + 18px);
   left: var(--edge-x);
   z-index: 3;
   max-width: min(560px, 52vw);
-  padding: 4px 10px 6px 0;
-  background: rgba(255, 255, 255, 0.78);
+  padding: 0;
+  background: transparent;
   pointer-events: none;
 }
 
@@ -319,9 +319,9 @@ html.slide-deck-ready body.landing-page {
   bottom: var(--edge-bottom);
   left: var(--edge-x);
   z-index: 3;
-  max-width: min(500px, calc(100vw - 440px));
-  padding: 8px 12px 0 0;
-  background: rgba(255, 255, 255, 0.86);
+  max-width: min(460px, calc(100vw - 440px));
+  padding: 0;
+  background: transparent;
 }
 
 .panel-index {
@@ -344,7 +344,7 @@ html.slide-deck-ready body.landing-page {
 .panel-tag {
   padding: 3px 7px;
   border: 1px solid var(--line);
-  background: #f5f5f5;
+  background: transparent;
   color: var(--ink);
   font: 600 10px/1 var(--hud-mono);
   text-transform: uppercase;
@@ -378,9 +378,24 @@ html.slide-deck-ready body.landing-page {
 .plan-lead {
   margin: 0 0 12px;
   color: var(--ink-soft);
-  font-size: clamp(14.5px, 1.15vw, 17px);
-  line-height: 1.48;
-  max-width: 50ch;
+  font-size: clamp(15px, 1.25vw, 18.5px);
+  line-height: 1.46;
+  max-width: 52ch;
+}
+
+.slide-overlay-hero-top {
+  max-width: min(1120px, calc(100vw - 2 * var(--edge-x)));
+}
+
+.landing-statement-large {
+  color: var(--ink-strong);
+  font-family: var(--display);
+  font-size: clamp(20px, 2.05vw, 28px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  max-width: 58ch;
+  margin: 14px 0 0;
 }
 
 /* Hero CTA Row — Dull Red sign-up button aligned flush at height: 44px with bottom-right dock */
@@ -431,35 +446,35 @@ html.slide-deck-ready body.landing-page {
   white-space: nowrap;
 }
 
-/* Subtle Monochrome Subsystem Chips */
+/* Subtle Transparent Subsystem Chips */
 .spec-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .spec-chip {
-  padding: 4px 8px;
+  padding: 3px 7px;
   border: 1px solid var(--line);
-  background: #fafafa;
+  background: transparent;
   color: var(--ink-soft);
   font: 600 10px/1 var(--hud-mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-/* Minimal Greyscale Database Collaboration Strip */
+/* Minimal Transparent Database Collaboration Strip (hairline left rule, zero background box) */
 .slide-collab {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
+  padding: 2px 0 2px 12px;
+  border: 0;
   border-left: 2px solid var(--ink-strong);
-  background: rgba(255, 255, 255, 0.94);
-  max-width: 48ch;
+  background: transparent;
+  max-width: 46ch;
 }
 
 .slide-collab-wide {
@@ -504,12 +519,12 @@ html.slide-deck-ready body.landing-page {
   transform: translateX(3px);
 }
 
-/* Slides 12 & 13 — Crisp White & Greyscale Blueprint Grids */
+/* Slides 12 & 13 — Transparent White & Greyscale Blueprint Grids over Subtle Background Motion */
 .landing-page .landing-plan {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: transparent;
   color: var(--ink);
   min-height: 0;
   padding: calc(var(--hud-top-h) + 20px) var(--edge-x) 78px var(--edge-x);
@@ -559,13 +574,12 @@ html.slide-deck-ready body.landing-page {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-top: 2px solid var(--ink-strong);
-  background: #ffffff;
-  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  background: transparent;
+  transition: border-color 150ms ease-out;
 }
 
 .plan-phases li:hover {
   border-color: var(--ink-strong);
-  background: #fafafa;
 }
 
 .plan-phases li::before {
@@ -600,41 +614,27 @@ html.slide-deck-ready body.landing-page {
   line-height: 1.45;
 }
 
-/* Slide 14 — Join Terminal Over White Greyscale 3D H3 Globe */
+/* Slide 08 — Instant Join Form over the Same Looping Background Video (no globe, zero jank) */
 .landing-page .landing-join {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   isolation: isolate;
-  background: #ffffff;
+  background: transparent;
   color: var(--ink);
   min-height: 0;
   padding: calc(var(--hud-top-h) + 20px) var(--edge-x) 78px var(--edge-x);
 }
 
-.join-globe-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.join-globe-backdrop canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .join-terminal {
   position: relative;
   z-index: 2;
-  width: min(520px, 100%);
+  width: min(540px, 100%);
   max-height: calc(100dvh - var(--hud-top-h) - 96px);
   overflow-y: auto;
-  padding: clamp(20px, 2.8vw, 30px);
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid var(--ink-strong);
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .join-terminal .corner-title {
@@ -1230,36 +1230,58 @@ html.slide-deck-ready body.landing-page {
   .deck-rail {
     display: none;
   }
+  .bg-video-frame picture,
+  .bg-video-frame img,
+  .bg-video-frame video {
+    object-fit: contain;
+    object-position: center;
+  }
   .slide-overlay-top {
+    top: calc(var(--hud-top-h) + 12px);
     max-width: calc(100vw - 2 * var(--edge-x));
   }
   .slide-overlay-bottom {
-    bottom: calc(var(--edge-bottom) + 56px);
+    bottom: calc(var(--edge-bottom) + 52px);
     max-width: calc(100vw - 2 * var(--edge-x));
-    padding: 8px 10px 6px 0;
-  }
-  .full-video-stage {
-    padding: calc(var(--hud-top-h) + 8px) 0 0 0;
-  }
-  .render-poster,
-  .render-frame video,
-  .mission-frame img,
-  .mission-frame video {
-    object-position: center top;
+    padding: 0;
   }
   .corner-title {
-    font-size: clamp(24px, 6.2vw, 36px);
+    font-size: clamp(22px, 5.8vw, 34px);
+    line-height: 1.06;
   }
   .landing-opening .corner-title {
-    font-size: clamp(28px, 7.5vw, 44px);
+    font-size: clamp(28px, 7.2vw, 42px);
   }
   .landing-statement,
   .panel-summary {
     font-size: 14px;
+    line-height: 1.42;
     margin-bottom: 10px;
+  }
+  .landing-statement-large {
+    font-size: 16px;
+    line-height: 1.34;
+    margin: 10px 0 0;
+  }
+  body[data-active-slide="top"] .bg-video-frame {
+    transform: translateY(14%);
   }
   .spec-chips {
     display: none;
+  }
+  .slide-collab-link {
+    font-size: 13px;
+  }
+  .join-cta,
+  .join-cta-price {
+    height: 40px;
+    font-size: 13px;
+  }
+  .join-cta {
+    padding: 0 16px;
+  }
+  .join-cta-price {
+    padding: 0 12px;
   }
 }
 
@@ -1278,7 +1300,7 @@ html.slide-deck-ready body.landing-page {
   }
   .slide-dock {
     gap: 6px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
   }
   .slide-nav-btn,
@@ -1286,19 +1308,82 @@ html.slide-deck-ready body.landing-page {
     height: 36px;
   }
   .slide-nav-btn {
-    width: 34px;
+    width: 32px;
   }
   .slide-nav-counter {
-    min-width: 58px;
-    padding: 0 8px;
+    min-width: 54px;
+    padding: 0 7px;
     font-size: 12px;
   }
   .site-menu-toggle,
   .section-edit-btn,
   .top-join-cta {
     height: 40px;
-    padding: 0 12px;
+    padding: 0 11px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --edge-x: 12px;
+  }
+  .slide-dock {
+    gap: 4px;
+  }
+  .slide-nav-btn,
+  .slide-nav-counter {
+    height: 34px;
+  }
+  .slide-nav-btn {
+    width: 28px;
+  }
+  .slide-nav-counter {
+    min-width: 48px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .site-menu-toggle,
+  .section-edit-btn,
+  .top-join-cta {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .bg-video-frame {
+    transform: translateY(-6%);
+  }
+  body[data-active-slide="top"] .bg-video-frame {
+    transform: translateY(16%);
+  }
+  .slide-overlay-top {
+    top: calc(var(--hud-top-h) + 8px);
+  }
+  .slide-overlay-bottom {
+    bottom: calc(var(--edge-bottom) + 48px);
+  }
+  .landing-opening .corner-title {
+    font-size: clamp(24px, 6.4vw, 32px);
+  }
+  .landing-statement,
+  .panel-summary {
+    font-size: 13px;
+    line-height: 1.36;
+    margin-bottom: 8px;
+  }
+  .landing-statement-large {
+    font-size: 14.5px;
+    line-height: 1.32;
+    margin: 8px 0 0;
+  }
+  .join-cta,
+  .join-cta-price {
+    height: 36px;
+    font-size: 12.5px;
   }
 }
 
@@ -1307,8 +1392,7 @@ html.slide-deck-ready body.landing-page {
   .deck-hud-top,
   .deck-hud-bottom,
   .slide-progress,
-  .render-media video,
-  .mission-media video {
+  .bg-video-stage video {
     display: none;
   }
   .join-nojs {

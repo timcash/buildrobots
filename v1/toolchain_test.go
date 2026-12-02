@@ -42,8 +42,14 @@ func TestRenderHomepageGoRendersAllSlidesWithoutMarkers(t *testing.T) {
 			t.Fatalf("unreplaced marker %q in rendered homepage", marker)
 		}
 	}
-	if got := strings.Count(rendered, `data-slide-chapter="`); got != 14 {
-		t.Fatalf("data-slide-chapter count = %d, want 14", got)
+	if got := strings.Count(rendered, `data-slide-chapter="`); got != 8 {
+		t.Fatalf("data-slide-chapter count = %d, want 8", got)
+	}
+	if strings.Contains(rendered, `data-h3-globe`) {
+		t.Fatalf("homepage should not include slow H3 globe on #join")
+	}
+	if !strings.Contains(rendered, `$1 Trillion`) {
+		t.Fatalf("homepage opening slide missing $1 Trillion mission text")
 	}
 	if !strings.Contains(rendered, `class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>`) {
 		t.Fatalf("missing bottom-right Join Trade Group CTA")

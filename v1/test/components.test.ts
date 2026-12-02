@@ -102,12 +102,12 @@ test("the H-frame loop stays within its reviewed download budgets", () => {
   assert.ok(renditions.large.bytes <= 4 * 1024 * 1024, "desktop clip exceeds 4 MiB");
 });
 
-test("the homepage is one story: opening, all ten component sections, plan, membership, then the join form with its H3 globe backdrop", () => {
+test("the homepage is one story: opening mission, five high-level objectives, membership, then an instant join form without the globe", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const sections = [...html.matchAll(/<section (?:class="[^"]*" )?id="([\w-]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(sections, ["top", ...slides.map((entry) => entry.id), "plan", "membership", "join"]);
+  assert.deepEqual(sections, ["top", "investment", "zones", "companies", "workforce", "policy", "membership", "join"]);
   const join = html.slice(html.indexOf('<section id="join"'), html.indexOf("</section>", html.indexOf('<section id="join"')));
-  assert.match(join, /class="join-globe-backdrop" data-h3-globe/);
+  assert.doesNotMatch(join, /data-h3-globe|join-globe-backdrop/);
   const membership = html.slice(html.indexOf('<section id="membership"'), html.indexOf("</section>", html.indexOf('<section id="membership"')));
   assert.match(membership, /\$1,000/);
   for (const db of ["Supply Chain", "Render", "Assembler", "Map", "Contracts", "Policy", "Workforce", "Mesh"]) {
@@ -115,80 +115,73 @@ test("the homepage is one story: opening, all ten component sections, plan, memb
   }
   assert.doesNotMatch(membership, /south\s*bay|sbwib|el camino|cerro coso|techgrid|amr|gradient/i);
   assert.doesNotMatch(html, /<!-- component-/, "every marker is replaced");
-  // The hero omits details and play/pause buttons; #components is anchored on the first component section.
+  // The hero omits details and play/pause buttons; #components is preserved as an anchor alias.
   const hero = html.slice(html.indexOf('<section id="top"'), html.indexOf("</section>", html.indexOf('<section id="top"')));
   assert.doesNotMatch(hero, /class="details-link"|data-media-toggle|id="video-playback"/);
   assert.doesNotMatch(hero, /landing-components/);
   assert.doesNotMatch(html, /<section id="components"/);
   assert.match(html, /<span id="components" class="anchor-alias"><\/span>/);
-  // Component anchors never collide with legacy tour bookmarks, which forward to /tour/.
-  for (const id of [...sections, "components", "signup"]) assert.ok(!stops.some((stop) => stop.id === id), `${id} collides with a tour stop`);
+  // Homepage anchors never collide with legacy tour bookmarks, which forward to /tour/.
+  for (const id of [...sections, "components", "plan", "signup"]) assert.ok(!stops.some((stop) => stop.id === id), `${id} collides with a tour stop`);
 });
 
-test("all ten native mobile remakes use responsive posters and HTML HUDs", () => {
-  const html = renderComponentScreens();
+test("the composite background reel ships fast-start landscape and portrait MP4s and posters alongside all ten component portraits", () => {
   for (const entry of slides) {
-    const portrait = mediaFor(entry.id).renditions.portrait;
-    assert.ok(portrait, `${entry.id} needs its native portrait`);
-    assert.match(html, new RegExp(`data-portrait="/${portrait.video}"`));
-    assert.match(html, new RegExp(`<source media="\\(max-aspect-ratio: 1/1\\)" srcset="/${portrait.poster}"`));
+    assert.ok(mediaFor(entry.id).renditions.portrait, `${entry.id} needs its native portrait`);
+  }
+  for (const variant of ["landscape", "portrait"]) {
+    const clip = readFileSync(publicFile(`media/buildrobots-reel-${variant}.mp4`));
+    const still = readFileSync(publicFile(`media/buildrobots-reel-${variant}.jpg`));
+    assert.equal(clip.subarray(4, 8).toString("latin1"), "ftyp", `buildrobots-reel-${variant}.mp4 is not an MP4`);
+    assert.ok(clip.indexOf("moov") < clip.indexOf("mdat"), `buildrobots-reel-${variant}.mp4 is not fast-start`);
+    assert.deepEqual([...still.subarray(0, 2)], [0xff, 0xd8], `buildrobots-reel-${variant}.jpg is not a JPEG`);
   }
 });
 
-test("every section owns its media in the page flow, with no fixed stage, and nothing loads eagerly", () => {
+test("one single continuous background video plays behind all slides and slide changes only swap text", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
-  // Nothing sits outside <main> but the join link and the script: no background stage of videos.
   const mainOpen = html.indexOf('<main class="landing-main"');
-  const outside = html.slice(0, mainOpen) + html.slice(html.indexOf("</main>"));
-  assert.doesNotMatch(outside, /<video|<img|data-slide-media/);
-  assert.doesNotMatch(html, /stage-layer|landing-background|data-trigger/);
-  const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8") + readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-  for (const selector of [".render-media", ".render-frame", ".render-poster", ".hero-media", ".screen-render", ".mission-media", ".mission-frame", ".landing-opening"])
-    for (const [, body] of css.matchAll(new RegExp(`(?:^|[},]\\s*)[^{}]*${selector.replace(".", "\\.")}[^{}]*\\{([^}]*)\\}`, "g")))
-      assert.doesNotMatch(body, /position:\s*(fixed|sticky)/, `${selector} is fixed or sticky`);
-  // The hero's clip is inside the hero section; each render is inside its own section, with no homepage play/pause buttons.
+  const mainClose = html.indexOf("</main>");
+  const mainHtml = html.slice(mainOpen, mainClose);
+  const beforeMain = html.slice(0, mainOpen);
+
+  // Single persistent composite video stage sits outside <main>; zero videos live inside individual slides.
+  assert.match(beforeMain, /class="bg-video-stage" data-bg-reel/);
+  assert.match(beforeMain, /data-portrait="\/media\/buildrobots-reel-portrait\.mp4" data-landscape="\/media\/buildrobots-reel-landscape\.mp4"/);
+  assert.equal(html.match(/<video /g)?.length, 1, "homepage renders exactly one continuous background video");
+  assert.doesNotMatch(mainHtml, /<video |data-slide-media/);
+
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
-  assert.match(section("top"), /class="mission-frame" data-slide-media data-name="background" data-portrait="\/media\/mission-components-4x-portrait\.mp4" data-landscape="\/media\/mission-components-4x\.mp4"/);
-  assert.doesNotMatch(section("top"), /data-media-toggle|id="video-playback"/);
-  for (const entry of slides) {
-    const own = section(entry.id);
-    assert.equal(own.match(/data-slide-media/g)?.length, 1, entry.id);
-    assert.equal(own.match(/<video /g)?.length, 1, entry.id);
-    assert.equal(own.match(/data-media-toggle/g)?.length ?? 0, 0, entry.id);
-    // The poster is a native lazy image, so it waits for its section and works without JavaScript.
-    assert.match(own, new RegExp(`class="render-poster" src="/media/component-${entry.id}-small.jpg"[^>]*loading="lazy"`));
-    assert.match(own, new RegExp(`data-name="${entry.name}" data-small="/media/component-${entry.id}-small.mp4" data-large="/media/component-${entry.id}-large.mp4"`));
-  }
-  assert.equal(section("top").match(/data-slide-media/g)?.length, 1);
   assert.match(section("top"), /<span id="mission" class="anchor-alias"><\/span>/);
-  assert.doesNotMatch(html, /id="mission-playback"|data-name="mission"/);
-  assert.equal(html.match(/<video /g)?.length, slides.length + 1);
-  // No video anywhere has a source, autoplay or a preload other than none until the controller attaches one.
-  assert.doesNotMatch(html, /<video[^>]*\s(src|autoplay)[=\s>]/);
-  assert.doesNotMatch(html, /<source[^>]*type="video/);
-  assert.equal(html.match(/<video [^>]*preload="none"/g)?.length, slides.length + 1);
+  assert.doesNotMatch(section("top"), /data-media-toggle|id="video-playback"/);
+  for (const id of ["investment", "zones", "companies", "workforce", "policy", "membership", "join"]) {
+    const own = section(id);
+    assert.equal(own.match(/<video /g)?.length ?? 0, 0, id);
+    assert.equal(own.match(/data-media-toggle/g)?.length ?? 0, 0, id);
+  }
   assert.doesNotMatch(html, /coming-next|Coming next|In progress|still being modeled/i);
 });
 
-test("the combined opening states an aim with one high-priority responsive poster", () => {
+test("the combined opening states the $1 trillion national robotics agenda over the single high-priority responsive background poster", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const mission = html.slice(html.indexOf('<section id="top"'), html.indexOf("</section>", html.indexOf('<section id="top"')));
   assert.match(mission, /aria-labelledby="site-title"/);
   assert.match(mission, /<h1 id="site-title" class="corner-title"[^>]*>Build Robots<\/h1>/);
+  assert.match(mission, /class="landing-statement landing-statement-large"/);
   const text = mission.replace(/<[^>]+>/g, " ");
   // An aspiration: nothing says the parts are already made here, and nothing is promised or signed up for.
   assert.doesNotMatch(text, /made in|already|are built|we build|guarantee|commit|pledge|newsletter|subscribe|consent|updates|blender/i);
-  assert.match(text, /manufacturers, toolmakers, suppliers, and system integrators/i);
-  assert.match(text, /modular robot components/i);
-  assert.match(text, /national and state robotics policy/i);
+  assert.match(text, /\$1 Trillion/i);
+  assert.match(text, /private and public partnerships/i);
+  assert.match(text, /special economic zones/i);
+  assert.match(text, /training the workforce/i);
+  assert.match(text, /state and federal level/i);
+  assert.match(text, /100 companies in the next 2 years/i);
   assert.doesNotMatch(mission, /github\.com|\.blend\b/);
   assert.doesNotMatch(mission, /class="details-link"|data-media-toggle/);
-  // The poster is a native lazy image with no raised priority; only the hero's poster is high priority.
-  assert.match(mission, /<source media="\(max-aspect-ratio: 1\/1\)" srcset="\/media\/mission-components-4x-portrait\.jpg"/);
-  assert.match(mission, /<img src="\/media\/mission-components-4x\.jpg" alt="" decoding="async" fetchpriority="high" \/>/);
-  assert.doesNotMatch(mission, /loading="lazy"/);
+  assert.match(html, /<source media="\(max-aspect-ratio: 1\/1\)" srcset="\/media\/buildrobots-reel-portrait\.jpg"/);
+  assert.match(html, /<img src="\/media\/buildrobots-reel-landscape\.jpg" alt="" decoding="async" fetchpriority="high" \/>/);
   assert.equal(html.match(/fetchpriority="high"/g)?.length, 1);
-  // The clip is encoded at 4x; nothing speeds it up again in the browser.
   for (const file of ["../src/slide-media.ts", "../src/home-page.ts", "../index.html"]) assert.doesNotMatch(readFileSync(new URL(file, import.meta.url), "utf8"), /playbackRate|defaultPlaybackRate/, file);
 });
 
@@ -237,39 +230,34 @@ test("the mission clips and posters are real fast-start MP4s and JPEGs within th
   assert.deepEqual(jpegSize(readFileSync(publicFile("media/mission-components-4x.jpg"))), [1280, 800]);
 });
 
-test("the watched media frames every video full-screen on white with native contain fit", () => {
+test("the single background video fills the white screen with contain fit and transparent text overlays", () => {
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const rule = (selector: string) => css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
-  assert.match(rule(".full-video-stage"), /position: absolute;\s*inset: 0;[\s\S]*background: #ffffff;/);
-  assert.match(rule(".mission-frame img,\n.mission-frame video"), /object-fit: contain;\s*object-position: center top;/);
-  assert.match(rule(".render-poster,\n.render-frame video"), /inset: 0;\s*width: 100%;\s*height: 100%;\s*object-fit: contain;/);
-  // Every viewport keeps component renders uncropped with object-fit: contain (never cover-cropped).
+  assert.match(rule(".bg-video-stage"), /position: fixed;\s*inset: 0;[\s\S]*background: #ffffff;/);
+  assert.match(rule(".bg-video-frame picture,\n.bg-video-frame img,\n.bg-video-frame video"), /object-fit: contain;\s*object-position: center;/);
+  assert.match(rule(".slide-overlay-top"), /background: transparent;/);
+  assert.match(rule(".slide-overlay-bottom"), /background: transparent;/);
+  assert.match(rule(".slide-collab"), /background: transparent;/);
   assert.doesNotMatch(css, /object-fit:\s*cover/);
   assert.match(rule(".landing-page"), /background: #ffffff;/);
 });
 
-test("every slide has a visible heading, adaptive aspect-ratio layout, and full-screen video stage", () => {
+test("every slide has a visible heading and clean transparent text overlay over the shared background reel", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
   assert.doesNotMatch(html, /<a\b[^>]*>[^<]*skip/i);
   assert.match(html, /href="#join">Join the trade group<\/a>/);
-  // A real, visible heading in every slide, marked as its title; none is visually hidden.
-  for (const id of ["top", ...slides.map((entry) => entry.id), "plan", "membership", "join"]) {
+  for (const id of ["top", "investment", "zones", "companies", "workforce", "policy", "membership", "join"]) {
     assert.match(section(id), /<(h1|h2) id="[\w-]+-title" class="corner-title"(?: data-content-key="[^"]+")?>/, id);
     assert.doesNotMatch(section(id), /<h[12][^>]*class="[^"]*sr-only/, id);
   }
-  // Every component slide renders its full-screen video stage, copy, and chips cleanly without details or play/pause buttons.
-  for (const entry of slides) {
-    const own = section(entry.id);
-    assert.match(own, /class="panel corner-copy slide-overlay-bottom"/, entry.id);
-    assert.match(own, /data-slide-media/, entry.id);
-    assert.match(own, /class="render-media full-video-stage"/, entry.id);
-    assert.match(own, /class="spec-chip"/, entry.id);
-    assert.doesNotMatch(own, /class="details-link"|data-media-toggle/, entry.id);
+  for (const id of ["investment", "zones", "companies", "workforce", "policy"]) {
+    const own = section(id);
+    assert.match(own, /class="panel corner-copy slide-overlay-bottom"/, id);
+    assert.doesNotMatch(own, /class="details-link"|data-media-toggle|<video /, id);
   }
-  assert.match(html, /id="h-frame" data-layout="cinema"/);
-  assert.match(html, /id="servomotor" data-layout="specimen"/);
-  assert.doesNotMatch(html.slice(html.indexOf('class="mission-frame"'), html.indexOf("</div>", html.indexOf('class="mission-frame"'))), /data-media-toggle/);
+  // Homepage focuses on high-level national objectives rather than per-component specs.
+  assert.doesNotMatch(html, /servomotor|cycloidal|ethercat|fiber laser|rosie 6-dof/i);
 });
 
 test("the rendered homepage and /components/ page say nothing about Blender, in text, labels or metadata (#473)", () => {
@@ -708,11 +696,11 @@ test("two videos in one section each keep their own play button", async () => {
   }
 });
 
-test("slideshow deck helpers clamp indices, pick the dominant slide, and the 14-slide story covers every core pillar", () => {
-  assert.equal(nextSlideIndex(0, -1, 14), 0);
-  assert.equal(nextSlideIndex(0, 1, 14), 1);
-  assert.equal(nextSlideIndex(13, 1, 14), 13);
-  assert.equal(nextSlideIndex(5, -2, 14), 3);
+test("slideshow deck helpers clamp indices, pick the dominant slide, and the 8-slide auto-advancing story covers every strategic pillar", () => {
+  assert.equal(nextSlideIndex(0, -1, 8), 0);
+  assert.equal(nextSlideIndex(0, 1, 8), 1);
+  assert.equal(nextSlideIndex(7, 1, 8), 7);
+  assert.equal(nextSlideIndex(5, -2, 8), 3);
 
   assert.equal(
     resolveActiveSlideIndex(
@@ -739,22 +727,24 @@ test("slideshow deck helpers clamp indices, pick the dominant slide, and the 14-
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const text = html.replace(/<[^>]+>/g, " ");
   for (const theme of [
-    /modular/i,
-    /national and state/i,
-    /standards/i,
-    /system integrat/i,
+    /\$1 Trillion/i,
+    /private and public partnerships/i,
+    /special economic zones/i,
     /workforce/i,
-    /tooling/i,
+    /state and federal/i,
+    /100 (?:new )?companies/i,
     /supply chain/i,
-    /markets/i,
   ]) {
     assert.match(text, theme, `homepage slideshow story missing theme ${theme}`);
   }
-  assert.equal(html.match(/data-slide-chapter="/g)?.length, 14, "all 14 slides declare a chapter");
-  assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 12, "slides 02-13 invite visitors to collaborate on the database");
+  assert.equal(html.match(/data-slide-chapter="/g)?.length, 8, "all 8 slides declare a chapter");
+  assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 6, "slides 02-07 invite visitors to join");
   assert.match(html, /data-slide-rail/);
   assert.match(html, /class="slide-dock" data-slide-dock>[\s\S]*class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
   assert.equal(html.match(/class="site-menu-tag">\(join for access\)<\/span>/g)?.length, 9, "all 9 menu features say (join for access)");
+  const homePageTs = readFileSync(new URL("../src/home-page.ts", import.meta.url), "utf8");
+  assert.match(homePageTs, /autoAdvanceMs:\s*\d+/);
+  assert.doesNotMatch(homePageTs, /h3-globe/);
   const homeCss = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
   assert.match(homeCss, /\.top-join-cta \{[^}]*height: 44px;[^}]*padding: 0 16px;[^}]*background: var\(--red\);/);
   assert.match(homeCss, /\.site-menu-toggle,\r?\n\.section-edit-btn \{[^}]*height: 44px;[^}]*padding: 0 16px;/);

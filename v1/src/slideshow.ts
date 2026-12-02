@@ -15,11 +15,17 @@ export interface SlideRect {
 
 export interface SlideshowOptions {
   onChange?: (index: number, section: HTMLElement) => void;
+  /** Automatic slide advance interval in milliseconds (0 disables auto-advance). */
+  autoAdvanceMs?: number;
+  /** Wrap around from the last slide back to the first (and vice versa). */
+  loop?: boolean;
 }
 
 export type SlideshowHandle = (() => void) & {
   goTo: (index: number) => void;
   goToId: (id: string) => boolean;
+  pauseAuto: () => void;
+  resumeAuto: () => void;
 };
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -73,7 +79,7 @@ function canInnerScroll(target: EventTarget | null, deltaY: number): boolean {
 
 export function setupSlideshow(doc: Document = document, options: SlideshowOptions = {}): SlideshowHandle {
   const deck = doc.querySelector<HTMLElement>("[data-slideshow]");
-  const noop = Object.assign(() => {}, { goTo: () => {}, goToId: () => false });
+  const noop = Object.assign(() => {}, { goTo: () => {}, goToId: () => false, pauseAuto: () => {}, resumeAuto: () => {} });
   if (!deck) return noop;
   const sections = [...deck.querySelectorAll<HTMLElement>(":scope > section")];
   if (sections.length === 0) return noop;
@@ -159,6 +165,43 @@ export function setupSlideshow(doc: Document = document, options: SlideshowOptio
   let lastWheelStep = 0;
   let wheelAccum = 0;
   let wheelResetTimer = 0;
+  let autoTimer = 0;
+  let autoPaused = false;
+  const autoMs = Math.max(0, options.autoAdvanceMs ?? 0);
+  const loopDeck = Boolean(options.loop || autoMs > 0);
+  const reducedMotion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function canAutoAdvance(): boolean {
+    if (autoMs <= 0 || autoPaused || doc.hidden) return false;
+    if (reducedMotion?.matches) return false;
+    if (isEditableTarget(doc.activeElement)) return false;
+    if (doc.querySelector("dialog[open]")) return false;
+    if (indexPanel && !indexPanel.hidden) return false;
+    const menuPanel = doc.querySelector<HTMLElement>("[data-site-menu-panel]");
+    if (menuPanel && !menuPanel.hidden) return false;
+    return true;
+  }
+
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (autoMs <= 0) return;
+    autoTimer = window.setTimeout(() => {
+      if (canAutoAdvance()) {
+        applyActive((active + 1) % sections.length, true);
+      }
+      scheduleAuto();
+    }, autoMs);
+  }
+
+  function pauseAuto() {
+    autoPaused = true;
+    clearTimeout(autoTimer);
+  }
+
+  function resumeAuto() {
+    autoPaused = false;
+    scheduleAuto();
+  }
 
   function setIndexOpen(open: boolean) {
     if (!indexToggle || !indexPanel) return;
@@ -182,8 +225,8 @@ export function setupSlideshow(doc: Document = document, options: SlideshowOptio
     const currentSection = sections[active];
 
     if (currentLabel) currentLabel.textContent = pad2(active + 1);
-    if (prevBtn) prevBtn.disabled = active <= 0;
-    if (nextBtn) nextBtn.disabled = active >= total - 1;
+    if (prevBtn) prevBtn.disabled = !loopDeck && active <= 0;
+    if (nextBtn) nextBtn.disabled = !loopDeck && active >= total - 1;
     if (progressFill) {
       progressFill.style.transform = `scaleX(${((active + 1) / total).toFixed(4)})`;
     }
@@ -221,12 +264,16 @@ export function setupSlideshow(doc: Document = document, options: SlideshowOptio
       options.onChange?.(active, currentSection);
       window.dispatchEvent(new CustomEvent("buildrobots:slidechange", { detail: { index: active, id: currentSection.id } }));
     }
+    if (!autoPaused) scheduleAuto();
   }
 
   function goTo(targetIndex: number) {
-    const clamped = nextSlideIndex(targetIndex, 0, sections.length);
-    if (clamped === active && sections[active]?.dataset.slideActive === "true") return;
-    applyActive(clamped, true);
+    const total = sections.length;
+    const resolved = loopDeck
+      ? ((targetIndex % total) + total) % total
+      : nextSlideIndex(targetIndex, 0, total);
+    if (resolved === active && sections[active]?.dataset.slideActive === "true") return;
+    applyActive(resolved, true);
   }
 
   function findIndexById(rawId: string): number {
@@ -380,14 +427,25 @@ export function setupSlideshow(doc: Document = document, options: SlideshowOptio
     listen,
   );
 
-  // Initial slide from URL hash (e.g. /#join, /#servomotor) or Slide 01.
+  // Initial slide from URL hash (e.g. /#join) or Slide 01.
   const initialIdx = location.hash ? findIndexById(location.hash) : -1;
   applyActive(initialIdx >= 0 ? initialIdx : 0, true);
+  if (autoMs > 0) {
+    doc.addEventListener(
+      "visibilitychange",
+      () => {
+        if (doc.hidden) clearTimeout(autoTimer);
+        else if (!autoPaused) scheduleAuto();
+      },
+      listen,
+    );
+  }
 
   const teardown = () => {
+    clearTimeout(autoTimer);
     clearTimeout(wheelResetTimer);
     cleanup.abort();
     doc.documentElement.classList.remove("slide-deck-ready");
   };
-  return Object.assign(teardown, { goTo, goToId });
+  return Object.assign(teardown, { goTo, goToId, pauseAuto, resumeAuto });
 }

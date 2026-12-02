@@ -5,10 +5,10 @@ import { setupJoinForm } from "./join-form.ts";
 import { setupSiteEditor } from "./site-editor.ts";
 import { setupSiteMenu } from "./site-menu.ts";
 import { setupSlideshow } from "./slideshow.ts";
-import { setupSlideMedia, type SlideMediaController, type SlideMediaOptions } from "./slide-media.ts";
+import { setupSlideMedia, type SlideMediaOptions } from "./slide-media.ts";
 import { stops } from "./tour.ts";
 
-// Old tour bookmarks (/#china, /#site/...) open the tour; component anchors never collide with them.
+// Old tour bookmarks (/#china, /#site/...) open the tour; homepage anchors never collide with them.
 export function openTourBookmark() {
   if (stops.some((stop) => location.hash === `#${stop.id}`) || location.hash.startsWith("#site/") || new URLSearchParams(location.search).has("video")) {
     location.replace(`${asset("tour/")}${location.search}${location.hash}`);
@@ -18,70 +18,94 @@ export function openTourBookmark() {
 }
 
 export interface HomeOptions {
-  /** Media controller options; `false` leaves the videos to the caller (the benchmark's baselines only). */
+  /** Media controller options; `false` leaves the video unattached (benchmark baselines only). */
   media?: SlideMediaOptions | false;
 }
 
-/** Wire the sci-fi robotics marketing deck. Returns the media teardown, or null when it forwarded to the tour. */
+/** Attach and continuously loop the single composite background video behind all slides. */
+function setupBackgroundReel(): () => void {
+  const frame = document.querySelector<HTMLElement>("[data-bg-reel-frame]");
+  const video = frame?.querySelector<HTMLVideoElement>("video");
+  if (!frame || !video) return () => {};
+
+  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedData = matchMedia("(prefers-reduced-data: reduce)");
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+
+  let currentSrc = "";
+  const syncSource = () => {
+    if (reducedMotion.matches || reducedData.matches || connection?.saveData) {
+      video.pause();
+      return;
+    }
+    const raw = portrait.matches ? frame.dataset.portrait : frame.dataset.landscape;
+    if (!raw) return;
+    const resolved = asset(raw);
+    if (currentSrc !== resolved) {
+      currentSrc = resolved;
+      delete frame.dataset.ready;
+      video.src = resolved;
+      video.load();
+    }
+    void video.play().catch(() => {
+      // Autoplay blocked: static poster remains cleanly visible.
+    });
+  };
+
+  const onReady = () => {
+    frame.dataset.ready = "true";
+  };
+  const onVisibility = () => {
+    if (document.hidden) video.pause();
+    else syncSource();
+  };
+
+  video.addEventListener("loadeddata", onReady);
+  video.addEventListener("playing", onReady);
+  portrait.addEventListener("change", syncSource);
+  reducedMotion.addEventListener("change", syncSource);
+  document.addEventListener("visibilitychange", onVisibility);
+
+  syncSource();
+
+  return () => {
+    video.removeEventListener("loadeddata", onReady);
+    video.removeEventListener("playing", onReady);
+    portrait.removeEventListener("change", syncSource);
+    reducedMotion.removeEventListener("change", syncSource);
+    document.removeEventListener("visibilitychange", onVisibility);
+    video.pause();
+  };
+}
+
+/** Wire the minimal white/greyscale deck with auto-advancing slides and a single looping background video. */
 export function startHome(options: HomeOptions = {}) {
   window.addEventListener("hashchange", openTourBookmark);
   if (openTourBookmark()) return null;
-
-  const figures = [...document.querySelectorAll<HTMLElement>(".landing-main [data-slide-media]")];
-  for (const figure of figures)
-    for (const key of ["small", "large", "portrait", "landscape"] as const) if (figure.dataset[key]) figure.dataset[key] = asset(figure.dataset[key]!);
 
   setupJoinForm();
   setupSiteMenu();
   setupSiteEditor();
 
-  const globeHost = document.querySelector<HTMLElement>("[data-h3-globe]");
-  let globeMounted = false;
-  const mountGlobeOnce = () => {
-    if (!globeHost || globeMounted) return;
-    globeMounted = true;
-    void import("./h3-globe.ts").then(({ mountH3Globe }) => {
-      mountH3Globe(globeHost);
-    });
-  };
-
-  let mediaController: SlideMediaController | null = null;
-
-  const slideshow = setupSlideshow(document, {
+  let slideshow: ReturnType<typeof setupSlideshow> | undefined;
+  slideshow = setupSlideshow(document, {
+    autoAdvanceMs: 7000,
+    loop: true,
     onChange: (_index, section) => {
-      // Refresh slide media immediately so the active optical bay starts playing right away.
-      mediaController?.refresh(false);
-      // Pre-mount the 3D H3 globe as soon as the visitor approaches or lands on #join.
-      if (section.id === "join" || section.id === "membership") {
-        mountGlobeOnce();
+      document.body.dataset.activeSlide = section.id;
+      if (section.id !== "join") {
+        slideshow?.resumeAuto();
       }
     },
   });
 
-  if (options.media !== false) {
-    mediaController = setupSlideMedia(document.querySelector(".landing-main")!, {
-      settleMs: 60,
-      ...options.media,
-    });
-    // Kick off initial active slide playback immediately.
-    mediaController.refresh(false);
-  }
+  // Pause auto-advance while the visitor interacts with the join form.
+  const joinForm = document.getElementById("join-form");
+  joinForm?.addEventListener("focusin", () => slideshow?.pauseAuto());
+  joinForm?.addEventListener("pointerdown", () => slideshow?.pauseAuto());
 
-  // Fallback observer if JS deck is ever inactive.
-  if (globeHost && !globeMounted && typeof IntersectionObserver === "function") {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          mountGlobeOnce();
-        }
-      },
-      { rootMargin: "350px 0px" },
-    );
-    observer.observe(globeHost);
-  }
-
-  // Join links jump straight to the #join deck slide and focus the building or email field.
+  // Join links jump straight to the #join slide, pause auto-advance, and focus the relevant field.
   const buildingField = document.getElementById("join-building") as HTMLTextAreaElement | null;
   const emailField = document.getElementById("join-email") as HTMLInputElement | null;
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#join"]'))
@@ -91,8 +115,8 @@ export function startHome(options: HomeOptions = {}) {
       if (topic && buildingField) {
         buildingField.placeholder = `Collaborating on ${topic}…`;
       }
-      slideshow.goToId("join");
-      mountGlobeOnce();
+      slideshow?.pauseAuto();
+      slideshow?.goToId("join");
       window.setTimeout(() => {
         if (topic && buildingField) {
           buildingField.focus({ preventScroll: true });
@@ -102,5 +126,13 @@ export function startHome(options: HomeOptions = {}) {
       }, 120);
     });
 
-  return mediaController;
+  if (options.media === false) return null;
+  const stopReel = setupBackgroundReel();
+  const hasSlideMedia = Boolean(document.querySelector(".landing-main [data-slide-media]"));
+  const mediaCtrl = hasSlideMedia ? setupSlideMedia(document.querySelector(".landing-main")!, options.media) : null;
+  return () => {
+    slideshow?.();
+    stopReel();
+    mediaCtrl?.();
+  };
 }
