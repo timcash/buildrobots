@@ -8,7 +8,7 @@ const R = GLOBE_RADIUS;
 const NODE_SLOTS = 28;
 const SPIN_RAD_PER_SEC = 0.16;
 const RESUME_SPIN_MS = 1500;
-const NODE_COLORS = [0x00594f, 0x0f9d7e, 0x1ea866, 0x00594f, 0x000000] as const;
+const NODE_COLORS = [0x111111, 0x333333, 0x555555, 0x222222, 0x000000] as const;
 
 export interface NodePulseState {
   envelope: number;
@@ -89,9 +89,9 @@ function createLimbMaterial(outlinePx = 1.5): T.ShaderMaterial {
     transparent: true,
     depthWrite: false,
     uniforms: {
-      uColor: { value: new T.Color(0x889492) },
+      uColor: { value: new T.Color(0x888888) },
       uOutlinePx: { value: outlinePx },
-      uOpacity: { value: 0.9 },
+      uOpacity: { value: 0.85 },
       uResolution: { value: new T.Vector2(1, 1) },
     },
     vertexShader: `
@@ -199,7 +199,7 @@ export function mountH3Globe(host: HTMLElement): H3GlobeHandle {
   globe.rotation.y = T.MathUtils.degToRad(-24);
   tilt.add(globe);
 
-  // White depth occluder hides back-face cells cleanly on the white page ground.
+  // Pure white depth occluder hides back-face cells cleanly on the white greyscale canvas.
   const sphereGeo = new T.SphereGeometry(R, 48, 36);
   const occluder = new T.Mesh(
     sphereGeo,
@@ -213,22 +213,22 @@ export function mountH3Globe(host: HTMLElement): H3GlobeHandle {
   occluder.renderOrder = 0;
   globe.add(occluder);
 
-  // Crisp silhouette limb outline like dialtone.earth.
+  // Crisp greyscale silhouette limb outline.
   const limbMaterial = createLimbMaterial(1.5);
   const limb = new T.Mesh(sphereGeo, limbMaterial);
   limb.scale.setScalar(1.002);
   limb.renderOrder = 1;
   globe.add(limb);
 
-  // Subtle 15-degree graticule.
+  // Subtle 15-degree greyscale graticule.
   const graticule = new T.LineSegments(
     createGraticuleGeometry(R * 1.0015),
-    new T.LineBasicMaterial({ color: 0xd8dfdd, transparent: true, opacity: 0.55 }),
+    new T.LineBasicMaterial({ color: 0xd8d8d8, transparent: true, opacity: 0.6 }),
   );
   graticule.renderOrder = 1;
   globe.add(graticule);
 
-  // Resolution-3 H3 land hexagons.
+  // Resolution-3 H3 land hexagons in monochrome greyscale.
   const allCells: readonly string[] = land.cells;
   const usCells = allCells.filter((id) => {
     const [lat, lng] = cellToLatLng(id);
@@ -238,9 +238,9 @@ export function mountH3Globe(host: HTMLElement): H3GlobeHandle {
   const landFill = new T.Mesh(
     landGeo.fill,
     new T.MeshBasicMaterial({
-      color: 0xeef3f2,
+      color: 0xf1f1f1,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.88,
       side: T.DoubleSide,
       polygonOffset: true,
       polygonOffsetFactor: 1,
@@ -250,7 +250,7 @@ export function mountH3Globe(host: HTMLElement): H3GlobeHandle {
   landFill.renderOrder = 2;
   const landOutlines = new T.LineSegments(
     landGeo.outline,
-    new T.LineBasicMaterial({ color: 0x8f9d9a, transparent: true, opacity: 0.62 }),
+    new T.LineBasicMaterial({ color: 0x949494, transparent: true, opacity: 0.65 }),
   );
   landOutlines.renderOrder = 3;
   globe.add(landFill, landOutlines);

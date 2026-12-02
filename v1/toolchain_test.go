@@ -46,7 +46,10 @@ func TestRenderHomepageGoRendersAllSlidesWithoutMarkers(t *testing.T) {
 		t.Fatalf("data-slide-chapter count = %d, want 14", got)
 	}
 	if !strings.Contains(rendered, `class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>`) {
-		t.Fatalf("missing top-right Join Trade Group CTA")
+		t.Fatalf("missing bottom-right Join Trade Group CTA")
+	}
+	if got := strings.Count(rendered, `<span class="site-menu-tag">(join for access)</span>`); got != 9 {
+		t.Fatalf("menu (join for access) tag count = %d, want 9", got)
 	}
 }
 

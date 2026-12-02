@@ -109,13 +109,13 @@
   {
     "id": "rosie-tasks",
     "kind": "Assembly",
-    "name": "Industrial arms at work",
+    "name": "Mobile robot workcell",
     "chapter": "Markets & Demand",
-    "headline": "From fabrication to multi-market scale",
-    "story": "Painting, cutting, and welding are only the opening markets, followed by logistics, shipbuilding, defense, and construction. Shared reference cells help system integrators quote faster and deploy with confidence.",
+    "headline": "One arm, mobile robots for every task",
+    "story": "Autonomous mobile robots deliver parts directly under a single modular arm for welding, painting, and plasma cutting. Standardized docking and quick-change tooling scale flexible cells across fabrication, logistics, shipbuilding, and defense.",
     "database": "Contracts + Map",
-    "collaborate": "Share application fixtures, demand leads, and RFIs",
-    "summary": "Three industrial arms, each at its own fixture: one paints, one cuts, and one welds.",
+    "collaborate": "Share AMR docking specs, process fixtures, and demand leads",
+    "summary": "One industrial arm servicing three autonomous mobile robots that drive in carrying workpieces to be welded, painted, and cut.",
     "parts": ["Painting", "Cutting", "Welding"],
     "branch": "main"
   },

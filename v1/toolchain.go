@@ -519,6 +519,17 @@ func renderComponentScreensGo(slides []slideRecord, mediaMap map[string]mediaRec
 			portraitSource = fmt.Sprintf(`<source media="(max-aspect-ratio: 1/1)" srcset="%s%s" width="%d" height="%d" />`,
 				base, portrait.Poster, portrait.Width, portrait.Height)
 		}
+		layout := "specimen"
+		badge := "5:4"
+		if ratio > 2.0 {
+			layout = "wide"
+			badge = fmt.Sprintf("%.2f:1", ratio)
+		} else if ratio >= 1.65 {
+			layout = "cinema"
+			badge = "16:9"
+		} else if ratio > 1.29 && ratio < 1.38 {
+			badge = "4:3"
+		}
 		wideAttr := ""
 		if ratio > 2.0 {
 			wideAttr = " data-wide"
@@ -527,36 +538,44 @@ func renderComponentScreensGo(slides []slideRecord, mediaMap map[string]mediaRec
 		if i == 0 {
 			alias = "\n        <span id=\"components\" class=\"anchor-alias\"></span>"
 		}
+		var chips strings.Builder
+		for _, part := range s.Parts {
+			fmt.Fprintf(&chips, `<span class="spec-chip">%s</span>`, escapeHTMLStrict(part))
+		}
 		topic := fmt.Sprintf("%s: %s", s.Name, s.Collaborate)
 		fmt.Fprintf(&b, `
-      <section class="screen-render backdrop-section%s" id="%s" data-slide-chapter="%s" aria-labelledby="%s-title"%s style="--ar: %s">%s
-        <h2 id="%s-title" class="corner-title" data-content-key="%s.title">%s</h2>
-        <figure class="render-media">
+      <section class="screen-render backdrop-section deck-slide%s" id="%s" data-layout="%s" data-slide-chapter="%s" data-aspect-label="%s" aria-labelledby="%s-title"%s style="--ar: %s">%s
+        <figure class="render-media full-video-stage" data-chamber="%s">
           <div class="render-frame" data-slide-media data-name="%s" data-small="%s%s" data-large="%s%s"%s data-ar="%s" data-media="idle">
             <picture>
             %s
-            <img class="render-poster" src="%s%s" srcset="%s%s %dw, %s%s %dw" sizes="(max-width: 1000px) and (max-height: 480px) 100vw, (min-aspect-ratio: 1/1) and (min-width: 600px) 60vw, 100vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async" />
+            <img class="render-poster" src="%s%s" srcset="%s%s %dw, %s%s %dw" sizes="100vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async" />
             </picture>
             <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
           </div>
         </figure>
-        <div class="panel corner-copy">
+        <div class="slide-overlay-top">
           <p class="panel-index"><span class="panel-num">%02d</span> / %s <span class="panel-tag">%s</span> <span class="panel-part">%s</span></p>
+          <h2 id="%s-title" class="corner-title" data-content-key="%s.title">%s</h2>
+        </div>
+        <div class="panel corner-copy slide-overlay-bottom">
           <p class="panel-summary" data-content-key="%s.summary">%s</p>
+          <div class="spec-chips" aria-label="Subsystem components">%s</div>
           <div class="slide-collab">
-            <span class="slide-collab-db">Database · %s</span>
+            <span class="slide-collab-db">DB // %s</span>
             <a class="slide-collab-link" href="#join" data-join-topic="%s">%s <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        
       </section>`,
-			mobileHUD, s.ID, escapeHTMLStrict(s.Chapter), s.ID, wideAttr, ratioStr, alias,
-			s.ID, escapeHTMLStrict(s.ID), escapeHTMLStrict(s.Headline),
+			mobileHUD, s.ID, layout, escapeHTMLStrict(s.Chapter), badge, s.ID, wideAttr, ratioStr, alias,
+			layout,
 			escapeHTMLStrict(s.Name), base, small.Video, base, large.Video, portraitData, ratioStr,
 			portraitSource,
 			base, small.Poster, base, small.Poster, small.Width, base, large.Poster, large.Width, large.Width, large.Height, escapeHTMLStrict(slideAltText(s)),
 			i+2, deckTotal, escapeHTMLStrict(s.Chapter), escapeHTMLStrict(s.Name),
+			s.ID, escapeHTMLStrict(s.ID), escapeHTMLStrict(s.Headline),
 			escapeHTMLStrict(s.ID), escapeHTMLStrict(s.Story),
+			chips.String(),
 			escapeHTMLStrict(s.Database),
 			escapeHTMLStrict(topic), escapeHTMLStrict(s.Collaborate),
 		)

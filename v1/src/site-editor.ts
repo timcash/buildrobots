@@ -174,20 +174,53 @@ function openSectionEditor(section: HTMLElement, defaults: Map<string, string>):
   inputs[0]?.control.focus();
 }
 
+function resolveActiveEditableSection(): HTMLElement | null {
+  const sections = [...document.querySelectorAll<HTMLElement>(".landing-main > section")].filter((section) =>
+    Boolean(section.querySelector("[data-content-key]")),
+  );
+  if (sections.length === 0) return null;
+  const active = sections.find((section) => section.dataset.slideActive === "true");
+  if (active) return active;
+
+  const vh = Math.max(1, window.innerHeight);
+  let best = sections[0];
+  let bestVisible = -1;
+  let bestDistance = Infinity;
+  for (const section of sections) {
+    const rect = section.getBoundingClientRect();
+    const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+    const distance = Math.abs(rect.top);
+    if (visible > bestVisible + 1 || (Math.abs(visible - bestVisible) <= 1 && distance < bestDistance)) {
+      bestVisible = visible;
+      bestDistance = distance;
+      best = section;
+    }
+  }
+  return best;
+}
+
 function mountEditButtons(defaults: Map<string, string>): void {
-  const sections = document.querySelectorAll<HTMLElement>(".landing-main > section");
-  sections.forEach((section) => {
-    if (section.querySelector(".section-edit-btn")) return;
-    if (!section.querySelector("[data-content-key]")) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "section-edit-btn";
-    btn.textContent = "Edit";
-    const sectionTitle = section.querySelector<HTMLElement>(".corner-title")?.textContent?.trim() || section.id;
-    btn.setAttribute("aria-label", `Edit ${sectionTitle}`);
-    btn.addEventListener("click", () => openSectionEditor(section, defaults));
-    section.append(btn);
+  const dock = document.querySelector<HTMLElement>("[data-slide-dock]");
+  if (!dock || dock.querySelector(".section-edit-btn")) return;
+  if (!resolveActiveEditableSection()) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "section-edit-btn";
+  btn.setAttribute("data-site-edit-toggle", "");
+  btn.textContent = "Edit";
+  btn.setAttribute("aria-label", "Edit current slide");
+  btn.addEventListener("click", () => {
+    const target = resolveActiveEditableSection();
+    if (target) openSectionEditor(target, defaults);
   });
+
+  const menu = dock.querySelector<HTMLElement>("[data-site-menu]");
+  if (menu) {
+    dock.insertBefore(btn, menu);
+  } else {
+    dock.append(btn);
+  }
 }
 
 export function setupSiteEditor(): void {

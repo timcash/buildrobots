@@ -35,6 +35,21 @@ export function setupSiteMenu(): void {
     list.appendChild(li);
   }
 
+  // Hide the bottom-right Join Trade Group button when the visitor is already signed in.
+  const joinCta = document.querySelector<HTMLElement>("[data-slide-join]");
+  if (joinCta) {
+    void fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { signed_in?: boolean } | null) => {
+        if (data?.signed_in) {
+          joinCta.hidden = true;
+        }
+      })
+      .catch(() => {
+        // Ignore when running offline or without API backend.
+      });
+  }
+
   // Reveal the owner-only Admin link exclusively for timcash@gmail.com without causing 401s on public pages.
   if (list && !list.querySelector('a[href="/admin/"]')) {
     void fetch("/api/site-content", { cache: "no-store" })

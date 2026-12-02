@@ -81,21 +81,53 @@ export function renderVideoScreen(slide: Slide, options: {
       </section>`;
 }
 
+function aspectLayout(ratio: number): { layout: "wide" | "cinema" | "specimen"; badge: string } {
+  if (ratio > 2.0) return { layout: "wide", badge: `${ratio.toFixed(2)}:1` };
+  if (ratio >= 1.65) return { layout: "cinema", badge: "16:9" };
+  if (Math.abs(ratio - 4 / 3) < 0.04) return { layout: "specimen", badge: "4:3" };
+  return { layout: "specimen", badge: "5:4" };
+}
+
 export function renderComponentScreens(base = "/") {
-  return slides.map((slide, index) => renderVideoScreen(slide, {
-    id: slide.id,
-    title: slide.headline,
-    chapter: slide.chapter,
-    titleContentKey: `${slide.id}.title`,
-    anchorAlias: index === 0 ? "components" : undefined,
-    copy: `<p class="panel-index"><span class="panel-num">${pad(index + 1)}</span> / ${DECK_TOTAL} <span class="panel-tag">${escape(slide.chapter)}</span> <span class="panel-part">${escape(slide.name)}</span></p>
+  return slides
+    .map((slide, index) => {
+      const url = (path: string) => `${base}${path}`;
+      const { small, large, portrait } = mediaFor(slide.id).renditions;
+      const ratio = large.width / large.height;
+      const ratioStr = ratio.toFixed(4);
+      const { layout, badge } = aspectLayout(ratio);
+      const slideNum = pad(index + 1);
+      const alias = index === 0 ? `\n        <span id="components" class="anchor-alias"></span>` : "";
+      const partChips = slide.parts
+        .map((part) => `<span class="spec-chip">${escape(part)}</span>`)
+        .join("");
+      const topic = `${slide.name}: ${slide.collaborate}`;
+      return `
+      <section class="screen-render backdrop-section deck-slide${portrait ? " mobile-hud" : ""}" id="${slide.id}" data-layout="${layout}" data-slide-chapter="${escape(slide.chapter)}" data-aspect-label="${badge}" aria-labelledby="${slide.id}-title"${ratio > 2 ? " data-wide" : ""} style="--ar: ${ratioStr}">${alias}
+        <figure class="render-media full-video-stage" data-chamber="${layout}">
+          <div class="render-frame" data-slide-media data-name="${escape(slide.name)}" data-small="${url(small.video)}" data-large="${url(large.video)}"${portrait ? ` data-portrait="${url(portrait.video)}"` : ""} data-ar="${ratioStr}" data-media="idle">
+            <picture>
+            ${portrait ? `<source media="(max-aspect-ratio: 1/1)" srcset="${url(portrait.poster)}" width="${portrait.width}" height="${portrait.height}" />` : ""}
+            <img class="render-poster" src="${url(small.poster)}" srcset="${url(small.poster)} ${small.width}w, ${url(large.poster)} ${large.width}w" sizes="100vw" width="${large.width}" height="${large.height}" alt="${escape(altText(slide))}" loading="lazy" decoding="async" />
+            </picture>
+            <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+          </div>
+        </figure>
+        <div class="slide-overlay-top">
+          <p class="panel-index"><span class="panel-num">${slideNum}</span> / ${DECK_TOTAL} <span class="panel-tag">${escape(slide.chapter)}</span> <span class="panel-part">${escape(slide.name)}</span></p>
+          <h2 id="${slide.id}-title" class="corner-title" data-content-key="${escape(slide.id)}.title">${escape(slide.headline)}</h2>
+        </div>
+        <div class="panel corner-copy slide-overlay-bottom">
           <p class="panel-summary" data-content-key="${escape(slide.id)}.summary">${escape(slide.story)}</p>
+          <div class="spec-chips" aria-label="Subsystem components">${partChips}</div>
           <div class="slide-collab">
-            <span class="slide-collab-db">Database · ${escape(slide.database)}</span>
-            <a class="slide-collab-link" href="#join" data-join-topic="${escape(`${slide.name}: ${slide.collaborate}`)}">${escape(slide.collaborate)} <span aria-hidden="true">→</span></a>
-          </div>`,
-    actions: "",
-  })).join("");
+            <span class="slide-collab-db">DB // ${escape(slide.database)}</span>
+            <a class="slide-collab-link" href="#join" data-join-topic="${escape(topic)}">${escape(slide.collaborate)} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>`;
+    })
+    .join("");
 }
 
 /** Markers in index.html replaced at build time. */

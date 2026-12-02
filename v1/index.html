@@ -9,13 +9,25 @@
   </head>
   <body class="landing-page">
     <div class="slide-progress" data-slide-progress aria-hidden="true"><span class="slide-progress-fill" data-slide-progress-fill></span></div>
-    <a class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>
+
+    <header class="deck-hud-top">
+      <a class="hud-brand" href="#top" data-slide-home aria-label="Build Robots home">
+        <span class="hud-led" aria-hidden="true"></span>
+        <span class="hud-brand-name">BUILD ROBOTS</span>
+        <span class="hud-brand-sub">U.S. ROBOTICS TRADE GROUP</span>
+      </a>
+      <div class="deck-rail" data-slide-rail role="tablist" aria-label="Slide progress"></div>
+      <div class="hud-telemetry" aria-live="polite">
+        <span class="hud-chapter" data-slide-chapter-label>Invitation</span>
+        <span class="hud-aspect" data-slide-aspect>16:10</span>
+      </div>
+    </header>
+
     <main class="landing-main" data-slideshow>
-      <!-- Slide 01: Opening invitation to manufacturers, system integrators, suppliers, and policymakers. -->
-      <section id="top" class="screen landing-opening backdrop-section" data-slide-chapter="Invitation" aria-labelledby="site-title">
+      <!-- Slide 01: Opening marketing hero with full-bleed white-studio video and minimal greyscale HUD. -->
+      <section id="top" class="screen landing-opening backdrop-section deck-slide" data-layout="hero" data-slide-chapter="Invitation" data-aspect-label="16:10" aria-labelledby="site-title">
         <span id="mission" class="anchor-alias"></span>
-        <h1 id="site-title" class="corner-title" data-content-key="top.title">Build Robots</h1>
-        <div class="mission-media">
+        <figure class="mission-media full-video-stage" data-chamber="hero">
           <div class="mission-frame" data-slide-media data-name="background" data-portrait="/media/mission-components-4x-portrait.mp4" data-landscape="/media/mission-components-4x.mp4" data-media="idle">
             <picture>
               <source media="(max-aspect-ratio: 1/1)" srcset="/media/mission-components-4x-portrait.jpg" />
@@ -23,24 +35,28 @@
             </picture>
             <video id="welding-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
           </div>
+        </figure>
+        <div class="slide-overlay-top">
+          <p class="panel-index"><span class="panel-num">01</span> / 14 <span class="panel-tag">U.S. Robotics Trade Group</span></p>
+          <h1 id="site-title" class="corner-title" data-content-key="top.title">Build Robots</h1>
         </div>
-        <div class="opening-copy corner-copy">
-          <p class="panel-index"><span class="panel-num">01</span> / 14 <span class="panel-tag">Shared Database</span></p>
+        <div class="opening-copy corner-copy slide-overlay-bottom">
           <p class="landing-statement" data-content-key="top.statement">We invite U.S. manufacturers, toolmakers, suppliers, and system integrators to build modular robot components and collaborate on a shared database for open standards, domestic supply chains, workforce pipelines, and national and state robotics policy.</p>
           <div class="join-cta-row">
             <a id="join-cta" class="join-cta" data-content-key="top.cta" href="#join">Join the trade group</a>
             <span class="join-cta-price" data-content-key="top.price">$1,000</span>
           </div>
-          <p class="deck-hint">Use <kbd>←</kbd> <kbd>→</kbd> or scroll to step through the 14-slide brief.</p>
         </div>
         <!-- hero-toggle -->
       </section>
       <!-- component-screens -->
-      <section id="plan" class="screen landing-plan" data-slide-chapter="Policy & Standards" aria-labelledby="plan-title">
-        <h2 id="plan-title" class="corner-title" data-content-key="plan.title">Standards, policy, and shop-floor proof</h2>
-        <div class="corner-copy">
-          <p class="panel-index"><span class="panel-num">12</span> / 14 <span class="panel-tag">Roadmap</span></p>
-          <p class="plan-lead" data-content-key="plan.lead">A five-part program aligning manufacturers, system integrators, educators, and national and state policymakers around modular domestic robotics.</p>
+      <section id="plan" class="screen landing-plan deck-slide" data-layout="grid" data-slide-chapter="Policy & Standards" data-aspect-label="05 PILLARS" aria-labelledby="plan-title">
+        <div class="slide-shell slide-shell-grid" data-slide-scroll>
+          <div class="grid-header">
+            <p class="panel-index"><span class="panel-num">12</span> / 14 <span class="panel-tag">Roadmap</span></p>
+            <h2 id="plan-title" class="corner-title" data-content-key="plan.title">Standards, policy, and shop-floor proof</h2>
+            <p class="plan-lead" data-content-key="plan.lead">A five-part program aligning manufacturers, system integrators, educators, and national and state policymakers around modular domestic robotics.</p>
+          </div>
           <ol class="plan-phases plan-phases-roadmap">
             <li>
               <h3 data-content-key="plan.item1.title">Publish modular component &amp; SI standards</h3>
@@ -63,17 +79,19 @@
               <p data-content-key="plan.item5.body">Deploy modular reference cells in fabrication, welding, and logistics, share field reliability and uptime results, and replicate proven architectures across regional hubs.</p>
             </li>
           </ol>
-          <div class="slide-collab">
-            <span class="slide-collab-db">Database · Standards + Policy</span>
+          <div class="slide-collab slide-collab-wide">
+            <span class="slide-collab-db">DB // STANDARDS + POLICY</span>
             <a class="slide-collab-link" href="#join" data-join-topic="Standards, tooling, workforce, or state/national policy working groups">Join to shape specs, supply chain records, and policy briefs <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
-      <section id="membership" class="screen landing-plan" data-slide-chapter="Shared Infrastructure" aria-labelledby="membership-title">
-        <h2 id="membership-title" class="corner-title" data-content-key="membership.title">Membership</h2>
-        <div class="corner-copy">
-          <p class="panel-index"><span class="panel-num">13</span> / 14 <span class="panel-tag">Shared Database</span></p>
-          <p class="plan-lead" data-content-key="membership.lead">Membership is $1,000 a year for manufacturers, suppliers, system integrators, and educators. It unlocks all eight shared databases, standards working groups, and policy briefs.</p>
+      <section id="membership" class="screen landing-plan deck-slide" data-layout="grid" data-slide-chapter="Shared Infrastructure" data-aspect-label="08 DATABASES" aria-labelledby="membership-title">
+        <div class="slide-shell slide-shell-grid" data-slide-scroll>
+          <div class="grid-header">
+            <p class="panel-index"><span class="panel-num">13</span> / 14 <span class="panel-tag">Shared Database</span></p>
+            <h2 id="membership-title" class="corner-title" data-content-key="membership.title">Membership</h2>
+            <p class="plan-lead" data-content-key="membership.lead">Membership is $1,000 a year for manufacturers, suppliers, system integrators, and educators. It unlocks all eight shared databases, standards working groups, and policy briefs.</p>
+          </div>
           <ol class="plan-phases plan-phases-membership">
             <li>
               <h3><a href="/supply-chain/" data-content-key="membership.item1.title">Supply Chain</a></h3>
@@ -108,79 +126,85 @@
               <p data-content-key="membership.item8.body">Shared testbed network connecting builders, suppliers, and integrators to trade calibration datasets, validation benchmarks, and field uptime.</p>
             </li>
           </ol>
-          <div class="slide-collab">
-            <span class="slide-collab-db">Database · All 8 Shared Workspaces</span>
+          <div class="slide-collab slide-collab-wide">
+            <span class="slide-collab-db">DB // ALL 8 WORKSPACES · $1,000/YR</span>
             <a class="slide-collab-link" href="#join" data-join-topic="Full trade group membership and collaborating across the 8 shared databases">Join for $1,000/yr to collaborate on the database <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
-      <section id="join" class="screen landing-join" data-slide-chapter="Join" aria-labelledby="join-title">
+      <section id="join" class="screen landing-join deck-slide" data-layout="join" data-slide-chapter="Join" data-aspect-label="H3 NETWORK" aria-labelledby="join-title">
         <!-- Older links to #signup land here. -->
         <span id="signup" class="anchor-alias"></span>
         <div class="join-globe-backdrop" data-h3-globe aria-hidden="true"></div>
-        <h2 id="join-title" class="corner-title" data-content-key="join.title">Join Build Robots</h2>
-        <!-- The form only sends through join-form.ts (a JSON POST). Without it, Join us stays disabled so
-             the browser never submits these fields, and POST keeps them out of any URL if it ever does. -->
-        <form id="join-form" class="signup-form landing-form" method="post" action="/api/signup">
-          <!-- A multiline box; on phones it takes the screen height the other fields leave. -->
-          <div class="landing-field landing-field-grow">
-            <label for="join-building">What are you building?</label>
-            <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Modular actuators, precision tooling, SI workcells, standards, workforce training…"></textarea>
-          </div>
-          <!-- One role per request; it is sent in the roles array the worker already stores. -->
-          <fieldset class="role-field">
-            <legend>Your role</legend>
-            <div class="role-options">
-              <label><input type="radio" name="roles" value="investor" required /><span>Investor</span></label>
-              <label><input type="radio" name="roles" value="builder" required /><span>Builder</span></label>
-              <label><input type="radio" name="roles" value="policy" required /><span>Policy</span></label>
+        <div class="join-terminal" data-slide-scroll>
+          <h2 id="join-title" class="corner-title" data-content-key="join.title">Join Build Robots</h2>
+          <!-- The form only sends through join-form.ts (a JSON POST). Without it, Join us stays disabled so
+               the browser never submits these fields, and POST keeps them out of any URL if it ever does. -->
+          <form id="join-form" class="signup-form landing-form" method="post" action="/api/signup">
+            <!-- A multiline box; on phones it takes the screen height the other fields leave. -->
+            <div class="landing-field landing-field-grow">
+              <label for="join-building">What are you building?</label>
+              <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Modular actuators, precision tooling, SI workcells, standards, workforce training…"></textarea>
             </div>
-          </fieldset>
-          <label for="join-email" class="sr-only">Email address</label>
-          <div class="signup-row">
-            <input id="join-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required />
-            <button class="join-submit" id="join-submit" type="submit" disabled>Join us</button>
-          </div>
-          <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <p class="join-nojs">Turn on JavaScript to send this form.</p>
-          <p id="join-status" role="status" aria-live="polite"></p>
-        </form>
-        <p id="join-success" tabindex="-1" hidden>Thanks. We received your request to join.</p>
+            <!-- One role per request; it is sent in the roles array the worker already stores. -->
+            <fieldset class="role-field">
+              <legend>Your role</legend>
+              <div class="role-options">
+                <label><input type="radio" name="roles" value="investor" required /><span>Investor</span></label>
+                <label><input type="radio" name="roles" value="builder" required /><span>Builder</span></label>
+                <label><input type="radio" name="roles" value="policy" required /><span>Policy</span></label>
+              </div>
+            </fieldset>
+            <label for="join-email" class="sr-only">Email address</label>
+            <div class="signup-row">
+              <input id="join-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required />
+              <button class="join-submit" id="join-submit" type="submit" disabled>Join us</button>
+            </div>
+            <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <p class="join-nojs">Turn on JavaScript to send this form.</p>
+            <p id="join-status" role="status" aria-live="polite"></p>
+          </form>
+          <p id="join-success" tabindex="-1" hidden>Thanks. We received your request to join.</p>
+        </div>
       </section>
     </main>
-    <div class="slide-dock" data-slide-dock>
-      <div class="slide-nav" data-slide-nav role="region" aria-label="Slide navigation">
-        <div class="slide-nav-bar">
-          <button type="button" class="slide-nav-btn" data-slide-prev aria-label="Previous slide" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 5.5 9 12l6.5 6.5-1.5 1.5L6 12l8-8 1.5 1.5z" /></svg>
-          </button>
-          <button type="button" class="slide-nav-counter" data-slide-index-toggle aria-expanded="false" aria-label="Open slide index">
-            <span data-slide-current>01</span><span class="slide-nav-sep">/</span><span data-slide-total>14</span>
-          </button>
-          <button type="button" class="slide-nav-btn" data-slide-next aria-label="Next slide">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 18.5 15 12 8.5 5.5 10 4l8 8-8 8-1.5-1.5z" /></svg>
-          </button>
+
+    <div class="deck-hud-bottom">
+      <div class="slide-dock" data-slide-dock>
+        <div class="slide-nav" data-slide-nav role="region" aria-label="Slide navigation">
+          <div class="slide-nav-bar">
+            <button type="button" class="slide-nav-btn" data-slide-prev aria-label="Previous slide" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 5.5 9 12l6.5 6.5-1.5 1.5L6 12l8-8 1.5 1.5z" /></svg>
+            </button>
+            <button type="button" class="slide-nav-counter" data-slide-index-toggle aria-expanded="false" aria-label="Open slide index">
+              <span data-slide-current>01</span><span class="slide-nav-sep">/</span><span data-slide-total>14</span>
+            </button>
+            <button type="button" class="slide-nav-btn" data-slide-next aria-label="Next slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 18.5 15 12 8.5 5.5 10 4l8 8-8 8-1.5-1.5z" /></svg>
+            </button>
+          </div>
+          <div class="slide-index-panel" data-slide-index-panel hidden>
+            <ol class="slide-index-list" data-slide-index-list></ol>
+          </div>
         </div>
-        <div class="slide-index-panel" data-slide-index-panel hidden>
-          <ol class="slide-index-list" data-slide-index-list></ol>
-        </div>
+        <nav class="site-menu" data-site-menu aria-label="Site menu">
+          <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
+          <div class="site-menu-panel" data-site-menu-panel hidden>
+            <ol class="site-menu-list">
+              <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/render/"><span>Render</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/video/"><span>Video</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/map/"><span>Map</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">(join for access)</span></a></li>
+            </ol>
+          </div>
+        </nav>
+        <a class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>
       </div>
-      <nav class="site-menu" data-site-menu aria-label="Site menu">
-        <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
-        <div class="site-menu-panel" data-site-menu-panel hidden>
-          <ol class="site-menu-list">
-            <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/render/"><span>Render</span></a></li>
-            <li><a href="/video/"><span>Video</span></a></li>
-            <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/map/"><span>Map</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">Coming soon</span></a></li>
-            <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">Coming soon</span></a></li>
-          </ol>
-        </div>
-      </nav>
     </div>
     <script type="module" src="/src/home.ts"></script>
   </body>

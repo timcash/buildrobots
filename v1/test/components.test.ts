@@ -237,67 +237,39 @@ test("the mission clips and posters are real fast-start MP4s and JPEGs within th
   assert.deepEqual(jpegSize(readFileSync(publicFile("media/mission-components-4x.jpg"))), [1280, 800]);
 });
 
-test("the watched media is the mission's products band, the mobile component canvas or the desktop component picture", () => {
+test("the watched media frames every video full-screen on white with native contain fit", () => {
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const rule = (selector: string) => css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
-  // The backdrop covers the whole section behind both corners, on white. It is a subgrid of the section, so
-  // the picture is placed in the row after the title's real height, never from an estimate of it.
-  assert.match(rule(".mission-media,\n.render-media"), /grid-row: 1 \/ -1;\s*grid-column: 1 \/ -1;\s*z-index: -1;\s*display: grid;\s*grid-template-rows: subgrid;\s*grid-template-columns: subgrid;[\s\S]*background: #fff;/);
-  assert.match(rule(".mission-frame"), /grid-row: 2;/);
-  // Desktop landscape: the watched box is the picture at its own aspect ratio.
-  assert.match(css, /\.render-frame \{\s*grid-row: 2;[\s\S]*height: min\(var\(--frame-h\), 100cqw \/ var\(--ar\)\);\s*aspect-ratio: var\(--ar\);/);
-  // The mission's watched box is the products band (77.5% portrait, 65% landscape, matching the encodes'
-  // productsBandEnd 992/1280 and 520/800); the blank canvas is clipped.
-  assert.match(rule(".mission-frame"), /height: calc\(var\(--frame-h\) \* var\(--safe\)\);/);
-  assert.match(rule(".landing-opening"), /--safe: 0\.775;/);
-  assert.match(css, /\.landing-opening \{ --safe: 0\.65;/);
-  // #487: the band, not the whole canvas, fits between the title and copy, with a 42svh minimum band in
-  // portrait; large desktops never enlarge the 1280x800 encode past max(1.25x, the #482 whole-frame fit).
-  assert.match(rule(".landing-opening"), /--frame-h: min\(177\.7778vw, max\(calc\(42svh \/ var\(--safe\)\), calc\(\(100svh - var\(--title-room\) - var\(--copy-room\)\) \/ var\(--safe\)\)\)\);/);
-  assert.match(css, /\.landing-opening \{ --safe: 0\.65;[^}]*--frame-h: min\(62\.5vw, max\(1000px, calc\(100svh - var\(--title-room\)\)\), max\(70svh, /);
-  assert.match(rule(".mission-frame"), /align-self: center;\s*justify-self: center;/);
-  assert.match(rule(".mission-frame img,\n.mission-frame video"), /height: var\(--frame-h\);\s*object-fit: contain;\s*object-position: center top;/);
+  assert.match(rule(".full-video-stage"), /position: absolute;\s*inset: 0;[\s\S]*background: #ffffff;/);
+  assert.match(rule(".mission-frame img,\n.mission-frame video"), /object-fit: contain;\s*object-position: center top;/);
   assert.match(rule(".render-poster,\n.render-frame video"), /inset: 0;\s*width: 100%;\s*height: 100%;\s*object-fit: contain;/);
-  // Every viewport keeps component renders centered in flow with object-fit: contain (never cover-cropped).
+  // Every viewport keeps component renders uncropped with object-fit: contain (never cover-cropped).
   assert.doesNotMatch(css, /object-fit:\s*cover/);
-  assert.match(css, /\.screen-render \.render-frame \{[^}]*align-self: center;\s*justify-self: center;/);
-  // At least one viewport tall (with a 100vh fallback), on white.
-  assert.match(rule(".backdrop-section"), /min-height: 100vh;\s*min-height: 100svh;[\s\S]*background: #fff;/);
-  assert.doesNotMatch(css, /--ground|#ebebeb/i);
+  assert.match(rule(".landing-page"), /background: #ffffff;/);
 });
 
-test("every section puts its title top left and its other text bottom left, with no gradient on a light section (#485)", () => {
+test("every slide has a visible heading, adaptive aspect-ratio layout, and full-screen video stage", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
   assert.doesNotMatch(html, /<a\b[^>]*>[^<]*skip/i);
   assert.match(html, /href="#join">Join the trade group<\/a>/);
-  // A real, visible heading in every section, marked as its corner title; none is visually hidden.
+  // A real, visible heading in every slide, marked as its title; none is visually hidden.
   for (const id of ["top", ...slides.map((entry) => entry.id), "plan", "membership", "join"]) {
     assert.match(section(id), /<(h1|h2) id="[\w-]+-title" class="corner-title"(?: data-content-key="[^"]+")?>/, id);
     assert.doesNotMatch(section(id), /<h[12][^>]*class="[^"]*sr-only/, id);
   }
-  // Components: the title first, then the render, then bottom-left copy in reading order (no details or play/pause buttons).
+  // Every component slide renders its full-screen video stage, copy, and chips cleanly without details or play/pause buttons.
   for (const entry of slides) {
     const own = section(entry.id);
-    const order = ["<h2 ", "data-slide-media", 'class="panel corner-copy"'].map((marker) => own.indexOf(marker));
-    assert.deepEqual([...order].sort((a, b) => a - b), order, entry.id);
-    assert.ok(order.every((at) => at >= 0), entry.id);
+    assert.match(own, /class="panel corner-copy slide-overlay-bottom"/, entry.id);
+    assert.match(own, /data-slide-media/, entry.id);
+    assert.match(own, /class="render-media full-video-stage"/, entry.id);
+    assert.match(own, /class="spec-chip"/, entry.id);
     assert.doesNotMatch(own, /class="details-link"|data-media-toggle/, entry.id);
-    assert.doesNotMatch(own.slice(own.indexOf('class="panel corner-copy"')), /<h2/, entry.id);
   }
-  // The mission and every component have their clip as a backdrop section.
-  for (const id of ["top", ...slides.map((entry) => entry.id)]) assert.match(html, new RegExp(`<section (id="${id}" class="[^"]*\\bbackdrop-section\\b|class="[^"]*\\bbackdrop-section\\b[^"]*" id="${id}")`), id);
-  // The hero's button is in the hero (not inside the clip box), so it can sit in the bottom-right corner.
+  assert.match(html, /id="h-frame" data-layout="cinema"/);
+  assert.match(html, /id="servomotor" data-layout="specimen"/);
   assert.doesNotMatch(html.slice(html.indexOf('class="mission-frame"'), html.indexOf("</div>", html.indexOf('class="mission-frame"'))), /data-media-toggle/);
-  // No gradient anywhere in the homepage stylesheet; in the shared stylesheet, the homepage's only
-  // gradients are the dark hero's shading.
-  const home = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
-  assert.doesNotMatch(home, /gradient\(|mask(-image)?\s*:|backdrop-filter\s*:|blur\(/);
-  const shared = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-  const landing = shared.slice(shared.indexOf(".landing-page {"));
-  const rules = [...landing.matchAll(/([^{}]+)\{([^{}]*gradient\([^{}]*)\}/g)].map(([, selector]) => selector.trim());
-  assert.deepEqual(rules, []);
-  assert.doesNotMatch(landing, /mask(-image)?\s*:|backdrop-filter\s*:|blur\(/);
 });
 
 test("the rendered homepage and /components/ page say nothing about Blender, in text, labels or metadata (#473)", () => {
@@ -780,7 +752,10 @@ test("slideshow deck helpers clamp indices, pick the dominant slide, and the 14-
   }
   assert.equal(html.match(/data-slide-chapter="/g)?.length, 14, "all 14 slides declare a chapter");
   assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 12, "slides 02-13 invite visitors to collaborate on the database");
-  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
+  assert.match(html, /data-slide-rail/);
+  assert.match(html, /class="slide-dock" data-slide-dock>[\s\S]*class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
+  assert.equal(html.match(/class="site-menu-tag">\(join for access\)<\/span>/g)?.length, 9, "all 9 menu features say (join for access)");
   const homeCss = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
-  assert.match(homeCss, /\.top-join-cta \{[^}]*position: fixed;[^}]*top: var\(--edge-top, 20px\);[^}]*right: var\(--edge-right, 20px\);[^}]*background: #9e3f39;/);
+  assert.match(homeCss, /\.top-join-cta \{[^}]*height: 44px;[^}]*padding: 0 16px;[^}]*background: var\(--red\);/);
+  assert.match(homeCss, /\.site-menu-toggle,\r?\n\.section-edit-btn \{[^}]*height: 44px;[^}]*padding: 0 16px;/);
 });

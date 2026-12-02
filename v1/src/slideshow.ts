@@ -1,14 +1,26 @@
 /**
- * Homepage slideshow deck controller: tracks the active slide, updates the top
- * progress bar and bottom-right counter/index dock, and provides deterministic
- * 1-slide-at-a-time navigation via buttons, keyboard (Arrow/Page/Space/Home/End),
- * slide-index jumper, and horizontal touch swipe without CSS scroll-snap races.
+ * Full-viewport sci-fi robotics deck controller.
+ *
+ * Replaces vertical scroll-snap with a deterministic slide state machine:
+ * - GPU-accelerated deck transitions (prev / active / next) with zero scroll-snap fights
+ * - Debounced wheel/trackpad gesture handling (strictly 1 slide per gesture, respects inner scroll areas)
+ * - 14-segment interactive top telemetry rail + bottom-right slide nav + slide index drawer
+ * - Keyboard (Arrows / Page / Space / Home / End), touch swipe, and deep-link hash navigation
  */
 
 export interface SlideRect {
   top: number;
   height: number;
 }
+
+export interface SlideshowOptions {
+  onChange?: (index: number, section: HTMLElement) => void;
+}
+
+export type SlideshowHandle = (() => void) & {
+  goTo: (index: number) => void;
+  goToId: (id: string) => boolean;
+};
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -48,22 +60,36 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return Boolean(target.closest("input, textarea, select, [contenteditable='true'], dialog[open]"));
 }
 
-export function setupSlideshow(doc: Document = document): () => void {
+function canInnerScroll(target: EventTarget | null, deltaY: number): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const scroller = target.closest<HTMLElement>("[data-slide-scroll], .site-menu-panel, .slide-index-panel");
+  if (!scroller) return false;
+  const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+  if (maxScroll <= 2) return false;
+  if (deltaY > 0) return scroller.scrollTop < maxScroll - 2;
+  if (deltaY < 0) return scroller.scrollTop > 2;
+  return false;
+}
+
+export function setupSlideshow(doc: Document = document, options: SlideshowOptions = {}): SlideshowHandle {
   const deck = doc.querySelector<HTMLElement>("[data-slideshow]");
-  if (!deck) return () => {};
+  const noop = Object.assign(() => {}, { goTo: () => {}, goToId: () => false });
+  if (!deck) return noop;
   const sections = [...deck.querySelectorAll<HTMLElement>(":scope > section")];
-  if (sections.length === 0) return () => {};
+  if (sections.length === 0) return noop;
 
   const prevBtn = doc.querySelector<HTMLButtonElement>("[data-slide-prev]");
   const nextBtn = doc.querySelector<HTMLButtonElement>("[data-slide-next]");
+  const homeLink = doc.querySelector<HTMLAnchorElement>("[data-slide-home]");
   const indexToggle = doc.querySelector<HTMLButtonElement>("[data-slide-index-toggle]");
   const indexPanel = doc.querySelector<HTMLElement>("[data-slide-index-panel]");
   const indexList = doc.querySelector<HTMLOListElement>("[data-slide-index-list]");
+  const railHost = doc.querySelector<HTMLElement>("[data-slide-rail]");
+  const chapterLabel = doc.querySelector<HTMLElement>("[data-slide-chapter-label]");
+  const aspectLabel = doc.querySelector<HTMLElement>("[data-slide-aspect]");
   const currentLabel = doc.querySelector<HTMLElement>("[data-slide-current]");
   const totalLabel = doc.querySelector<HTMLElement>("[data-slide-total]");
   const progressFill = doc.querySelector<HTMLElement>("[data-slide-progress-fill]");
-  const topJoin = doc.querySelector<HTMLAnchorElement>("[data-slide-join]");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   const cleanup = new AbortController();
   const listen = { signal: cleanup.signal };
@@ -71,17 +97,22 @@ export function setupSlideshow(doc: Document = document): () => void {
   doc.documentElement.classList.add("slide-deck-ready");
   if (totalLabel) totalLabel.textContent = pad2(sections.length);
 
-  // Build slide index popover entries from the live sections.
   const indexButtons: HTMLButtonElement[] = [];
-  if (indexList) {
-    indexList.innerHTML = "";
-    sections.forEach((section, idx) => {
+  const railButtons: HTMLButtonElement[] = [];
+
+  if (indexList) indexList.innerHTML = "";
+  if (railHost) railHost.innerHTML = "";
+
+  sections.forEach((section, idx) => {
+    const titleText =
+      section.querySelector<HTMLElement>(".corner-title")?.textContent?.trim() || section.id || `Slide ${idx + 1}`;
+    const chapter = section.dataset.slideChapter?.trim() || "";
+
+    if (indexList) {
       const li = doc.createElement("li");
       const btn = doc.createElement("button");
       btn.type = "button";
       btn.className = "slide-index-item";
-      const titleText = section.querySelector<HTMLElement>(".corner-title")?.textContent?.trim() || section.id || `Slide ${idx + 1}`;
-      const chapter = section.dataset.slideChapter?.trim() || "";
       const num = doc.createElement("span");
       num.className = "slide-index-num";
       num.textContent = pad2(idx + 1);
@@ -109,21 +140,25 @@ export function setupSlideshow(doc: Document = document): () => void {
       li.append(btn);
       indexList.append(li);
       indexButtons.push(btn);
-    });
-  }
+    }
+
+    if (railHost) {
+      const seg = doc.createElement("button");
+      seg.type = "button";
+      seg.className = "deck-rail-seg";
+      seg.setAttribute("role", "tab");
+      seg.setAttribute("aria-label", `Slide ${pad2(idx + 1)}: ${titleText}`);
+      seg.title = `${pad2(idx + 1)} · ${titleText}`;
+      seg.addEventListener("click", () => goTo(idx), listen);
+      railHost.append(seg);
+      railButtons.push(seg);
+    }
+  });
 
   let active = 0;
-  let syncRafId = 0;
-  let animRafId = 0;
-  let isAnimating = false;
-
-  function cancelScrollAnimation() {
-    if (animRafId) {
-      cancelAnimationFrame(animRafId);
-      animRafId = 0;
-    }
-    isAnimating = false;
-  }
+  let lastWheelStep = 0;
+  let wheelAccum = 0;
+  let wheelResetTimer = 0;
 
   function setIndexOpen(open: boolean) {
     if (!indexToggle || !indexPanel) return;
@@ -141,97 +176,87 @@ export function setupSlideshow(doc: Document = document): () => void {
     }
   }
 
-  function applyActive(next: number) {
+  function applyActive(next: number, notify = true) {
     active = next;
     const total = sections.length;
+    const currentSection = sections[active];
+
     if (currentLabel) currentLabel.textContent = pad2(active + 1);
     if (prevBtn) prevBtn.disabled = active <= 0;
     if (nextBtn) nextBtn.disabled = active >= total - 1;
     if (progressFill) {
       progressFill.style.transform = `scaleX(${((active + 1) / total).toFixed(4)})`;
     }
-    if (topJoin) {
-      // Keep visible on slides 01..13; hide only when already on the #join slide.
-      topJoin.hidden = active >= total - 1;
+    if (chapterLabel) {
+      chapterLabel.textContent = currentSection?.dataset.slideChapter?.trim() || `Slide ${pad2(active + 1)}`;
     }
+    if (aspectLabel) {
+      aspectLabel.textContent = currentSection?.dataset.aspectLabel?.trim() || "SYSTEM BAY";
+    }
+
     sections.forEach((section, idx) => {
-      section.dataset.slideActive = idx === active ? "true" : "false";
+      const isCurrent = idx === active;
+      const isNear = Math.abs(idx - active) <= 1;
+      section.dataset.slideActive = isCurrent ? "true" : "false";
+      section.dataset.slideNear = isNear ? "true" : "false";
+      section.dataset.slideState = isCurrent ? "active" : idx < active ? "prev" : "next";
+      section.setAttribute("aria-hidden", String(!isCurrent));
+      if (isCurrent) {
+        const scroller = section.querySelector<HTMLElement>("[data-slide-scroll]");
+        if (scroller) scroller.scrollTop = 0;
+      }
     });
+
     indexButtons.forEach((btn, idx) => {
       if (idx === active) btn.setAttribute("aria-current", "true");
       else btn.removeAttribute("aria-current");
     });
-  }
 
-  function syncFromScroll() {
-    syncRafId = 0;
-    if (isAnimating) return;
-    const rects = sections.map((section) => {
-      const box = section.getBoundingClientRect();
-      return { top: box.top, height: box.height };
+    railButtons.forEach((btn, idx) => {
+      btn.setAttribute("aria-selected", String(idx === active));
+      btn.dataset.state = idx === active ? "active" : idx < active ? "past" : "future";
     });
-    const next = resolveActiveSlideIndex(rects, window.innerHeight);
-    if (next !== active || sections[active]?.dataset.slideActive !== "true") {
-      applyActive(next);
+
+    if (notify && currentSection) {
+      options.onChange?.(active, currentSection);
+      window.dispatchEvent(new CustomEvent("buildrobots:slidechange", { detail: { index: active, id: currentSection.id } }));
     }
-  }
-
-  function scheduleSync() {
-    if (isAnimating || syncRafId) return;
-    syncRafId = requestAnimationFrame(syncFromScroll);
-  }
-
-  function targetScrollTop(section: HTMLElement): number {
-    const maxScroll = Math.max(0, doc.documentElement.scrollHeight - window.innerHeight);
-    const rawTop = Math.round(section.getBoundingClientRect().top + window.scrollY);
-    return Math.max(0, Math.min(maxScroll, rawTop));
   }
 
   function goTo(targetIndex: number) {
     const clamped = nextSlideIndex(targetIndex, 0, sections.length);
-    cancelScrollAnimation();
-    applyActive(clamped);
-
-    const startY = window.scrollY;
-    const endY = targetScrollTop(sections[clamped]);
-    const distance = endY - startY;
-
-    if (reduced.matches || Math.abs(distance) < 2) {
-      window.scrollTo({ top: endY, behavior: "auto" });
-      return;
-    }
-
-    isAnimating = true;
-    const duration = Math.min(460, Math.max(260, Math.abs(distance) * 0.35));
-    const startTime = performance.now();
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / duration);
-      // Smooth cubic ease-out: fast response, crisp settle on target slide.
-      const eased = 1 - Math.pow(1 - t, 3);
-      window.scrollTo({ top: Math.round(startY + distance * eased), behavior: "auto" });
-      if (t < 1) {
-        animRafId = requestAnimationFrame(step);
-      } else {
-        animRafId = 0;
-        window.scrollTo({ top: endY, behavior: "auto" });
-        // Release sync lock on next frame after final scroll settles.
-        requestAnimationFrame(() => {
-          isAnimating = false;
-        });
-      }
-    };
-
-    animRafId = requestAnimationFrame(step);
+    if (clamped === active && sections[active]?.dataset.slideActive === "true") return;
+    applyActive(clamped, true);
   }
 
-  // Cancel programmatic animation immediately if the user manually scrolls or touches.
-  window.addEventListener("wheel", cancelScrollAnimation, { ...listen, passive: true });
-  window.addEventListener("touchmove", cancelScrollAnimation, { ...listen, passive: true });
+  function findIndexById(rawId: string): number {
+    const id = rawId.replace(/^#/, "").trim();
+    if (!id) return -1;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].id === id) return i;
+      if (sections[i].querySelector(`#${CSS.escape(id)}`)) return i;
+    }
+    return -1;
+  }
+
+  function goToId(id: string): boolean {
+    const idx = findIndexById(id);
+    if (idx < 0) return false;
+    goTo(idx);
+    return true;
+  }
 
   prevBtn?.addEventListener("click", () => goTo(active - 1), listen);
   nextBtn?.addEventListener("click", () => goTo(active + 1), listen);
+  homeLink?.addEventListener(
+    "click",
+    (event) => {
+      event.preventDefault();
+      goTo(0);
+    },
+    listen,
+  );
+
   indexToggle?.addEventListener(
     "click",
     (event) => {
@@ -253,6 +278,35 @@ export function setupSlideshow(doc: Document = document): () => void {
     listen,
   );
 
+  // Debounced wheel/trackpad stepping: strictly 1 slide per gesture, respecting scrollable panels & dialogs.
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      if (doc.querySelector("dialog[open]")) return;
+      if (Math.abs(event.deltaY) < 4 && Math.abs(event.deltaX) < 4) return;
+      const primaryDelta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (canInnerScroll(event.target, primaryDelta)) return;
+
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelStep < 420) return;
+
+      wheelAccum += primaryDelta;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = window.setTimeout(() => {
+        wheelAccum = 0;
+      }, 140);
+
+      if (Math.abs(wheelAccum) >= 36) {
+        const dir = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        lastWheelStep = now;
+        goTo(active + dir);
+      }
+    },
+    { ...listen, passive: false },
+  );
+
   doc.addEventListener(
     "keydown",
     (event) => {
@@ -267,21 +321,10 @@ export function setupSlideshow(doc: Document = document): () => void {
       const menuPanel = doc.querySelector<HTMLElement>("[data-site-menu-panel]");
       if (menuPanel && !menuPanel.hidden) return;
 
-      const currentRect = sections[active]?.getBoundingClientRect();
-      const tallerThanViewport = currentRect ? currentRect.height > window.innerHeight + 24 : false;
-      const atBottomOfSlide = !tallerThanViewport || (currentRect ? currentRect.bottom <= window.innerHeight + 16 : true);
-      const atTopOfSlide = !tallerThanViewport || (currentRect ? currentRect.top >= -16 : true);
-
-      if (event.key === "ArrowRight" || event.key === "PageDown") {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown") {
         event.preventDefault();
         goTo(active + 1);
-      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
-        event.preventDefault();
-        goTo(active - 1);
-      } else if (event.key === "ArrowDown" && atBottomOfSlide && active < sections.length - 1) {
-        event.preventDefault();
-        goTo(active + 1);
-      } else if (event.key === "ArrowUp" && atTopOfSlide && active > 0) {
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
         event.preventDefault();
         goTo(active - 1);
       } else if (event.key === " " && !(event.target instanceof HTMLElement && event.target.closest("button, a"))) {
@@ -298,7 +341,7 @@ export function setupSlideshow(doc: Document = document): () => void {
     listen,
   );
 
-  // Horizontal touch swipe to advance or rewind slides without interfering with vertical scrolling.
+  // Horizontal touch swipe to advance or rewind slides cleanly on mobile/tablets.
   let touchStartX = 0;
   let touchStartY = 0;
   let touchTracking = false;
@@ -322,24 +365,29 @@ export function setupSlideshow(doc: Document = document): () => void {
       touchTracking = false;
       const dx = event.changedTouches[0].clientX - touchStartX;
       const dy = event.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         goTo(active + (dx < 0 ? 1 : -1));
       }
     },
     { ...listen, passive: true },
   );
 
-  window.addEventListener("scroll", scheduleSync, { ...listen, passive: true });
-  window.addEventListener("resize", scheduleSync, { ...listen, passive: true });
-  window.addEventListener("hashchange", scheduleSync, listen);
+  window.addEventListener(
+    "hashchange",
+    () => {
+      if (location.hash) goToId(location.hash);
+    },
+    listen,
+  );
 
-  // Initial sync.
-  syncFromScroll();
+  // Initial slide from URL hash (e.g. /#join, /#servomotor) or Slide 01.
+  const initialIdx = location.hash ? findIndexById(location.hash) : -1;
+  applyActive(initialIdx >= 0 ? initialIdx : 0, true);
 
-  return () => {
-    cancelScrollAnimation();
+  const teardown = () => {
+    clearTimeout(wheelResetTimer);
     cleanup.abort();
-    if (syncRafId) cancelAnimationFrame(syncRafId);
     doc.documentElement.classList.remove("slide-deck-ready");
   };
+  return Object.assign(teardown, { goTo, goToId });
 }

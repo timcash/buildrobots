@@ -254,6 +254,15 @@ export function setupSlideMedia(root: ParentNode, options: SlideMediaOptions = {
     const above = pixels(margins[0]), below = pixels(margins[2] ?? margins[0]);
     figures.forEach((figure, index) => {
       const state = states[index];
+      const deckSection = typeof figure.closest === "function" ? figure.closest<HTMLElement>("section") : null;
+      if (deckSection?.dataset?.slideActive !== undefined) {
+        const isActive = deckSection.dataset.slideActive === "true";
+        const isNear = isActive || deckSection.dataset.slideNear === "true";
+        state.near = isNear;
+        state.ratio = isActive ? 1 : 0;
+        state.distance = isActive ? 0 : isNear ? 400 : Infinity;
+        return;
+      }
       if (!state.near && state.ratio === 0) return void (state.distance = Infinity);
       const box = figure.getBoundingClientRect();
       state.near = box.top + box.height > -above && box.top < height + below;

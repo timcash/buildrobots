@@ -161,8 +161,8 @@ test("the homepage join form has fields and a button, and no newsletter, updates
   assert.match(form, /<button class="join-submit" id="join-submit" type="submit" disabled>Join us<\/button>/);
   assert.match(section, /<p class="join-nojs">Turn on JavaScript to send this form\.<\/p>/);
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
-  assert.match(css, /\.join-nojs \{ display: none;/);
-  assert.match(css, /@media \(scripting: none\) \{[^@]*\.join-nojs \{ display: block; \}/);
+  assert.match(css, /\.join-nojs \{\s*display: none;/);
+  assert.match(css, /@media \(scripting: none\) \{[^@]*\.join-nojs \{\s*display: block;\s*\}/);
   assert.match(readFileSync(new URL("../src/join-form.ts", import.meta.url), "utf8"), /button\.disabled = false;/);
   for (const page of [homepage, readFileSync(new URL("../src/join-form.ts", import.meta.url), "utf8")])
     assert.doesNotMatch(page.replace(/<!--[\s\S]*?-->|\/\/.*|\/\*[\s\S]*?\*\//g, ""), /newsletter|on the list|keep you posted|receive[^.]*updates|agree to|you agree|consent/i);
@@ -190,22 +190,20 @@ test("Join us button is white with black text and no text shadow", () => {
   assert.match(row, /grid-template-columns: minmax\(0, 1fr\);/);
 });
 
-test("the opening Join button uses solid black with white text and sits next to the $1,000 price tag", () => {
-  const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
+test("the opening Join button uses dull red styling and sits next to the $1,000 price tag", () => {
+  const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const rule = css.match(/\n\.join-cta \{([^}]*)\}/)![1];
-  assert.match(rule, /\bbackground: #000;/);
-  assert.match(rule, /\bcolor: #fff;/);
-  assert.match(rule, /\bmin-height: 64px;/);
+  assert.match(rule, /\bbackground: var\(--red\);/);
+  assert.match(rule, /\bcolor: #ffffff;/);
+  assert.match(rule, /\bheight: 44px;/);
 
-  const states = css.match(/\n\.join-cta:hover, \.join-cta:focus-visible \{([^}]*)\}/)![1];
-  assert.match(states, /\bcolor: #000;/);
-  assert.match(states, /\bbackground: #fff;/);
-
-  assert.doesNotMatch(css, /@media \(prefers-color-scheme: dark\)[\s\S]*\.join-cta/);
+  const states = css.match(/\n\.join-cta:hover,\n\.join-cta:focus-visible \{([^}]*)\}/)![1];
+  assert.match(states, /\bbackground: var\(--red-hover\);/);
+  assert.match(states, /\bcolor: #ffffff;/);
 
   const price = css.match(/\n\.join-cta-price \{([^}]*)\}/)![1];
-  assert.match(price, /\bcolor: #000;/);
-  assert.match(price, /\bbackground: #fff;/);
+  assert.match(price, /\bcolor: var\(--ink-strong\);/);
+  assert.match(price, /\bheight: 44px;/);
 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /class="join-cta-row"[\s\S]*id="join-cta"[\s\S]*class="join-cta-price"[^>]*>\$1,000<\/span>/);
