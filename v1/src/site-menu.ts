@@ -76,7 +76,7 @@ export function setupSiteMenu(): void {
 
   trigger.addEventListener("click", (event) => {
     event.stopPropagation();
-    setOpen(panel.hidden);
+    setOpen(Boolean(panel.hidden));
   });
 
   document.addEventListener("click", (event) => {

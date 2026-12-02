@@ -21,6 +21,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 )
@@ -799,71 +800,171 @@ func contentTypeForFile(path string) string {
 	return "application/octet-stream"
 }
 
+func snapshotWatchMtimes(v1Root string) map[string]string {
+	out := map[string]string{}
+	targets := []string{
+		filepath.Join(v1Root, "index.html"),
+		filepath.Join(v1Root, "src"),
+		filepath.Join(v1Root, "public"),
+		filepath.Join(v1Root, "admin"),
+		filepath.Join(v1Root, "user"),
+		filepath.Join(v1Root, "render"),
+		filepath.Join(v1Root, "video"),
+		filepath.Join(v1Root, "generate"),
+		filepath.Join(v1Root, "tour"),
+		filepath.Join(v1Root, "plan"),
+		filepath.Join(v1Root, "signup"),
+		filepath.Join(v1Root, "components"),
+		filepath.Join(v1Root, "utah"),
+	}
+	for _, root := range targets {
+		info, err := os.Stat(root)
+		if err != nil {
+			continue
+		}
+		if !info.IsDir() {
+			out[root] = fmt.Sprintf("%d:%d", info.Size(), info.ModTime().UnixNano())
+			continue
+		}
+		_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, wErr error) error {
+			if wErr != nil {
+				return nil
+			}
+			if d.IsDir() {
+				if d.Name() == "node_modules" || d.Name() == "dist" || d.Name() == ".git" || d.Name() == ".tools" {
+					return filepath.SkipDir
+				}
+				return nil
+			}
+			fi, sErr := d.Info()
+			if sErr != nil {
+				return nil
+			}
+			out[p] = fmt.Sprintf("%d:%d", fi.Size(), fi.ModTime().UnixNano())
+			return nil
+		})
+	}
+	return out
+}
+
+func equalStringMap(a, b map[string]string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for k, v := range a {
+		if b[k] != v {
+			return false
+		}
+	}
+	return true
+}
+
 func pushDistToTestLane(origin, token, message string, stdout, stderr io.Writer) error {
 	v1Root, err := projectRoot()
 	if err != nil {
 		return err
 	}
-	started := time.Now()
-	fmt.Fprintln(stdout, "build: compiling v1 frontend...")
-	if err := runExternal(v1Root, stdout, stderr, "npm", "run", "build"); err != nil {
+	repoRoot, err := repoRootDir()
+	if err != nil {
 		return err
 	}
+	started := time.Now()
+	if err := buildSitePureGo(repoRoot, stdout, stderr); err != nil {
+		return err
+	}
+
 	distDir := filepath.Join(v1Root, "dist")
-	files := map[string]manifestFileEntry{}
-	client := &http.Client{Timeout: 60 * time.Second}
-	uploaded := 0
-	skipped := 0
-
-	err = filepath.WalkDir(distDir, func(p string, d fs.DirEntry, walkErr error) error {
-		if walkErr != nil || d.IsDir() {
-			return walkErr
-		}
-		rel, err := filepath.Rel(distDir, p)
-		if err != nil {
-			return err
-		}
-		webPath := "/" + filepath.ToSlash(rel)
-		raw, err := os.ReadFile(p)
-		if err != nil {
-			return err
-		}
-		sum := sha256.Sum256(raw)
-		hashHex := hex.EncodeToString(sum[:])
-		ct := contentTypeForFile(p)
-		files[webPath] = manifestFileEntry{SHA256: hashHex, ContentType: ct, Size: int64(len(raw))}
-
-		// Check if blob already exists in R2
-		headReq, _ := http.NewRequest(http.MethodHead, origin+"/api/code/blobs/"+hashHex, nil)
-		headReq.Header.Set("Authorization", "Bearer "+token)
-		headResp, headErr := client.Do(headReq)
-		if headErr == nil {
-			headResp.Body.Close()
-			if headResp.StatusCode == 200 {
-				skipped++
-				return nil
-			}
-		}
-
-		putReq, _ := http.NewRequest(http.MethodPut, origin+"/api/code/blobs/"+hashHex, bytes.NewReader(raw))
-		putReq.Header.Set("Authorization", "Bearer "+token)
-		putReq.Header.Set("Content-Type", ct)
-		putResp, putErr := client.Do(putReq)
-		if putErr != nil {
-			return putErr
-		}
-		putResp.Body.Close()
-		if putResp.StatusCode >= 300 {
-			return fmt.Errorf("blob upload failed for %s (HTTP %d)", webPath, putResp.StatusCode)
-		}
-		uploaded++
-		return nil
-	})
+	hashed, err := hashDistFilesParallel(distDir)
 	if err != nil {
 		return err
 	}
 
-	repoRoot, _ := repoRootDir()
+	files := make(map[string]manifestFileEntry, len(hashed))
+	byHash := make(map[string]hashedDistFile, len(hashed))
+	uniqueHashes := make([]string, 0, len(hashed))
+	for _, f := range hashed {
+		files[f.WebPath] = manifestFileEntry{SHA256: f.SHA256, ContentType: f.ContentType, Size: f.Size}
+		if _, seen := byHash[f.SHA256]; !seen {
+			byHash[f.SHA256] = f
+			uniqueHashes = append(uniqueHashes, f.SHA256)
+		}
+	}
+
+	client := &http.Client{Timeout: 60 * time.Second}
+	missingMap, err := findMissingBlobsFast(client, origin, token, uniqueHashes)
+	if err != nil {
+		return err
+	}
+
+	missingList := make([]string, 0, len(missingMap))
+	for h := range missingMap {
+		missingList = append(missingList, h)
+	}
+	sort.Strings(missingList)
+
+	// Upload ONLY missing blobs concurrently (8 goroutines).
+	var firstErr error
+	var errMu sync.Mutex
+	jobs := make(chan string, len(missingList))
+	for _, h := range missingList {
+		jobs <- h
+	}
+	close(jobs)
+	workers := min(8, max(1, len(missingList)))
+	var wg sync.WaitGroup
+	for w := 0; w < workers; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for h := range jobs {
+				errMu.Lock()
+				failed := firstErr != nil
+				errMu.Unlock()
+				if failed {
+					return
+				}
+				f := byHash[h]
+				raw, rErr := os.ReadFile(f.DiskPath)
+				if rErr != nil {
+					errMu.Lock()
+					if firstErr == nil {
+						firstErr = rErr
+					}
+					errMu.Unlock()
+					return
+				}
+				putReq, _ := http.NewRequest(http.MethodPut, origin+"/api/code/blobs/"+h, bytes.NewReader(raw))
+				putReq.Header.Set("Authorization", "Bearer "+token)
+				putReq.Header.Set("Content-Type", f.ContentType)
+				putResp, putErr := client.Do(putReq)
+				if putErr != nil {
+					errMu.Lock()
+					if firstErr == nil {
+						firstErr = putErr
+					}
+					errMu.Unlock()
+					return
+				}
+				putResp.Body.Close()
+				if putResp.StatusCode >= 300 {
+					errMu.Lock()
+					if firstErr == nil {
+						firstErr = fmt.Errorf("blob upload failed for %s (HTTP %d)", f.WebPath, putResp.StatusCode)
+					}
+					errMu.Unlock()
+					return
+				}
+			}
+		}()
+	}
+	wg.Wait()
+	if firstErr != nil {
+		return firstErr
+	}
+
+	uploaded := len(missingList)
+	skipped := len(uniqueHashes) - uploaded
+
 	shaBytes, _ := exec.Command("git", "-C", repoRoot, "rev-parse", "--short=12", "HEAD").Output()
 	sha := strings.TrimSpace(string(shaBytes))
 	if sha == "" {
@@ -964,16 +1065,8 @@ func runWatchCmd(args []string, stdout, stderr io.Writer) error {
 		return err
 	}
 	origin := resolveSiteOrigin(*originFlag)
-	watchDirs := []string{
-		filepath.Join(v1Root, "src"),
-		filepath.Join(v1Root, "public"),
-		filepath.Join(v1Root, "admin"),
-		filepath.Join(v1Root, "user"),
-		filepath.Join(v1Root, "render"),
-		filepath.Join(v1Root, "video"),
-	}
 	fmt.Fprintf(stdout, "Watching %s -> TEST preview lane (%s). MAIN is untouched. Ctrl+C to stop.\n", v1Root, resolveTestOrigin(origin))
-	lastFP := treeFingerprint(watchDirs)
+	lastSnap := snapshotWatchMtimes(v1Root)
 	if err := pushDistToTestLane(origin, tok, "watch initial sync", stdout, stderr); err != nil {
 		fmt.Fprintf(stderr, "watch initial push error: %v\n", err)
 	}
@@ -989,11 +1082,11 @@ func runWatchCmd(args []string, stdout, stderr io.Writer) error {
 			fmt.Fprintln(stdout, "\nStopped watch.")
 			return nil
 		case <-ticker.C:
-			fp := treeFingerprint(watchDirs)
-			if fp == lastFP {
+			curSnap := snapshotWatchMtimes(v1Root)
+			if equalStringMap(curSnap, lastSnap) {
 				continue
 			}
-			lastFP = fp
+			lastSnap = curSnap
 			fmt.Fprintln(stdout, "Change detected -> syncing TEST preview lane...")
 			if err := pushDistToTestLane(origin, tok, "watch live edit", stdout, stderr); err != nil {
 				fmt.Fprintf(stderr, "watch push error: %v\n", err)
@@ -1181,23 +1274,51 @@ func stripLiveFlag(args []string) []string {
 func runWorkerCloudflareDeploy(args []string, stdout, stderr io.Writer) error {
 	fs := flag.NewFlagSet("deploy", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	dryRun := fs.Bool("dry-run", false, "Preview Cloudflare Worker deploy without modifying live")
-	live := fs.Bool("live", false, "Deploy Worker live to Cloudflare with --keep-vars")
+	dryRun := fs.Bool("dry-run", false, "Preview pure-Go Cloudflare Worker deploy without modifying live")
+	live := fs.Bool("live", false, "Deploy Worker live to Cloudflare via pure-Go REST API (zero Wrangler, preserves secrets)")
+	script := fs.String("script", defaultBuildRobotsWorker, "Cloudflare Worker script name")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if !*dryRun && !*live {
 		return runDeploy(stdout, stderr)
 	}
-	v1Root, err := projectRoot()
+	repoRoot, err := repoRootDir()
 	if err != nil {
 		return err
 	}
-	if err := runExternal(v1Root, stdout, stderr, "npm", "run", "build"); err != nil {
+	return deployWorkerPureGo(repoRoot, *script, *dryRun, stdout, stderr)
+}
+
+func runSecretCmd(args []string, stdout, stderr io.Writer) error {
+	if len(args) < 2 || args[0] != "put" {
+		return errors.New("usage: buildrobots secret put <NAME> [--value <VAL>] [--script buildrobots-v1] (reads stdin if --value omitted)")
+	}
+	fs := flag.NewFlagSet("secret put", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	valFlag := fs.String("value", "", "Secret value (reads stdin when empty)")
+	script := fs.String("script", defaultBuildRobotsWorker, "Cloudflare Worker script name")
+	secretName := strings.TrimSpace(args[1])
+	if err := fs.Parse(args[2:]); err != nil {
 		return err
 	}
-	if *dryRun {
-		return runExternal(v1Root, stdout, stderr, "npx", "wrangler", "deploy", "--dry-run", "--keep-vars")
+	if secretName == "" {
+		return errors.New("secret name is required")
 	}
-	return runExternal(v1Root, stdout, stderr, "npx", "wrangler", "deploy", "--keep-vars")
+	val := *valFlag
+	if val == "" {
+		raw, err := io.ReadAll(os.Stdin)
+		if err != nil {
+			return err
+		}
+		val = strings.TrimRight(string(raw), "\r\n")
+	}
+	if val == "" {
+		return errors.New("empty secret value")
+	}
+	repoRoot, err := repoRootDir()
+	if err != nil {
+		return err
+	}
+	return putCloudflareSecretPureGo(repoRoot, *script, secretName, val, stdout)
 }

@@ -651,6 +651,57 @@ export async function handleLiveCodeRoute(
     return jsonResp({ ok: true, ...(await loadState()) });
   }
 
+  // Batch missing-blob check: POST /api/code/blobs/missing -> 1 fast round-trip for sub-second delta pushes.
+  if (path === "/api/code/blobs/missing" && request.method === "POST") {
+    if (!auth.isSuperuser && !auth.scopes.includes("code:push")) {
+      return jsonResp({ ok: false, error: "Editor role (code:push) required." }, 403);
+    }
+    if (!env.REGISTRY) return jsonResp({ ok: false, error: "REGISTRY R2 bucket not configured." }, 503);
+    const body = (await request.json().catch(() => null)) as { hashes?: unknown } | null;
+    if (!Array.isArray(body?.hashes)) {
+      return jsonResp({ ok: false, error: "hashes array required." }, 400);
+    }
+    const uniqueHashes = Array.from(
+      new Set(
+        body.hashes
+          .filter((h): h is string => typeof h === "string" && SHA256_RE.test(h))
+          .slice(0, 2000),
+      ),
+    );
+    const known = new Set<string>();
+    try {
+      const state = await loadState();
+      const manifestKeys = Array.from(new Set([state.previewManifestKey, state.manifestKey].filter(Boolean)));
+      for (const mk of manifestKeys) {
+        const obj = await env.REGISTRY.get(mk);
+        if (!obj) continue;
+        const parsed = JSON.parse(await obj.text()) as LiveManifest;
+        for (const f of Object.values(parsed.files || {})) {
+          if (f?.sha256) known.add(f.sha256);
+        }
+      }
+    } catch {
+      // Fall back to direct R2 head checks below.
+    }
+    const unchecked = uniqueHashes.filter((h) => !known.has(h));
+    const missing: string[] = [];
+    for (let i = 0; i < unchecked.length; i += 24) {
+      const batch = unchecked.slice(i, i + 24);
+      const results = await Promise.all(
+        batch.map(async (h) => ({ h, exists: Boolean(await env.REGISTRY!.head(`live/blobs/${h}`)) })),
+      );
+      for (const r of results) {
+        if (!r.exists) missing.push(r.h);
+      }
+    }
+    return jsonResp({
+      ok: true,
+      missing,
+      cached: uniqueHashes.length - missing.length,
+      checked: uniqueHashes.length,
+    });
+  }
+
   // Content-addressed blob check/upload: /api/code/blobs/:sha256
   const blobMatch = path.match(/^\/api\/code\/blobs\/([a-f0-9]{64})$/);
   if (blobMatch) {

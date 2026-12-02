@@ -22,38 +22,39 @@ import (
 
 const usage = `usage: buildrobots v1 <action> [flags]
 
-Platform & Live Delivery (LoopClimber / Dialtone Earth model):
+Self-Contained Pure-Go Platform & Live Delivery (Zero Node / npm / Vite / Wrangler):
+  install   Bootstrap Go esbuild, Go tsgo, and pure-ESM frontend libs into .tools/
+  lint      Type-check TypeScript (Go tsgo) and Go sources (go vet)
+  build     Build frontend via Go esbuild + pure-Go HTML renderer (or --all for full native build)
+  dev       Start pure-Go live-reloading local dev server (http://127.0.0.1:5173)
   auth      PKCE one-click CLI sign-in: login <email>, whoami, logout
   admin     Superuser & account RBAC: accounts, create-account, users, grant, revoke, devices
   code      Self-hosted R2 git code portal: info, push, clone, pull (zero GitHub)
   pull      Pull latest linear trunk directly from buildrobots.us/buildrobots/code
-  push      Push changed blobs to isolated TEST preview lane (--test "msg", MAIN untouched)
+  push      Delta-push changed blobs to isolated TEST preview lane (--test "msg", ~1s, MAIN untouched)
   watch     Watch edits and live-update TEST preview lane (~1s, MAIN untouched)
   promote   Run live test gate on test.buildrobots.us and atomically flip MAIN (or --discard)
   rollback  Instant <50ms rollback or roll-forward of MAIN (--rev <N>)
-  deploy    Local bundle (default) or Cloudflare Worker deploy (--dry-run | --live, --keep-vars)
+  deploy    Pure-Go Cloudflare Workers REST API deploy (--dry-run | --live, zero Wrangler)
+  secret    Set Worker secrets via pure-Go Cloudflare REST API (secret put <NAME>)
 
-Local Toolchain & Build Robots Studio:
-  install   Download Go/Rust modules and install UI dependencies
-  lint      Check Go, Python, Rust, and TypeScript sources
-  format    Format Go and Rust sources
-  build     Build the Go wrapper, Rust worker, and web UI
+Testing & Build Robots Studio:
   test      Run test.json rows (--filter <title>) or live workbench suite (--live | --cloudflare)
+  format    Format Go and Rust sources
   clean     Remove generated local state
-  dev       Start the test dashboard without running tests
   tour      Run the live chromedp/CDP interactive teaching tour of buildrobots.us
   render-test Start a live shareable webpage and run automated tests for /render/
   render-worker Run an isolated Claude/Codex + Vast.ai pull-worker against buildrobots.us
   help      Show this help
 
 Examples:
+  ./buildrobots.sh install
   ./buildrobots.sh auth login timcash@gmail.com
   ./buildrobots.sh watch
   ./buildrobots.sh push --test "WIP layout tweak"
   ./buildrobots.sh test --live
   ./buildrobots.sh promote "Ship verified update"
   ./buildrobots.sh rollback --rev 1
-  ./buildrobots.sh admin create-account acme --admin founder@acme.com
   ./buildrobots.sh deploy --dry-run
 `
 
@@ -132,8 +133,10 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		err = runClean(stdout)
 	case "deploy":
 		err = runWorkerCloudflareDeploy(args[1:], stdout, stderr)
+	case "secret":
+		err = runSecretCmd(args[1:], stdout, stderr)
 	case "dev":
-		err = runDev(args[1:], stdout, stderr)
+		err = runDevPureGoOrDashboard(args[1:], stdout, stderr)
 	case "tour":
 		err = runTour(args[1:], stdout, stderr)
 	case "render-test":
@@ -152,34 +155,11 @@ func Run(args []string, stdout, stderr io.Writer) int {
 }
 
 func runInstall(stdout, stderr io.Writer) error {
-	root, err := projectRoot()
+	repoRoot, err := repoRootDir()
 	if err != nil {
 		return err
 	}
-	uiInstall := "ci"
-	if runtime.GOOS == "windows" {
-		// The live Vite dashboard holds its native bindings open. npm ci
-		// deletes node_modules first, which Windows cannot do in that state.
-		uiInstall = "install"
-	}
-	steps := []struct {
-		label string
-		dir   string
-		name  string
-		args  []string
-	}{
-		{"Go modules", root, "go", []string{"mod", "download"}},
-		{"Rust crates", root, "cargo", []string{"fetch", "--manifest-path", "rust/Cargo.toml"}},
-		{"UI packages", filepath.Join(root, "ui"), "npm", []string{uiInstall}},
-		{"Website packages", root, "npm", []string{"ci"}},
-	}
-	for _, step := range steps {
-		fmt.Fprintf(stdout, "install: %s\n", step.label)
-		if err := runExternal(step.dir, stdout, stderr, step.name, step.args...); err != nil {
-			return err
-		}
-	}
-	return nil
+	return installLocalToolchain(repoRoot, stdout, stderr)
 }
 
 func runLint(stdout, stderr io.Writer) error {
@@ -187,29 +167,16 @@ func runLint(stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	python, err := pythonExecutable()
+	repoRoot, err := repoRootDir()
 	if err != nil {
 		return err
 	}
-	steps := []struct {
-		label string
-		name  string
-		args  []string
-	}{
-		{"Go vet", "go", []string{"vet", "./..."}},
-		{"Python compile", python, []string{"-m", "compileall", "-q", "python"}},
-		{"Rust format check", "cargo", []string{"fmt", "--manifest-path", "rust/Cargo.toml", "--", "--check"}},
-		{"Rust check", "cargo", []string{"check", "--manifest-path", "rust/Cargo.toml", "--all-targets"}},
-		{"TypeScript check", "npm", []string{"--prefix", "ui", "run", "lint"}},
-		{"Website TypeScript check", "npm", []string{"exec", "tsc", "--", "--noEmit"}},
+	fmt.Fprintln(stdout, "lint: Go vet")
+	if err := runExternal(root, stdout, stderr, "go", "vet", "./..."); err != nil {
+		return err
 	}
-	for _, step := range steps {
-		fmt.Fprintf(stdout, "lint: %s\n", step.label)
-		if err := runExternal(root, stdout, stderr, step.name, step.args...); err != nil {
-			return err
-		}
-	}
-	return nil
+	fmt.Fprintln(stdout, "lint: TypeScript (pure-Go tsgo)")
+	return typecheckTypeScriptPureGo(repoRoot, stdout, stderr)
 }
 
 func runFormat(stdout, stderr io.Writer) error {
@@ -218,11 +185,10 @@ func runFormat(stdout, stderr io.Writer) error {
 		return err
 	}
 	fmt.Fprintln(stdout, "format: Go")
-	if err := runExternal(root, stdout, stderr, "gofmt", "-w", "cli.go", "cli_test.go", "test_runs.go"); err != nil {
+	if err := runExternal(root, stdout, stderr, "gofmt", "-w", "cli.go", "cli_test.go", "platform_cli.go", "platform_cli_test.go", "toolchain.go", "test_runs.go"); err != nil {
 		return err
 	}
-	fmt.Fprintln(stdout, "format: Rust")
-	return runExternal(root, stdout, stderr, "cargo", "fmt", "--manifest-path", "rust/Cargo.toml")
+	return nil
 }
 
 func runBuild(stdout, stderr io.Writer) error {
@@ -230,27 +196,53 @@ func runBuild(stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
+	repoRoot, err := repoRootDir()
+	if err != nil {
+		return err
+	}
 	binDir := filepath.Join(root, "bin")
 	if err := os.MkdirAll(binDir, 0o755); err != nil {
 		return err
 	}
-	steps := []struct {
-		label string
-		name  string
-		args  []string
-	}{
-		{"Go wrapper", "go", []string{"build", "-o", filepath.Join(binDir, binaryName()), "."}},
-		{"Rust JSON worker", "cargo", []string{"build", "--manifest-path", "rust/Cargo.toml", "--release"}},
-		{"web UI", "npm", []string{"--prefix", "ui", "run", "build"}},
-		{"Build Robots website", "npm", []string{"run", "build"}},
+	fmt.Fprintln(stdout, "build: Go CLI binary")
+	if err := runExternal(root, stdout, stderr, "go", "build", "-o", filepath.Join(binDir, binaryName()), "."); err != nil {
+		return err
 	}
-	for _, step := range steps {
-		fmt.Fprintf(stdout, "build: %s\n", step.label)
-		if err := runExternal(root, stdout, stderr, step.name, step.args...); err != nil {
-			return err
+	fmt.Fprintln(stdout, "build: TypeScript typecheck (pure-Go tsgo)")
+	if err := typecheckTypeScriptPureGo(repoRoot, stdout, stderr); err != nil {
+		return err
+	}
+	return buildSitePureGo(repoRoot, stdout, stderr)
+}
+
+func runDevPureGoOrDashboard(args []string, stdout, stderr io.Writer) error {
+	for _, a := range args {
+		if a == "--dashboard" {
+			return runDev(stripFlag(args, "--dashboard"), stdout, stderr)
 		}
 	}
-	return nil
+	fs := flag.NewFlagSet("dev", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	host := fs.String("host", "127.0.0.1", "Bind host")
+	port := fs.Int("port", 5173, "Bind port")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	repoRoot, err := repoRootDir()
+	if err != nil {
+		return err
+	}
+	return runPureGoSiteDevServer(repoRoot, *host, *port, stdout, stderr)
+}
+
+func stripFlag(args []string, name string) []string {
+	var out []string
+	for _, a := range args {
+		if a != name {
+			out = append(out, a)
+		}
+	}
+	return out
 }
 
 func runTest(args []string, stdout, stderr io.Writer) error {
