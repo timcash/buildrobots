@@ -2597,11 +2597,28 @@ const workerHandler = {
           }
         : env;
 
+    const isTestWorkbenchFrame =
+      url.hostname.toLowerCase() === "test.buildrobots.us" &&
+      (url.searchParams.has("__wb") || request.headers.get("Sec-Fetch-Dest") === "iframe") &&
+      path !== "/login" &&
+      !path.startsWith("/auth/");
+
     const attachModeHeaders = (res: Response): Response => {
-      if (runtimeMode !== "test") return res;
+      if (runtimeMode !== "test" && !isTestWorkbenchFrame) return res;
       const h = new Headers(res.headers);
-      for (const [k, v] of Object.entries(modeResponseHeaders(envCtx))) {
-        h.set(k, v);
+      if (runtimeMode === "test") {
+        for (const [k, v] of Object.entries(modeResponseHeaders(envCtx))) {
+          h.set(k, v);
+        }
+      }
+      if (isTestWorkbenchFrame) {
+        const csp = h.get("Content-Security-Policy");
+        if (csp && csp.includes("frame-ancestors 'none'")) {
+          h.set("Content-Security-Policy", csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'"));
+        }
+        if ((h.get("X-Frame-Options") || "").toUpperCase() === "DENY") {
+          h.set("X-Frame-Options", "SAMEORIGIN");
+        }
       }
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     };
@@ -2757,7 +2774,7 @@ const workerHandler = {
           const headers = new Headers(response.headers);
           headers.set("Cache-Control", "no-store");
           headers.delete("Content-Length");
-          return new Response(updated, { status: response.status, headers });
+          return attachModeHeaders(new Response(updated, { status: response.status, headers }));
         }
       }
     }

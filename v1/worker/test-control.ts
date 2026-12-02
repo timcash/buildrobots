@@ -121,10 +121,14 @@ function isLoopback(hostname: string): boolean {
   return h === "127.0.0.1" || h === "localhost" || h === "[::1]";
 }
 
-export function isTestControlRequest(url: URL): boolean {
+export function isTestControlRequest(url: URL, request?: Request): boolean {
   const host = url.hostname.toLowerCase();
   const p = url.pathname;
   if (host === TEST_CONTROL_HOST) {
+    // Never render the workbench recursively inside its own viewport iframe (?__wb=1 or Sec-Fetch-Dest: iframe)
+    if (p === "/" && (url.searchParams.has("__wb") || request?.headers.get("Sec-Fetch-Dest") === "iframe")) {
+      return false;
+    }
     // Let auth, code, accounts, and site preview routes work directly when requested on test host
     if (
       p === "/" ||
@@ -529,7 +533,7 @@ export async function handleTestControlRoute(
 ): Promise<Response | null> {
   const url = new URL(request.url);
   const path = url.pathname;
-  if (!isTestControlRequest(url)) return null;
+  if (!isTestControlRequest(url, request)) return null;
 
   // Authorize: must have test_access (superuser timcash@gmail.com or explicitly granted) or local dev
   let actor = "local-dev";

@@ -576,3 +576,50 @@ test("Ed25519 /api/auth/agent-login issues valid session cookie, verifies /api/a
   assert.equal(meAfterData.subject, "timcash@gmail.com");
   assert.equal(meAfterData.is_superuser, true);
 });
+
+test("test.buildrobots.us/?__wb=1 renders the site viewport instead of recursively nesting the workbench", async () => {
+  const env = buildTestEnv({
+    LIVE_CONTROL_TOKEN: "ctrl-test-secret",
+    ASSETS: {
+      async fetch() {
+        return new Response("<!doctype html><html><body><h1>Build Robots Homepage</h1></body></html>", {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html",
+            "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+            "X-Frame-Options": "DENY",
+          },
+        });
+      },
+    },
+  });
+
+  // Top-level test.buildrobots.us/ renders the workbench
+  const wbRes = await workerHandler.fetch(
+    new Request("https://test.buildrobots.us/", {
+      headers: { Authorization: "Bearer ctrl-test-secret" },
+    }),
+    env,
+  );
+  assert.equal(wbRes.status, 200);
+  const wbHtml = await wbRes.text();
+  assert.match(wbHtml, /Live Test &amp; Deploy Workbench/);
+
+  // Embedded iframe request /?__wb=1 renders the actual Build Robots homepage & allows same-origin framing
+  const frameRes = await workerHandler.fetch(
+    new Request("https://test.buildrobots.us/?__wb=1", {
+      headers: { Authorization: "Bearer ctrl-test-secret", "Sec-Fetch-Dest": "iframe" },
+    }),
+    env,
+  );
+  assert.equal(frameRes.status, 200);
+  const frameHtml = await frameRes.text();
+  assert.match(frameHtml, /Build Robots Homepage/);
+  assert.doesNotMatch(frameHtml, /Live Test &amp; Deploy Workbench/);
+  assert.match(frameRes.headers.get("Content-Security-Policy") ?? "", /frame-ancestors 'self'/);
+  assert.equal(frameRes.headers.get("X-Frame-Options"), "SAMEORIGIN");
+
+  // Production buildrobots.us/ keeps strict frame-ancestors 'none'
+  const prodRes = await workerHandler.fetch(new Request("https://buildrobots.us/"), env);
+  assert.match(prodRes.headers.get("Content-Security-Policy") ?? "", /frame-ancestors 'none'/);
+});
