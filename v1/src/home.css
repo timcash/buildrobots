@@ -19,23 +19,10 @@
 }
 html:has(.landing-page) {
   background: #fff;
-  scroll-snap-type: y proximity;
-}
-@media (min-width: 960px) and (min-height: 680px) {
-  html:has(.landing-page) {
-    scroll-snap-type: y mandatory;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.landing-page) {
-    scroll-behavior: smooth;
-  }
 }
 
 .screen {
   position: relative;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 .landing-main > section + section {
   border-top: 1px solid rgb(0 0 0 / 8%);
@@ -633,7 +620,45 @@ html:has(.landing-page) {
   width: fit-content;
 }
 
-/* Unified bottom-right slideshow dock: [ Join database ] [ <- ] [ 01 / 14 ] [ -> ] [ Menu ], opening popovers upward. */
+/* Large dull-red top-right CTA inviting visitors to join the trade group. */
+.top-join-cta {
+  position: fixed;
+  top: var(--edge-top, 20px);
+  right: var(--edge-right, 20px);
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 14px 28px;
+  border: 2px solid #8c3732;
+  border-radius: 0;
+  background: #9e3f39;
+  color: #fff;
+  font: 700 clamp(18px, 1.6vw, 22px)/1.1 var(--sans, system-ui, sans-serif);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+.top-join-cta[hidden] { display: none; }
+.top-join-cta:hover,
+.top-join-cta:focus-visible {
+  background: #7f302b;
+  border-color: #7f302b;
+  color: #fff;
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .top-join-cta {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
+/* Unified bottom-right slideshow dock: [ <- ] [ 01 / 14 ] [ -> ] [ Menu ], opening popovers upward. */
 .slide-dock {
   position: fixed;
   bottom: var(--edge-bottom, 20px);
@@ -643,28 +668,6 @@ html:has(.landing-page) {
   align-items: flex-end;
   gap: 8px;
   font-family: var(--sans, system-ui, sans-serif);
-}
-.slide-dock-join {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 16px;
-  border: 2px solid #000;
-  background: #000;
-  color: #fff;
-  font: 700 13px/1 var(--sans, system-ui, sans-serif);
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.slide-dock-join[hidden] { display: none; }
-.slide-dock-join:hover,
-.slide-dock-join:focus-visible {
-  background: #fff;
-  color: #000;
-  outline: 2px solid #000;
-  outline-offset: 2px;
 }
 .slide-nav {
   position: relative;
@@ -876,17 +879,15 @@ html:has(.landing-page) {
 @media (scripting: none) {
   .site-menu-toggle,
   .slide-nav,
-  .slide-dock-join,
   .slide-progress { display: none; }
 }
 @media (max-width: 560px) {
   .slide-dock { gap: 6px; }
-  .slide-dock-join { height: 40px; padding: 0 10px; font-size: 12px; }
   .slide-nav-btn,
   .slide-nav-counter { height: 36px; }
-  .slide-nav-btn { width: 32px; }
-  .slide-nav-counter { min-width: 56px; padding: 0 7px; font-size: 12px; }
-  .site-menu-toggle { height: 40px; padding: 0 11px; font-size: 13px; }
+  .slide-nav-btn { width: 34px; }
+  .slide-nav-counter { min-width: 60px; padding: 0 8px; font-size: 12px; }
+  .site-menu-toggle { height: 40px; padding: 0 12px; font-size: 13px; }
 }
 
 /* Compact keynote slide grids for Roadmap (#plan) and Shared Infrastructure (#membership). */
@@ -943,26 +944,29 @@ html:has(.landing-page) {
 }
 
 /* Keep bottom-left copy clear of the fixed bottom-right slideshow dock across all viewport widths. */
-@media (max-width: 1139px) {
+@media (max-width: 1023px) {
   .landing-page .opening-copy,
   .landing-page .screen-render .panel,
   .landing-page .landing-join {
     padding-bottom: calc(var(--edge-bottom) + 68px);
   }
 }
-@media (min-width: 1140px) {
+@media (min-width: 1024px) {
   .landing-page .opening-copy {
-    max-width: min(56rem, calc(100% - 390px));
+    max-width: min(56rem, calc(100% - 280px));
   }
   .landing-page .screen-render .panel {
-    max-width: min(46rem, calc(100% - 390px));
+    max-width: min(46rem, calc(100% - 280px));
+  }
+  .landing-page .corner-title {
+    max-width: min(calc(100% - 270px), 24ch);
   }
 }
 
 /* Owner-only inline section editor (injected only when timcash@gmail.com is signed in). */
 .section-edit-btn {
   position: absolute;
-  top: var(--edge-top, 20px);
+  top: calc(var(--edge-top, 20px) + 68px);
   right: var(--edge-right, 20px);
   z-index: 10;
   display: inline-flex;

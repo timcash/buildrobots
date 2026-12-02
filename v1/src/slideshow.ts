@@ -1,8 +1,8 @@
 /**
  * Homepage slideshow deck controller: tracks the active slide, updates the top
- * progress bar and bottom-right counter/index dock, and enables keyboard
- * (Arrow/Page/Space/Home/End), button, index-jump, and horizontal swipe
- * slide navigation while preserving normal section flow and anchor links.
+ * progress bar and bottom-right counter/index dock, and provides deterministic
+ * 1-slide-at-a-time navigation via buttons, keyboard (Arrow/Page/Space/Home/End),
+ * slide-index jumper, and horizontal touch swipe without CSS scroll-snap races.
  */
 
 export interface SlideRect {
@@ -62,7 +62,7 @@ export function setupSlideshow(doc: Document = document): () => void {
   const currentLabel = doc.querySelector<HTMLElement>("[data-slide-current]");
   const totalLabel = doc.querySelector<HTMLElement>("[data-slide-total]");
   const progressFill = doc.querySelector<HTMLElement>("[data-slide-progress-fill]");
-  const dockJoin = doc.querySelector<HTMLAnchorElement>("[data-slide-join]");
+  const topJoin = doc.querySelector<HTMLAnchorElement>("[data-slide-join]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   const cleanup = new AbortController();
@@ -113,7 +113,17 @@ export function setupSlideshow(doc: Document = document): () => void {
   }
 
   let active = 0;
-  let rafId = 0;
+  let syncRafId = 0;
+  let animRafId = 0;
+  let isAnimating = false;
+
+  function cancelScrollAnimation() {
+    if (animRafId) {
+      cancelAnimationFrame(animRafId);
+      animRafId = 0;
+    }
+    isAnimating = false;
+  }
 
   function setIndexOpen(open: boolean) {
     if (!indexToggle || !indexPanel) return;
@@ -121,7 +131,6 @@ export function setupSlideshow(doc: Document = document): () => void {
     indexToggle.setAttribute("aria-expanded", String(open));
     indexToggle.setAttribute("aria-label", open ? "Close slide index" : "Open slide index");
     if (open) {
-      // Close the adjacent site menu panel if open so popovers never overlap.
       const menuPanel = doc.querySelector<HTMLElement>("[data-site-menu-panel]");
       const menuToggle = doc.querySelector<HTMLButtonElement>("[data-site-menu-toggle]");
       if (menuPanel && !menuPanel.hidden) {
@@ -141,8 +150,9 @@ export function setupSlideshow(doc: Document = document): () => void {
     if (progressFill) {
       progressFill.style.transform = `scaleX(${((active + 1) / total).toFixed(4)})`;
     }
-    if (dockJoin) {
-      dockJoin.hidden = active === 0 || active >= total - 1;
+    if (topJoin) {
+      // Keep visible on slides 01..13; hide only when already on the #join slide.
+      topJoin.hidden = active >= total - 1;
     }
     sections.forEach((section, idx) => {
       section.dataset.slideActive = idx === active ? "true" : "false";
@@ -154,7 +164,8 @@ export function setupSlideshow(doc: Document = document): () => void {
   }
 
   function syncFromScroll() {
-    rafId = 0;
+    syncRafId = 0;
+    if (isAnimating) return;
     const rects = sections.map((section) => {
       const box = section.getBoundingClientRect();
       return { top: box.top, height: box.height };
@@ -166,18 +177,58 @@ export function setupSlideshow(doc: Document = document): () => void {
   }
 
   function scheduleSync() {
-    if (rafId) return;
-    rafId = requestAnimationFrame(syncFromScroll);
+    if (isAnimating || syncRafId) return;
+    syncRafId = requestAnimationFrame(syncFromScroll);
+  }
+
+  function targetScrollTop(section: HTMLElement): number {
+    const maxScroll = Math.max(0, doc.documentElement.scrollHeight - window.innerHeight);
+    const rawTop = Math.round(section.getBoundingClientRect().top + window.scrollY);
+    return Math.max(0, Math.min(maxScroll, rawTop));
   }
 
   function goTo(targetIndex: number) {
     const clamped = nextSlideIndex(targetIndex, 0, sections.length);
+    cancelScrollAnimation();
     applyActive(clamped);
-    sections[clamped].scrollIntoView({
-      behavior: reduced.matches ? "auto" : "smooth",
-      block: "start",
-    });
+
+    const startY = window.scrollY;
+    const endY = targetScrollTop(sections[clamped]);
+    const distance = endY - startY;
+
+    if (reduced.matches || Math.abs(distance) < 2) {
+      window.scrollTo({ top: endY, behavior: "auto" });
+      return;
+    }
+
+    isAnimating = true;
+    const duration = Math.min(460, Math.max(260, Math.abs(distance) * 0.35));
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth cubic ease-out: fast response, crisp settle on target slide.
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: Math.round(startY + distance * eased), behavior: "auto" });
+      if (t < 1) {
+        animRafId = requestAnimationFrame(step);
+      } else {
+        animRafId = 0;
+        window.scrollTo({ top: endY, behavior: "auto" });
+        // Release sync lock on next frame after final scroll settles.
+        requestAnimationFrame(() => {
+          isAnimating = false;
+        });
+      }
+    };
+
+    animRafId = requestAnimationFrame(step);
   }
+
+  // Cancel programmatic animation immediately if the user manually scrolls or touches.
+  window.addEventListener("wheel", cancelScrollAnimation, { ...listen, passive: true });
+  window.addEventListener("touchmove", cancelScrollAnimation, { ...listen, passive: true });
 
   prevBtn?.addEventListener("click", () => goTo(active - 1), listen);
   nextBtn?.addEventListener("click", () => goTo(active + 1), listen);
@@ -190,7 +241,6 @@ export function setupSlideshow(doc: Document = document): () => void {
     listen,
   );
 
-  // Close the slide index if the user opens the site menu or clicks outside.
   doc.addEventListener(
     "click",
     (event) => {
@@ -287,8 +337,9 @@ export function setupSlideshow(doc: Document = document): () => void {
   syncFromScroll();
 
   return () => {
+    cancelScrollAnimation();
     cleanup.abort();
-    if (rafId) cancelAnimationFrame(rafId);
+    if (syncRafId) cancelAnimationFrame(syncRafId);
     doc.documentElement.classList.remove("slide-deck-ready");
   };
 }

@@ -780,5 +780,7 @@ test("slideshow deck helpers clamp indices, pick the dominant slide, and the 14-
   }
   assert.equal(html.match(/data-slide-chapter="/g)?.length, 14, "all 14 slides declare a chapter");
   assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 12, "slides 02-13 invite visitors to collaborate on the database");
-  assert.match(html, /class="slide-dock-join" href="#join" data-slide-join/);
+  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
+  const homeCss = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
+  assert.match(homeCss, /\.top-join-cta \{[^}]*position: fixed;[^}]*top: var\(--edge-top, 20px\);[^}]*right: var\(--edge-right, 20px\);[^}]*background: #9e3f39;/);
 });
