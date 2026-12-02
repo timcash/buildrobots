@@ -85,14 +85,14 @@ export function renderComponentScreens(base = "/") {
     anchorAlias: index === 0 ? "components" : undefined,
     copy: `<p class="panel-index"><span>${pad(index)}</span> / ${TOTAL} · ${slide.kind}</p>
           <p class="panel-summary" data-content-key="${escape(slide.id)}.summary">${escape(slide.summary)}</p>`,
-    actions: screenActions(componentUrl(slide.id, base), slide.name, slide.name),
+    actions: "",
   })).join("");
 }
 
 /** Markers in index.html replaced at build time. */
 export function renderHomepage(html: string, base = "/") {
   return html
-    .replace("<!-- hero-toggle -->", () => screenActions("#components", "Component index", "background", "video-playback"))
+    .replace("<!-- hero-toggle -->", () => "")
     .replace("<!-- component-index -->", () => renderComponentIndex())
     .replace("<!-- component-screens -->", () => renderComponentScreens(base))
     .replace("<!-- component-links -->", () => renderComponentIndex("../"));

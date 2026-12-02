@@ -471,14 +471,14 @@ html:has(.landing-page) { background: #fff; }
   width: fit-content;
 }
 
-/* Fixed top-right menu button, clear of the top-left titles and bottom-right playback toggle. */
+/* Fixed bottom-right menu button, opening upward above the trigger. */
 .site-menu {
   position: fixed;
-  top: var(--edge-top, 20px);
+  bottom: var(--edge-bottom, 20px);
   right: var(--edge-right, 20px);
   z-index: 40;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: flex-end;
   gap: 8px;
   font-family: var(--sans, system-ui, sans-serif);
@@ -507,6 +507,8 @@ html:has(.landing-page) { background: #fff; }
 }
 .site-menu-panel {
   min-width: 240px;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
   border: 2px solid #000;
   background: #fff;
   color: #000;
@@ -548,12 +550,27 @@ html:has(.landing-page) { background: #fff; }
 @media (scripting: none) {
   .site-menu-toggle { display: none; }
 }
+@media (max-width: 700px) {
+  .landing-page .opening-copy,
+  .landing-page .screen-render .panel,
+  .landing-page .landing-join {
+    padding-bottom: calc(var(--edge-bottom) + 56px);
+  }
+}
+@media (min-width: 701px) {
+  .landing-page .opening-copy {
+    max-width: min(56rem, calc(100% - 104px));
+  }
+  .landing-page .screen-render .panel {
+    max-width: min(46rem, calc(100% - 104px));
+  }
+}
 
 /* Owner-only inline section editor (injected only when timcash@gmail.com is signed in). */
 .section-edit-btn {
   position: absolute;
   top: var(--edge-top, 20px);
-  right: calc(var(--edge-right, 20px) + 92px);
+  right: var(--edge-right, 20px);
   z-index: 10;
   display: inline-flex;
   align-items: center;

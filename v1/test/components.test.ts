@@ -35,8 +35,8 @@ test("sources not on upstream main record their issues, the page links to no Ble
   assert.doesNotMatch(html, /panel-(parts|loop|source)|\b10\s*s loop/i);
   for (const entry of slides) {
     assert.ok(html.includes(entry.name) && html.includes(entry.summary), entry.id);
-    assert.match(html, new RegExp(`class="details-link" href="/components/${entry.id}/"[^>]*><svg class="icon-details"[\\s\\S]*?</svg></a>\\s*<button`));
   }
+  assert.doesNotMatch(html, /class="details-link"|data-media-toggle/);
   // Hashes and sizes from the build-1 render record.
   assert.deepEqual([mediaFor("ai-chips").master.sha256, mediaFor("ai-chips").master.bytes], ["c6848999b3a94dce5dd38f4ac2f5817feab6512cc7ff1ac1a8a74b3fc0381fd9", 2186222]);
   assert.deepEqual([mediaFor("batteries").master.sha256, mediaFor("batteries").master.bytes], ["773c3edc7e0c301d042be601fefba235cd7e48978fc4ac25e1659e472475e487", 1209927]);
@@ -114,9 +114,9 @@ test("the homepage is one story: opening, all ten component sections, plan, memb
   }
   assert.doesNotMatch(membership, /south\s*bay|sbwib|el camino|cerro coso|techgrid|amr|gradient/i);
   assert.doesNotMatch(html, /<!-- component-/, "every marker is replaced");
-  // The hero links to #components (anchored on the first component section), with no text-only index slide.
+  // The hero omits details and play/pause buttons; #components is anchored on the first component section.
   const hero = html.slice(html.indexOf('<section id="top"'), html.indexOf("</section>", html.indexOf('<section id="top"')));
-  assert.match(hero, /href="#components" aria-label="Details: Component index"/);
+  assert.doesNotMatch(hero, /class="details-link"|data-media-toggle|id="video-playback"/);
   assert.doesNotMatch(hero, /landing-components/);
   assert.doesNotMatch(html, /<section id="components"/);
   assert.match(html, /<span id="components" class="anchor-alias"><\/span>/);
@@ -144,15 +144,15 @@ test("every section owns its media in the page flow, with no fixed stage, and no
   for (const selector of [".render-media", ".render-frame", ".render-poster", ".hero-media", ".screen-render", ".mission-media", ".mission-frame", ".landing-opening"])
     for (const [, body] of css.matchAll(new RegExp(`(?:^|[},]\\s*)[^{}]*${selector.replace(".", "\\.")}[^{}]*\\{([^}]*)\\}`, "g")))
       assert.doesNotMatch(body, /position:\s*(fixed|sticky)/, `${selector} is fixed or sticky`);
-  // The hero's clip is inside the hero section; each render is inside its own section, with its button.
+  // The hero's clip is inside the hero section; each render is inside its own section, with no homepage play/pause buttons.
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
   assert.match(section("top"), /class="mission-frame" data-slide-media data-name="background" data-portrait="\/media\/mission-components-4x-portrait\.mp4" data-landscape="\/media\/mission-components-4x\.mp4"/);
-  assert.match(section("top"), /<button id="video-playback" class="media-toggle"[^>]*aria-label="Play background video"/);
+  assert.doesNotMatch(section("top"), /data-media-toggle|id="video-playback"/);
   for (const entry of slides) {
     const own = section(entry.id);
     assert.equal(own.match(/data-slide-media/g)?.length, 1, entry.id);
     assert.equal(own.match(/<video /g)?.length, 1, entry.id);
-    assert.equal(own.match(/data-media-toggle/g)?.length, 1, entry.id);
+    assert.equal(own.match(/data-media-toggle/g)?.length ?? 0, 0, entry.id);
     // The poster is a native lazy image, so it waits for its section and works without JavaScript.
     assert.match(own, new RegExp(`class="render-poster" src="/media/component-${entry.id}-small.jpg"[^>]*loading="lazy"`));
     assert.match(own, new RegExp(`data-name="${entry.name}" data-small="/media/component-${entry.id}-small.mp4" data-large="/media/component-${entry.id}-large.mp4"`));
@@ -178,7 +178,7 @@ test("the combined opening states an aim with one high-priority responsive poste
   assert.doesNotMatch(text, /made in|already|are built|we build|guarantee|commit|pledge|newsletter|subscribe|consent|updates|blender/i);
   assert.match(text, /builders, suppliers, researchers, and operators/);
   assert.doesNotMatch(mission, /github\.com|\.blend\b/);
-  assert.match(mission, /class="details-link" href="#components"[^>]*><svg class="icon-details"/);
+  assert.doesNotMatch(mission, /class="details-link"|data-media-toggle/);
   // The poster is a native lazy image with no raised priority; only the hero's poster is high priority.
   assert.match(mission, /<source media="\(max-aspect-ratio: 1\/1\)" srcset="\/media\/mission-components-4x-portrait\.jpg"/);
   assert.match(mission, /<img src="\/media\/mission-components-4x\.jpg" alt="" decoding="async" fetchpriority="high" \/>/);
@@ -272,12 +272,13 @@ test("every section puts its title top left and its other text bottom left, with
     assert.match(section(id), /<(h1|h2) id="[\w-]+-title" class="corner-title"(?: data-content-key="[^"]+")?>/, id);
     assert.doesNotMatch(section(id), /<h[12][^>]*class="[^"]*sr-only/, id);
   }
-  // Components: the title first, then the render, bottom-left copy and bottom-right button in reading order.
+  // Components: the title first, then the render, then bottom-left copy in reading order (no details or play/pause buttons).
   for (const entry of slides) {
     const own = section(entry.id);
-    const order = ["<h2 ", "data-slide-media", 'class="panel corner-copy"', "data-media-toggle"].map((marker) => own.indexOf(marker));
+    const order = ["<h2 ", "data-slide-media", 'class="panel corner-copy"'].map((marker) => own.indexOf(marker));
     assert.deepEqual([...order].sort((a, b) => a - b), order, entry.id);
     assert.ok(order.every((at) => at >= 0), entry.id);
+    assert.doesNotMatch(own, /class="details-link"|data-media-toggle/, entry.id);
     assert.doesNotMatch(own.slice(own.indexOf('class="panel corner-copy"')), /<h2/, entry.id);
   }
   // The mission and every component have their clip as a backdrop section.

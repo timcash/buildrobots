@@ -819,10 +819,10 @@ test("main page stays open to the public while all 8 extra menu pages and /api/a
   }
 });
 
-test("homepage top-right menu lists all 9 pages in order with Coming soon labels", () => {
+test("homepage bottom-right menu lists all 9 pages in order with Coming soon labels", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
-  assert.match(css, /\.site-menu \{[^}]*position: fixed;[^}]*top: var\(--edge-top, 20px\);[^}]*right: var\(--edge-right, 20px\);/);
+  assert.match(css, /\.site-menu \{[^}]*position: fixed;[^}]*bottom: var\(--edge-bottom, 20px\);[^}]*right: var\(--edge-right, 20px\);[^}]*flex-direction: column-reverse;/);
   const menuStart = html.indexOf("data-site-menu");
   assert.ok(menuStart > 0, "missing data-site-menu on homepage");
   const menuHtml = html.slice(menuStart);
