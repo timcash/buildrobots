@@ -578,7 +578,7 @@ export async function handleLiveCodeRoute(
     const targetKey =
       revParam > 0
         ? (state.history.find((h) => h.rev === revParam)?.bundleKey ?? "")
-        : (state.bundleKey || state.history[0]?.bundleKey || "");
+        : (state.history.find((h) => Boolean(h.bundleKey))?.bundleKey || state.bundleKey || "");
     if (!targetKey) {
       return jsonResp({ ok: false, error: "No git bundle uploaded yet. Run `./buildrobots.sh code push`." }, 404);
     }
