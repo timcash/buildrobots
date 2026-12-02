@@ -481,8 +481,8 @@ export async function handleLiveCodeRoute(
   if (!isPortalPath && !isCodeApi) return null;
 
   // Publicly fetchable bootstrap scripts (they perform PKCE auth before downloading any bundle)
-  if (path === "/buildrobots/code/install.sh" && request.method === "GET") {
-    return new Response(renderInstallSh(url.origin), {
+  if (path === "/buildrobots/code/install.sh" && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(request.method === "HEAD" ? null : renderInstallSh(url.origin), {
       status: 200,
       headers: {
         "Content-Type": "text/x-shellscript; charset=utf-8",
@@ -491,8 +491,8 @@ export async function handleLiveCodeRoute(
       },
     });
   }
-  if (path === "/buildrobots/code/install.ps1" && request.method === "GET") {
-    return new Response(renderInstallPs1(url.origin), {
+  if (path === "/buildrobots/code/install.ps1" && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(request.method === "HEAD" ? null : renderInstallPs1(url.origin), {
       status: 200,
       headers: {
         "Content-Type": "text/plain; charset=utf-8",

@@ -16,6 +16,7 @@ import {
   upsertAccountMember,
 } from "../worker/accounts.ts";
 import { handleCliAuthRoute, sha256Hex } from "../worker/cli-auth.ts";
+import { handleAgentAuthRoute } from "../worker/agent-login.ts";
 import { handleAccountRoute } from "../worker/account-pages.ts";
 import { handleLiveCodeRoute, tryServeLaneAsset, type R2BucketLike } from "../worker/live-code.ts";
 import {
@@ -500,4 +501,78 @@ test("TEST preview deploys live in TEST mode only; MAIN requires passing tests (
   const mainAfter = await tryServeLaneAsset(new Request("https://buildrobots.us/"), env, "main");
   assert.ok(mainAfter);
   assert.match(await mainAfter!.text(), /TEST PREVIEW/);
+});
+
+test("Ed25519 /api/auth/agent-login issues valid session cookie, verifies /api/auth/me, and rejects replay or bad signatures", async () => {
+  const kp = (await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
+  const rawPub = new Uint8Array(await crypto.subtle.exportKey("raw", kp.publicKey));
+  const pubB64 = Buffer.from(rawPub).toString("base64");
+
+  const env = buildTestEnv({
+    AGENT_LOGIN_KEYS: JSON.stringify({ legion: pubB64 }),
+  });
+
+  // Unauthenticated /api/auth/me returns 200 signed_in=false
+  const meBefore = await handleAgentAuthRoute(new Request("https://buildrobots.us/api/auth/me"), env);
+  assert.equal(meBefore?.status, 200);
+  const meBeforeData = (await meBefore!.json()) as { signed_in: boolean };
+  assert.equal(meBeforeData.signed_in, false);
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const nonce = "a1b2c3d4e5f60718293a4b5c6d7e8f90";
+  const host = "test.buildrobots.us";
+  const canonical = `agent-login-v1|${host}|legion|${nowSec}|${nonce}`;
+  const sigBuf = await crypto.subtle.sign("Ed25519", kp.privateKey, new TextEncoder().encode(canonical));
+  const sigB64 = Buffer.from(new Uint8Array(sigBuf)).toString("base64");
+
+  // Unknown node -> 403
+  const badNode = await handleAgentAuthRoute(
+    new Request(`https://${host}/api/auth/agent-login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ node: "rogue", host, ts: nowSec, nonce, sig: sigB64 }),
+    }),
+    env,
+    nowSec,
+  );
+  assert.equal(badNode?.status, 403);
+
+  // Valid Ed25519 signature -> 200 + Set-Cookie
+  const okRes = await handleAgentAuthRoute(
+    new Request(`https://${host}/api/auth/agent-login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ node: "legion", host, ts: nowSec, nonce, sig: sigB64 }),
+    }),
+    env,
+    nowSec,
+  );
+  assert.equal(okRes?.status, 200);
+  const setCookie = okRes!.headers.get("Set-Cookie") ?? "";
+  assert.match(setCookie, /buildrobots_session=/);
+  const cookiePair = setCookie.split(";")[0]!;
+
+  // Replay of same nonce -> 401
+  const replayRes = await handleAgentAuthRoute(
+    new Request(`https://${host}/api/auth/agent-login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ node: "legion", host, ts: nowSec, nonce, sig: sigB64 }),
+    }),
+    env,
+    nowSec,
+  );
+  assert.equal(replayRes?.status, 401);
+
+  // /api/auth/me with minted cookie works across both test.buildrobots.us and buildrobots.us
+  const meAfter = await handleAgentAuthRoute(
+    new Request("https://buildrobots.us/api/auth/me", { headers: { Cookie: cookiePair } }),
+    env,
+    nowSec,
+  );
+  assert.equal(meAfter?.status, 200);
+  const meAfterData = (await meAfter!.json()) as { signed_in: boolean; subject: string; is_superuser: boolean };
+  assert.equal(meAfterData.signed_in, true);
+  assert.equal(meAfterData.subject, "timcash@gmail.com");
+  assert.equal(meAfterData.is_superuser, true);
 });

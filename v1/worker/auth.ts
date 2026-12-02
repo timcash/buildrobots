@@ -1108,6 +1108,30 @@ function prefersJson(request: Request): boolean {
   return accept.includes("application/json") || contentType.includes("application/json");
 }
 
+export async function signSessionToken(
+  input: { sub: string; host: string; iat: number; exp: number },
+  secret: string,
+): Promise<string> {
+  const payload: SessionTokenPayload = {
+    typ: "session",
+    sub: input.sub,
+    host: input.host,
+    sid: randomHex(12),
+    iat: input.iat,
+    exp: input.exp,
+  };
+  return signToken(payload, secret, "session-v1");
+}
+
+export function buildSessionCookieForHost(
+  value: string,
+  maxAgeSec: number,
+  isSecure: boolean,
+  host = "",
+): string {
+  return buildSessionCookie(value, maxAgeSec, isSecure, host);
+}
+
 function buildSessionCookie(value: string, maxAgeSec: number, isSecure: boolean, host = ""): string {
   const parts = [
     `${SESSION_COOKIE_NAME}=${value}`,

@@ -46,6 +46,7 @@ import {
   listUserAccountMemberships,
 } from "./accounts.ts";
 import { handleCliAuthRoute } from "./cli-auth.ts";
+import { handleAgentAuthRoute } from "./agent-login.ts";
 import { handleAccountRoute } from "./account-pages.ts";
 import {
   getCatalogStub,
@@ -77,6 +78,7 @@ export interface Env extends MagicLinkEnv {
   BROWSER?: unknown;
   OWNER_EMAIL?: string;
   LIVE_ORIGIN?: string;
+  AGENT_LOGIN_KEYS?: string;
   LIVE_CONTROL_TOKEN?: string;
   TEST_CONTROL_TOKEN?: string;
   PREVIEW_ORIGINS?: string;
@@ -2604,9 +2606,12 @@ const workerHandler = {
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     };
 
-    // 1. PKCE CLI Auth routes (/api/auth/cli/*, /auth/cli/approve)
+    // 1. PKCE CLI Auth & Ed25519 Agent Login routes (/api/auth/cli/*, /auth/cli/approve, /api/auth/me, /api/auth/agent-login)
     const cliAuthRes = await handleCliAuthRoute(request, effectiveEnv, { runtimeMode });
     if (cliAuthRes) return attachModeHeaders(cliAuthRes);
+
+    const agentAuthRes = await handleAgentAuthRoute(request, effectiveEnv);
+    if (agentAuthRes) return attachModeHeaders(agentAuthRes);
 
     // 2. Magic-link web auth routes
     if (
