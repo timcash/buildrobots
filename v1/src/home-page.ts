@@ -4,6 +4,7 @@ import { asset } from "./paths.ts";
 import { setupJoinForm } from "./join-form.ts";
 import { setupSiteEditor } from "./site-editor.ts";
 import { setupSiteMenu } from "./site-menu.ts";
+import { setupSlideshow } from "./slideshow.ts";
 import { setupSlideMedia, type SlideMediaOptions } from "./slide-media.ts";
 import { stops } from "./tour.ts";
 
@@ -28,6 +29,7 @@ export function startHome(options: HomeOptions = {}) {
   setupJoinForm();
   setupSiteMenu();
   setupSiteEditor();
+  setupSlideshow();
   const globeHost = document.querySelector<HTMLElement>("[data-h3-globe]");
   if (globeHost) {
     let mounted = false;
@@ -58,14 +60,24 @@ export function startHome(options: HomeOptions = {}) {
   for (const figure of figures)
     for (const key of ["small", "large", "portrait", "landscape"] as const) if (figure.dataset[key]) figure.dataset[key] = asset(figure.dataset[key]!);
 
-  // Join links scroll to the form and focus the email field; without
+  // Join links scroll to the form and focus the email (or building) field; without
   // JavaScript they are plain #join anchors.
   const join = document.getElementById("join")!;
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.landing-main a[href="#join"]'))
+  const buildingField = document.getElementById("join-building") as HTMLTextAreaElement | null;
+  const emailField = document.getElementById("join-email") as HTMLInputElement | null;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#join"]'))
     link.addEventListener("click", (event) => {
       event.preventDefault();
+      const topic = link.dataset.joinTopic?.trim();
+      if (topic && buildingField) {
+        buildingField.placeholder = `Collaborating on ${topic}…`;
+      }
       join.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
-      (document.getElementById("join-email") as HTMLInputElement).focus({ preventScroll: true });
+      if (topic && buildingField) {
+        buildingField.focus({ preventScroll: true });
+      } else {
+        emailField?.focus({ preventScroll: true });
+      }
     });
 
   if (options.media === false) return null;

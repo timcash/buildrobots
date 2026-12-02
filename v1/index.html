@@ -8,9 +8,10 @@
     <title>Build Robots: Build robots in the U.S.</title>
   </head>
   <body class="landing-page">
-    <main class="landing-main">
-      <!-- One opening slide: brand, mission and fast component film share the same light layout. -->
-      <section id="top" class="screen landing-opening backdrop-section" aria-labelledby="site-title">
+    <div class="slide-progress" data-slide-progress aria-hidden="true"><span class="slide-progress-fill" data-slide-progress-fill></span></div>
+    <main class="landing-main" data-slideshow>
+      <!-- Slide 01: Opening invitation to manufacturers, system integrators, suppliers, and policymakers. -->
+      <section id="top" class="screen landing-opening backdrop-section" data-slide-chapter="Invitation" aria-labelledby="site-title">
         <span id="mission" class="anchor-alias"></span>
         <h1 id="site-title" class="corner-title" data-content-key="top.title">Build Robots</h1>
         <div class="mission-media">
@@ -23,84 +24,96 @@
           </div>
         </div>
         <div class="opening-copy corner-copy">
-          <p class="landing-statement" data-content-key="top.statement">Build every component for industrial robots here in the U.S. Join builders, suppliers, researchers, and operators building America's robotics supply chain.</p>
+          <p class="panel-index"><span class="panel-num">01</span> / 14 <span class="panel-tag">Shared Database</span></p>
+          <p class="landing-statement" data-content-key="top.statement">We invite U.S. manufacturers, toolmakers, suppliers, and system integrators to build modular robot components and collaborate on a shared database for open standards, domestic supply chains, workforce pipelines, and national and state robotics policy.</p>
           <div class="join-cta-row">
             <a id="join-cta" class="join-cta" data-content-key="top.cta" href="#join">Join the trade group</a>
             <span class="join-cta-price" data-content-key="top.price">$1,000</span>
           </div>
+          <p class="deck-hint">Use <kbd>←</kbd> <kbd>→</kbd> or scroll to step through the 14-slide brief.</p>
         </div>
         <!-- hero-toggle -->
       </section>
       <!-- component-screens -->
-      <section id="plan" class="screen landing-plan" aria-labelledby="plan-title">
-        <h2 id="plan-title" class="corner-title" data-content-key="plan.title">The plan</h2>
+      <section id="plan" class="screen landing-plan" data-slide-chapter="Policy & Standards" aria-labelledby="plan-title">
+        <h2 id="plan-title" class="corner-title" data-content-key="plan.title">Standards, policy, and shop-floor proof</h2>
         <div class="corner-copy">
-          <p class="plan-lead" data-content-key="plan.lead">A straightforward plan to get American builders, suppliers, researchers, and shop operators working together on domestic robot components and real deployments.</p>
-          <ol class="plan-phases">
+          <p class="panel-index"><span class="panel-num">12</span> / 14 <span class="panel-tag">Roadmap</span></p>
+          <p class="plan-lead" data-content-key="plan.lead">A five-part program aligning manufacturers, system integrators, educators, and national and state policymakers around modular domestic robotics.</p>
+          <ol class="plan-phases plan-phases-roadmap">
             <li>
-              <h3 data-content-key="plan.item1.title">Set shared specs and targets</h3>
-              <p data-content-key="plan.item1.body">Pick the components and cells to build first, define the interfaces between them, and agree on how we measure success: safety, accuracy, uptime, and cost per finished part. Write the targets down once so everyone builds to the same standard.</p>
+              <h3 data-content-key="plan.item1.title">Publish modular component &amp; SI standards</h3>
+              <p data-content-key="plan.item1.body">Define open mechanical mounts, EtherCAT and vision profiles, safety interfaces, and acceptance tests so parts from independent U.S. suppliers interoperate cleanly in real workcells.</p>
             </li>
             <li>
-              <h3 data-content-key="plan.item2.title">Share datasets and simulation models</h3>
-              <p data-content-key="plan.item2.body">Pool training data, calibration records, and simulation models for servos, reducers, cameras, welding heads, and full cells. Use open formats and clear terms so any member can reproduce a result.</p>
+              <h3 data-content-key="plan.item2.title">Map supply chains &amp; unlock tooling</h3>
+              <p data-content-key="plan.item2.body">Pool visibility across sub-tier materials, precision machining, and fixture tooling so domestic shops get clear market demand signals to invest in dedicated production capacity.</p>
             </li>
             <li>
-              <h3 data-content-key="plan.item3.title">Build and test on real hardware</h3>
-              <p data-content-key="plan.item3.body">Test every component and model on real hardware using shared test procedures. Publish the results, including what broke, so teams stop repeating the same mistakes.</p>
+              <h3 data-content-key="plan.item3.title">Inform national &amp; state robotics policy</h3>
+              <p data-content-key="plan.item3.body">Bring real shop-floor data to federal and state leaders on industrial procurement, domestic testbed grants, trade rules, safety standards, and local permitting.</p>
             </li>
             <li>
-              <h3 data-content-key="plan.item4.title">Run real pilots on shop floors</h3>
-              <p data-content-key="plan.item4.body">Put validated components together into working cells at member shops. Run measured pilot batches with trained operators and keep a clean rollback plan for every update.</p>
+              <h3 data-content-key="plan.item4.title">Build workforce &amp; SI apprenticeships</h3>
+              <p data-content-key="plan.item4.body">Pair community colleges, technical schools, and member shops with 288-hour classroom pathways, hands-on reference cells, and practical system-integration training.</p>
             </li>
             <li>
-              <h3 data-content-key="plan.item5.title">Feed shop data back and scale</h3>
-              <p data-content-key="plan.item5.body">Bring field data from every pilot back into the shared models and specs. Copy a cell only after quality, serviceability, and cost are proven, then move on to the next set of components.</p>
+              <h3 data-content-key="plan.item5.title">Prove cells in real markets &amp; scale</h3>
+              <p data-content-key="plan.item5.body">Deploy modular reference cells in fabrication, welding, and logistics, share field reliability and uptime results, and replicate proven architectures across regional hubs.</p>
             </li>
           </ol>
+          <div class="slide-collab">
+            <span class="slide-collab-db">Database · Standards + Policy</span>
+            <a class="slide-collab-link" href="#join" data-join-topic="Standards, tooling, workforce, or state/national policy working groups">Join to shape specs, supply chain records, and policy briefs <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
-      <section id="membership" class="screen landing-plan" aria-labelledby="membership-title">
+      <section id="membership" class="screen landing-plan" data-slide-chapter="Shared Infrastructure" aria-labelledby="membership-title">
         <h2 id="membership-title" class="corner-title" data-content-key="membership.title">Membership</h2>
         <div class="corner-copy">
-          <p class="plan-lead" data-content-key="membership.lead">Membership is $1,000 a year and gives your team login access to all eight shared databases below, along with our working groups, templates, and live updates.</p>
-          <ol class="plan-phases">
+          <p class="panel-index"><span class="panel-num">13</span> / 14 <span class="panel-tag">Shared Database</span></p>
+          <p class="plan-lead" data-content-key="membership.lead">Membership is $1,000 a year for manufacturers, suppliers, system integrators, and educators. It unlocks all eight shared databases, standards working groups, and policy briefs.</p>
+          <ol class="plan-phases plan-phases-membership">
             <li>
               <h3><a href="/supply-chain/" data-content-key="membership.item1.title">Supply Chain</a></h3>
-              <p data-content-key="membership.item1.body">A searchable directory of more than 200 U.S. robotics suppliers across component families and parts, so you can compare vendors side by side, check lead times and sourcing status, and export lists to CSV.</p>
+              <p data-content-key="membership.item1.body">Directory of 200+ U.S. robotics and tooling suppliers across component families, lead times, and sourcing status with CSV export.</p>
             </li>
             <li>
               <h3><a href="/render/" data-content-key="membership.item2.title">Render</a></h3>
-              <p data-content-key="membership.item2.body">Our shared 3D scene and video library for robot components, workcells, and container shop layouts, with looping previews, cloud GPU rendering, and prompt-based scene edits.</p>
+              <p data-content-key="membership.item2.body">Shared 3D scene and video library for modular components, end-of-arm tooling, and container workcells with cloud GPU rendering.</p>
             </li>
             <li>
               <h3><a href="/assembler/" data-content-key="membership.item3.title">Assembler</a></h3>
-              <p data-content-key="membership.item3.body">Bills of materials, wiring plans, and cell-integration guides that connect individual drives, reducers, cameras, and actuators into tested workcells.</p>
+              <p data-content-key="membership.item3.body">Open bills of materials, modular interface specs, wiring schematics, and SI integration guides for tested workcells.</p>
             </li>
             <li>
               <h3><a href="/map/" data-content-key="membership.item4.title">Map</a></h3>
-              <p data-content-key="membership.item4.body">A map of domestic robot builders, machine shops, training sites, container workshops, and candidate factory regions alongside local industrial capacity.</p>
+              <p data-content-key="membership.item4.body">National and state map of robot builders, precision machine shops, SI firms, training sites, and regional industrial capacity.</p>
             </li>
             <li>
               <h3><a href="/contracts/" data-content-key="membership.item5.title">Contracts</a></h3>
-              <p data-content-key="membership.item5.body">Active federal, defense, and industrial manufacturing solicitations, SBIR and STTR topics, commercial openings, RFIs, deadlines, and teaming leads in one place.</p>
+              <p data-content-key="membership.item5.body">Active federal, defense, and commercial market solicitations, SBIR/STTR topics, RFIs, deadlines, and teaming leads.</p>
             </li>
             <li>
               <h3><a href="/policy/" data-content-key="membership.item6.title">Policy</a></h3>
-              <p data-content-key="membership.item6.body">Plain-English tracking of robotics trade rules, Section 232 proceedings, domestic production incentives, state testbed grants, industrial safety standards, and local permitting.</p>
+              <p data-content-key="membership.item6.body">Plain-English briefs and working-group filings on national and state robotics policy, Section 232, testbed grants, standards, and permitting.</p>
             </li>
             <li>
               <h3><a href="/workforce/" data-content-key="membership.item7.title">Workforce</a></h3>
-              <p data-content-key="membership.item7.body">Ready-to-use templates for registered robotics technician apprenticeships, including 288-hour classroom pathways matched to community college electronics and robotics courses, grant paperwork, instructor checklists, and shop insurance and workers compensation docs.</p>
+              <p data-content-key="membership.item7.body">Registered robotics technician and SI apprenticeship templates, 288-hour community-college pathways, grant paperwork, and shop checklists.</p>
             </li>
             <li>
               <h3><a href="/mesh/" data-content-key="membership.item8.title">Mesh</a></h3>
-              <p data-content-key="membership.item8.body">A shared network connecting member builders, suppliers, test cells, and research benches to trade calibration records, validation datasets, and live hardware test results.</p>
+              <p data-content-key="membership.item8.body">Shared testbed network connecting builders, suppliers, and integrators to trade calibration datasets, validation benchmarks, and field uptime.</p>
             </li>
           </ol>
+          <div class="slide-collab">
+            <span class="slide-collab-db">Database · All 8 Shared Workspaces</span>
+            <a class="slide-collab-link" href="#join" data-join-topic="Full trade group membership and collaborating across the 8 shared databases">Join for $1,000/yr to collaborate on the database <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
-      <section id="join" class="screen landing-join" aria-labelledby="join-title">
+      <section id="join" class="screen landing-join" data-slide-chapter="Join" aria-labelledby="join-title">
         <!-- Older links to #signup land here. -->
         <span id="signup" class="anchor-alias"></span>
         <div class="join-globe-backdrop" data-h3-globe aria-hidden="true"></div>
@@ -111,7 +124,7 @@
           <!-- A multiline box; on phones it takes the screen height the other fields leave. -->
           <div class="landing-field landing-field-grow">
             <label for="join-building">What are you building?</label>
-            <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Robot arms, motors, a welding cell…"></textarea>
+            <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Modular actuators, precision tooling, SI workcells, standards, workforce training…"></textarea>
           </div>
           <!-- One role per request; it is sent in the roles array the worker already stores. -->
           <fieldset class="role-field">
@@ -134,22 +147,41 @@
         <p id="join-success" tabindex="-1" hidden>Thanks. We received your request to join.</p>
       </section>
     </main>
-    <nav class="site-menu" data-site-menu aria-label="Site menu">
-      <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
-      <div class="site-menu-panel" data-site-menu-panel hidden>
-        <ol class="site-menu-list">
-          <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/render/"><span>Render</span></a></li>
-          <li><a href="/video/"><span>Video</span></a></li>
-          <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/map/"><span>Map</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">Coming soon</span></a></li>
-          <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">Coming soon</span></a></li>
-        </ol>
+    <div class="slide-dock" data-slide-dock>
+      <a class="slide-dock-join" href="#join" data-slide-join hidden>Join database</a>
+      <div class="slide-nav" data-slide-nav role="region" aria-label="Slide navigation">
+        <div class="slide-nav-bar">
+          <button type="button" class="slide-nav-btn" data-slide-prev aria-label="Previous slide" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 5.5 9 12l6.5 6.5-1.5 1.5L6 12l8-8 1.5 1.5z" /></svg>
+          </button>
+          <button type="button" class="slide-nav-counter" data-slide-index-toggle aria-expanded="false" aria-label="Open slide index">
+            <span data-slide-current>01</span><span class="slide-nav-sep">/</span><span data-slide-total>14</span>
+          </button>
+          <button type="button" class="slide-nav-btn" data-slide-next aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 18.5 15 12 8.5 5.5 10 4l8 8-8 8-1.5-1.5z" /></svg>
+          </button>
+        </div>
+        <div class="slide-index-panel" data-slide-index-panel hidden>
+          <ol class="slide-index-list" data-slide-index-list></ol>
+        </div>
       </div>
-    </nav>
+      <nav class="site-menu" data-site-menu aria-label="Site menu">
+        <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
+        <div class="site-menu-panel" data-site-menu-panel hidden>
+          <ol class="site-menu-list">
+            <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/render/"><span>Render</span></a></li>
+            <li><a href="/video/"><span>Video</span></a></li>
+            <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/map/"><span>Map</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">Coming soon</span></a></li>
+            <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">Coming soon</span></a></li>
+          </ol>
+        </div>
+      </nav>
+    </div>
     <script type="module" src="/src/home.ts"></script>
   </body>
 </html>

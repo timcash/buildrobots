@@ -2,6 +2,7 @@ import type { Database } from "./join-email.ts";
 import { recordUserLogin } from "./user.ts";
 import { getInvitedUser, isAdminEmail } from "./admin.ts";
 import { isEmailMemberOfAnyAccount } from "./accounts.ts";
+import { hasActiveMemberSubscription } from "./billing.ts";
 
 export interface SendEmailPayload {
   from: string | { email: string; name?: string };
@@ -239,6 +240,9 @@ export async function isEmailAllowedForHostAsync(
       }
     }
     if (await isEmailMemberOfAnyAccount(env.SIGNUPS, normalized)) {
+      return true;
+    }
+    if (await hasActiveMemberSubscription(env.SIGNUPS, normalized)) {
       return true;
     }
   } catch {

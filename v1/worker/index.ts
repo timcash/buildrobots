@@ -55,6 +55,14 @@ import {
   type R2BucketLike,
 } from "./live-code.ts";
 import {
+  MEMBER_TOOLS_CATALOG,
+  createAnnualCheckoutSession,
+  getMemberSubscription,
+  handleBillingRoute,
+  isStripeConfigured,
+  type BillingEnv,
+} from "./billing.ts";
+import {
   createTestEmailSink,
   modeResponseHeaders,
   resolveEnvContext,
@@ -64,7 +72,7 @@ import {
 import { handleTestControlRoute } from "./test-control.ts";
 export { SiteCatalog } from "./site-catalog.ts";
 
-export interface Env extends MagicLinkEnv {
+export interface Env extends BillingEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SIGNUPS: Database;
   SIGNUP_LIMIT: {
@@ -107,8 +115,9 @@ async function canUserAccessToolEffective(
   if (viaAccount) return true;
   const legacyInvite = await getInvitedUser(env.SIGNUPS, email).catch(() => null);
   const inAnyAccount = await isEmailMemberOfAnyAccount(env.SIGNUPS, email, env).catch(() => false);
-  // If managed solely through a tenant account (not legacy global invite), deny tools not granted by their account admin.
-  if (inAnyAccount && !legacyInvite) {
+  const paidMember = await getMemberSubscription(env.SIGNUPS, email).catch(() => null);
+  // If managed solely through a tenant account or annual membership (not legacy global invite), deny tools not explicitly granted.
+  if ((inAnyAccount || paidMember) && !legacyInvite) {
     return false;
   }
   return canUserAccessPage(env.SIGNUPS, email, pageSlug);
@@ -317,7 +326,11 @@ async function body(request: Request): Promise<Record<string, unknown>> {
     throw new Error("invalid");
   return value as Record<string, unknown>;
 }
-export async function signup(request: Request, env: Env): Promise<Response> {
+export async function signup(
+  request: Request,
+  env: Env,
+  runtimeMode: "main" | "test" = "main",
+): Promise<Response> {
   if (request.method !== "POST") return json({ error: "Use POST." }, 405);
   const url = new URL(request.url),
     origin = request.headers.get("Origin");
@@ -430,6 +443,16 @@ export async function signup(request: Request, env: Env): Promise<Response> {
         .bind(emailID, JSON.stringify(submission), createdAt),
     ]);
     await deliverJoinEmail(emailID, env);
+    if (isStripeConfigured(env, runtimeMode)) {
+      const checkout = await createAnnualCheckoutSession(
+        env,
+        { origin: url.origin, email, building: fields.building, role: selectedRoles },
+        runtimeMode,
+      );
+      if (checkout.ok) {
+        return json({ ok: true, checkout_url: checkout.url }, 202);
+      }
+    }
     return json({ ok: true }, 202);
   } catch {
     return json(
@@ -2223,7 +2246,7 @@ export async function handleUserApi(
   if (path === "/api/user/profile") {
     if (request.method === "GET") {
       await ensureRenderChatLogsTable(env.SIGNUPS);
-      const [profile, activity, limits, usage, accounts, superuser, testAccess] = await Promise.all([
+      const [profile, activity, limits, usage, accounts, superuser, testAccess, membership, canRender] = await Promise.all([
         getOrCreateUserProfile(env.SIGNUPS, email, request),
         loadUserHistoryAndStats(env.SIGNUPS, email, auth.user.userId, { limit: 1 }),
         getEffectiveUserLimits(env.SIGNUPS, email),
@@ -2231,12 +2254,17 @@ export async function handleUserApi(
         listUserAccountMemberships(env.SIGNUPS, email, env),
         isSiteSuperuser(env.SIGNUPS, email, env),
         hasTestWorkbenchAccess(env.SIGNUPS, email, env),
+        getMemberSubscription(env.SIGNUPS, email),
+        canUserAccessToolEffective(env, email, "render"),
       ]);
       return json({
         profile,
         stats: activity.stats,
         quota: { limits, usage },
         accounts,
+        membership,
+        member_tools: MEMBER_TOOLS_CATALOG,
+        has_studio_access: superuser || canRender,
         is_superuser: superuser,
         test_access: testAccess,
         can_edit_site: superuser || email === SITE_EDITOR_EMAIL,
@@ -2657,7 +2685,11 @@ const workerHandler = {
     const accountRes = await handleAccountRoute(request, effectiveEnv);
     if (accountRes) return attachModeHeaders(accountRes);
 
-    if (path === "/api/signup") return attachModeHeaders(await signup(request, effectiveEnv));
+    // 5b. Stripe $1,000 Annual Membership Checkout & Webhook routes (/checkout, /api/billing/*)
+    const billingRes = await handleBillingRoute(request, effectiveEnv, runtimeMode);
+    if (billingRes) return attachModeHeaders(billingRes);
+
+    if (path === "/api/signup") return attachModeHeaders(await signup(request, effectiveEnv, runtimeMode));
     if (path === "/api/site-content") return attachModeHeaders(await handleSiteContentApi(request, effectiveEnv));
     if (path === "/api/auth/session") return attachModeHeaders(await handleAuthSession(request, effectiveEnv));
     if (path.startsWith("/api/admin/")) return attachModeHeaders(await handleAdminApi(request, effectiveEnv));

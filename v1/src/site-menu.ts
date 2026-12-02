@@ -63,6 +63,15 @@ export function setupSiteMenu(): void {
   const setOpen = (open: boolean) => {
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
+    if (open) {
+      const indexPanel = document.querySelector<HTMLElement>("[data-slide-index-panel]");
+      const indexToggle = document.querySelector<HTMLButtonElement>("[data-slide-index-toggle]");
+      if (indexPanel && !indexPanel.hidden) {
+        indexPanel.hidden = true;
+        indexToggle?.setAttribute("aria-expanded", "false");
+        indexToggle?.setAttribute("aria-label", "Open slide index");
+      }
+    }
   };
 
   trigger.addEventListener("click", (event) => {

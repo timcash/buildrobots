@@ -6,6 +6,7 @@ export const escape = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 const TOTAL = String(slides.length).padStart(2, "0");
+const DECK_TOTAL = String(slides.length + 4).padStart(2, "0");
 export const componentUrl = (slug: string, base = "/") => `${base}components/${slug}/`;
 
 export const altText = (slide: Slide) => `${slide.name} render showing the ${slide.parts.join(", ").replace(/, ([^,]*)$/, " and $1").toLowerCase()}`;
@@ -49,18 +50,20 @@ export function renderVideoScreen(slide: Slide, options: {
   base?: string;
   /** The section's heading when it is not the render's own name (the Utah page). */
   title?: string;
+  /** Optional chapter label shown in the homepage slide index. */
+  chapter?: string;
   /** Optional content key for live owner-only inline editing on the homepage. */
   titleContentKey?: string;
   /** Optional anchor alias placed inside the section (e.g. legacy #components on the first render). */
   anchorAlias?: string;
 }) {
-  const { id, copy, actions, hero = false, base = "/", title = slide.name, titleContentKey, anchorAlias } = options;
+  const { id, copy, actions, hero = false, base = "/", title = slide.name, chapter, titleContentKey, anchorAlias } = options;
   const url = (path: string) => `${base}${path}`;
   const { small, large, portrait } = mediaFor(slide.id).renditions;
   const ratio = (large.width / large.height).toFixed(4);
   const heading = hero ? "h1" : "h2";
   return `
-      <section class="screen-render backdrop-section${portrait ? " mobile-hud" : ""}" id="${id}" aria-labelledby="${id}-title"${large.width / large.height > 2 ? " data-wide" : ""} style="--ar: ${ratio}">${anchorAlias ? `\n        <span id="${escape(anchorAlias)}" class="anchor-alias"></span>` : ""}
+      <section class="screen-render backdrop-section${portrait ? " mobile-hud" : ""}" id="${id}"${chapter ? ` data-slide-chapter="${escape(chapter)}"` : ""} aria-labelledby="${id}-title"${large.width / large.height > 2 ? " data-wide" : ""} style="--ar: ${ratio}">${anchorAlias ? `\n        <span id="${escape(anchorAlias)}" class="anchor-alias"></span>` : ""}
         <${heading} id="${id}-title" class="corner-title"${titleContentKey ? ` data-content-key="${escape(titleContentKey)}"` : ""}>${escape(title)}</${heading}>
         <figure class="render-media">
           <div class="render-frame" data-slide-media data-name="${escape(slide.name)}" data-small="${url(small.video)}" data-large="${url(large.video)}"${portrait ? ` data-portrait="${url(portrait.video)}"` : ""} data-ar="${ratio}" data-media="idle">
@@ -81,10 +84,16 @@ export function renderVideoScreen(slide: Slide, options: {
 export function renderComponentScreens(base = "/") {
   return slides.map((slide, index) => renderVideoScreen(slide, {
     id: slide.id,
+    title: slide.headline,
+    chapter: slide.chapter,
     titleContentKey: `${slide.id}.title`,
     anchorAlias: index === 0 ? "components" : undefined,
-    copy: `<p class="panel-index"><span>${pad(index)}</span> / ${TOTAL} · ${slide.kind}</p>
-          <p class="panel-summary" data-content-key="${escape(slide.id)}.summary">${escape(slide.summary)}</p>`,
+    copy: `<p class="panel-index"><span class="panel-num">${pad(index + 1)}</span> / ${DECK_TOTAL} <span class="panel-tag">${escape(slide.chapter)}</span> <span class="panel-part">${escape(slide.name)}</span></p>
+          <p class="panel-summary" data-content-key="${escape(slide.id)}.summary">${escape(slide.story)}</p>
+          <div class="slide-collab">
+            <span class="slide-collab-db">Database · ${escape(slide.database)}</span>
+            <a class="slide-collab-link" href="#join" data-join-topic="${escape(`${slide.name}: ${slide.collaborate}`)}">${escape(slide.collaborate)} <span aria-hidden="true">→</span></a>
+          </div>`,
     actions: "",
   })).join("");
 }

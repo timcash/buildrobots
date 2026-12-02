@@ -6,6 +6,7 @@ import { mediaFor, slides } from "../src/components-data.ts";
 import { renderComponentScreens, renderHomepage } from "../src/components-markup.ts";
 import { stops } from "../src/tour.ts";
 import { NEAR_BUFFER, planMedia, setupSlideMedia, type MediaPolicy, type SlideMediaState } from "../src/slide-media.ts";
+import { nextSlideIndex, resolveActiveSlideIndex } from "../src/slideshow.ts";
 
 const publicFile = (path: string) => new URL(`../public/${path}`, import.meta.url);
 const slide = (overrides: Partial<SlideMediaState> = {}): SlideMediaState => ({
@@ -34,7 +35,7 @@ test("sources not on upstream main record their issues, the page links to no Ble
   assert.doesNotMatch(html, /Blender|github\.com|\.blend\b|\/blender\//i);
   assert.doesNotMatch(html, /panel-(parts|loop|source)|\b10\s*s loop/i);
   for (const entry of slides) {
-    assert.ok(html.includes(entry.name) && html.includes(entry.summary), entry.id);
+    assert.ok(html.includes(entry.name) && html.includes(entry.headline) && html.includes(entry.story), entry.id);
   }
   assert.doesNotMatch(html, /class="details-link"|data-media-toggle/);
   // Hashes and sizes from the build-1 render record.
@@ -48,7 +49,7 @@ test("sources not on upstream main record their issues, the page links to no Ble
 
 test("the illustrative battery copy makes no rating, chemistry, safety or origin claims", () => {
   const battery = slides.find((entry) => entry.id === "batteries")!;
-  const text = `${battery.name} ${battery.summary} ${battery.parts.join(" ")}`;
+  const text = `${battery.name} ${battery.headline} ${battery.story} ${battery.summary} ${battery.parts.join(" ")}`;
   assert.match(text, /illustrative/i);
   assert.match(text, /not to scale/i);
   assert.doesNotMatch(text, /\d+\s*(V|Wh|kWh|Ah|mAh|A)\b|lithium|li-ion|lfp|nmc|certified|\bUL\b|safe|made in|american|u\.s\./i);
@@ -137,7 +138,8 @@ test("all ten native mobile remakes use responsive posters and HTML HUDs", () =>
 test("every section owns its media in the page flow, with no fixed stage, and nothing loads eagerly", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   // Nothing sits outside <main> but the join link and the script: no background stage of videos.
-  const outside = html.slice(0, html.indexOf('<main class="landing-main">')) + html.slice(html.indexOf("</main>"));
+  const mainOpen = html.indexOf('<main class="landing-main"');
+  const outside = html.slice(0, mainOpen) + html.slice(html.indexOf("</main>"));
   assert.doesNotMatch(outside, /<video|<img|data-slide-media/);
   assert.doesNotMatch(html, /stage-layer|landing-background|data-trigger/);
   const css = readFileSync(new URL("../src/home.css", import.meta.url), "utf8") + readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
@@ -176,7 +178,9 @@ test("the combined opening states an aim with one high-priority responsive poste
   const text = mission.replace(/<[^>]+>/g, " ");
   // An aspiration: nothing says the parts are already made here, and nothing is promised or signed up for.
   assert.doesNotMatch(text, /made in|already|are built|we build|guarantee|commit|pledge|newsletter|subscribe|consent|updates|blender/i);
-  assert.match(text, /builders, suppliers, researchers, and operators/);
+  assert.match(text, /manufacturers, toolmakers, suppliers, and system integrators/i);
+  assert.match(text, /modular robot components/i);
+  assert.match(text, /national and state robotics policy/i);
   assert.doesNotMatch(mission, /github\.com|\.blend\b/);
   assert.doesNotMatch(mission, /class="details-link"|data-media-toggle/);
   // The poster is a native lazy image with no raised priority; only the hero's poster is high priority.
@@ -730,4 +734,51 @@ test("two videos in one section each keep their own play button", async () => {
   } finally {
     page.restore();
   }
+});
+
+test("slideshow deck helpers clamp indices, pick the dominant slide, and the 14-slide story covers every core pillar", () => {
+  assert.equal(nextSlideIndex(0, -1, 14), 0);
+  assert.equal(nextSlideIndex(0, 1, 14), 1);
+  assert.equal(nextSlideIndex(13, 1, 14), 13);
+  assert.equal(nextSlideIndex(5, -2, 14), 3);
+
+  assert.equal(
+    resolveActiveSlideIndex(
+      [
+        { top: -700, height: 800 },
+        { top: 100, height: 800 },
+        { top: 900, height: 800 },
+      ],
+      800,
+    ),
+    1,
+  );
+  assert.equal(
+    resolveActiveSlideIndex(
+      [
+        { top: 0, height: 800 },
+        { top: 800, height: 800 },
+      ],
+      800,
+    ),
+    0,
+  );
+
+  const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
+  const text = html.replace(/<[^>]+>/g, " ");
+  for (const theme of [
+    /modular/i,
+    /national and state/i,
+    /standards/i,
+    /system integrat/i,
+    /workforce/i,
+    /tooling/i,
+    /supply chain/i,
+    /markets/i,
+  ]) {
+    assert.match(text, theme, `homepage slideshow story missing theme ${theme}`);
+  }
+  assert.equal(html.match(/data-slide-chapter="/g)?.length, 14, "all 14 slides declare a chapter");
+  assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 12, "slides 02-13 invite visitors to collaborate on the database");
+  assert.match(html, /class="slide-dock-join" href="#join" data-slide-join/);
 });

@@ -33,8 +33,13 @@ export function setupJoinForm() {
           website: data.get("website"),
         }),
       });
-      const result = (await response.json()) as { ok?: boolean; error?: string };
+      const result = (await response.json()) as { ok?: boolean; error?: string; checkout_url?: string };
       if (!response.ok || !result.ok) throw new Error(result.error ?? "Your request could not be sent. Please try again.");
+      if (result.checkout_url && /^https:\/\//i.test(result.checkout_url)) {
+        button.textContent = "Opening Stripe Checkout…";
+        window.location.assign(result.checkout_url);
+        return;
+      }
       form.hidden = true;
       success.hidden = false;
       success.focus();
