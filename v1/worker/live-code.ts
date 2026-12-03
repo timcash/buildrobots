@@ -12,7 +12,10 @@ export interface R2ObjectBodyLike {
 }
 
 export interface R2BucketLike {
-  get(key: string): Promise<R2ObjectBodyLike | null>;
+  get(
+    key: string,
+    options?: { range?: { offset?: number; length?: number; suffix?: number } },
+  ): Promise<R2ObjectBodyLike | null>;
   head(key: string): Promise<{ size?: number; httpMetadata?: { contentType?: string } } | null>;
   put(
     key: string,
@@ -448,12 +451,58 @@ export async function tryServeLaneAsset(
     }
     if (!entry || !SHA256_RE.test(entry.sha256)) return null;
 
-    const blob = await env.REGISTRY.get(`live/blobs/${entry.sha256}`);
+    const blobKey = `live/blobs/${entry.sha256}`;
+    const rangeHeader = request.headers.get("Range");
+    const isMedia = /\.(mp4|webm|mov|m4v|mp3|ogg|wav)$/i.test(p);
+
+    if (isMedia && rangeHeader && request.method === "GET") {
+      const head = await env.REGISTRY.head(blobKey);
+      if (!head) return null;
+      const total = head.size ?? entry.size ?? 0;
+      const m = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+      if (m && total > 0) {
+        let start = m[1] ? Number(m[1]) : 0;
+        let end = m[2] ? Number(m[2]) : total - 1;
+        if (!m[1] && m[2]) {
+          const suffix = Number(m[2]);
+          start = Math.max(0, total - suffix);
+          end = total - 1;
+        }
+        if (end >= total) end = total - 1;
+        if (start >= total || start > end || start < 0) {
+          return new Response(null, {
+            status: 416,
+            headers: { "Content-Range": `bytes */${total}`, "Accept-Ranges": "bytes" },
+          });
+        }
+        const length = end - start + 1;
+        const partial = await env.REGISTRY.get(blobKey, { range: { offset: start, length } });
+        if (!partial) return null;
+        const headers = new Headers();
+        headers.set("Content-Type", entry.contentType || partial.httpMetadata?.contentType || "application/octet-stream");
+        headers.set("Accept-Ranges", "bytes");
+        headers.set("Content-Range", `bytes ${start}-${end}/${total}`);
+        headers.set("Content-Length", String(length));
+        headers.set("Cache-Control", mode === "test" ? "no-store" : "public, max-age=3600");
+        headers.set("X-BuildRobots-Lane", mode === "test" && state.previewActive ? `test-preview-${state.previewRev}` : `main-rev-${state.activeRev}`);
+        headers.set("X-Content-Type-Options", "nosniff");
+        return new Response(partial.body, { status: 206, headers });
+      }
+    }
+
+    const blob = await env.REGISTRY.get(blobKey);
     if (!blob) return null;
 
     const headers = new Headers();
     headers.set("Content-Type", entry.contentType || blob.httpMetadata?.contentType || "application/octet-stream");
-    headers.set("Cache-Control", mode === "test" ? "no-store" : "public, max-age=0, must-revalidate");
+    if (isMedia) {
+      headers.set("Accept-Ranges", "bytes");
+      const contentLen = blob.size ?? entry.size;
+      if (typeof contentLen === "number" && contentLen > 0) {
+        headers.set("Content-Length", String(contentLen));
+      }
+    }
+    headers.set("Cache-Control", mode === "test" ? "no-store" : isMedia ? "public, max-age=3600" : "public, max-age=0, must-revalidate");
     headers.set("X-BuildRobots-Lane", mode === "test" && state.previewActive ? `test-preview-${state.previewRev}` : `main-rev-${state.activeRev}`);
     headers.set("X-Content-Type-Options", "nosniff");
     return new Response(request.method === "HEAD" ? null : blob.body, { status: 200, headers });

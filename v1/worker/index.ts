@@ -2750,7 +2750,7 @@ const workerHandler = {
     }
 
     // 6. Serve R2 TEST/MAIN lane override if active; otherwise fall back to bundled static ASSETS
-    if (runtimeMode === "test" || (!path.startsWith("/video/media/") && !path.startsWith("/media/"))) {
+    if (runtimeMode === "test" || !path.startsWith("/video/media/")) {
       const laneRes = await tryServeLaneAsset(request, effectiveEnv, runtimeMode);
       if (laneRes) return attachModeHeaders(laneRes);
     }
