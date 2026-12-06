@@ -1,22 +1,22 @@
 export interface SiteMenuItem {
   label: string;
   href: string;
-  comingSoon?: boolean;
 }
 
 export const SITE_MENU_ITEMS: SiteMenuItem[] = [
-  { label: "Supply Chain", href: "/supply-chain/", comingSoon: true },
-  { label: "Render", href: "/render/" },
-  { label: "Video", href: "/video/" },
-  { label: "Assembler", href: "/assembler/", comingSoon: true },
-  { label: "Map", href: "/map/", comingSoon: true },
-  { label: "Contracts", href: "/contracts/", comingSoon: true },
-  { label: "Policy", href: "/policy/", comingSoon: true },
-  { label: "Workforce", href: "/workforce/", comingSoon: true },
-  { label: "Mesh", href: "/mesh/", comingSoon: true },
+  { label: "01 · Mission", href: "#top" },
+  { label: "02 · $1T Investment", href: "#investment" },
+  { label: "03 · Economic Zones", href: "#zones" },
+  { label: "04 · 100 Companies", href: "#companies" },
+  { label: "05 · Workforce", href: "#workforce" },
+  { label: "06 · Policy", href: "#policy" },
+  { label: "07 · Membership", href: "#membership" },
+  { label: "08 · Join", href: "#join" },
 ];
 
-export function setupSiteMenu(): void {
+const SUPERUSER_EMAIL = "timcash@gmail.com";
+
+export function setupSiteMenu(onSlideSelect?: (slideId: string) => void): void {
   const root = document.querySelector<HTMLElement>("[data-site-menu]");
   if (!root) return;
   const trigger = root.querySelector<HTMLButtonElement>("[data-site-menu-toggle]");
@@ -24,56 +24,45 @@ export function setupSiteMenu(): void {
   if (!trigger || !panel) return;
 
   const list = panel.querySelector<HTMLOListElement>(".site-menu-list");
-  if (list && !list.querySelector('a[href="/user/"]')) {
+
+  const appendAdminLink = () => {
+    if (!list || list.querySelector('a[href="/buildrobots/admin"]')) return;
     const li = document.createElement("li");
     const link = document.createElement("a");
-    link.href = "/user/";
+    link.href = "/buildrobots/admin";
     const label = document.createElement("span");
-    label.textContent = "Account";
-    link.appendChild(label);
+    label.textContent = "Admin";
+    const tag = document.createElement("span");
+    tag.className = "site-menu-tag";
+    tag.textContent = "superuser";
+    link.append(label, tag);
     li.appendChild(link);
     list.appendChild(li);
-  }
+  };
 
-  // Hide the bottom-right Join Trade Group button when the visitor is already signed in.
+  // Hide the bottom-left Join button when signed in, and reveal Admin exclusively for timcash@gmail.com.
   const joinCta = document.querySelector<HTMLElement>("[data-slide-join]");
-  if (joinCta) {
-    void fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { signed_in?: boolean } | null) => {
-        if (data?.signed_in) {
-          joinCta.hidden = true;
-        }
-      })
-      .catch(() => {
-        // Ignore when running offline or without API backend.
-      });
-  }
+  void fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { signed_in?: boolean; email?: string; is_superuser?: boolean } | null) => {
+      if (data?.signed_in && joinCta) {
+        joinCta.hidden = true;
+      }
+      if (data?.signed_in && (data.is_superuser || data.email?.toLowerCase() === SUPERUSER_EMAIL)) {
+        appendAdminLink();
+      }
+    })
+    .catch(() => {
+      // Ignore when running offline or without API backend.
+    });
 
-  // Reveal the owner-only Admin link exclusively for timcash@gmail.com without causing 401s on public pages.
-  if (list && !list.querySelector('a[href="/admin/"]')) {
-    void fetch("/api/site-content", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { canEdit?: boolean } | null) => {
-        if (!data?.canEdit || list.querySelector('a[href="/admin/"]')) return;
-        const li = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = "/admin/";
-        const label = document.createElement("span");
-        label.textContent = "Admin";
-        link.appendChild(label);
-        li.appendChild(link);
-        const accountLink = list.querySelector('a[href="/user/"]')?.closest("li");
-        if (accountLink) {
-          list.insertBefore(li, accountLink);
-        } else {
-          list.appendChild(li);
-        }
-      })
-      .catch(() => {
-        // Ignore when running offline or without API backend.
-      });
-  }
+  // Fallback check via /api/site-content canEdit flag for superuser sessions.
+  void fetch("/api/site-content", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { canEdit?: boolean } | null) => {
+      if (data?.canEdit) appendAdminLink();
+    })
+    .catch(() => {});
 
   const setOpen = (open: boolean) => {
     trigger.setAttribute("aria-expanded", String(open));
@@ -88,6 +77,20 @@ export function setupSiteMenu(): void {
       }
     }
   };
+
+  // Slide links in the menu jump directly to the chosen slide and close the menu.
+  if (list) {
+    list.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-menu-slide]");
+      if (!link) return;
+      const slideId = link.dataset.menuSlide;
+      if (slideId && onSlideSelect) {
+        event.preventDefault();
+        onSlideSelect(slideId);
+      }
+      setOpen(false);
+    });
+  }
 
   trigger.addEventListener("click", (event) => {
     event.stopPropagation();

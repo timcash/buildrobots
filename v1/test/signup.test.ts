@@ -152,13 +152,12 @@ test("the homepage join form has fields and a button, and no newsletter, updates
   assert.deepEqual(radios.map(([, value, label]) => [value, label]), [["investor", "Investor"], ["builder", "Builder"], ["policy", "Policy"]]);
   assert.equal(form.match(/type="radio"/g)!.length, 3);
   assert.match(form, /<label for="join-email" class="sr-only">Email address<\/label>/);
-  // Join section displays the $1,000/yr membership price, all 9 benefits, and the form fields cleanly.
+  // Join section displays the $1,000/yr membership price, Assembler benefit, and form fields cleanly.
   const visibleText = section.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   assert.match(visibleText, /Join Build Robots/);
   assert.match(visibleText, /\$1,000\s*\/\s*year/);
-  for (const benefit of ["Supply Chain", "Render", "Video", "Assembler", "Map", "Contracts", "Policy", "Workforce", "Mesh"]) {
-    assert.ok(visibleText.includes(benefit), `join section missing benefit ${benefit}`);
-  }
+  assert.match(visibleText, /Assembler/);
+  assert.match(visibleText, /database and custom programming language/i);
   assert.match(visibleText, /What are you building\? Your role Investor Builder Policy Email address Join us/);
   // Without its script the form cannot send: Join us ships disabled (join-form.ts enables it), the
   // no-JavaScript hint shows only when scripts cannot run, and POST keeps fields out of any URL.
@@ -211,7 +210,7 @@ test("the opening Join button uses dull red styling and sits next to the $1,000 
   assert.match(price, /\bheight: 44px;/);
 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
+  assert.match(html, /class="bottom-join-cta top-join-cta" href="#join" data-slide-join>Join Trade Group · \$1,000<\/a>/);
 });
 
 test("homepage join requests save and email what the visitor is building and each of its three roles", async () => {

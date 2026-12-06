@@ -37,6 +37,7 @@ Self-Contained Pure-Go Platform & Live Delivery (Zero Node / npm / Vite / Wrangl
   rollback  Instant <50ms rollback or roll-forward of MAIN (--rev <N>)
   deploy    Pure-Go Cloudflare Workers REST API deploy (--dry-run | --live, zero Wrangler)
   secret    Set Worker secrets via pure-Go Cloudflare REST API (secret put <NAME>)
+  video     Compose cached multi-aspect Assembler videos (--aspects, --publish, --promote, --no-cache)
 
 Testing & Build Robots Studio:
   test      Run test.json rows (--filter <title>) or live workbench suite (--live | --cloudflare)
@@ -133,6 +134,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		err = runClean(stdout)
 	case "deploy":
 		err = runWorkerCloudflareDeploy(args[1:], stdout, stderr)
+	case "video":
+		err = runAssemblerVideoCmd(args[1:], stdout, stderr)
 	case "secret":
 		err = runSecretCmd(args[1:], stdout, stderr)
 	case "dev":
@@ -152,6 +155,57 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+func runAssemblerVideoCmd(args []string, stdout, stderr io.Writer) error {
+	fs := flag.NewFlagSet("video", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	aspects := fs.String("aspects", "landscape,square,portrait", "Comma-separated aspect ratios to compose")
+	fps := fs.Int("fps", 24, "Frames per second")
+	publish := fs.Bool("publish", false, "Automatically upload new videos to TEST preview lane after composing")
+	promote := fs.Bool("promote", false, "Automatically upload to TEST, run 10/10 live gate, and promote to MAIN")
+	noCache := fs.Bool("no-cache", false, "Bypass persistent per-clip H.264 cache and re-encode all clips")
+	message := fs.String("message", "Update multi-aspect Assembler background videos", "Release message for --publish / --promote")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	repoRoot, err := repoRootDir()
+	if err != nil {
+		return err
+	}
+	// 1. Ensure assembler-video bundle is freshly built in dist/
+	if err := buildSitePureGo(repoRoot, stdout, stderr); err != nil {
+		return err
+	}
+	// 2. Run cached multi-aspect Assembler video composer
+	v1Dir := filepath.Join(repoRoot, "v1")
+	scriptArgs := []string{
+		"scripts/build-assembler-videos.mjs",
+		"--aspects", *aspects,
+		"--fps", strconv.Itoa(*fps),
+	}
+	if *noCache {
+		scriptArgs = append(scriptArgs, "--no-cache")
+	}
+	if err := runExternalCommand(v1Dir, stdout, stderr, "node", scriptArgs...); err != nil {
+		return fmt.Errorf("assembler video compose: %w", err)
+	}
+	// 3. Rebuild dist/ so newly generated public/media/buildrobots-reel-*.{mp4,jpg} are copied into dist/
+	if err := buildSitePureGo(repoRoot, stdout, stderr); err != nil {
+		return err
+	}
+	// 4. Optional automatic upload to TEST or full TEST -> MAIN promotion
+	if *publish || *promote {
+		if err := runPushCmd([]string{"--test", *message}, stdout, stderr); err != nil {
+			return err
+		}
+	}
+	if *promote {
+		if err := runPromoteCmd([]string{*message}, stdout, stderr); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func runInstall(stdout, stderr io.Writer) error {

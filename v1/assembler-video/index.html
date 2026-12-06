@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Build Robots — Assembler Video Studio</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #ffffff; color: #1c1c1c; font-family: system-ui, sans-serif; overflow: hidden; }
+      #stage { display: block; width: 100vw; height: 100vh; background: #ffffff; }
+      .studio-bar {
+        position: fixed; bottom: 16px; right: 16px; z-index: 10;
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.94); border: 2px solid #2e2e2e; padding: 6px 10px;
+        font: 600 12px/1 ui-monospace, Menlo, monospace;
+      }
+      .studio-bar select, .studio-bar button {
+        height: 32px; padding: 0 10px; border: 1px solid #2e2e2e; background: #fff; color: #1c1c1c;
+        font: 700 12px/1 ui-monospace, Menlo, monospace; cursor: pointer;
+      }
+      .studio-bar button.primary { background: #9e3f39; border-color: #87342f; color: #fff; }
+      body.headless .studio-bar { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div class="studio-bar">
+      <select id="scene-select"></select>
+      <button id="export-btn" class="primary" type="button">Export Reel MP4</button>
+      <span id="status">Ready</span>
+    </div>
+    <script type="module" src="/src/assembler-video.ts"></script>
+  </body>
+</html>

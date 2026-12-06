@@ -112,11 +112,11 @@
     "name": "Mobile robot workcell",
     "chapter": "Markets & Demand",
     "headline": "One arm, mobile robots for every task",
-    "story": "Autonomous mobile robots deliver parts directly under a single modular arm for welding, painting, and plasma cutting. Standardized docking and quick-change tooling scale flexible cells across fabrication, logistics, shipbuilding, and defense.",
+    "story": "Autonomous mobile robots deliver parts directly under a single modular arm for welding, laser cleaning, and plasma cutting. Standardized docking and quick-change tooling scale flexible cells across fabrication, logistics, shipbuilding, and defense.",
     "database": "Contracts + Map",
     "collaborate": "Share AMR docking specs, process fixtures, and demand leads",
-    "summary": "One industrial arm servicing three autonomous mobile robots that drive in carrying workpieces to be welded, painted, and cut.",
-    "parts": ["Painting", "Cutting", "Welding"],
+    "summary": "One industrial arm servicing three autonomous mobile robots that drive in carrying workpieces to be welded, laser-cleaned, and cut.",
+    "parts": ["Cleaning", "Cutting", "Welding"],
     "branch": "main"
   },
   {

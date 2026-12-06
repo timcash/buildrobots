@@ -28,7 +28,8 @@ function setupBackgroundReel(): () => void {
   const video = frame?.querySelector<HTMLVideoElement>("video");
   if (!frame || !video) return () => {};
 
-  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+  const portrait = matchMedia("(max-aspect-ratio: 3/4)");
+  const square = matchMedia("(max-aspect-ratio: 4/3)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const reducedData = matchMedia("(prefers-reduced-data: reduce)");
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -39,7 +40,11 @@ function setupBackgroundReel(): () => void {
       video.pause();
       return;
     }
-    const raw = portrait.matches ? frame.dataset.portrait : frame.dataset.landscape;
+    const raw = portrait.matches
+      ? frame.dataset.portrait
+      : square.matches
+        ? frame.dataset.square || frame.dataset.landscape
+        : frame.dataset.landscape;
     if (!raw) return;
     const resolved = asset(raw);
     if (currentSrc !== resolved) {
@@ -64,6 +69,7 @@ function setupBackgroundReel(): () => void {
   video.addEventListener("loadeddata", onReady);
   video.addEventListener("playing", onReady);
   portrait.addEventListener("change", syncSource);
+  square.addEventListener("change", syncSource);
   reducedMotion.addEventListener("change", syncSource);
   document.addEventListener("visibilitychange", onVisibility);
 
@@ -73,6 +79,7 @@ function setupBackgroundReel(): () => void {
     video.removeEventListener("loadeddata", onReady);
     video.removeEventListener("playing", onReady);
     portrait.removeEventListener("change", syncSource);
+    square.removeEventListener("change", syncSource);
     reducedMotion.removeEventListener("change", syncSource);
     document.removeEventListener("visibilitychange", onVisibility);
     video.pause();
@@ -85,7 +92,6 @@ export function startHome(options: HomeOptions = {}) {
   if (openTourBookmark()) return null;
 
   setupJoinForm();
-  setupSiteMenu();
   setupSiteEditor();
 
   let slideshow: ReturnType<typeof setupSlideshow> | undefined;
@@ -98,6 +104,11 @@ export function startHome(options: HomeOptions = {}) {
         slideshow?.resumeAuto();
       }
     },
+  });
+
+  setupSiteMenu((slideId) => {
+    if (slideId === "join") slideshow?.pauseAuto();
+    slideshow?.goToId(slideId);
   });
 
   // Pause auto-advance while the visitor interacts with the join form.

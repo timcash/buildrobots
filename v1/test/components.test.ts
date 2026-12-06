@@ -126,7 +126,7 @@ test("the composite background reel ships fast-start landscape and portrait MP4s
   for (const entry of slides) {
     assert.ok(mediaFor(entry.id).renditions.portrait, `${entry.id} needs its native portrait`);
   }
-  for (const variant of ["landscape", "portrait"]) {
+  for (const variant of ["landscape", "square", "portrait"]) {
     const clip = readFileSync(publicFile(`media/buildrobots-reel-${variant}.mp4`));
     const still = readFileSync(publicFile(`media/buildrobots-reel-${variant}.jpg`));
     assert.equal(clip.subarray(4, 8).toString("latin1"), "ftyp", `buildrobots-reel-${variant}.mp4 is not an MP4`);
@@ -144,7 +144,7 @@ test("one single continuous background video plays behind all slides and slide c
 
   // Single persistent composite video stage sits outside <main>; zero videos live inside individual slides.
   assert.match(beforeMain, /class="bg-video-stage" data-bg-reel/);
-  assert.match(beforeMain, /data-portrait="\/media\/buildrobots-reel-portrait\.mp4" data-landscape="\/media\/buildrobots-reel-landscape\.mp4"/);
+  assert.match(beforeMain, /data-portrait="\/media\/buildrobots-reel-portrait\.mp4" data-square="\/media\/buildrobots-reel-square\.mp4" data-landscape="\/media\/buildrobots-reel-landscape\.mp4"/);
   assert.equal(html.match(/<video /g)?.length, 1, "homepage renders exactly one continuous background video");
   assert.doesNotMatch(mainHtml, /<video |data-slide-media/);
 
@@ -167,7 +167,8 @@ test("the combined opening shows only the top-left Build Robots tagline and larg
   assert.doesNotMatch(mission, /panel-index|landing-statement|join-cta-row|slide-collab|panel-summary/);
   assert.doesNotMatch(mission, /github\.com|\.blend\b/);
   assert.doesNotMatch(mission, /class="details-link"|data-media-toggle/);
-  assert.match(html, /<source media="\(max-aspect-ratio: 1\/1\)" srcset="\/media\/buildrobots-reel-portrait\.jpg"/);
+  assert.match(html, /<source media="\(max-aspect-ratio: 3\/4\)" srcset="\/media\/buildrobots-reel-portrait\.jpg"/);
+  assert.match(html, /<source media="\(max-aspect-ratio: 4\/3\)" srcset="\/media\/buildrobots-reel-square\.jpg"/);
   assert.match(html, /<img src="\/media\/buildrobots-reel-landscape\.jpg" alt="" decoding="async" fetchpriority="high" \/>/);
   assert.equal(html.match(/fetchpriority="high"/g)?.length, 1);
   for (const file of ["../src/slide-media.ts", "../src/home-page.ts", "../index.html"]) assert.doesNotMatch(readFileSync(new URL(file, import.meta.url), "utf8"), /playbackRate|defaultPlaybackRate/, file);
@@ -234,7 +235,7 @@ test("every slide has a visible large bold title top-left with no extra copy ove
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
   assert.doesNotMatch(html, /<a\b[^>]*>[^<]*skip/i);
-  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
+  assert.match(html, /class="bottom-join-cta top-join-cta" href="#join" data-slide-join>Join Trade Group · \$1,000<\/a>/);
   for (const id of ["top", "investment", "zones", "companies", "workforce", "policy", "membership", "join"]) {
     assert.match(section(id), /<(h1|h2) id="[\w-]+-title" class="corner-title"(?: data-content-key="[^"]+")?>/, id);
     assert.doesNotMatch(section(id), /<h[12][^>]*class="[^"]*sr-only/, id);
@@ -727,8 +728,8 @@ test("slideshow deck helpers clamp indices, pick the dominant slide, and the 8-s
   assert.equal(html.match(/data-slide-chapter="/g)?.length, 8, "all 8 slides declare a chapter");
   assert.doesNotMatch(html, /data-slide-rail|data-slide-progress|hud-telemetry|slide-collab-link|panel-index/);
   assert.match(html, /class="hud-brand-name">BUILD ROBOTS<\/span>\s*<span class="hud-brand-sub">U\.S\. ROBOTICS TRADE GROUP<\/span>/);
-  assert.match(html, /class="slide-dock" data-slide-dock>[\s\S]*class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
-  assert.equal(html.match(/class="site-menu-tag">\(join for access\)<\/span>/g)?.length, 9, "all 9 menu features say (join for access)");
+  assert.match(html, /class="deck-hud-bottom-left">\s*<a class="bottom-join-cta top-join-cta" href="#join" data-slide-join>Join Trade Group · \$1,000<\/a>/);
+  assert.equal(html.match(/data-menu-slide="/g)?.length, 8, "menu lists all 8 slides");
   const homePageTs = readFileSync(new URL("../src/home-page.ts", import.meta.url), "utf8");
   assert.match(homePageTs, /autoAdvanceMs:\s*\d+/);
   assert.doesNotMatch(homePageTs, /h3-globe/);

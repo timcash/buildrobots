@@ -51,11 +51,11 @@ func TestRenderHomepageGoRendersAllSlidesWithoutMarkers(t *testing.T) {
 	if !strings.Contains(rendered, `$1 Trillion`) {
 		t.Fatalf("homepage opening slide missing $1 Trillion mission text")
 	}
-	if !strings.Contains(rendered, `class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>`) {
-		t.Fatalf("missing bottom-right Join Trade Group CTA")
+	if !strings.Contains(rendered, `class="bottom-join-cta top-join-cta" href="#join" data-slide-join>Join Trade Group · $1,000</a>`) {
+		t.Fatalf("missing bottom-left $1,000 Join Trade Group CTA")
 	}
-	if got := strings.Count(rendered, `<span class="site-menu-tag">(join for access)</span>`); got != 9 {
-		t.Fatalf("menu (join for access) tag count = %d, want 9", got)
+	if got := strings.Count(rendered, `data-menu-slide="`); got != 8 {
+		t.Fatalf("menu slide item count = %d, want 8", got)
 	}
 }
 

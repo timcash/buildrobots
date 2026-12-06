@@ -15,3 +15,5 @@ v1/ui/dist/
 # Local CLI tokens and toolchain cache
 .buildrobots/
 .tools/
+
+v1/.cache/

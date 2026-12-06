@@ -8,11 +8,12 @@
     <title>Build Robots: Build robots in the U.S.</title>
   </head>
   <body class="landing-page">
-    <!-- Single persistent background video looping continuously behind all slides; slide changes only transition text. -->
+    <!-- Single persistent background video looping continuously behind all slides; selects landscape, square, or portrait by screen aspect ratio. -->
     <div class="bg-video-stage" data-bg-reel aria-hidden="true">
-      <div class="bg-video-frame" data-bg-reel-frame data-portrait="/media/buildrobots-reel-portrait.mp4" data-landscape="/media/buildrobots-reel-landscape.mp4">
+      <div class="bg-video-frame" data-bg-reel-frame data-portrait="/media/buildrobots-reel-portrait.mp4" data-square="/media/buildrobots-reel-square.mp4" data-landscape="/media/buildrobots-reel-landscape.mp4">
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcset="/media/buildrobots-reel-portrait.jpg" />
+          <source media="(max-aspect-ratio: 3/4)" srcset="/media/buildrobots-reel-portrait.jpg" />
+          <source media="(max-aspect-ratio: 4/3)" srcset="/media/buildrobots-reel-square.jpg" />
           <img src="/media/buildrobots-reel-landscape.jpg" alt="" decoding="async" fetchpriority="high" />
         </picture>
         <video id="welding-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
@@ -94,19 +95,12 @@
                   <span class="join-price-amount">$1,000</span>
                   <span class="join-price-period">/ year</span>
                 </div>
-                <p class="join-price-note">Full 1-year access to all 9 shared robotics workspaces and working groups.</p>
               </div>
-              <ol class="join-benefits-list">
-                <li><strong>Supply Chain</strong><span>Directory of U.S. robotics builders, machine shops, suppliers, and sourcing gaps.</span></li>
-                <li><strong>Render</strong><span>Shared visual library and cloud GPU rendering pipeline for reference cells.</span></li>
-                <li><strong>Video</strong><span>Shared video workspace and media assets for robotics demonstrations.</span></li>
-                <li><strong>Assembler</strong><span>Open interface standards, reference architectures, and integration playbooks.</span></li>
-                <li><strong>Map</strong><span>National and state map of special economic zones, factories, and training hubs.</span></li>
-                <li><strong>Contracts</strong><span>Public-private partnerships, federal and state grants, and teaming leads.</span></li>
-                <li><strong>Policy</strong><span>State and federal robotics policy working groups and economic zone briefs.</span></li>
-                <li><strong>Workforce</strong><span>Apprenticeship templates, college pathways, and employer training toolkits.</span></li>
-                <li><strong>Mesh</strong><span>Shared testbed network connecting member factories, startups, and integrators.</span></li>
-              </ol>
+              <div class="join-benefit-card">
+                <span class="join-benefit-kicker">Included Member Access</span>
+                <h3>Assembler</h3>
+                <p>A new way to build robots that includes a database and custom programming language.</p>
+              </div>
             </div>
             <div class="join-terminal">
               <!-- The form only sends through join-form.ts (a JSON POST). Without it, Join us stays disabled so
@@ -142,6 +136,10 @@
       </section>
     </main>
 
+    <div class="deck-hud-bottom-left">
+      <a class="bottom-join-cta top-join-cta" href="#join" data-slide-join>Join Trade Group · $1,000</a>
+    </div>
+
     <div class="deck-hud-bottom">
       <div class="slide-dock" data-slide-dock>
         <div class="slide-nav" data-slide-nav role="region" aria-label="Slide navigation">
@@ -164,19 +162,17 @@
           <button type="button" class="site-menu-toggle" data-site-menu-toggle aria-expanded="false" aria-label="Open menu">Menu</button>
           <div class="site-menu-panel" data-site-menu-panel hidden>
             <ol class="site-menu-list">
-              <li><a href="/supply-chain/"><span>Supply Chain</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/render/"><span>Render</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/video/"><span>Video</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/assembler/"><span>Assembler</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/map/"><span>Map</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/contracts/"><span>Contracts</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/policy/"><span>Policy</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/workforce/"><span>Workforce</span><span class="site-menu-tag">(join for access)</span></a></li>
-              <li><a href="/mesh/"><span>Mesh</span><span class="site-menu-tag">(join for access)</span></a></li>
+              <li><a href="#top" data-menu-slide="top"><span>01 · Mission</span></a></li>
+              <li><a href="#investment" data-menu-slide="investment"><span>02 · $1T Investment</span></a></li>
+              <li><a href="#zones" data-menu-slide="zones"><span>03 · Economic Zones</span></a></li>
+              <li><a href="#companies" data-menu-slide="companies"><span>04 · 100 Companies</span></a></li>
+              <li><a href="#workforce" data-menu-slide="workforce"><span>05 · Workforce</span></a></li>
+              <li><a href="#policy" data-menu-slide="policy"><span>06 · Policy</span></a></li>
+              <li><a href="#membership" data-menu-slide="membership"><span>07 · Membership</span></a></li>
+              <li><a href="#join" data-menu-slide="join"><span>08 · Join</span></a></li>
             </ol>
           </div>
         </nav>
-        <a class="top-join-cta" href="#join" data-slide-join>Join Trade Group</a>
       </div>
     </div>
     <script type="module" src="/src/home.ts"></script>

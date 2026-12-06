@@ -727,6 +727,35 @@ body[data-active-slide="join"] .bg-video-stage {
   line-height: 1.38;
 }
 
+.join-benefit-card {
+  padding: 18px 20px;
+  border: 2px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.join-benefit-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-muted);
+  font: 700 10.5px/1.2 var(--hud-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.join-benefit-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink-strong);
+  font: 700 22px/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.join-benefit-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .join-terminal {
   position: relative;
   z-index: 2;
@@ -903,7 +932,22 @@ body[data-active-slide="join"] .bg-video-stage {
   font: 600 15px/1.4 var(--sans);
 }
 
-/* Bottom-Right Unified Command Dock: [ <- 01 / 14 -> ] [ Edit ] [ Menu ] [ Join Trade Group ] */
+/* Bottom-Left Red $1,000 Join Trade Group Button */
+.deck-hud-bottom-left {
+  position: fixed;
+  bottom: var(--edge-bottom);
+  left: var(--edge-x);
+  z-index: 42;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.deck-hud-bottom-left > * {
+  pointer-events: auto;
+}
+
+/* Bottom-Right Unified Command Dock: [ <- 01 / 08 -> ] [ Edit ] [ Menu ] */
 .deck-hud-bottom {
   position: fixed;
   bottom: var(--edge-bottom);
@@ -1391,14 +1435,43 @@ body[data-active-slide="join"] .bg-video-stage {
   .join-benefits-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .join-terminal {
+  .join-benefit-card {
+  padding: 18px 20px;
+  border: 2px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.join-benefit-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-muted);
+  font: 700 10.5px/1.2 var(--hud-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.join-benefit-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink-strong);
+  font: 700 22px/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.join-benefit-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.join-terminal {
     padding: 14px;
   }
   .hud-aspect {
     display: none;
   }
   .deck-hud-bottom {
-    left: var(--edge-x);
+    left: auto;
     right: var(--edge-x);
     justify-content: flex-end;
   }
