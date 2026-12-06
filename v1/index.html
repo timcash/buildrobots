@@ -80,39 +80,64 @@
         </div>
       </section>
 
-      <!-- Slide 08: Join (instant pure-HTML form over the same looping background video; zero globe jank) -->
+      <!-- Slide 08: Join (instant pure-HTML form + price & benefits over the same looping background video) -->
       <section id="join" class="screen landing-join deck-slide" data-layout="join" data-slide-chapter="Join" aria-labelledby="join-title">
         <!-- Older links to #signup land here. -->
         <span id="signup" class="anchor-alias"></span>
-        <div class="join-terminal" data-slide-scroll>
+        <div class="join-layout" data-slide-scroll>
           <h2 id="join-title" class="corner-title" data-content-key="join.title">Join Build Robots</h2>
-          <!-- The form only sends through join-form.ts (a JSON POST). Without it, Join us stays disabled so
-               the browser never submits these fields, and POST keeps them out of any URL if it ever does. -->
-          <form id="join-form" class="signup-form landing-form" method="post" action="/api/signup">
-            <!-- A multiline box; on phones it takes the screen height the other fields leave. -->
-            <div class="landing-field landing-field-grow">
-              <label for="join-building">What are you building?</label>
-              <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Starting a robotics company, investing capital, developing economic zones, workforce training, or policy…"></textarea>
-            </div>
-            <!-- One role per request; it is sent in the roles array the worker already stores. -->
-            <fieldset class="role-field">
-              <legend>Your role</legend>
-              <div class="role-options">
-                <label><input type="radio" name="roles" value="investor" required /><span>Investor</span></label>
-                <label><input type="radio" name="roles" value="builder" required /><span>Builder</span></label>
-                <label><input type="radio" name="roles" value="policy" required /><span>Policy</span></label>
+          <div class="join-grid">
+            <div class="join-offer" aria-label="Membership pricing and benefits">
+              <div class="join-price-card">
+                <span class="join-price-kicker">Annual Trade Group Membership</span>
+                <div class="join-price-row">
+                  <span class="join-price-amount">$1,000</span>
+                  <span class="join-price-period">/ year</span>
+                </div>
+                <p class="join-price-note">Full 1-year access to all 9 shared robotics workspaces and working groups.</p>
               </div>
-            </fieldset>
-            <label for="join-email" class="sr-only">Email address</label>
-            <div class="signup-row">
-              <input id="join-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required />
-              <button class="join-submit" id="join-submit" type="submit" disabled>Join us</button>
+              <ol class="join-benefits-list">
+                <li><strong>Supply Chain</strong><span>Directory of U.S. robotics builders, machine shops, suppliers, and sourcing gaps.</span></li>
+                <li><strong>Render</strong><span>Shared visual library and cloud GPU rendering pipeline for reference cells.</span></li>
+                <li><strong>Video</strong><span>Shared video workspace and media assets for robotics demonstrations.</span></li>
+                <li><strong>Assembler</strong><span>Open interface standards, reference architectures, and integration playbooks.</span></li>
+                <li><strong>Map</strong><span>National and state map of special economic zones, factories, and training hubs.</span></li>
+                <li><strong>Contracts</strong><span>Public-private partnerships, federal and state grants, and teaming leads.</span></li>
+                <li><strong>Policy</strong><span>State and federal robotics policy working groups and economic zone briefs.</span></li>
+                <li><strong>Workforce</strong><span>Apprenticeship templates, college pathways, and employer training toolkits.</span></li>
+                <li><strong>Mesh</strong><span>Shared testbed network connecting member factories, startups, and integrators.</span></li>
+              </ol>
             </div>
-            <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-            <p class="join-nojs">Turn on JavaScript to send this form.</p>
-            <p id="join-status" role="status" aria-live="polite"></p>
-          </form>
-          <p id="join-success" tabindex="-1" hidden>Thanks. We received your request to join.</p>
+            <div class="join-terminal">
+              <!-- The form only sends through join-form.ts (a JSON POST). Without it, Join us stays disabled so
+                   the browser never submits these fields, and POST keeps them out of any URL if it ever does. -->
+              <form id="join-form" class="signup-form landing-form" method="post" action="/api/signup">
+                <!-- A multiline box; on phones it takes the screen height the other fields leave. -->
+                <div class="landing-field landing-field-grow">
+                  <label for="join-building">What are you building?</label>
+                  <textarea id="join-building" name="building" rows="3" maxlength="200" autocomplete="off" placeholder="Starting a robotics company, investing capital, developing economic zones, workforce training, or policy…"></textarea>
+                </div>
+                <!-- One role per request; it is sent in the roles array the worker already stores. -->
+                <fieldset class="role-field">
+                  <legend>Your role</legend>
+                  <div class="role-options">
+                    <label><input type="radio" name="roles" value="investor" required /><span>Investor</span></label>
+                    <label><input type="radio" name="roles" value="builder" required /><span>Builder</span></label>
+                    <label><input type="radio" name="roles" value="policy" required /><span>Policy</span></label>
+                  </div>
+                </fieldset>
+                <label for="join-email" class="sr-only">Email address</label>
+                <div class="signup-row">
+                  <input id="join-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required />
+                  <button class="join-submit" id="join-submit" type="submit" disabled>Join us</button>
+                </div>
+                <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+                <p class="join-nojs">Turn on JavaScript to send this form.</p>
+                <p id="join-status" role="status" aria-live="polite"></p>
+              </form>
+              <p id="join-success" tabindex="-1" hidden>Thanks. We received your request to join.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>

@@ -152,9 +152,14 @@ test("the homepage join form has fields and a button, and no newsletter, updates
   assert.deepEqual(radios.map(([, value, label]) => [value, label]), [["investor", "Investor"], ["builder", "Builder"], ["policy", "Policy"]]);
   assert.equal(form.match(/type="radio"/g)!.length, 3);
   assert.match(form, /<label for="join-email" class="sr-only">Email address<\/label>/);
-  // Only the hidden section title, labels, the honeypot and the status line: no copy around the form.
+  // Join section displays the $1,000/yr membership price, all 9 benefits, and the form fields cleanly.
   const visibleText = section.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  assert.equal(visibleText, "Join Build Robots What are you building? Your role Investor Builder Policy Email address Join us Website Turn on JavaScript to send this form. Thanks. We received your request to join.");
+  assert.match(visibleText, /Join Build Robots/);
+  assert.match(visibleText, /\$1,000\s*\/\s*year/);
+  for (const benefit of ["Supply Chain", "Render", "Video", "Assembler", "Map", "Contracts", "Policy", "Workforce", "Mesh"]) {
+    assert.ok(visibleText.includes(benefit), `join section missing benefit ${benefit}`);
+  }
+  assert.match(visibleText, /What are you building\? Your role Investor Builder Policy Email address Join us/);
   // Without its script the form cannot send: Join us ships disabled (join-form.ts enables it), the
   // no-JavaScript hint shows only when scripts cannot run, and POST keeps fields out of any URL.
   assert.match(form, /^<form id="join-form" class="signup-form landing-form" method="post" action="\/api\/signup">/);
