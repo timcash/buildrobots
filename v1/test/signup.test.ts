@@ -206,7 +206,7 @@ test("the opening Join button uses dull red styling and sits next to the $1,000 
   assert.match(price, /\bheight: 44px;/);
 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /class="join-cta-row"[\s\S]*id="join-cta"[\s\S]*class="join-cta-price"[^>]*>\$1,000<\/span>/);
+  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
 });
 
 test("homepage join requests save and email what the visitor is building and each of its three roles", async () => {

@@ -110,9 +110,6 @@ test("the homepage is one story: opening mission, five high-level objectives, me
   assert.doesNotMatch(join, /data-h3-globe|join-globe-backdrop/);
   const membership = html.slice(html.indexOf('<section id="membership"'), html.indexOf("</section>", html.indexOf('<section id="membership"')));
   assert.match(membership, /\$1,000/);
-  for (const db of ["Supply Chain", "Render", "Assembler", "Map", "Contracts", "Policy", "Workforce", "Mesh"]) {
-    assert.ok(membership.includes(db), `membership missing ${db}`);
-  }
   assert.doesNotMatch(membership, /south\s*bay|sbwib|el camino|cerro coso|techgrid|amr|gradient/i);
   assert.doesNotMatch(html, /<!-- component-/, "every marker is replaced");
   // The hero omits details and play/pause buttons; #components is preserved as an anchor alias.
@@ -162,21 +159,12 @@ test("one single continuous background video plays behind all slides and slide c
   assert.doesNotMatch(html, /coming-next|Coming next|In progress|still being modeled/i);
 });
 
-test("the combined opening states the $1 trillion national robotics agenda over the single high-priority responsive background poster", () => {
+test("the combined opening shows only the top-left Build Robots tagline and large bold title over the single high-priority responsive background poster", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const mission = html.slice(html.indexOf('<section id="top"'), html.indexOf("</section>", html.indexOf('<section id="top"')));
   assert.match(mission, /aria-labelledby="site-title"/);
   assert.match(mission, /<h1 id="site-title" class="corner-title"[^>]*>Build Robots<\/h1>/);
-  assert.match(mission, /class="landing-statement landing-statement-large"/);
-  const text = mission.replace(/<[^>]+>/g, " ");
-  // An aspiration: nothing says the parts are already made here, and nothing is promised or signed up for.
-  assert.doesNotMatch(text, /made in|already|are built|we build|guarantee|commit|pledge|newsletter|subscribe|consent|updates|blender/i);
-  assert.match(text, /\$1 Trillion/i);
-  assert.match(text, /private and public partnerships/i);
-  assert.match(text, /special economic zones/i);
-  assert.match(text, /training the workforce/i);
-  assert.match(text, /state and federal level/i);
-  assert.match(text, /100 companies in the next 2 years/i);
+  assert.doesNotMatch(mission, /panel-index|landing-statement|join-cta-row|slide-collab|panel-summary/);
   assert.doesNotMatch(mission, /github\.com|\.blend\b/);
   assert.doesNotMatch(mission, /class="details-link"|data-media-toggle/);
   assert.match(html, /<source media="\(max-aspect-ratio: 1\/1\)" srcset="\/media\/buildrobots-reel-portrait\.jpg"/);
@@ -242,19 +230,19 @@ test("the single background video fills the white screen with contain fit and tr
   assert.match(rule(".landing-page"), /background: #ffffff;/);
 });
 
-test("every slide has a visible heading and clean transparent text overlay over the shared background reel", () => {
+test("every slide has a visible large bold title top-left with no extra copy over the shared background reel", () => {
   const html = renderHomepage(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
   const section = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf("</section>", html.indexOf(`id="${id}"`)));
   assert.doesNotMatch(html, /<a\b[^>]*>[^<]*skip/i);
-  assert.match(html, /href="#join">Join the trade group<\/a>/);
+  assert.match(html, /class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
   for (const id of ["top", "investment", "zones", "companies", "workforce", "policy", "membership", "join"]) {
     assert.match(section(id), /<(h1|h2) id="[\w-]+-title" class="corner-title"(?: data-content-key="[^"]+")?>/, id);
     assert.doesNotMatch(section(id), /<h[12][^>]*class="[^"]*sr-only/, id);
   }
-  for (const id of ["investment", "zones", "companies", "workforce", "policy"]) {
+  for (const id of ["top", "investment", "zones", "companies", "workforce", "policy", "membership"]) {
     const own = section(id);
-    assert.match(own, /class="panel corner-copy slide-overlay-bottom"/, id);
-    assert.doesNotMatch(own, /class="details-link"|data-media-toggle|<video /, id);
+    assert.match(own, /class="slide-overlay-top"/, id);
+    assert.doesNotMatch(own, /panel-index|panel-summary|slide-collab|slide-overlay-bottom|plan-phases|class="details-link"|data-media-toggle|<video /, id);
   }
   // Homepage focuses on high-level national objectives rather than per-component specs.
   assert.doesNotMatch(html, /servomotor|cycloidal|ethercat|fiber laser|rosie 6-dof/i);
@@ -728,18 +716,17 @@ test("slideshow deck helpers clamp indices, pick the dominant slide, and the 8-s
   const text = html.replace(/<[^>]+>/g, " ");
   for (const theme of [
     /\$1 Trillion/i,
-    /private and public partnerships/i,
     /special economic zones/i,
     /workforce/i,
     /state and federal/i,
     /100 (?:new )?companies/i,
-    /supply chain/i,
+    /membership/i,
   ]) {
     assert.match(text, theme, `homepage slideshow story missing theme ${theme}`);
   }
   assert.equal(html.match(/data-slide-chapter="/g)?.length, 8, "all 8 slides declare a chapter");
-  assert.equal(html.match(/class="slide-collab-link" href="#join"/g)?.length, 6, "slides 02-07 invite visitors to join");
-  assert.match(html, /data-slide-rail/);
+  assert.doesNotMatch(html, /data-slide-rail|data-slide-progress|hud-telemetry|slide-collab-link|panel-index/);
+  assert.match(html, /class="hud-brand-name">BUILD ROBOTS<\/span>\s*<span class="hud-brand-sub">U\.S\. ROBOTICS TRADE GROUP<\/span>/);
   assert.match(html, /class="slide-dock" data-slide-dock>[\s\S]*class="top-join-cta" href="#join" data-slide-join>Join Trade Group<\/a>/);
   assert.equal(html.match(/class="site-menu-tag">\(join for access\)<\/span>/g)?.length, 9, "all 9 menu features say (join for access)");
   const homePageTs = readFileSync(new URL("../src/home-page.ts", import.meta.url), "utf8");
