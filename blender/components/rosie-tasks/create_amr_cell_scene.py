@@ -1,8 +1,8 @@
-"""Generate the 1-arm + 3-mobile-robots modular workcell scene (Welding -> Painting -> Cutting).
+"""Generate the 1-arm + 3-mobile-robots modular workcell scene (Welding -> Cleaning -> Cutting).
 
 Replaces the legacy 3-simultaneous-arms render with a single fixed 6-DOF industrial robot arm
 servicing 3 visually distinct autonomous mobile robots (AMRs) that sequentially drive in under
-the arm, dock, carry their workpiece through Welding, Painting, and Cutting, and drive out
+the arm, dock, carry their workpiece through Welding, Cleaning, and Cutting, and drive out
 carrying the finished part.
 
 Run with Blender 5.1+:
@@ -225,8 +225,8 @@ def weld_path_local(t):
     return Vector((-0.05, -0.32 + 0.64 * t, BENCH_Z + 0.032))
 
 
-def paint_path_local(t):
-    """Paint stroke path in AMR local coordinates."""
+def clean_path_local(t):
+    """Laser cleaning sweep path in AMR local coordinates."""
     return Vector((0.0, -0.32 + 0.64 * t, BENCH_Z + 0.032))
 
 
@@ -285,9 +285,9 @@ def build_amr_weld(group, amr_root, metal):
     return wheels
 
 
-def build_amr_paint(group, amr_root, metal):
-    """AMR-02: Sleek silver-white omnidirectional shuttle carrying a primed sheet-metal hood panel."""
-    prefix = "AMR-02 Paint"
+def build_amr_clean(group, amr_root, metal):
+    """AMR-02: Sleek silver-white omnidirectional shuttle carrying an oxidized steel panel for laser cleaning."""
+    prefix = "AMR-02 Clean"
     # Wide cleanroom chamfered shell (distinct silhouette & light-silver finish!)
     block(group, f"{prefix} | Omni deck", amr_root, (0, 0, 0.125), (0.76, 0.94, 0.13), metal["shell"], bevel=0.024)
     block(group, f"{prefix} | Top shroud", amr_root, (0, 0, 0.215), (0.64, 0.82, 0.06), metal["alloy"], bevel=0.016)
@@ -297,17 +297,17 @@ def build_amr_paint(group, amr_root, metal):
     for sx, sy in ((-0.33, 0.42), (0.33, -0.42)):
         cylinder(group, f"{prefix} | Corner LiDAR", amr_root, (sx, sy, 0.20), 0.042, 0.052, metal["ink"])
     for sy in (-0.475, 0.475):
-        block(group, f"{prefix} | Status bar", amr_root, (0, sy, 0.135), (0.50, 0.018, 0.020), metal["status_red"], bevel=0.002)
+        block(group, f"{prefix} | Status bar", amr_root, (0, sy, 0.135), (0.50, 0.018, 0.020), metal["status_cyan"], bevel=0.002)
 
-    # Raised tubular paint-booth easel stanchions carrying a primed hood panel
+    # Raised vacuum-extraction fixture stanchions carrying an oxidized steel panel
     for sx in (-0.19, 0.19):
         for sy in (-0.30, 0.30):
             cylinder(group, f"{prefix} | Stanchion", amr_root, (sx, sy, 0.32), 0.024, 0.18, metal["dark"])
-    block(group, f"{prefix} | Easel frame", amr_root, (0, 0, BENCH_Z - 0.008), (0.52, 0.84, 0.022), metal["dark"], bevel=0.004)
-    # Primed white/light-grey hood panel ready to be sprayed
-    block(group, f"{prefix} | Primed panel", amr_root, (0, 0, BENCH_Z + 0.016), (0.50, 0.80, 0.026), metal["primer"], bevel=0.008)
+    block(group, f"{prefix} | Fixture frame", amr_root, (0, 0, BENCH_Z - 0.008), (0.52, 0.84, 0.022), metal["dark"], bevel=0.004)
+    # Oxidized dark steel panel to be laser-cleaned to bright bare metal
+    block(group, f"{prefix} | Oxidized panel", amr_root, (0, 0, BENCH_Z + 0.016), (0.50, 0.80, 0.026), metal["oxide"], bevel=0.008)
     for sx in (-0.23, 0.23):
-        block(group, f"{prefix} | Edge trim", amr_root, (sx, 0, BENCH_Z + 0.032), (0.028, 0.78, 0.014), metal["alloy"], bevel=0.003)
+        block(group, f"{prefix} | Edge clamp", amr_root, (sx, 0, BENCH_Z + 0.032), (0.028, 0.78, 0.014), metal["alloy"], bevel=0.003)
 
     wheels = []
     for y_pos in (-0.30, 0.30):
@@ -370,8 +370,8 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
 
     if kind == "weld":
         wheels = build_amr_weld(group, amr_root, metal)
-    elif kind == "paint":
-        wheels = build_amr_paint(group, amr_root, metal)
+    elif kind == "clean":
+        wheels = build_amr_clean(group, amr_root, metal)
     else:
         wheels = build_amr_cut(group, amr_root, metal)
 
@@ -384,11 +384,11 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
         tool_objs.append(nozzle(group, f"{label_prefix} | MIG neck", tool, (0, 0, 0.101), (0, 0, 0.168), 0.027, 0.017, metal["dark"]))
         tool_objs.append(nozzle(group, f"{label_prefix} | Copper shroud", tool, (0, 0, 0.162), (0, 0, 0.211), 0.024, 0.023, metal["copper"]))
         length = 0.211
-    elif kind == "paint":
-        tool_objs.append(block(group, f"{label_prefix} | Spray gun body", tool, (0, 0, 0.072), (0.13, 0.093, 0.078), metal["red"]))
-        tool_objs.append(nozzle(group, f"{label_prefix} | Spray air cap", tool, (0, 0, 0.105), (0, 0, 0.162), 0.041, 0.024, metal["steel"]))
-        tool_objs.append(nozzle(group, f"{label_prefix} | Fluid feed", tool, (0.055, 0, 0.058), (0.11, 0, 0.094), 0.022, 0.017, metal["ink"]))
-        length = 0.162
+    elif kind == "clean":
+        tool_objs.append(block(group, f"{label_prefix} | Laser optics housing", tool, (0, 0, 0.072), (0.125, 0.092, 0.082), metal["dark"]))
+        tool_objs.append(nozzle(group, f"{label_prefix} | Collimator barrel", tool, (0, 0, 0.108), (0, 0, 0.165), 0.036, 0.028, metal["alloy"]))
+        tool_objs.append(nozzle(group, f"{label_prefix} | Fume suction port", tool, (0.058, 0, 0.062), (0.105, 0, 0.105), 0.022, 0.018, metal["ink"]))
+        length = 0.165
     else:
         tool_objs.append(nozzle(group, f"{label_prefix} | Plasma body", tool, (0, 0, 0.032), (0, 0, 0.127), 0.046, 0.035, metal["ink"]))
         tool_objs.append(nozzle(group, f"{label_prefix} | Ceramic shield", tool, (0, 0, 0.115), (0, 0, 0.157), 0.038, 0.028, metal["primer"]))
@@ -398,11 +398,11 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
     for obj in tool_objs:
         set_visibility_window(obj, f_start, f_end)
 
-    # Process mark parented directly to amr_root so the newly welded/painted/cut feature rides away ON the mobile robot!
-    if kind == "paint":
-        mark_mat = metal["red"].copy()
-        mark_mat.name = f"{label_prefix} | Paint coat"
-        mark = block(group, f"{label_prefix} | Paint stripe", amr_root, (0.0, -0.32, BENCH_Z + 0.031), (0.34, 0.64, 0.004), mark_mat, bevel=0)
+    # Process mark parented directly to amr_root so the newly welded/cleaned/cut feature rides away ON the mobile robot!
+    if kind == "clean":
+        mark_mat = metal["clean_metal"].copy()
+        mark_mat.name = f"{label_prefix} | Cleaned steel swath"
+        mark = block(group, f"{label_prefix} | Clean swath", amr_root, (0.0, -0.32, BENCH_Z + 0.031), (0.34, 0.64, 0.004), mark_mat, bevel=0)
     else:
         mark_mat = metal["ink" if kind == "cut" else "bead"].copy()
         mark_mat.name = f"{label_prefix} | {'Cut kerf' if kind == 'cut' else 'Weld bead'}"
@@ -425,19 +425,20 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
     for obj in collect_hierarchy(amr_root):
         set_visibility_window(obj, f_start, f_end)
 
-    # Process effects (sparks / paint mist / plasma arc + point lamp) in station space
-    eff_mat = metal[{"paint": "mist", "cut": "amber", "weld": "spark"}[kind]]
+    # Process effects (sparks / laser cleaning scan rays / plasma arc + point lamp) in station space
+    eff_mat = metal[{"clean": "clean_beam", "cut": "amber", "weld": "spark"}[kind]]
     streaks = []
     for idx in range(20):
-        st = line(group, f"{label_prefix} | streak {idx + 1:02}", [(0, 0, 0), (0, 0, 1)], 0.0045 if kind == "paint" else 0.0032, eff_mat)
+        st = line(group, f"{label_prefix} | streak {idx + 1:02}", [(0, 0, 0), (0, 0, 1)], 0.0038 if kind == "clean" else 0.0032, eff_mat)
         st.parent = station
         st.rotation_mode = "QUATERNION"
         streaks.append(st)
-    core = line(group, f"{label_prefix} | Process core", [(0, 0, 0), (0, 0, 1)], 0.011, metal["cut_core" if kind == "cut" else "weld_core"])
+    core_key = {"cut": "cut_core", "clean": "clean_core", "weld": "weld_core"}[kind]
+    core = line(group, f"{label_prefix} | Process core", [(0, 0, 0), (0, 0, 1)], 0.009 if kind == "clean" else 0.011, metal[core_key])
     core.parent = station
     core.rotation_mode = "QUATERNION"
     lamp_data = bpy.data.lights.new(f"{label_prefix} | Arc spill", "POINT")
-    lamp_data.color = (1.0, 0.42, 0.22)
+    lamp_data.color = (0.32, 0.78, 1.0) if kind == "clean" else (1.0, 0.42, 0.22)
     lamp_data.shadow_soft_size = 0.07
     lamp = object_in(group, lamp_data.name, lamp_data)
     lamp.parent = station
@@ -454,10 +455,10 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
     set_key(lamp_data, "energy", 0.0, min(TOTAL_FRAMES + 1, f_end + 1))
 
     # Pre-solve start and end arm poses so arm smoothly transitions between HOME_ANGLES and active work
-    tilt = {"paint": -8, "cut": 0, "weld": 26}[kind]
+    tilt = {"clean": -6, "cut": 0, "weld": 26}[kind]
     orientation = Matrix.Rotation(radians(tilt), 3, "Y") @ Matrix.Rotation(pi, 3, "X")
     axis = orientation @ Vector((0, 0, 1))
-    clearance = {"paint": 0.18, "cut": 0.024, "weld": 0.036}[kind]
+    clearance = {"clean": 0.16, "cut": 0.024, "weld": 0.036}[kind]
 
     def station_contact(t):
         p = local_path(t)
@@ -528,7 +529,7 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
             set_key(link, "rotation_euler", j_axis * angle, frame)
 
         # 3. Deposit mark (stays at 1.0 as mobile robot drives out carrying finished workpiece!)
-        if kind == "paint":
+        if kind == "clean":
             set_key(mark, "location", (0.0, -0.32 + 0.32 * deposit, BENCH_Z + 0.031), frame)
             set_key(mark, "scale", (1.0, max(0.001, deposit), 1.0), frame)
             mark_hidden = deposit <= 0.002
@@ -540,13 +541,13 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
             set_key(mark, "hide_render", mark_hidden, frame)
             set_key(mark, "hide_viewport", mark_hidden, frame)
 
-        # 4. Process sparks / paint mist / arc spill
+        # 4. Process sparks / laser cleaning fan / arc spill
         for st, (po, sx, sy) in zip(streaks, rays):
-            age = (local_idx / (5.0 if kind == "paint" else 8.0) + po) % 1.0
-            if kind == "paint":
-                dest = contact + Vector((0.17 * sx, 0.03 * sy, 0.005))
-                s_pt = tip.lerp(dest, age)
-                e_pt = tip.lerp(dest, min(1.0, age + 0.16))
+            age = (local_idx / (4.0 if kind == "clean" else 8.0) + po) % 1.0
+            if kind == "clean":
+                dest = contact + Vector((0.16 * sx, 0.025 * sy, 0.004))
+                s_pt = tip.lerp(dest, age * 0.65)
+                e_pt = tip.lerp(dest, min(1.0, age * 0.65 + 0.35))
             else:
                 prev_t = max(0.0, deposit - age * 0.14)
                 orig = station_contact(prev_t)
@@ -558,12 +559,12 @@ def build_phase(group, station, base, links, tool, kind, label_prefix, local_pat
             set_key(st, "hide_render", not active, frame)
             set_key(st, "hide_viewport", not active, frame)
 
-        arc_active = active and kind != "paint"
+        arc_active = active
         streak_pose(core, contact, tip, frame)
         set_key(core, "hide_render", not arc_active, frame)
         set_key(core, "hide_viewport", not arc_active, frame)
         set_key(lamp, "location", contact + Vector((0, 0, 0.05)), frame)
-        set_key(lamp_data, "energy", (9.5 + 3.0 * cos(local_idx * 2.1)) if arc_active else 0.0, frame)
+        set_key(lamp_data, "energy", (7.0 if kind == "clean" else (9.5 + 3.0 * cos(local_idx * 2.1))) if arc_active else 0.0, frame)
 
 
 def add_shadow_floor(studio):
@@ -624,14 +625,17 @@ def main(output_path, orientation="landscape"):
         "steel": finish("Brushed steel blank | #b4bcc4", "b4bcc4", 0.68, 0.28),
         "shell": finish("Cleanroom silver shell | #d6dbe0", "d6dbe0", 0.22, 0.28),
         "primer": finish("Matte primer panel | #e6e9ec", "e6e9ec", 0.08, 0.45),
+        "oxide": finish("Oxidized steel panel | #4a4f57", "4a4f57", 0.35, 0.65),
+        "clean_metal": finish("Laser-cleaned bright steel | #eef2f6", "eef2f6", 0.78, 0.18),
         "rubber": finish("Industrial wheel tread | #141517", "141517", 0.04, 0.78),
         "floor_line": finish("Floor lane guide | #d0d4d8", "d0d4d8", 0.05, 0.55),
         "red": finish("Dull red coating | #a63d36", "a63d36", 0.14, 0.32),
         "copper": finish("Copper torch tips | #bc7046", "bc7046", 0.60, 0.32),
         "bead": finish("Cooling weld bead | #505864", "505864", 0.45, 0.35),
         "status_amber": emission("AMR status amber", "e8942c", 1.8),
-        "status_red": emission("AMR status red", "b8423a", 1.8),
-        "mist": emission("Dull red paint mist", "b53b33", 0.7),
+        "status_cyan": emission("AMR status cyan", "28a8e8", 1.8),
+        "clean_beam": emission("Laser cleaning fan", "38c4ff", 2.6),
+        "clean_core": emission("Laser cleaning core", "a6ecff", 4.5),
         "amber": emission("Plasma ejecta", "f87920", 2.2),
         "spark": emission("Weld spatter", "ffba57", 2.0),
         "cut_core": emission("Plasma core", "ff9c46", 4.2),
@@ -646,7 +650,7 @@ def main(output_path, orientation="landscape"):
     for idx, (label_prefix, kind, local_path) in enumerate(
         (
             ("Welding", "weld", weld_path_local),
-            ("Painting", "paint", paint_path_local),
+            ("Cleaning", "clean", clean_path_local),
             ("Cutting", "cut", cut_path_local),
         )
     ):

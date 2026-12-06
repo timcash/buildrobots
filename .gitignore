@@ -17,3 +17,5 @@ v1/ui/dist/
 .tools/
 
 v1/.cache/
+blender/mech-drawing/cache/
+blender/components/rosie-tasks/rosie-tasks-clean.blend
